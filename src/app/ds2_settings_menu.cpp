@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <chrono>
+#include <fstream>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -40,13 +42,47 @@ std::string CurrentValue(const Row& row) {
   return row.cvar.empty() ? std::string() : rex::cvar::GetFlagByName(row.cvar);
 }
 
+bool CvarExists(std::string_view name) {
+  return rex::cvar::GetFlagInfo(name) != nullptr;
+}
+
 std::vector<menu::RowRef> VisibleRows() {
   const std::string upscaler = rex::cvar::GetFlagByName("present_effect");
   std::vector<menu::RowRef> refs;
   for (const Row& r : settings::Rows()) {
-    refs.push_back({static_cast<int>(r.tab), settings::RowVisible(r, upscaler)});
+    refs.push_back({static_cast<int>(r.tab),
+                    settings::RowAvailable(r, CvarExists) && settings::RowVisible(r, upscaler)});
   }
   return refs;
+}
+
+// Writes the menu's settings to `path` through a temporary file, so a crash mid-write never
+// leaves a truncated override behind.
+bool SaveMenuSettings(const std::filesystem::path& path) {
+  const auto get = [](std::string_view name) -> std::optional<std::string> {
+    if (!CvarExists(name)) return std::nullopt;
+    return rex::cvar::GetFlagByName(name);
+  };
+  const std::string toml =
+      std::string("# Written by the in-game settings menu (docs/PS5-SETTINGS.md); loaded on top "
+                  "of the title's ds2.toml.\n") +
+      settings::SerializeRows(settings::Rows(), get);
+  std::filesystem::path tmp = path;
+  tmp += ".tmp";
+  {
+    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    if (!out) return false;
+    out << toml;
+    out.flush();
+    if (!out) return false;
+  }
+  std::error_code ec;
+  std::filesystem::rename(tmp, path, ec);
+  if (ec) {
+    std::filesystem::remove(path, ec);
+    std::filesystem::rename(tmp, path, ec);
+  }
+  return !ec;
 }
 
 std::string DisplayValue(const Row& row, std::string_view lang, bool overlay_visible) {
@@ -133,12 +169,14 @@ SettingsMenu::~SettingsMenu() {
 
 void SettingsMenu::Start() {
   if (!host_.input || poller_.joinable()) return;
+  // Runs on the guest's pad reads under the InputSystem lock, so gate_ has a single caller.
   host_.input->SetStateFilter([this](uint32_t, rex::input::X_INPUT_STATE& state) {
-    if (open_.load(std::memory_order_acquire)) {
+    const bool open = open_.load(std::memory_order_acquire);
+    const uint16_t buttons = gate_.Filter(uint16_t(state.gamepad.buttons), open);
+    if (open) {
       state.gamepad = {};
-    } else if (combo_held_.load(std::memory_order_acquire)) {
-      state.gamepad.buttons = static_cast<uint16_t>(
-          uint16_t(state.gamepad.buttons) & ~(menu::kBtnBack | menu::kBtnStart));
+    } else {
+      state.gamepad.buttons = buttons;
     }
   });
   stop_ = false;
@@ -179,7 +217,6 @@ void SettingsMenu::PollLoop() {
         queue_.push_back(a);
       }
     }
-    combo_held_.store(model.ComboHeld(), std::memory_order_release);
     std::this_thread::sleep_for(kPollInterval);
   }
 }
@@ -256,7 +293,9 @@ void SettingsMenu::Apply(menu::Action action) {
     REXLOG_WARN("DS2_SETTINGS_MENU rejected {} = {}", row.cvar, next);
     return;
   }
-  rex::cvar::SaveConfig(host_.save_path);
+  if (!SaveMenuSettings(host_.save_path)) {
+    REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", host_.save_path.string());
+  }
   if (row.restart) restart_pending_ = true;
   REXLOG_INFO("DS2_SETTINGS_MENU {} = {} (restart={})", row.cvar, next, row.restart);
 }

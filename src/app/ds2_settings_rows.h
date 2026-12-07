@@ -6,6 +6,7 @@
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -94,6 +95,36 @@ inline bool RowVisible(const Row& row, std::string_view upscaler_value) {
   if (row.cvar == "present_fsr_sharpness_reduction") return upscaler_value == "fsr";
   if (row.cvar == "present_cas_additional_sharpness") return upscaler_value == "cas";
   return true;
+}
+
+// Whether this build can honour the row. `cvar_exists(name)` reports whether a cvar is registered.
+// The upscaler row needs the FidelityFX presenter effects, whose sharpness cvars only exist when
+// the SDK is built with FidelityFX (otherwise present_effect only allows "bilinear").
+template <typename CvarExists>
+bool RowAvailable(const Row& row, CvarExists&& cvar_exists) {
+  if (row.cvar.empty()) return true;
+  if (row.cvar == "present_effect") return cvar_exists("present_fsr_sharpness_reduction");
+  return cvar_exists(row.cvar);
+}
+
+// The menu's own settings as TOML, one `name = value` line per row whose cvar is registered
+// (`get(name)` returns nullopt otherwise). Bools and numbers are bare; other values are quoted.
+// Written to the user override, which is loaded on top of the title's ds2.toml.
+template <typename Getter>
+std::string SerializeRows(std::span<const Row> rows, Getter&& get) {
+  std::string out;
+  for (const Row& row : rows) {
+    if (row.cvar.empty()) continue;
+    std::optional<std::string> value = get(row.cvar);
+    if (!value) continue;
+    double number = 0;
+    const bool bare = row.kind == Kind::kBool || row.kind == Kind::kIntRange ||
+                      detail::ParseNumber(*value, number);
+    out += row.cvar;
+    out += bare ? " = " + *value : " = \"" + *value + "\"";
+    out += '\n';
+  }
+  return out;
 }
 
 // Index of `current` in a list row, or -1. Numeric lists also match formatted numbers

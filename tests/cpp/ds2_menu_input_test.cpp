@@ -74,3 +74,30 @@ TEST_CASE(cursor_skips_hidden_rows) {
   CHECK(MoveRow(single, 0, 0, +1) == 0);
   CHECK(MoveRow(single, 3, 0, +1) == -1);
 }
+
+TEST_CASE(gate_blocks_everything_while_open) {
+  GuestGate g;
+  CHECK(g.Filter(kBtnA | kBtnDown, true) == 0);
+}
+
+TEST_CASE(gate_passes_buttons_while_closed) {
+  GuestGate g;
+  CHECK(g.Filter(kBtnA | kBtnDown, false) == (kBtnA | kBtnDown));
+}
+
+TEST_CASE(gate_swallows_buttons_held_at_close_until_released) {
+  GuestGate g;
+  g.Filter(kBtnB, true);                     // ○ pressed to close the menu
+  CHECK(g.Filter(kBtnB, false) == 0);        // still held after close: swallowed
+  CHECK(g.Filter(kBtnB | kBtnA, false) == kBtnA);
+  CHECK(g.Filter(0, false) == 0);            // released
+  CHECK(g.Filter(kBtnB, false) == kBtnB);    // a new press reaches the game
+}
+
+TEST_CASE(gate_strips_combo_and_latches_both) {
+  GuestGate g;
+  CHECK(g.Filter(kBtnBack | kBtnStart | kBtnA, false) == kBtnA);
+  CHECK(g.Filter(kBtnStart, false) == 0);    // touchpad released first: START still swallowed
+  CHECK(g.Filter(0, false) == 0);
+  CHECK(g.Filter(kBtnStart, false) == kBtnStart);
+}

@@ -3465,7 +3465,7 @@ index 5bd3dc5..a4cdf9f 100644
      pkg_check_modules(X11_XCB REQUIRED x11-xcb)
      # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
 diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
-index b94fe9e..831067a 100644
+index b94fe9e..21bee72 100644
 --- a/src/ui/rex_app.cpp
 +++ b/src/ui/rex_app.cpp
 @@ -26,7 +26,11 @@
@@ -3496,7 +3496,7 @@ index b94fe9e..831067a 100644
  #include <rex/system/xthread.h>
  #include <rex/ui/graphics_provider.h>
  #include <rex/ui/keybinds.h>
-@@ -142,8 +155,16 @@ bool ReXApp::SetupEnvironment() {
+@@ -142,8 +155,20 @@ bool ReXApp::SetupEnvironment() {
      metadata_dir = metadata_root_cvar;
    }
  
@@ -3504,18 +3504,38 @@ index b94fe9e..831067a 100644
 -                         cache_dir, metadata_dir, exe_dir / (std::string(GetName()) + ".toml")};
 +  std::filesystem::path default_config = exe_dir / (std::string(GetName()) + ".toml");
 +#if REX_PLATFORM_PROSPERO
-+  // Prefer a writable override in /data/<app>/<app>.toml over read-only /app0/<app>.toml.
-+  std::error_code cfg_ec;
-+  auto user_cfg = user_dir / (std::string(GetName()) + ".toml");
-+  if (std::filesystem::exists(user_cfg, cfg_ec)) {
-+    default_config = std::move(user_cfg);
++  // The title's /app0/<app>.toml is read-only; a writable /data/<app>/<app>.toml (written by an
++  // in-game settings menu) is layered on top of it after it loads. Without a title config the
++  // user file is the config.
++  std::filesystem::path user_override_config = user_dir / (std::string(GetName()) + ".toml");
++  {
++    std::error_code cfg_ec;
++    if (!std::filesystem::exists(default_config, cfg_ec)) {
++      default_config = user_override_config;
++    }
 +  }
 +#endif
 +  PathConfig path_config{game_dir, user_dir, update_dir, cache_dir, metadata_dir, default_config};
    OnConfigurePaths(path_config);
    game_data_root_ = path_config.game_data_root;
    user_data_root_ = path_config.user_data_root;
-@@ -168,7 +189,11 @@ bool ReXApp::SetupEnvironment() {
+@@ -156,6 +181,15 @@ bool ReXApp::SetupEnvironment() {
+   // Load config FIRST so log cvars have final values
+   if (std::filesystem::exists(config_path_))
+     rex::cvar::LoadConfig(config_path_);
++#if REX_PLATFORM_PROSPERO
++  {
++    std::error_code cfg_ec;
++    if (user_override_config != config_path_ &&
++        std::filesystem::exists(user_override_config, cfg_ec)) {
++      rex::cvar::LoadConfig(user_override_config);
++    }
++  }
++#endif
+ 
+   // Late-phase logging
+   std::string log_file_cvar = REXCVAR_GET(log_file);
+@@ -168,7 +202,11 @@ bool ReXApp::SetupEnvironment() {
                                          log_level_str, category_levels);
    if (log_file_cvar.empty()) {
      log_config.app_name = std::string(GetName());
@@ -3527,7 +3547,7 @@ index b94fe9e..831067a 100644
    }
  
    rex::InitLogging(log_config);
-@@ -307,7 +332,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
+@@ -307,7 +345,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
  
  bool ReXApp::SetupPresentation() {
    config_.gpu_plugin = REXCVAR_GET(gpu_plugin);
@@ -3539,7 +3559,7 @@ index b94fe9e..831067a 100644
    config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
    config_.kernel_init = rex::kernel::InitializeKernel;
  
-@@ -394,14 +423,8 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+@@ -394,14 +436,8 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
    // gated eager font upload in SetImmediateDrawer is skipped (font uploads
    // lazily on the first Draw instead).
    imgui_drawer_->SetPresenterAndImmediateDrawer(presenter, drawer);
@@ -3556,7 +3576,7 @@ index b94fe9e..831067a 100644
    rex::ui::RegisterBind("bind_console", "Backtick", "Toggle console overlay", [this] {
      if (console_overlay_) {
        console_overlay_.reset();
-@@ -427,6 +450,19 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+@@ -427,6 +463,19 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
    OnCreateDialogs(imgui_drawer_.get());
  }
  
@@ -3576,7 +3596,7 @@ index b94fe9e..831067a 100644
  void ReXApp::LaunchModule() {
    app_context().CallInUIThreadDeferred([this]() {
      // Register the achievement notification callback now that the runtime and
-@@ -508,7 +544,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+@@ -508,7 +557,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
    // reclaims the rest.
    REXLOG_INFO("Title terminated; hard-exiting process.");
    rex::FlushLogging();

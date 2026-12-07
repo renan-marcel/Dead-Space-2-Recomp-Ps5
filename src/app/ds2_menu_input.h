@@ -106,6 +106,28 @@ class InputModel {
   uint64_t next_repeat_ms_ = 0;
 };
 
+// Decides which buttons the game sees. Runs on the guest's pad reads, so its view is exactly what
+// the game would get:
+// - while the menu is open the game gets nothing;
+// - buttons still held when the menu closes stay hidden until released (the ○ that closed it);
+// - BACK + START together (the menu combo) are always hidden, and stay hidden until released.
+class GuestGate {
+ public:
+  uint16_t Filter(uint16_t buttons, bool menu_open) {
+    constexpr uint16_t kCombo = kBtnBack | kBtnStart;
+    latched_ &= buttons;  // Released buttons reach the game again on their next press.
+    if (menu_open) {
+      latched_ |= buttons;
+      return 0;
+    }
+    if ((buttons & kCombo) == kCombo) latched_ |= kCombo;
+    return static_cast<uint16_t>(buttons & ~latched_);
+  }
+
+ private:
+  uint16_t latched_ = 0;
+};
+
 struct RowRef {
   int tab;
   bool visible;

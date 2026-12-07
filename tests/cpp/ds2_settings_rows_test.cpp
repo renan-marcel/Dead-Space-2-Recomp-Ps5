@@ -2,6 +2,7 @@
 #include "ds2_settings_strings.h"
 #include "mini_test.h"
 
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -92,4 +93,41 @@ TEST_CASE(strings_complete) {
 TEST_CASE(text_falls_back) {
   CHECK(Text("tab_graphics", "xx") == Text("tab_graphics", "en"));
   CHECK(Text("no_such_id", "pt") == "no_such_id");
+}
+
+TEST_CASE(rows_need_their_cvar) {
+  auto all = [](std::string_view) { return true; };
+  auto no_fidelityfx = [](std::string_view name) {
+    return name != "present_fsr_sharpness_reduction" && name != "present_cas_additional_sharpness";
+  };
+  CHECK(RowAvailable(RowFor("present_effect"), all));
+  // Without FidelityFX the presenter only allows bilinear: the upscaler row is useless.
+  CHECK(!RowAvailable(RowFor("present_effect"), no_fidelityfx));
+  CHECK(!RowAvailable(RowFor("present_fsr_sharpness_reduction"), no_fidelityfx));
+  CHECK(RowAvailable(RowFor("resolution"), no_fidelityfx));
+  // Action rows have no cvar and are always available.
+  for (const Row& r : Rows()) {
+    if (r.kind == Kind::kAction) CHECK(RowAvailable(r, no_fidelityfx));
+  }
+}
+
+TEST_CASE(serialize_rows_writes_typed_toml) {
+  auto get = [](std::string_view name) -> std::optional<std::string> {
+    if (name == "resolution") return "1080p";
+    if (name == "vsync") return "false";
+    if (name == "ds2_audio_volume") return "55";
+    if (name == "user_language") return "4";
+    if (name == "present_fsr_sharpness_reduction") return "0.250000";
+    if (name == "ds2_menu_language") return "en";
+    return std::nullopt;  // not registered in this build
+  };
+  const std::string toml = SerializeRows(Rows(), get);
+  CHECK(toml.find("resolution = \"1080p\"\n") != std::string::npos);
+  CHECK(toml.find("vsync = false\n") != std::string::npos);
+  CHECK(toml.find("ds2_audio_volume = 55\n") != std::string::npos);
+  CHECK(toml.find("user_language = 4\n") != std::string::npos);
+  CHECK(toml.find("present_fsr_sharpness_reduction = 0.250000\n") != std::string::npos);
+  CHECK(toml.find("ds2_menu_language = \"en\"\n") != std::string::npos);
+  CHECK(toml.find("present_effect") == std::string::npos);
+  CHECK(toml.find("row_perf_overlay") == std::string::npos);
 }

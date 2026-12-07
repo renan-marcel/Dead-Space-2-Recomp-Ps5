@@ -2,7 +2,7 @@
 // In-game settings menu (docs/PS5-SETTINGS.md). Opened with touchpad + Options (BACK + START),
 // driven by the pad, drawn on the ReXGlue ImGui overlay only while open, saving every change to
 // the config file. A host thread polls the pad at 60 Hz; the game sees no pad input while the
-// menu is open, nor the combo buttons while they are held.
+// menu is open, nor the combo buttons, nor buttons still held when it closes.
 
 #include <atomic>
 #include <cstdint>
@@ -62,7 +62,7 @@ class SettingsMenu {
   std::thread poller_;
   std::atomic<bool> stop_{false};
   std::atomic<bool> open_{false};
-  std::atomic<bool> combo_held_{false};
+  menu::GuestGate gate_;  // Guest pad-read path only (InputSystem lock).
 
   std::mutex queue_mutex_;
   std::deque<menu::Action> queue_;
