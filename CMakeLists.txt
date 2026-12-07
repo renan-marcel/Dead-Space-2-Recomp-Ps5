@@ -44,6 +44,12 @@ if(DS2_TARGET STREQUAL "tu2")
     target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_disc_swap.cpp")
 endif()
 
+# PS5: the link makes the title folder (eboot.bin) instead of an executable (docs/PS5.md)
+if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
+    include(ps5/title.cmake)
+    ds2_ps5_title(ds2_rex_diagnostic)
+endif()
+
 # Mod API (docs/MODDING.md). OFF: nothing below is compiled and the app is the plain build.
 option(DS2_MODS "Build with the mod API, the mods in mods/ and the mod loader" OFF)
 if(DS2_MODS)

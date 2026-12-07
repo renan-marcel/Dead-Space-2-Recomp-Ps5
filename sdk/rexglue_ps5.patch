@@ -250,6 +250,48 @@ index 3a54432..dd4a833 100644
  template <class, class>
  struct clock_time_conversion {};
  
+diff --git a/include/rex/hook.h b/include/rex/hook.h
+index 4ce4f9b..1656cf6 100644
+--- a/include/rex/hook.h
++++ b/include/rex/hook.h
+@@ -18,6 +18,7 @@
+ #include <fmt/format.h>
+ 
+ #include <rex/logging.h>
++#include <rex/platform.h>
+ #include <rex/ppc/context.h>
+ #include <rex/ppc/function.h>
+ #include <rex/system/kernel_state.h>
+@@ -68,16 +69,29 @@
+     ctx.r3.u64 = (value);                                                                 \
+   }
+ 
++// Static platforms link the runtime into the title, where no DLL boundary lets the
++// application's own definition of an export (e.g. a game's __imp__XamSwapDisc) take
++// precedence over the runtime's. There the runtime's exports are weak: a strong
++// application symbol replaces them, as an executable's does over the DLL on Windows.
++#if REX_PLATFORM_PROSPERO
++#define REX_EXPORT_LINKAGE(name) extern "C" __attribute__((weak)) REX_FUNC(name);
++#else
++#define REX_EXPORT_LINKAGE(name)
++#endif
++
+ // Export: hook + register in global registry for kernel ordinal lookup.
+ #define REX_EXPORT(name, function) \
++  REX_EXPORT_LINKAGE(name)         \
+   REX_HOOK(name, function)         \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
+ #define REX_EXPORT_STUB(name) \
++  REX_EXPORT_LINKAGE(name)    \
+   REX_STUB(name)              \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
+ #define REX_EXPORT_STUB_RETURN(name, retval) \
++  REX_EXPORT_LINKAGE(name)                   \
+   REX_STUB_RETURN(name, retval)              \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
 diff --git a/include/rex/input/prospero/prospero_pad_input_driver.h b/include/rex/input/prospero/prospero_pad_input_driver.h
 new file mode 100644
 index 0000000..888be9a
@@ -1522,6 +1564,19 @@ index 0000000..242a369
 +}
 +
 +}  // namespace rex::memory
+diff --git a/src/core/math_gcc.cpp b/src/core/math_gcc.cpp
+index 1ec7192..0477a67 100644
+--- a/src/core/math_gcc.cpp
++++ b/src/core/math_gcc.cpp
+@@ -34,7 +34,7 @@ uint8_t tzcnt(uint64_t v) {
+ }
+ 
+ bool bit_scan_forward(uint32_t v, uint32_t* out_first_set_index) {
+-  int i = ffs(v);
++  int i = __builtin_ffs(static_cast<int>(v));  // libc ffs is absent on Prospero
+   *out_first_set_index = i - 1;
+   return i != 0;
+ }
 diff --git a/src/core/memory_prospero.cpp b/src/core/memory_prospero.cpp
 new file mode 100644
 index 0000000..3ed2007
@@ -3125,7 +3180,7 @@ index 5bd3dc5..a4cdf9f 100644
      pkg_check_modules(X11_XCB REQUIRED x11-xcb)
      # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
 diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
-index b94fe9e..e839577 100644
+index b94fe9e..6d0f1b9 100644
 --- a/src/ui/rex_app.cpp
 +++ b/src/ui/rex_app.cpp
 @@ -26,7 +26,11 @@
@@ -3140,7 +3195,23 @@ index b94fe9e..e839577 100644
  #include <rex/input/input_system.h>
  #include <rex/kernel/init.h>
  #include <rex/string/numeric.h>
-@@ -142,8 +146,16 @@ bool ReXApp::SetupEnvironment() {
+@@ -34,6 +38,15 @@
+ #include <rex/system/achievement_manager.h>
+ #include <rex/system/gpu_plugin.h>
+ #include <rex/system/kernel_state.h>
++
++#if REX_PLATFORM_PROSPERO
++// Sony system imports: C linkage at file scope (a block-scope extern inside
++// namespace rex would name rex::sceSystemServiceLoadExec, which nothing exports).
++extern "C" {
++int sceSystemServiceLoadExec(const char* path, const char* const* argv);
++int sceKernelUsleep(uint32_t microseconds);
++}
++#endif
+ #include <rex/system/xthread.h>
+ #include <rex/ui/graphics_provider.h>
+ #include <rex/ui/keybinds.h>
+@@ -142,8 +155,16 @@ bool ReXApp::SetupEnvironment() {
      metadata_dir = metadata_root_cvar;
    }
  
@@ -3159,7 +3230,7 @@ index b94fe9e..e839577 100644
    OnConfigurePaths(path_config);
    game_data_root_ = path_config.game_data_root;
    user_data_root_ = path_config.user_data_root;
-@@ -168,7 +180,11 @@ bool ReXApp::SetupEnvironment() {
+@@ -168,7 +189,11 @@ bool ReXApp::SetupEnvironment() {
                                          log_level_str, category_levels);
    if (log_file_cvar.empty()) {
      log_config.app_name = std::string(GetName());
@@ -3171,7 +3242,7 @@ index b94fe9e..e839577 100644
    }
  
    rex::InitLogging(log_config);
-@@ -307,7 +323,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
+@@ -307,7 +332,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
  
  bool ReXApp::SetupPresentation() {
    config_.gpu_plugin = REXCVAR_GET(gpu_plugin);
@@ -3183,13 +3254,11 @@ index b94fe9e..e839577 100644
    config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
    config_.kernel_init = rex::kernel::InitializeKernel;
  
-@@ -508,7 +528,16 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+@@ -508,7 +537,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
    // reclaims the rest.
    REXLOG_INFO("Title terminated; hard-exiting process.");
    rex::FlushLogging();
 +#if REX_PLATFORM_PROSPERO
-+  extern int sceSystemServiceLoadExec(const char* path, const char* const* argv);
-+  extern int sceKernelUsleep(uint32_t microseconds);
 +  (void)sceSystemServiceLoadExec("exit", nullptr);
 +  for (;;) {
 +    sceKernelUsleep(100000);
@@ -3629,7 +3698,7 @@ index 0000000..142aa1f
 +  ProsperoExitTitle();
 +}
 diff --git a/thirdparty/CMakeLists.txt b/thirdparty/CMakeLists.txt
-index f102b56..ea18b44 100644
+index f102b56..e49ad31 100644
 --- a/thirdparty/CMakeLists.txt
 +++ b/thirdparty/CMakeLists.txt
 @@ -41,8 +41,10 @@ set(REQUIRED_SUBMODULES
@@ -3644,7 +3713,18 @@ index f102b56..ea18b44 100644
  
  if(REXGLUE_USE_VULKAN)
      list(APPEND REQUIRED_SUBMODULES
-@@ -242,8 +244,9 @@ target_include_directories(imgui PUBLIC
+@@ -177,6 +179,10 @@ set(SPDLOG_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_BUILD_BENCH OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_INSTALL ON CACHE BOOL "" FORCE)
++if(REX_PLATFORM_PROSPERO OR CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
++  # The console's libc declares fwrite_unlocked but no system module exports it
++  set(SPDLOG_FWRITE_UNLOCKED OFF CACHE BOOL "" FORCE)
++endif()
+ add_subdirectory(spdlog)
+ target_compile_options(spdlog PRIVATE -w)
+ 
+@@ -242,8 +248,9 @@ target_include_directories(imgui PUBLIC
  target_compile_options(imgui PRIVATE -w)
  
  #=============================================================================
@@ -3655,7 +3735,7 @@ index f102b56..ea18b44 100644
  set(SDL_INSTALL ON CACHE BOOL "" FORCE)
  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
  set(SDL_STATIC ON CACHE BOOL "" FORCE)
-@@ -302,6 +305,7 @@ if(UNIX AND NOT APPLE)
+@@ -302,6 +309,7 @@ if(UNIX AND NOT APPLE)
  endif()
  
  add_subdirectory(sdl3)
@@ -3663,7 +3743,7 @@ index f102b56..ea18b44 100644
  
  #=============================================================================
  # DXC API headers (vendored from DirectXShaderCompiler, runtime-loaded)
-@@ -339,7 +343,15 @@ if(REXGLUE_USE_VULKAN)
+@@ -339,7 +347,15 @@ if(REXGLUE_USE_VULKAN)
  
      # Set policy minimum for older glslang versions with outdated cmake_minimum_required
      set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
@@ -3679,7 +3759,7 @@ index f102b56..ea18b44 100644
      # Create alias for older glslang versions that don't provide it
      if(NOT TARGET glslang::SPIRV)
          add_library(glslang::SPIRV ALIAS SPIRV)
-@@ -426,6 +438,10 @@ configure_file(
+@@ -426,6 +442,10 @@ configure_file(
    "${FFMPEG_OVERLAY_SRC_DIR}/bsf_list.c" "${FFMPEG_OVERLAY_BUILD_DIR}/libavcodec/bsf_list.c"
    COPYONLY
  )
@@ -3690,7 +3770,7 @@ index f102b56..ea18b44 100644
  
  # Common defines for both libraries
  set(FFMPEG_COMMON_DEFINES
-@@ -553,6 +569,7 @@ if(IS_ARM64)
+@@ -553,6 +573,7 @@ if(IS_ARM64)
      )
  endif()
  
