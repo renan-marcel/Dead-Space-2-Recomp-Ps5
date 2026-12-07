@@ -18,6 +18,19 @@ REXCVAR_DEFINE_INT32(ds2_audio_volume, 100, "DS2", "Output volume, 0-100")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_BOOL(ds2_audio_mute, false, "DS2", "Mute audio output")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
+// Performance indicators (ds2_perf_hud.cpp).
+REXCVAR_DEFINE_BOOL(ds2_hud_fps, false, "DS2", "Show the FPS indicator")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_BOOL(ds2_hud_cpu, false, "DS2", "Show the CPU usage indicator")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_BOOL(ds2_hud_memory, false, "DS2", "Show the memory usage indicator")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_BOOL(ds2_hud_gpu, false, "DS2", "Show the GPU usage indicator")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_STRING(ds2_hud_position, "top_right", "DS2",
+                      "Indicator corner: top_right, top_left, bottom_right, bottom_left")
+    .allowed({"top_right", "top_left", "bottom_right", "bottom_left"})
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
 namespace ds2::settings {
 
@@ -32,6 +45,11 @@ void InstallAudioGain() {
                                     [](std::string_view, std::string_view) { ApplyAudioGain(); });
   rex::cvar::RegisterChangeCallback("ds2_audio_mute",
                                     [](std::string_view, std::string_view) { ApplyAudioGain(); });
+}
+
+HudSettings Hud() {
+  return {REXCVAR_GET(ds2_hud_fps), REXCVAR_GET(ds2_hud_cpu), REXCVAR_GET(ds2_hud_memory),
+          REXCVAR_GET(ds2_hud_gpu), REXCVAR_GET(ds2_hud_position)};
 }
 
 std::string MenuLanguage() {

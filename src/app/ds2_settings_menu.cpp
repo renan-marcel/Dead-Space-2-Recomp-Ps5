@@ -27,8 +27,6 @@ namespace {
 using settings::Kind;
 using settings::Row;
 
-constexpr std::string_view kTabIds[settings::kTabCount] = {"tab_graphics", "tab_audio",
-                                                            "tab_gameplay", "tab_debug"};
 constexpr auto kPollInterval = std::chrono::milliseconds(16);
 constexpr double kNoticeSeconds = 4.0;
 
@@ -335,7 +333,7 @@ void SettingsMenu::Draw() {
   const float tab_y = min.y + 52.0f * s;
   const float tab_h = 44.0f * s;
   for (int t = 0; t < settings::kTabCount; ++t) {
-    const std::string_view name = settings::Text(kTabIds[t], lang);
+    const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
     const ImVec2 ts = TextSize(font, body, name);
     const ImVec2 a(tab_x, tab_y), b(tab_x + ts.x + 36.0f * s, tab_y + tab_h);
     if (t == tab_) {

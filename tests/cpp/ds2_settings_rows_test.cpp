@@ -131,3 +131,20 @@ TEST_CASE(serialize_rows_writes_typed_toml) {
   CHECK(toml.find("present_effect") == std::string::npos);
   CHECK(toml.find("row_perf_overlay") == std::string::npos);
 }
+
+TEST_CASE(performance_tab_has_the_indicators) {
+  for (std::string_view cvar : {"ds2_hud_fps", "ds2_hud_cpu", "ds2_hud_memory", "ds2_hud_gpu"}) {
+    const Row& r = RowFor(cvar);
+    CHECK(r.cvar == cvar);
+    CHECK(r.tab == Tab::kPerformance);
+    CHECK(r.kind == Kind::kBool);
+    CHECK(!r.restart);
+  }
+  const Row& pos = RowFor("ds2_hud_position");
+  CHECK(pos.tab == Tab::kPerformance);
+  CHECK(!pos.restart);
+  CHECK(StepValue(pos, "top_right", +1) == "top_left");
+  CHECK(StepValue(pos, "bottom_left", +1) == "bottom_left");
+  CHECK(std::string_view(TabId(Tab::kPerformance)) == "tab_performance");
+  CHECK(kTabCount == 5);
+}

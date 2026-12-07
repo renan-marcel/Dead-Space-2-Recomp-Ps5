@@ -9,6 +9,18 @@ namespace ds2::settings {
 void ApplyAudioGain();
 // Applies the gain now and on every later change of either cvar.
 void InstallAudioGain();
+// The performance indicators' settings (ds2_hud_*).
+struct HudSettings {
+  bool fps = false;
+  bool cpu = false;
+  bool memory = false;
+  bool gpu = false;
+  std::string position;
+};
+HudSettings Hud();
+inline constexpr const char* kHudCvars[] = {"ds2_hud_fps", "ds2_hud_cpu", "ds2_hud_memory",
+                                            "ds2_hud_gpu", "ds2_hud_position"};
+
 // Current value of ds2_menu_language ("pt" or "en").
 std::string MenuLanguage();
 

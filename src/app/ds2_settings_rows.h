@@ -13,8 +13,15 @@
 
 namespace ds2::settings {
 
-enum class Tab { kGraphics, kAudio, kGameplay, kDebug };
-inline constexpr int kTabCount = 4;
+enum class Tab { kGraphics, kAudio, kGameplay, kPerformance, kDebug };
+inline constexpr int kTabCount = 5;
+
+// String id of a tab's name.
+constexpr std::string_view TabId(Tab tab) {
+  constexpr std::string_view kIds[kTabCount] = {"tab_graphics", "tab_audio", "tab_gameplay",
+                                                "tab_performance", "tab_debug"};
+  return kIds[static_cast<int>(tab)];
+}
 
 enum class Kind { kList, kBool, kIntRange, kAction };
 
@@ -47,6 +54,10 @@ inline constexpr Choice kCasSharpness[] = {{"0", ""},   {"0.1", ""}, {"0.2", ""}
                                            {"0.8", ""}, {"0.9", ""}, {"1", ""}};
 inline constexpr Choice kGameLanguages[] = {{"1", "lang_en"}, {"4", "lang_fr"}, {"5", "lang_es"}};
 inline constexpr Choice kMenuLanguages[] = {{"pt", "menu_pt"}, {"en", "menu_en"}};
+inline constexpr Choice kHudPositions[] = {{"top_right", "pos_top_right"},
+                                           {"top_left", "pos_top_left"},
+                                           {"bottom_right", "pos_bottom_right"},
+                                           {"bottom_left", "pos_bottom_left"}};
 inline constexpr Choice kLogLevels[] = {
     {"info", "log_info"}, {"debug", "log_debug"}, {"trace", "log_trace"}};
 
@@ -64,6 +75,12 @@ inline constexpr Row kRows[] = {
     {Tab::kGameplay, "row_game_language", "user_language", Kind::kList, kGameLanguages, 0, 0, 1,
      true},
     {Tab::kGameplay, "row_menu_language", "ds2_menu_language", Kind::kList, kMenuLanguages, 0, 0,
+     1, false},
+    {Tab::kPerformance, "row_hud_fps", "ds2_hud_fps", Kind::kBool, {}, 0, 0, 1, false},
+    {Tab::kPerformance, "row_hud_cpu", "ds2_hud_cpu", Kind::kBool, {}, 0, 0, 1, false},
+    {Tab::kPerformance, "row_hud_memory", "ds2_hud_memory", Kind::kBool, {}, 0, 0, 1, false},
+    {Tab::kPerformance, "row_hud_gpu", "ds2_hud_gpu", Kind::kBool, {}, 0, 0, 1, false},
+    {Tab::kPerformance, "row_hud_position", "ds2_hud_position", Kind::kList, kHudPositions, 0, 0,
      1, false},
     {Tab::kDebug, "row_perf_overlay", "", Kind::kAction, {}, 0, 0, 1, false},
     {Tab::kDebug, "row_log_level", "log_level", Kind::kList, kLogLevels, 0, 0, 1, true},

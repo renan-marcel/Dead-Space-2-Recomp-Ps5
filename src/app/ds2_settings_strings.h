@@ -17,6 +17,7 @@ inline constexpr StringEntry kStrings[] = {
     {"tab_graphics", "Gráficos", "Graphics"},
     {"tab_audio", "Áudio", "Audio"},
     {"tab_gameplay", "Jogo", "Gameplay"},
+    {"tab_performance", "Desempenho", "Performance"},
     {"tab_debug", "Depuração", "Debug"},
     // Rows
     {"row_resolution", "Resolução de saída", "Output resolution"},
@@ -29,7 +30,12 @@ inline constexpr StringEntry kStrings[] = {
     {"row_mute", "Mudo", "Mute"},
     {"row_game_language", "Idioma do jogo", "Game language"},
     {"row_menu_language", "Idioma do menu", "Menu language"},
-    {"row_perf_overlay", "Overlay de desempenho", "Performance overlay"},
+    {"row_hud_fps", "Contador de FPS", "FPS counter"},
+    {"row_hud_cpu", "Uso de CPU", "CPU usage"},
+    {"row_hud_memory", "Uso de memória", "Memory usage"},
+    {"row_hud_gpu", "Uso de GPU", "GPU usage"},
+    {"row_hud_position", "Posição dos indicadores", "Indicator position"},
+    {"row_perf_overlay", "Overlay de depuração", "Debug overlay"},
     {"row_log_level", "Nível de log", "Log level"},
     // Choices
     {"up_bilinear", "Bilinear", "Bilinear"},
@@ -40,6 +46,10 @@ inline constexpr StringEntry kStrings[] = {
     {"lang_es", "Español", "Español"},
     {"menu_pt", "Português", "Português"},
     {"menu_en", "English", "English"},
+    {"pos_top_right", "Superior direito", "Top right"},
+    {"pos_top_left", "Superior esquerdo", "Top left"},
+    {"pos_bottom_right", "Inferior direito", "Bottom right"},
+    {"pos_bottom_left", "Inferior esquerdo", "Bottom left"},
     {"log_info", "Info", "Info"},
     {"log_debug", "Debug", "Debug"},
     {"log_trace", "Trace", "Trace"},
@@ -59,7 +69,7 @@ inline constexpr StringEntry kStrings[] = {
 
 // Ids used by the menu chrome (not referenced from the row table).
 inline constexpr std::string_view kUiStringIds[] = {
-    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_debug",      "menu_title",
+    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_performance", "tab_debug",      "menu_title",
     "on",            "off",         "after_restart", "footer_select", "footer_back",
     "footer_tab",    "restart_notice", "action_show", "action_hide",
 };
