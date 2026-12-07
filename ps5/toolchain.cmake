@@ -12,4 +12,4 @@ endif()
 set(CMAKE_CXX_COMPILER_TARGET x86_64-sie-ps5)
 set(CMAKE_SYSROOT "${DS2_PS5_SDK_ROOT}")
 set(CMAKE_CXX_FLAGS_INIT
-    "-march=znver2 -fvisibility-nodllstorageclass=default -fno-stack-protector -fno-plt -femulated-tls -fdenormal-fp-math=ieee")
+    "-march=znver2 -fvisibility-nodllstorageclass=default -isystem ${DS2_PS5_SDK_ROOT}/target/include/c++/v1 -isystem ${DS2_PS5_SDK_ROOT}/target/include -fno-stack-protector -fno-plt -femulated-tls -fdenormal-fp-math=ieee")

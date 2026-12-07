@@ -1,0 +1,61 @@
+diff --git a/include/rex/platform.h b/include/rex/platform.h
+--- a/include/rex/platform.h
++++ b/include/rex/platform.h
+@@ -32,6 +32,8 @@
+ #define REX_PLATFORM_MAC 1
+ #elif defined(WIN32) || defined(_WIN32)
+ #define REX_PLATFORM_WIN32 1
++#elif defined(__PROSPERO__)
++#define REX_PLATFORM_PS5 1
+ #elif defined(__ANDROID__)
+ #define REX_PLATFORM_ANDROID 1
+ #define REX_PLATFORM_LINUX 1
+@@ -64,6 +66,9 @@
+ #endif
+ #ifndef REX_PLATFORM_NX
+ #define REX_PLATFORM_NX 0
++#endif
++#ifndef REX_PLATFORM_PS5
++#define REX_PLATFORM_PS5 0
+ #endif
+ 
+ #if defined(__clang__)
+diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
+--- a/include/rex/string/numeric.h
++++ b/include/rex/string/numeric.h
+@@ -26,7 +26,7 @@
+ #include <rex/string/utf8.h>
+ #include <rex/vec128.h>
+ 
+-#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
+ #include <locale.h>
+ #endif
+ 
+@@ -114,7 +114,7 @@
+   return result;
+ }
+ 
+-#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
+ template <typename T>
+ inline std::from_chars_result portable_float_from_chars(const char* first, const char* last,
+                                                         T& value) {
+@@ -189,7 +189,7 @@
+     }
+     std::memcpy(&result, &pun, sizeof(PUN));
+   } else {
+-#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
+     auto [p, error] = portable_float_from_chars(range.data(), range.data() + range.size(), result);
+ #else
+     auto [p, error] = std::from_chars(range.data(), range.data() + range.size(), result,
+@@ -316,7 +316,7 @@
+         assert_always();
+         return vec128_t();
+       }
+-#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
+       auto result = detail::portable_float_from_chars(p, end, v.f32[i]);
+ #else
+       auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);

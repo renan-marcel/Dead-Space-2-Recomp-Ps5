@@ -31,6 +31,7 @@ cmake --build build/linux
 ## Runtime work
 
 - Keep the Windows startup diagnostics behind the platform guard in `src/app/ds2_startup_provenance.h`. Other hosts retain settings and source-fingerprint logging. Binary hashes currently come from Windows BCrypt.
-- Add Prospero support to ReXGlue. The pinned SDK's `include/rex/platform.h` currently rejects this target. Memory reservation and mapping, platform threading, and fault handling are the first runtime boundaries to port.
+- The pinned ReXGlue SDK still needs a PS5 adaptation before the application can compile. `sdk/rexglue_ps5.patch` adds the `REX_PLATFORM_PS5` selector and routes floating-point parsing around libc++'s missing `from_chars` overloads. Apply it after `sdk/rexglue_ds2.patch` when preparing the SDK; the existing Windows `tools/build.py` does not apply this PS5-only patch.
+- This adaptation is only a compile prerequisite, not a PS5 runtime port. Memory reservation and mapping, platform threading, and fault handling remain the first runtime boundaries to implement. The current failed app build confirms that the unadapted SDK rejects Prospero and that its libc++ lacks float `from_chars`.
 - Integrate Vulkan device and display initialization and check that the Xenos backend can submit and present a frame. Use ReXGlue's existing settings overlay as the basis for controller navigation once presentation and input work.
 - Validate boot with a local TU2 copy, then controller input, audio, shader cache behavior, and memory use on hardware.
