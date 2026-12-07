@@ -331,6 +331,32 @@ index 7738a7f..27af72e 100644
    virtual bool Prefetch(size_t offset, size_t length) {
      (void)offset;
      (void)length;
+diff --git a/include/rex/memory/utils.h b/include/rex/memory/utils.h
+index 8ccb52c..843de40 100644
+--- a/include/rex/memory/utils.h
++++ b/include/rex/memory/utils.h
+@@ -98,6 +98,21 @@ bool IsWritableExecutableMemoryPreferred();
+ void* AllocFixed(void* base_address, size_t length, AllocationType allocation_type,
+                  PageAccess access);
+ 
++// Gives physical backing to every page of [base_address, base_address + length)
++// that has none, leaving newly backed pages without access and every page that
++// was already backed untouched. Guest heaps whose pages are smaller than host
++// pages never call AllocFixed for a commit; they only reconcile protection.
++// That suffices where guest views are file mappings the kernel fills on first
++// touch, and there this is a no-op. Prospero's arena is reserved without
++// backing, so a protection change alone leaves the page unbacked.
++#if REX_PLATFORM_PROSPERO
++bool EnsureCommitted(void* base_address, size_t length);
++#else
++inline bool EnsureCommitted(void*, size_t) {
++  return true;
++}
++#endif
++
+ // Deallocates and/or releases the given block of memory.
+ // When releasing memory length must be zero, as all pages in the region are
+ // released.
 diff --git a/include/rex/platform.h b/include/rex/platform.h
 index 577a92a..c522cbb 100644
 --- a/include/rex/platform.h
@@ -414,6 +440,33 @@ index 658f40c..a9ca805 100644
        auto result = detail::portable_float_from_chars(p, end, v.f32[i]);
  #else
        auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);
+diff --git a/include/rex/system/xmemory.h b/include/rex/system/xmemory.h
+index 0c39a42..7fe54bf 100644
+--- a/include/rex/system/xmemory.h
++++ b/include/rex/system/xmemory.h
+@@ -36,10 +36,11 @@ namespace rex::memory::detail {
+ /// sets host_address_offset when allocation_granularity() > 0x1000:
+ ///   - Windows:        64KB granularity  -> offset
+ ///   - macOS arm64:    16KB granularity  -> offset
++///   - Prospero:       64KB direct-memory unit -> offset
+ ///   - macOS x86_64:    4KB granularity  -> no offset
+ ///   - Linux (any):     4KB granularity  -> no offset (mmap handles it natively)
+ constexpr u32 PhysicalHostOffset([[maybe_unused]] u32 guest_addr) noexcept {
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && defined(__aarch64__))
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && defined(__aarch64__))
+   return (guest_addr >= 0xE0000000u) ? 0x1000u : 0u;
+ #else
+   return 0u;
+@@ -233,6 +234,9 @@ class BaseHeap {
+   // Callers must hold the global critical region - see
+   // AcquireHostPageReconcileLock.
+   bool SyncHostPageAccess(uint32_t start_page_number, uint32_t end_page_number);
++  // Backs the host pages under a commit when guest pages are smaller than host pages
++  // (rex::memory::EnsureCommitted); SyncHostPageAccess then grants their access.
++  bool EnsureHostBacking(uint32_t start_page_number, uint32_t end_page_number);
+ 
+   // Acquires the global critical region for operations that will run the host
+   // page reconcile pass, which reads watch state guarded by it.
 diff --git a/include/rex/thread/fiber.h b/include/rex/thread/fiber.h
 index b0935e2..1243e19 100644
 --- a/include/rex/thread/fiber.h
@@ -584,6 +637,32 @@ index 0000000..97d9d14
 +}  // namespace rex::ui
 +
 +#endif  // REX_PLATFORM_PROSPERO
+diff --git a/resources/templates/codegen/pch_h.inja b/resources/templates/codegen/pch_h.inja
+index 36f6004..5ffb99a 100644
+--- a/resources/templates/codegen/pch_h.inja
++++ b/resources/templates/codegen/pch_h.inja
+@@ -124,7 +124,7 @@ extern PPCFuncMapping PPCFuncMappings[];
+ // Memory Access
+ //=============================================================================
+ 
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
+ #define REX_PHYS_HOST_OFFSET(addr) (((u32)(addr) >= 0xE0000000u) ? 0x1000u : 0u)
+ #else
+ #define REX_PHYS_HOST_OFFSET(addr) 0u
+diff --git a/resources/templates/test/ppc_config_h.inja b/resources/templates/test/ppc_config_h.inja
+index 0c334f8..1d881bb 100644
+--- a/resources/templates/test/ppc_config_h.inja
++++ b/resources/templates/test/ppc_config_h.inja
+@@ -73,7 +73,7 @@
+ #endif
+ #endif
+ 
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
+ #define REX_PHYS_HOST_OFFSET(addr) (((u32)(addr) >= 0xE0000000u) ? 0x1000u : 0u)
+ #else
+ #define REX_PHYS_HOST_OFFSET(addr) 0u
 diff --git a/src/audio/CMakeLists.txt b/src/audio/CMakeLists.txt
 index d55f16a..abbf374 100644
 --- a/src/audio/CMakeLists.txt
@@ -1579,10 +1658,10 @@ index 1ec7192..0477a67 100644
  }
 diff --git a/src/core/memory_prospero.cpp b/src/core/memory_prospero.cpp
 new file mode 100644
-index 0000000..3ed2007
+index 0000000..44633ec
 --- /dev/null
 +++ b/src/core/memory_prospero.cpp
-@@ -0,0 +1,598 @@
+@@ -0,0 +1,626 @@
 +/**
 + * @file        core/memory_prospero.cpp
 + * @brief       Prospero (PS5) virtual memory & multi-view direct-memory guest arena
@@ -1764,8 +1843,10 @@ index 0000000..3ed2007
 +  }
 +}
 +
++// only_new: back the units that have no backing yet and leave them without access, touching
++// neither the protection of units already backed nor the range as a whole (EnsureCommitted).
 +bool CommitFileMappingRange(FileMapping& fm, const MappingView& view, uintptr_t addr, size_t length,
-+                            PageAccess access) {
++                            PageAccess access, bool only_new = false) {
 +  const uintptr_t page_begin = AlignDown(addr, kPage);
 +  const uintptr_t page_end = rex::round_up(addr + length, kPage);
 +  if (page_end > view.base + view.length) {
@@ -1810,7 +1891,11 @@ index 0000000..3ed2007
 +      for (size_t k = u; k < j; ++k) {
 +        fm.unit_state[k] = -2;
 +      }
-+      MaskUncommittedSubpages(block_vaddr, j - u, page_begin, page_end);
++      if (only_new) {
++        (void)sceKernelMprotect(reinterpret_cast<void*>(block_vaddr), block_bytes, 0);
++      } else {
++        MaskUncommittedSubpages(block_vaddr, j - u, page_begin, page_end);
++      }
 +    } else {
 +      while (j < u1 && (j - u) < kMaxShmChunkUnits && fm.unit_state[j] == -1 &&
 +             ViewsMaskForUnit(fm, j) == mask) {
@@ -1857,11 +1942,18 @@ index 0000000..3ed2007
 +        fm.unit_state[k] = block_idx;
 +      }
 +      const uintptr_t primary_vaddr = view.base + (u * kDirectUnit - view.file_offset);
-+      MaskUncommittedSubpages(primary_vaddr, block_units, page_begin, page_end);
++      if (only_new) {
++        (void)sceKernelMprotect(reinterpret_cast<void*>(primary_vaddr), block_bytes, 0);
++      } else {
++        MaskUncommittedSubpages(primary_vaddr, block_units, page_begin, page_end);
++      }
 +    }
 +    u = j;
 +  }
 +
++  if (only_new) {
++    return true;
++  }
 +  const int prot = ToPs5KernelProt(access);
 +  if (sceKernelMprotect(reinterpret_cast<void*>(page_begin), page_end - page_begin, prot) != 0) {
 +    REXSYS_ERROR("memory_prospero: sceKernelMprotect(0x{:X}, 0x{:X}, 0x{:X}) failed", page_begin,
@@ -1960,6 +2052,21 @@ index 0000000..3ed2007
 +  }
 +  g_private_regions.push_back({reinterpret_cast<uintptr_t>(reserved), aligned_size, true});
 +  return reserved;
++}
++
++bool EnsureCommitted(void* base_address, size_t length) {
++  if (!base_address || length == 0) {
++    return true;
++  }
++  std::lock_guard<std::mutex> lock(g_mutex);
++  const uintptr_t addr = reinterpret_cast<uintptr_t>(base_address);
++  MappingView* view = nullptr;
++  FileMapping* fm = FindMappingByAddress(addr, &view);
++  if (!fm || !view) {
++    // Outside the guest views (private regions, the arena hole): AllocFixed backs those itself.
++    return true;
++  }
++  return CommitFileMappingRange(*fm, *view, addr, length, PageAccess::kNoAccess, /*only_new=*/true);
 +}
 +
 +bool DeallocFixed(void* base_address, size_t length, DeallocationType deallocation_type) {
@@ -3094,7 +3201,7 @@ index 754fa13..632abd7 100644
  
  }  // namespace rex::system
 diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
-index ef0c6e6..b922efd 100644
+index ef0c6e6..a5f7e00 100644
 --- a/src/system/xmemory.cpp
 +++ b/src/system/xmemory.cpp
 @@ -165,17 +165,17 @@ bool Memory::Initialize() {
@@ -3120,6 +3227,51 @@ index ef0c6e6..b922efd 100644
      return false;
    }
  #else
+@@ -989,6 +989,22 @@ std::unique_lock<std::recursive_mutex> BaseHeap::AcquireHostPageReconcileLock()
+   return rex::thread::global_critical_region::AcquireDirect();
+ }
+ 
++bool BaseHeap::EnsureHostBacking(uint32_t start_page_number, uint32_t end_page_number) {
++  const uint32_t host_page_size = memory_->system_page_size_;
++  if (page_size_ >= host_page_size) {
++    return true;
++  }
++  // The host pages SyncHostPageAccess will protect for these guest pages.
++  const uint64_t guest_byte_start = uint64_t(start_page_number) << page_size_shift_;
++  const uint64_t guest_byte_end = ((uint64_t(end_page_number) + 1) << page_size_shift_) - 1;
++  const uint32_t host_page_first =
++      uint32_t((guest_byte_start + host_address_offset_) / host_page_size);
++  const uint32_t host_page_last = uint32_t((guest_byte_end + host_address_offset_) / host_page_size);
++  uint8_t* const pointer = membase_ + heap_base_ + size_t(host_page_first) * host_page_size;
++  const size_t length = (size_t(host_page_last - host_page_first) + 1) * host_page_size;
++  return rex::memory::EnsureCommitted(pointer, length);
++}
++
+ bool BaseHeap::SyncHostPageAccess(uint32_t start_page_number, uint32_t end_page_number) {
+   const uint32_t host_page_size = memory_->system_page_size_;
+   if (page_size_ >= host_page_size) {
+@@ -1434,6 +1450,10 @@ bool BaseHeap::AllocFixed(uint32_t base_address, uint32_t size, uint32_t alignme
+       REXSYS_ERROR("BaseHeap::AllocFixed failed to alloc range from host");
+       return false;
+     }
++  } else if ((allocation_type & memory::kMemoryAllocationCommit) &&
++             !EnsureHostBacking(start_page_number, end_page_number)) {
++    REXSYS_ERROR("BaseHeap::AllocFixed failed to back range on host");
++    return false;
+   }
+ 
+   // Set page state.
+@@ -1597,6 +1617,10 @@ bool BaseHeap::AllocRange(uint32_t low_address, uint32_t high_address, uint32_t
+       REXSYS_ERROR("BaseHeap::Alloc failed to alloc range from host");
+       return false;
+     }
++  } else if ((allocation_type & memory::kMemoryAllocationCommit) &&
++             !EnsureHostBacking(start_page_number, end_page_number)) {
++    REXSYS_ERROR("BaseHeap::Alloc failed to back range on host");
++    return false;
+   }
+ 
+   // Set page state.
 diff --git a/src/ui/CMakeLists.txt b/src/ui/CMakeLists.txt
 index 5bd3dc5..a4cdf9f 100644
 --- a/src/ui/CMakeLists.txt
