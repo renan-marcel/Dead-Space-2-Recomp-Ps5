@@ -292,6 +292,50 @@ index 4ce4f9b..1656cf6 100644
    REX_STUB_RETURN(name, retval)              \
    static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
  
+diff --git a/include/rex/input/input_system.h b/include/rex/input/input_system.h
+index 1cb3faa..3cf2440 100644
+--- a/include/rex/input/input_system.h
++++ b/include/rex/input/input_system.h
+@@ -10,7 +10,9 @@
+  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
+  */
+ 
++#include <functional>
+ #include <memory>
++#include <mutex>
+ #include <vector>
+ 
+ #include <rex/input/device_assignment.h>
+@@ -44,6 +46,11 @@ class InputSystem : public system::IInputSystem {
+ 
+   X_RESULT GetCapabilities(uint32_t user_index, uint32_t flags, X_INPUT_CAPABILITIES* out_caps);
+   X_RESULT GetState(uint32_t user_index, X_INPUT_STATE* out_state);
++  /// Same as GetState, without the state filter. For host UI (menus) that
++  /// must read the pad while the guest's view of it is suppressed.
++  X_RESULT GetUnfilteredState(uint32_t user_index, X_INPUT_STATE* out_state);
++  /// Runs on every successful GetState result before the guest sees it.
++  void SetStateFilter(std::function<void(uint32_t user_index, X_INPUT_STATE& state)> filter);
+   X_RESULT SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration);
+   X_RESULT GetKeystroke(uint32_t user_index, uint32_t flags, X_INPUT_KEYSTROKE* out_keystroke);
+ 
+@@ -51,11 +58,17 @@ class InputSystem : public system::IInputSystem {
+   /// Re-enumerates every driver and notifies the assignment when the set
+   /// changed.
+   void RefreshDevices();
++  X_RESULT GetStateLocked(uint32_t user_index, X_INPUT_STATE* out_state);
+   InputDriver* DriverForDevice(DeviceId id);
+   const DeviceInfo* DeviceInfoFor(DeviceId id) const;
+ 
+   rex::ui::Window* window_ = nullptr;
+ 
++  // Guards device enumeration and state reads: the guest and host UI threads
++  // both poll. Recursive because public entry points may nest.
++  std::recursive_mutex state_mutex_;
++  std::function<void(uint32_t, X_INPUT_STATE&)> state_filter_;
++
+   std::vector<std::unique_ptr<InputDriver>> drivers_;
+ 
+   std::unique_ptr<DeviceAssignment> assignment_;
 diff --git a/include/rex/input/prospero/prospero_pad_input_driver.h b/include/rex/input/prospero/prospero_pad_input_driver.h
 new file mode 100644
 index 0000000..888be9a
@@ -400,6 +444,30 @@ index 066010c..80ed145 100644
  inline constexpr const char* kVulkanLoader = "";
  inline constexpr const char* kRenderDoc = "";
  inline constexpr const char* kSpirvToolsSdkPath = "";
+diff --git a/include/rex/rex_app.h b/include/rex/rex_app.h
+index 1f52480..d4d8fb5 100644
+--- a/include/rex/rex_app.h
++++ b/include/rex/rex_app.h
+@@ -247,6 +247,11 @@ class ReXApp : public ui::WindowedApp, public ui::WindowListener, public ui::Win
+ 
+   // --- Accessors for subclass use ---
+   Runtime* runtime() const { return runtime_.get(); }
++
++  /// Shows or hides the performance (debug) overlay, same as the F3 bind.
++  /// Call on the UI thread.
++  void ToggleDebugOverlay();
++  bool IsDebugOverlayVisible() const;
+   ui::Window* window() const { return window_.get(); }
+   ui::ImGuiDrawer* imgui_drawer() const { return imgui_drawer_.get(); }
+   ui::ImmediateDrawer* immediate_drawer() const { return immediate_drawer_.get(); }
+@@ -257,6 +262,7 @@ class ReXApp : public ui::WindowedApp, public ui::WindowListener, public ui::Win
+   const std::filesystem::path& update_data_root() const { return update_data_root_; }
+   const std::filesystem::path& cache_root() const { return cache_root_; }
+   const std::filesystem::path& metadata_root() const { return metadata_root_; }
++  const std::filesystem::path& config_path() const { return config_path_; }
+ 
+   /// Set a callback that provides guest frame stats to the debug overlay.
+   void SetGuestFrameStats(ui::DebugOverlayDialog::FrameStatsProvider provider);
 diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
 index 658f40c..a9ca805 100644
 --- a/include/rex/string/numeric.h
@@ -2619,7 +2687,7 @@ index 3ea3535..4845891 100644
 +    target_link_libraries(rexinput PUBLIC SDL3::SDL3)
 +endif()
 diff --git a/src/input/input_system.cpp b/src/input/input_system.cpp
-index 1788dd6..223b758 100644
+index 1788dd6..1e23941 100644
 --- a/src/input/input_system.cpp
 +++ b/src/input/input_system.cpp
 @@ -19,7 +19,11 @@
@@ -2634,7 +2702,72 @@ index 1788dd6..223b758 100644
  #include <rex/input/state_merge.h>
  #include <rex/input/xinput/xinput_input_driver.h>
  #include <rex/logging.h>
-@@ -342,7 +346,7 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+@@ -72,6 +76,7 @@ void InputSystem::SetActiveCallback(std::function<bool()> callback) {
+ }
+ 
+ void InputSystem::SetDeviceAssignment(std::unique_ptr<DeviceAssignment> assignment) {
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   assignment_ = std::move(assignment);
+   if (assignment_) {
+     assignment_->OnDevicesChanged(devices_);
+@@ -187,6 +192,7 @@ const DeviceInfo* InputSystem::DeviceInfoFor(DeviceId id) const {
+ X_RESULT InputSystem::GetCapabilities(uint32_t user_index, uint32_t flags,
+                                       X_INPUT_CAPABILITIES* out_caps) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!out_caps || !assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -214,6 +220,32 @@ X_RESULT InputSystem::GetCapabilities(uint32_t user_index, uint32_t flags,
+ 
+ X_RESULT InputSystem::GetState(uint32_t user_index, X_INPUT_STATE* out_state) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  X_INPUT_STATE state = {};
++  const X_RESULT result = GetStateLocked(user_index, &state);
++  if (result == X_ERROR_SUCCESS) {
++    if (state_filter_) {
++      state_filter_(user_index, state);
++    }
++    if (out_state) {
++      *out_state = state;
++    }
++  }
++  return result;
++}
++
++X_RESULT InputSystem::GetUnfilteredState(uint32_t user_index, X_INPUT_STATE* out_state) {
++  SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  return GetStateLocked(user_index, out_state);
++}
++
++void InputSystem::SetStateFilter(std::function<void(uint32_t, X_INPUT_STATE&)> filter) {
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  state_filter_ = std::move(filter);
++}
++
++X_RESULT InputSystem::GetStateLocked(uint32_t user_index, X_INPUT_STATE* out_state) {
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -253,6 +285,7 @@ X_RESULT InputSystem::GetState(uint32_t user_index, X_INPUT_STATE* out_state) {
+ 
+ X_RESULT InputSystem::SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -295,6 +328,7 @@ X_RESULT InputSystem::SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration
+ X_RESULT InputSystem::GetKeystroke(uint32_t user_index, uint32_t flags,
+                                    X_INPUT_KEYSTROKE* out_keystroke) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -342,7 +376,7 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
      }
  #endif
  
@@ -2643,7 +2776,7 @@ index 1788dd6..223b758 100644
      if (REXCVAR_GET(input_backend) == "sdl") {
        auto sdl_driver = std::make_unique<sdl::SDLInputDriver>(nullptr, 0);
        if (sdl_driver->Setup() == X_STATUS_SUCCESS) {
-@@ -351,6 +355,15 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+@@ -351,6 +385,15 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
      }
  #endif
  
@@ -3332,7 +3465,7 @@ index 5bd3dc5..a4cdf9f 100644
      pkg_check_modules(X11_XCB REQUIRED x11-xcb)
      # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
 diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
-index b94fe9e..6d0f1b9 100644
+index b94fe9e..831067a 100644
 --- a/src/ui/rex_app.cpp
 +++ b/src/ui/rex_app.cpp
 @@ -26,7 +26,11 @@
@@ -3406,7 +3539,44 @@ index b94fe9e..6d0f1b9 100644
    config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
    config_.kernel_init = rex::kernel::InitializeKernel;
  
-@@ -508,7 +537,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+@@ -394,14 +423,8 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+   // gated eager font upload in SetImmediateDrawer is skipped (font uploads
+   // lazily on the first Draw instead).
+   imgui_drawer_->SetPresenterAndImmediateDrawer(presenter, drawer);
+-  rex::ui::RegisterBind("bind_debug_overlay", "F3", "Toggle debug overlay", [this] {
+-    if (debug_overlay_) {
+-      debug_overlay_.reset();
+-    } else {
+-      debug_overlay_ =
+-          std::make_unique<ui::DebugOverlayDialog>(imgui_drawer_.get(), frame_stats_provider_);
+-    }
+-  });
++  rex::ui::RegisterBind("bind_debug_overlay", "F3", "Toggle debug overlay",
++                        [this] { ToggleDebugOverlay(); });
+   rex::ui::RegisterBind("bind_console", "Backtick", "Toggle console overlay", [this] {
+     if (console_overlay_) {
+       console_overlay_.reset();
+@@ -427,6 +450,19 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+   OnCreateDialogs(imgui_drawer_.get());
+ }
+ 
++void ReXApp::ToggleDebugOverlay() {
++  if (debug_overlay_) {
++    debug_overlay_.reset();
++  } else if (imgui_drawer_) {
++    debug_overlay_ =
++        std::make_unique<ui::DebugOverlayDialog>(imgui_drawer_.get(), frame_stats_provider_);
++  }
++}
++
++bool ReXApp::IsDebugOverlayVisible() const {
++  return debug_overlay_ != nullptr;
++}
++
+ void ReXApp::LaunchModule() {
+   app_context().CallInUIThreadDeferred([this]() {
+     // Register the achievement notification callback now that the runtime and
+@@ -508,7 +544,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
    // reclaims the rest.
    REXLOG_INFO("Title terminated; hard-exiting process.");
    rex::FlushLogging();
