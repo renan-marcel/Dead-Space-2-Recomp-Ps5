@@ -34,6 +34,15 @@
 #include <rex/system.h>
 #include <rex/ui/keybinds.h>
 #include "ds2_startup_provenance.h"
+#if REX_PLATFORM_PROSPERO
+#include <imgui.h>
+#include <rex/input/input_system.h>
+#include <rex/system/xmemory.h>
+#include "ds2_menu_theme.h"
+#include "ds2_perf_hud.h"
+#include "ds2_settings_cvars.h"
+#include "ds2_settings_menu.h"
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -68,6 +77,63 @@ class Ds2App : public rex::ReXApp {
       window()->RequestClose();
     });
   }
+
+#if REX_PLATFORM_PROSPERO
+  // In-game settings menu (docs/PS5-SETTINGS.md). The font is added while the ImGui drawer is
+  // created (before the runtime); the menu starts once the runtime and its pad input exist.
+  void OnConfigureFonts(ImFontAtlas* atlas) override {
+    menu_font_ = ds2::theme::LoadMenuFont(atlas, 30.0f);
+  }
+
+  void OnPostSetup() override {
+    ds2::settings::InstallAudioGain();
+    ds2::SettingsMenu::Host host;
+    host.input = static_cast<rex::input::InputSystem*>(runtime()->input_system());
+    host.drawer = imgui_drawer();
+    host.font = menu_font_;
+    host.save_path = user_data_root() / "ds2.toml";
+    host.post_to_ui = [this](std::function<void()> fn) {
+      app_context().CallInUIThreadDeferred(std::move(fn));
+    };
+    host.toggle_debug_overlay = [this] { ToggleDebugOverlay(); };
+    host.debug_overlay_visible = [this] { return IsDebugOverlayVisible(); };
+    settings_menu_ = std::make_unique<ds2::SettingsMenu>(std::move(host));
+    settings_menu_->Start();
+
+    ds2::PerfHud::Host hud;
+    hud.drawer = imgui_drawer();
+    hud.font = menu_font_;
+    hud.post_to_ui = [this](std::function<void()> fn) {
+      app_context().CallInUIThreadDeferred(std::move(fn));
+    };
+    hud.memory = [this] { return GuestMemoryUse(); };
+    perf_hud_ = std::make_unique<ds2::PerfHud>(std::move(hud));
+    perf_hud_->Start();
+  }
+
+  // Guest memory in use: the reserved pages of the virtual heaps and of the physical heap (whose
+  // 0xA0000000/0xC0000000/0xE0000000 views allocate from it), against the console's 512 MB.
+  ds2::perf::Memory GuestMemoryUse() {
+    ds2::perf::Memory m{0, 512ull << 20};
+    rex::memory::Memory* memory = runtime() ? runtime()->memory() : nullptr;
+    if (!memory) return m;
+    auto add = [&m](rex::memory::BaseHeap* heap) {
+      if (!heap) return;
+      const uint64_t reserved = heap->GetTotalPageCount() - heap->GetUnreservedPageCount();
+      m.used_bytes += reserved * heap->page_size();
+    };
+    for (uint32_t base : {0x00000000u, 0x40000000u, 0x80000000u, 0x90000000u}) {
+      add(memory->LookupHeap(base));
+    }
+    add(memory->GetPhysicalHeap());
+    return m;
+  }
+
+  void OnShutdown() override {
+    if (settings_menu_) settings_menu_->Stop();
+    if (perf_hud_) perf_hud_->Stop();
+  }
+#endif
 
   // game_data_root must be a folder holding default.xex: ConstructRuntime checks
   // game_data_root/default.xex before loading (rex_app.cpp:265-284). tools/build.py stages
@@ -157,6 +223,11 @@ class Ds2App : public rex::ReXApp {
 
  private:
   bool p4_cache_seeded_ = false;
+#if REX_PLATFORM_PROSPERO
+  ImFont* menu_font_ = nullptr;
+  std::unique_ptr<ds2::SettingsMenu> settings_menu_;
+  std::unique_ptr<ds2::PerfHud> perf_hud_;
+#endif
   static void DefaultFlag(const char* name, const char* value) {
     if (!rex::cvar::GetFlagInfo(name) || rex::cvar::GetFlagSource(name) != rex::cvar::Source::kDefault) return;
     rex::cvar::SetFlagByName(name, value);

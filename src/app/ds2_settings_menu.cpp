@@ -1,0 +1,414 @@
+#include "ds2_settings_menu.h"
+
+#include <algorithm>
+#include <chrono>
+#include <fstream>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include <imgui.h>
+
+#include <rex/cvar.h>
+#include <rex/input/input.h>
+#include <rex/input/input_system.h>
+#include <rex/logging.h>
+#include <rex/ui/imgui_dialog.h>
+
+#include "ds2_menu_theme.h"
+#include "ds2_settings_cvars.h"
+#include "ds2_settings_rows.h"
+#include "ds2_settings_strings.h"
+
+namespace ds2 {
+namespace {
+
+using settings::Kind;
+using settings::Row;
+
+constexpr auto kPollInterval = std::chrono::milliseconds(16);
+constexpr double kNoticeSeconds = 4.0;
+
+uint64_t NowMs() {
+  return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                   std::chrono::steady_clock::now().time_since_epoch())
+                                   .count());
+}
+
+std::string CurrentValue(const Row& row) {
+  return row.cvar.empty() ? std::string() : rex::cvar::GetFlagByName(row.cvar);
+}
+
+bool CvarExists(std::string_view name) {
+  return rex::cvar::GetFlagInfo(name) != nullptr;
+}
+
+std::vector<menu::RowRef> VisibleRows() {
+  const std::string upscaler = rex::cvar::GetFlagByName("present_effect");
+  std::vector<menu::RowRef> refs;
+  for (const Row& r : settings::Rows()) {
+    refs.push_back({static_cast<int>(r.tab),
+                    settings::RowAvailable(r, CvarExists) && settings::RowVisible(r, upscaler)});
+  }
+  return refs;
+}
+
+// Writes the menu's settings to `path` through a temporary file, so a crash mid-write never
+// leaves a truncated override behind.
+bool SaveMenuSettings(const std::filesystem::path& path) {
+  const auto get = [](std::string_view name) -> std::optional<std::string> {
+    if (!CvarExists(name)) return std::nullopt;
+    return rex::cvar::GetFlagByName(name);
+  };
+  const std::string toml =
+      std::string("# Written by the in-game settings menu (docs/PS5-SETTINGS.md); loaded on top "
+                  "of the title's ds2.toml.\n") +
+      settings::SerializeRows(settings::Rows(), get);
+  std::filesystem::path tmp = path;
+  tmp += ".tmp";
+  {
+    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    if (!out) return false;
+    out << toml;
+    out.flush();
+    if (!out) return false;
+  }
+  std::error_code ec;
+  std::filesystem::rename(tmp, path, ec);
+  if (ec) {
+    std::filesystem::remove(path, ec);
+    std::filesystem::rename(tmp, path, ec);
+  }
+  return !ec;
+}
+
+std::string DisplayValue(const Row& row, std::string_view lang, bool overlay_visible) {
+  const std::string value = CurrentValue(row);
+  switch (row.kind) {
+    case Kind::kBool:
+      return std::string(settings::Text(value == "true" ? "on" : "off", lang));
+    case Kind::kIntRange:
+      if (row.cvar == "resolution_scale") return value + "x";
+      return value + "%";
+    case Kind::kAction:
+      return std::string(settings::Text(overlay_visible ? "action_hide" : "action_show", lang));
+    case Kind::kList: {
+      const int i = settings::ChoiceIndex(row, value);
+      if (i < 0) return value.empty() ? std::string("-") : value;
+      const auto& choice = row.choices[i];
+      return std::string(choice.label_id.empty() ? choice.value
+                                                 : settings::Text(choice.label_id, lang));
+    }
+  }
+  return value;
+}
+
+ImVec2 TextSize(ImFont* font, float size, std::string_view text) {
+  return font->CalcTextSizeA(size, 1e9f, 0.0f, text.data(), text.data() + text.size());
+}
+
+void Text(ImDrawList* dl, ImFont* font, float size, ImVec2 pos, ImU32 color, std::string_view s) {
+  dl->AddText(font, size, pos, color, s.data(), s.data() + s.size());
+}
+
+// Short-lived notice shown after the menu closes with changes that need a restart.
+class RestartNoticeDialog final : public rex::ui::ImGuiDialog {
+ public:
+  RestartNoticeDialog(rex::ui::ImGuiDrawer* drawer, ImFont* font, std::string text)
+      : ImGuiDialog(drawer), font_(font), text_(std::move(text)) {}
+
+ protected:
+  void OnDraw(ImGuiIO& io) override {
+    if (start_ < 0) start_ = ImGui::GetTime();
+    if (ImGui::GetTime() - start_ > kNoticeSeconds) {
+      Close();
+      return;
+    }
+    ImFont* font = font_ ? font_ : ImGui::GetFont();
+    const float s = io.DisplaySize.y / 1080.0f;
+    const float size = 26.0f * s;
+    const ImVec2 ts = TextSize(font, size, text_);
+    const ImVec2 min(io.DisplaySize.x * 0.5f - ts.x * 0.5f - 32.0f * s,
+                     io.DisplaySize.y * 0.82f);
+    const ImVec2 max(min.x + ts.x + 64.0f * s, min.y + ts.y + 28.0f * s);
+    ImDrawList* dl = ImGui::GetForegroundDrawList();
+    theme::DrawPanel(dl, min, max, 10.0f * s);
+    Text(dl, font, size, ImVec2(min.x + 32.0f * s, min.y + 14.0f * s), theme::kText, text_);
+  }
+
+ private:
+  ImFont* font_;
+  std::string text_;
+  double start_ = -1.0;
+};
+
+}  // namespace
+
+class SettingsMenuDialog final : public rex::ui::ImGuiDialog {
+ public:
+  SettingsMenuDialog(rex::ui::ImGuiDrawer* drawer, SettingsMenu* menu)
+      : ImGuiDialog(drawer), menu_(menu) {}
+  void RequestClose() { Close(); }
+
+ protected:
+  void OnDraw(ImGuiIO&) override { menu_->Draw(); }
+  void OnClose() override { menu_->DialogClosed(); }
+
+ private:
+  SettingsMenu* menu_;
+};
+
+SettingsMenu::SettingsMenu(Host host) : host_(std::move(host)) {}
+
+SettingsMenu::~SettingsMenu() {
+  Stop();
+}
+
+void SettingsMenu::Start() {
+  if (!host_.input || poller_.joinable()) return;
+  // Runs on the guest's pad reads under the InputSystem lock, so gate_ has a single caller.
+  host_.input->SetStateFilter([this](uint32_t, rex::input::X_INPUT_STATE& state) {
+    const bool open = open_.load(std::memory_order_acquire);
+    const uint16_t buttons = gate_.Filter(uint16_t(state.gamepad.buttons), open);
+    if (open) {
+      state.gamepad = {};
+    } else {
+      state.gamepad.buttons = buttons;
+    }
+  });
+  stop_ = false;
+  poller_ = std::thread([this] { PollLoop(); });
+  REXLOG_INFO("DS2_SETTINGS_MENU ready (touchpad + Options), saving to {}",
+              host_.save_path.string());
+}
+
+void SettingsMenu::Stop() {
+  if (!poller_.joinable()) return;
+  stop_ = true;
+  poller_.join();
+  if (host_.input) host_.input->SetStateFilter(nullptr);
+}
+
+void SettingsMenu::PollLoop() {
+  menu::InputModel model;
+  while (!stop_.load(std::memory_order_acquire)) {
+    rex::input::X_INPUT_STATE state{};
+    uint16_t buttons = 0;
+    if (host_.input->GetUnfilteredState(0, &state) == 0) {
+      buttons = uint16_t(state.gamepad.buttons);
+    }
+    const bool open = open_.load(std::memory_order_acquire);
+    for (menu::Action a : model.Tick(buttons, NowMs(), open)) {
+      if (a == menu::Action::kToggle) {
+        // Flip input suppression now; the dialog follows on the UI thread.
+        open_.store(!open, std::memory_order_release);
+        host_.post_to_ui([this, opening = !open] {
+          if (opening) {
+            OpenOnUiThread();
+          } else {
+            CloseOnUiThread();
+          }
+        });
+      } else if (open) {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        queue_.push_back(a);
+      }
+    }
+    std::this_thread::sleep_for(kPollInterval);
+  }
+}
+
+void SettingsMenu::OpenOnUiThread() {
+  if (dialog_ || !host_.drawer) return;
+  {
+    std::lock_guard<std::mutex> lock(queue_mutex_);
+    queue_.clear();
+  }
+  dialog_ = new SettingsMenuDialog(host_.drawer, this);  // Deletes itself when closed.
+  SyncCursor();
+  REXLOG_INFO("DS2_SETTINGS_MENU open");
+}
+
+void SettingsMenu::CloseOnUiThread() {
+  if (dialog_) dialog_->RequestClose();
+}
+
+void SettingsMenu::DialogClosed() {
+  dialog_ = nullptr;
+  open_.store(false, std::memory_order_release);
+  REXLOG_INFO("DS2_SETTINGS_MENU closed (restart_pending={})", restart_pending_);
+  if (restart_pending_ && host_.drawer) {
+    const std::string lang = settings::MenuLanguage();
+    new RestartNoticeDialog(host_.drawer, host_.font,
+                            std::string(settings::Text("restart_notice", lang)));
+  }
+  restart_pending_ = false;
+}
+
+void SettingsMenu::SyncCursor() {
+  const auto refs = VisibleRows();
+  if (row_ < 0 || row_ >= static_cast<int>(refs.size()) || refs[row_].tab != tab_ ||
+      !refs[row_].visible) {
+    row_ = menu::FirstVisibleRow(refs, tab_);
+  }
+}
+
+void SettingsMenu::Apply(menu::Action action) {
+  const auto refs = VisibleRows();
+  switch (action) {
+    case menu::Action::kTabPrev:
+    case menu::Action::kTabNext:
+      tab_ = (tab_ + (action == menu::Action::kTabNext ? 1 : settings::kTabCount - 1)) %
+             settings::kTabCount;
+      row_ = menu::FirstVisibleRow(refs, tab_);
+      return;
+    case menu::Action::kUp:
+    case menu::Action::kDown:
+      if (row_ >= 0) row_ = menu::MoveRow(refs, tab_, row_, action == menu::Action::kDown ? 1 : -1);
+      return;
+    case menu::Action::kBack:
+      CloseOnUiThread();
+      return;
+    case menu::Action::kLeft:
+    case menu::Action::kRight:
+    case menu::Action::kConfirm:
+      break;
+    case menu::Action::kToggle:
+      return;
+  }
+  if (row_ < 0) return;
+  const Row& row = settings::Rows()[row_];
+  if (row.kind == Kind::kAction) {
+    if (host_.toggle_debug_overlay) host_.toggle_debug_overlay();
+    return;
+  }
+  const int dir = action == menu::Action::kLeft ? -1 : 1;
+  const std::string current = CurrentValue(row);
+  const std::string next = settings::StepValue(row, current, dir);
+  if (next == current) return;
+  if (!rex::cvar::SetFlagByName(row.cvar, next)) {
+    REXLOG_WARN("DS2_SETTINGS_MENU rejected {} = {}", row.cvar, next);
+    return;
+  }
+  if (!SaveMenuSettings(host_.save_path)) {
+    REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", host_.save_path.string());
+  }
+  if (row.restart) restart_pending_ = true;
+  REXLOG_INFO("DS2_SETTINGS_MENU {} = {} (restart={})", row.cvar, next, row.restart);
+}
+
+void SettingsMenu::Draw() {
+  std::deque<menu::Action> actions;
+  {
+    std::lock_guard<std::mutex> lock(queue_mutex_);
+    actions.swap(queue_);
+  }
+  for (menu::Action a : actions) Apply(a);
+  SyncCursor();
+
+  const ImGuiIO& io = ImGui::GetIO();
+  const std::string lang = settings::MenuLanguage();
+  const bool overlay_visible = host_.debug_overlay_visible && host_.debug_overlay_visible();
+  ImFont* font = host_.font ? host_.font : ImGui::GetFont();
+  const float s = io.DisplaySize.y / 1080.0f;
+  const float body = 30.0f * s;
+  const float small = 22.0f * s;
+  ImDrawList* dl = ImGui::GetForegroundDrawList();
+
+  // Dim the game behind the panel.
+  dl->AddRectFilled(ImVec2(0, 0), io.DisplaySize, IM_COL32(0, 0, 0, 0x70));
+
+  const ImVec2 size(io.DisplaySize.x * 0.60f, io.DisplaySize.y * 0.70f);
+  const ImVec2 min((io.DisplaySize.x - size.x) * 0.5f, (io.DisplaySize.y - size.y) * 0.5f);
+  const ImVec2 max(min.x + size.x, min.y + size.y);
+  theme::DrawPanel(dl, min, max, 22.0f * s);
+
+  const float pad = 40.0f * s;
+  Text(dl, font, small, ImVec2(min.x + pad, min.y + 16.0f * s), theme::kTextDim,
+       settings::Text("menu_title", lang));
+
+  // Tab strip.
+  float tab_x = min.x + pad;
+  const float tab_y = min.y + 52.0f * s;
+  const float tab_h = 44.0f * s;
+  for (int t = 0; t < settings::kTabCount; ++t) {
+    const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
+    const ImVec2 ts = TextSize(font, body, name);
+    const ImVec2 a(tab_x, tab_y), b(tab_x + ts.x + 36.0f * s, tab_y + tab_h);
+    if (t == tab_) {
+      dl->AddRectFilled(a, b, theme::kSelectedFill);
+      dl->AddLine(ImVec2(a.x, b.y), ImVec2(b.x, b.y), theme::kSelected, 3.0f * s);
+    }
+    Text(dl, font, body, ImVec2(a.x + 18.0f * s, a.y + (tab_h - ts.y) * 0.5f),
+         t == tab_ ? theme::kSelected : theme::kTextDim, name);
+    tab_x = b.x + 12.0f * s;
+  }
+  dl->AddLine(ImVec2(min.x + pad * 0.5f, tab_y + tab_h + 6.0f * s),
+              ImVec2(max.x - pad * 0.5f, tab_y + tab_h + 6.0f * s), theme::kLineDim, 1.0f);
+
+  // Rows.
+  const auto refs = VisibleRows();
+  const float row_h = 56.0f * s;
+  float y = tab_y + tab_h + 28.0f * s;
+  const auto rows = settings::Rows();
+  if (menu::FirstVisibleRow(refs, tab_) < 0) {
+    // A tab with nothing to set yet (Achievements): say so instead of an empty panel.
+    Text(dl, font, body, ImVec2(min.x + pad + 36.0f * s, y + 12.0f * s), theme::kTextDim,
+         settings::Text("achievements_placeholder", lang));
+  }
+  for (size_t i = 0; i < rows.size(); ++i) {
+    if (refs[i].tab != tab_ || !refs[i].visible) continue;
+    const Row& row = rows[i];
+    const bool selected = static_cast<int>(i) == row_;
+    const ImVec2 a(min.x + pad + 20.0f * s, y), b(max.x - pad, y + row_h - 8.0f * s);
+    if (selected) theme::DrawSelection(dl, a, b);
+    const ImU32 color = selected ? theme::kSelected : theme::kText;
+    const std::string_view label = settings::Text(row.label_id, lang);
+    const ImVec2 ls = TextSize(font, body, label);
+    const float text_y = a.y + (b.y - a.y - ls.y) * 0.5f;
+    Text(dl, font, body, ImVec2(a.x + 16.0f * s, text_y), color, label);
+
+    const std::string value = DisplayValue(row, lang, overlay_visible);
+    const ImVec2 vs = TextSize(font, body, value);
+    float vx = b.x - 24.0f * s - vs.x;
+    if (selected && row.kind != Kind::kAction) {
+      // Arrows around the value hint that left/right change it.
+      const float ay = a.y + (b.y - a.y) * 0.5f, ah = 8.0f * s;
+      dl->AddTriangleFilled(ImVec2(vx - 22.0f * s, ay), ImVec2(vx - 12.0f * s, ay - ah),
+                            ImVec2(vx - 12.0f * s, ay + ah), theme::kSelected);
+      dl->AddTriangleFilled(ImVec2(b.x - 6.0f * s, ay), ImVec2(b.x - 16.0f * s, ay - ah),
+                            ImVec2(b.x - 16.0f * s, ay + ah), theme::kSelected);
+    }
+    Text(dl, font, body, ImVec2(vx, text_y), color, value);
+    if (row.restart) {
+      const std::string_view tag = settings::Text("after_restart", lang);
+      const ImVec2 tg = TextSize(font, small, tag);
+      Text(dl, font, small, ImVec2(vx - 44.0f * s - tg.x, a.y + (b.y - a.y - tg.y) * 0.5f),
+           theme::kTag, tag);
+    }
+    y += row_h;
+  }
+
+  // Footer with button prompts.
+  const float fy = max.y - 58.0f * s;
+  dl->AddLine(ImVec2(min.x + pad * 0.5f, fy), ImVec2(max.x - pad * 0.5f, fy), theme::kLineDim,
+              1.0f);
+  const float gr = 12.0f * s;
+  const float cy = fy + 29.0f * s;
+  float fx = min.x + pad + gr;
+  theme::DrawCrossGlyph(dl, ImVec2(fx, cy), gr, theme::kText);
+  std::string_view t = settings::Text("footer_select", lang);
+  ImVec2 fs = TextSize(font, small, t);
+  Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
+  fx += gr + 10.0f * s + fs.x + 36.0f * s + gr;
+  theme::DrawCircleGlyph(dl, ImVec2(fx, cy), gr, theme::kText);
+  t = settings::Text("footer_back", lang);
+  fs = TextSize(font, small, t);
+  Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
+  t = settings::Text("footer_tab", lang);
+  fs = TextSize(font, small, t);
+  Text(dl, font, small, ImVec2(max.x - pad - fs.x, cy - fs.y * 0.5f), theme::kTextDim, t);
+}
+
+}  // namespace ds2

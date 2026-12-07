@@ -250,6 +250,36 @@ index 3a54432..dd4a833 100644
  template <class, class>
  struct clock_time_conversion {};
  
+diff --git a/include/rex/graphics/vulkan/command_processor.h b/include/rex/graphics/vulkan/command_processor.h
+index 696ff48..43703d3 100644
+--- a/include/rex/graphics/vulkan/command_processor.h
++++ b/include/rex/graphics/vulkan/command_processor.h
+@@ -434,6 +434,11 @@ class VulkanCommandProcessor : public CommandProcessor {
+   void DestroyScratchBuffer();
+   bool InitializeOcclusionQueryResources();
+   void ShutdownOcclusionQueryResources();
++  // GPU time of each submission, from timestamps around its command buffer
++  // (rex::host_stats::gpu_busy_ns).
++  void InitializeGpuTimer();
++  void ShutdownGpuTimer();
++  void CollectGpuTimer();
+   bool BeginGuestOcclusionQuery(uint32_t sample_count_address);
+   bool EndGuestOcclusionQuery(uint32_t sample_count_address);
+   bool AcquireOcclusionQueryIndex(uint32_t& host_index_out);
+@@ -727,6 +732,13 @@ class VulkanCommandProcessor : public CommandProcessor {
+   uint64_t scratch_buffer_last_usage_submission_ = 0;
+   bool scratch_buffer_used_ = false;
+ 
++  static constexpr uint32_t kGpuTimerSlots = 256;  // Begin/end query pairs.
++  VkQueryPool gpu_timer_pool_ = VK_NULL_HANDLE;
++  double gpu_timer_ns_per_tick_ = 0.0;
++  uint32_t gpu_timer_next_slot_ = 0;
++  // (submission, slot) of submitted command buffers whose times are not read yet.
++  std::deque<std::pair<uint64_t, uint32_t>> gpu_timer_pending_;
++
+   static constexpr uint32_t kMaxOcclusionQueries = 8192;
+   VkQueryPool occlusion_query_pool_ = VK_NULL_HANDLE;
+   VkBuffer occlusion_query_readback_buffer_ = VK_NULL_HANDLE;
 diff --git a/include/rex/hook.h b/include/rex/hook.h
 index 4ce4f9b..1656cf6 100644
 --- a/include/rex/hook.h
@@ -292,6 +322,73 @@ index 4ce4f9b..1656cf6 100644
    REX_STUB_RETURN(name, retval)              \
    static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
  
+diff --git a/include/rex/host_stats.h b/include/rex/host_stats.h
+new file mode 100644
+index 0000000..4170f44
+--- /dev/null
++++ b/include/rex/host_stats.h
+@@ -0,0 +1,17 @@
++#pragma once
++// Process-wide totals for performance indicators. Writers add to them on their own threads;
++// readers sample them and compute rates from the difference between two samples.
++
++#include <atomic>
++#include <cstdint>
++
++namespace rex::host_stats {
++
++// Frames the guest presented (VdSwap calls).
++inline std::atomic<uint64_t> guest_swaps{0};
++// GPU time spent executing the guest's command buffers, from Vulkan timestamps.
++inline std::atomic<uint64_t> gpu_busy_ns{0};
++// Whether gpu_busy_ns is being measured (the device can write timestamps).
++inline std::atomic<bool> gpu_timing_available{false};
++
++}  // namespace rex::host_stats
+diff --git a/include/rex/input/input_system.h b/include/rex/input/input_system.h
+index 1cb3faa..3cf2440 100644
+--- a/include/rex/input/input_system.h
++++ b/include/rex/input/input_system.h
+@@ -10,7 +10,9 @@
+  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
+  */
+ 
++#include <functional>
+ #include <memory>
++#include <mutex>
+ #include <vector>
+ 
+ #include <rex/input/device_assignment.h>
+@@ -44,6 +46,11 @@ class InputSystem : public system::IInputSystem {
+ 
+   X_RESULT GetCapabilities(uint32_t user_index, uint32_t flags, X_INPUT_CAPABILITIES* out_caps);
+   X_RESULT GetState(uint32_t user_index, X_INPUT_STATE* out_state);
++  /// Same as GetState, without the state filter. For host UI (menus) that
++  /// must read the pad while the guest's view of it is suppressed.
++  X_RESULT GetUnfilteredState(uint32_t user_index, X_INPUT_STATE* out_state);
++  /// Runs on every successful GetState result before the guest sees it.
++  void SetStateFilter(std::function<void(uint32_t user_index, X_INPUT_STATE& state)> filter);
+   X_RESULT SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration);
+   X_RESULT GetKeystroke(uint32_t user_index, uint32_t flags, X_INPUT_KEYSTROKE* out_keystroke);
+ 
+@@ -51,11 +58,17 @@ class InputSystem : public system::IInputSystem {
+   /// Re-enumerates every driver and notifies the assignment when the set
+   /// changed.
+   void RefreshDevices();
++  X_RESULT GetStateLocked(uint32_t user_index, X_INPUT_STATE* out_state);
+   InputDriver* DriverForDevice(DeviceId id);
+   const DeviceInfo* DeviceInfoFor(DeviceId id) const;
+ 
+   rex::ui::Window* window_ = nullptr;
+ 
++  // Guards device enumeration and state reads: the guest and host UI threads
++  // both poll. Recursive because public entry points may nest.
++  std::recursive_mutex state_mutex_;
++  std::function<void(uint32_t, X_INPUT_STATE&)> state_filter_;
++
+   std::vector<std::unique_ptr<InputDriver>> drivers_;
+ 
+   std::unique_ptr<DeviceAssignment> assignment_;
 diff --git a/include/rex/input/prospero/prospero_pad_input_driver.h b/include/rex/input/prospero/prospero_pad_input_driver.h
 new file mode 100644
 index 0000000..888be9a
@@ -400,6 +497,30 @@ index 066010c..80ed145 100644
  inline constexpr const char* kVulkanLoader = "";
  inline constexpr const char* kRenderDoc = "";
  inline constexpr const char* kSpirvToolsSdkPath = "";
+diff --git a/include/rex/rex_app.h b/include/rex/rex_app.h
+index 1f52480..d4d8fb5 100644
+--- a/include/rex/rex_app.h
++++ b/include/rex/rex_app.h
+@@ -247,6 +247,11 @@ class ReXApp : public ui::WindowedApp, public ui::WindowListener, public ui::Win
+ 
+   // --- Accessors for subclass use ---
+   Runtime* runtime() const { return runtime_.get(); }
++
++  /// Shows or hides the performance (debug) overlay, same as the F3 bind.
++  /// Call on the UI thread.
++  void ToggleDebugOverlay();
++  bool IsDebugOverlayVisible() const;
+   ui::Window* window() const { return window_.get(); }
+   ui::ImGuiDrawer* imgui_drawer() const { return imgui_drawer_.get(); }
+   ui::ImmediateDrawer* immediate_drawer() const { return immediate_drawer_.get(); }
+@@ -257,6 +262,7 @@ class ReXApp : public ui::WindowedApp, public ui::WindowListener, public ui::Win
+   const std::filesystem::path& update_data_root() const { return update_data_root_; }
+   const std::filesystem::path& cache_root() const { return cache_root_; }
+   const std::filesystem::path& metadata_root() const { return metadata_root_; }
++  const std::filesystem::path& config_path() const { return config_path_; }
+ 
+   /// Set a callback that provides guest frame stats to the debug overlay.
+   void SetGuestFrameStats(ui::DebugOverlayDialog::FrameStatsProvider provider);
 diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
 index 658f40c..a9ca805 100644
 --- a/include/rex/string/numeric.h
@@ -577,6 +698,39 @@ index 36f3878..d386feb 100644
  #if REX_PLATFORM_MAC
  #ifndef VK_USE_PLATFORM_METAL_EXT
  #define VK_USE_PLATFORM_METAL_EXT
+diff --git a/include/rex/ui/vulkan/device.h b/include/rex/ui/vulkan/device.h
+index 947817f..adcce47 100644
+--- a/include/rex/ui/vulkan/device.h
++++ b/include/rex/ui/vulkan/device.h
+@@ -93,6 +93,8 @@ class VulkanDevice {
+     VkDeviceSize optimalBufferCopyOffsetAlignment = 1;
+     VkDeviceSize optimalBufferCopyRowPitchAlignment = 1;
+     VkDeviceSize nonCoherentAtomSize = 256;
++    float timestampPeriod = 0.0f;
++    VkBool32 timestampComputeAndGraphics = VK_FALSE;
+ 
+     bool robustBufferAccess = false;
+     bool fullDrawIndexUint32 = false;
+diff --git a/include/rex/ui/vulkan/functions/device_1_0.inc b/include/rex/ui/vulkan/functions/device_1_0.inc
+index aa55a4a..c8bb914 100644
+--- a/include/rex/ui/vulkan/functions/device_1_0.inc
++++ b/include/rex/ui/vulkan/functions/device_1_0.inc
+@@ -32,6 +32,7 @@ XE_UI_VULKAN_FUNCTION(vkCmdSetStencilCompareMask)
+ XE_UI_VULKAN_FUNCTION(vkCmdSetStencilReference)
+ XE_UI_VULKAN_FUNCTION(vkCmdSetStencilWriteMask)
+ XE_UI_VULKAN_FUNCTION(vkCmdSetViewport)
++XE_UI_VULKAN_FUNCTION(vkCmdWriteTimestamp)
+ XE_UI_VULKAN_FUNCTION(vkCreateBuffer)
+ XE_UI_VULKAN_FUNCTION(vkCreateBufferView)
+ XE_UI_VULKAN_FUNCTION(vkCreateCommandPool)
+@@ -72,6 +73,7 @@ XE_UI_VULKAN_FUNCTION(vkGetBufferMemoryRequirements)
+ XE_UI_VULKAN_FUNCTION(vkGetDeviceQueue)
+ XE_UI_VULKAN_FUNCTION(vkGetFenceStatus)
+ XE_UI_VULKAN_FUNCTION(vkGetImageMemoryRequirements)
++XE_UI_VULKAN_FUNCTION(vkGetQueryPoolResults)
+ XE_UI_VULKAN_FUNCTION(vkInvalidateMappedMemoryRanges)
+ XE_UI_VULKAN_FUNCTION(vkMapMemory)
+ XE_UI_VULKAN_FUNCTION(vkResetCommandPool)
 diff --git a/include/rex/ui/vulkan/instance.h b/include/rex/ui/vulkan/instance.h
 index 38e528d..12d744c 100644
 --- a/include/rex/ui/vulkan/instance.h
@@ -2599,6 +2753,139 @@ index 0d8f8af..9824d6d 100644
  add_library(rex::gpu-xenos ALIAS rexgpu-xenos)
  
  set_target_properties(rexgpu-xenos PROPERTIES
+diff --git a/src/graphics/vulkan/command_processor.cpp b/src/graphics/vulkan/command_processor.cpp
+index 6207c1c..f64ccd1 100644
+--- a/src/graphics/vulkan/command_processor.cpp
++++ b/src/graphics/vulkan/command_processor.cpp
+@@ -24,6 +24,7 @@
+ 
+ #include <SPIRV/GlslangToSpv.h>
+ #include <glslang/Public/ShaderLang.h>
++#include <rex/host_stats.h>
+ #include <rex/assert.h>
+ #include <rex/cvar.h>
+ #include <rex/dbg.h>
+@@ -1893,6 +1894,7 @@ bool VulkanCommandProcessor::SetupContext() {
+   }
+ 
+   occlusion_query_resources_available_ = InitializeOcclusionQueryResources();
++  InitializeGpuTimer();
+ 
+   // Just not to expose uninitialized memory.
+   std::memset(&system_constants_, 0, sizeof(system_constants_));
+@@ -1904,6 +1906,7 @@ void VulkanCommandProcessor::ShutdownContext() {
+   AwaitAllQueueOperationsCompletion();
+   InvalidateAllVertexBufferResidency();
+   ShutdownOcclusionQueryResources();
++  ShutdownGpuTimer();
+ 
+   const ui::vulkan::VulkanDevice* const vulkan_device = GetVulkanDevice();
+   const ui::vulkan::VulkanDevice::Functions& dfn = vulkan_device->functions();
+@@ -4835,6 +4838,64 @@ void VulkanCommandProcessor::ShutdownOcclusionQueryResources() {
+   occlusion_query_readback_memory_size_ = 0;
+ }
+ 
++void VulkanCommandProcessor::InitializeGpuTimer() {
++  rex::host_stats::gpu_timing_available.store(false, std::memory_order_relaxed);
++  const ui::vulkan::VulkanDevice* vulkan_device = GetVulkanDevice();
++  const ui::vulkan::VulkanDevice::Properties& props = vulkan_device->properties();
++  if (!props.timestampComputeAndGraphics || props.timestampPeriod <= 0.0f) {
++    REXGPU_INFO("VulkanCommandProcessor: no GPU timestamps, GPU time is not measured");
++    return;
++  }
++  VkQueryPoolCreateInfo pool_info = {};
++  pool_info.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO;
++  pool_info.queryType = VK_QUERY_TYPE_TIMESTAMP;
++  pool_info.queryCount = kGpuTimerSlots * 2;
++  if (vulkan_device->functions().vkCreateQueryPool(vulkan_device->device(), &pool_info, nullptr,
++                                                   &gpu_timer_pool_) != VK_SUCCESS) {
++    REXGPU_WARN("VulkanCommandProcessor: failed to create the GPU timer query pool");
++    gpu_timer_pool_ = VK_NULL_HANDLE;
++    return;
++  }
++  gpu_timer_ns_per_tick_ = props.timestampPeriod;
++  gpu_timer_next_slot_ = 0;
++  gpu_timer_pending_.clear();
++  rex::host_stats::gpu_timing_available.store(true, std::memory_order_relaxed);
++}
++
++void VulkanCommandProcessor::ShutdownGpuTimer() {
++  rex::host_stats::gpu_timing_available.store(false, std::memory_order_relaxed);
++  gpu_timer_pending_.clear();
++  if (gpu_timer_pool_ != VK_NULL_HANDLE) {
++    const ui::vulkan::VulkanDevice* vulkan_device = GetVulkanDevice();
++    vulkan_device->functions().vkDestroyQueryPool(vulkan_device->device(), gpu_timer_pool_,
++                                                  nullptr);
++    gpu_timer_pool_ = VK_NULL_HANDLE;
++  }
++}
++
++void VulkanCommandProcessor::CollectGpuTimer() {
++  if (gpu_timer_pool_ == VK_NULL_HANDLE) {
++    return;
++  }
++  const ui::vulkan::VulkanDevice* vulkan_device = GetVulkanDevice();
++  uint64_t busy_ns = 0;
++  while (!gpu_timer_pending_.empty() &&
++         gpu_timer_pending_.front().first <= submission_completed_) {
++    const uint32_t slot = gpu_timer_pending_.front().second;
++    gpu_timer_pending_.pop_front();
++    uint64_t ticks[2] = {};
++    if (vulkan_device->functions().vkGetQueryPoolResults(
++            vulkan_device->device(), gpu_timer_pool_, slot * 2, 2, sizeof(ticks), ticks,
++            sizeof(uint64_t), VK_QUERY_RESULT_64_BIT) == VK_SUCCESS &&
++        ticks[1] > ticks[0]) {
++      busy_ns += uint64_t(double(ticks[1] - ticks[0]) * gpu_timer_ns_per_tick_);
++    }
++  }
++  if (busy_ns) {
++    rex::host_stats::gpu_busy_ns.fetch_add(busy_ns, std::memory_order_relaxed);
++  }
++}
++
+ bool VulkanCommandProcessor::AcquireOcclusionQueryIndex(uint32_t& host_index_out) {
+   if (occlusion_query_cursor_ >= kMaxOcclusionQueries) {
+     occlusion_query_cursor_ = 0;
+@@ -5042,6 +5103,7 @@ void VulkanCommandProcessor::CheckSubmissionFenceAndDeviceLoss(uint64_t await_su
+   submissions_in_flight_fences_.erase(submissions_in_flight_fences_.cbegin(),
+                                       submissions_in_flight_fences_awaited_end);
+   submission_completed_ += fences_awaited;
++  CollectGpuTimer();
+ 
+   // Reclaim semaphores.
+   while (!submissions_in_flight_semaphores_.empty()) {
+@@ -5412,7 +5474,20 @@ bool VulkanCommandProcessor::EndSubmission(bool is_swap) {
+       REXGPU_ERROR("Failed to begin a Vulkan command buffer");
+       return false;
+     }
++    // Time the command buffer unless every slot still waits to be read.
++    const bool gpu_timed =
++        gpu_timer_pool_ != VK_NULL_HANDLE && gpu_timer_pending_.size() < kGpuTimerSlots;
++    const uint32_t gpu_timer_slot = gpu_timer_next_slot_;
++    if (gpu_timed) {
++      dfn.vkCmdResetQueryPool(command_buffer.buffer, gpu_timer_pool_, gpu_timer_slot * 2, 2);
++      dfn.vkCmdWriteTimestamp(command_buffer.buffer, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
++                              gpu_timer_pool_, gpu_timer_slot * 2);
++    }
+     deferred_command_buffer_.Execute(command_buffer.buffer);
++    if (gpu_timed) {
++      dfn.vkCmdWriteTimestamp(command_buffer.buffer, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
++                              gpu_timer_pool_, gpu_timer_slot * 2 + 1);
++    }
+     if (dfn.vkEndCommandBuffer(command_buffer.buffer) != VK_SUCCESS) {
+       REXGPU_ERROR("Failed to end a Vulkan command buffer");
+       return false;
+@@ -5457,6 +5532,10 @@ bool VulkanCommandProcessor::EndSubmission(bool is_swap) {
+       return false;
+     }
+     uint64_t submission_current = GetCurrentSubmission();
++    if (gpu_timed) {
++      gpu_timer_pending_.emplace_back(submission_current, gpu_timer_slot);
++      gpu_timer_next_slot_ = (gpu_timer_slot + 1) % kGpuTimerSlots;
++    }
+     current_submission_wait_stage_masks_.clear();
+     for (VkSemaphore semaphore : current_submission_wait_semaphores_) {
+       submissions_in_flight_semaphores_.emplace_back(submission_current, semaphore);
 diff --git a/src/input/CMakeLists.txt b/src/input/CMakeLists.txt
 index 3ea3535..4845891 100644
 --- a/src/input/CMakeLists.txt
@@ -2619,7 +2906,7 @@ index 3ea3535..4845891 100644
 +    target_link_libraries(rexinput PUBLIC SDL3::SDL3)
 +endif()
 diff --git a/src/input/input_system.cpp b/src/input/input_system.cpp
-index 1788dd6..223b758 100644
+index 1788dd6..1e23941 100644
 --- a/src/input/input_system.cpp
 +++ b/src/input/input_system.cpp
 @@ -19,7 +19,11 @@
@@ -2634,7 +2921,72 @@ index 1788dd6..223b758 100644
  #include <rex/input/state_merge.h>
  #include <rex/input/xinput/xinput_input_driver.h>
  #include <rex/logging.h>
-@@ -342,7 +346,7 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+@@ -72,6 +76,7 @@ void InputSystem::SetActiveCallback(std::function<bool()> callback) {
+ }
+ 
+ void InputSystem::SetDeviceAssignment(std::unique_ptr<DeviceAssignment> assignment) {
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   assignment_ = std::move(assignment);
+   if (assignment_) {
+     assignment_->OnDevicesChanged(devices_);
+@@ -187,6 +192,7 @@ const DeviceInfo* InputSystem::DeviceInfoFor(DeviceId id) const {
+ X_RESULT InputSystem::GetCapabilities(uint32_t user_index, uint32_t flags,
+                                       X_INPUT_CAPABILITIES* out_caps) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!out_caps || !assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -214,6 +220,32 @@ X_RESULT InputSystem::GetCapabilities(uint32_t user_index, uint32_t flags,
+ 
+ X_RESULT InputSystem::GetState(uint32_t user_index, X_INPUT_STATE* out_state) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  X_INPUT_STATE state = {};
++  const X_RESULT result = GetStateLocked(user_index, &state);
++  if (result == X_ERROR_SUCCESS) {
++    if (state_filter_) {
++      state_filter_(user_index, state);
++    }
++    if (out_state) {
++      *out_state = state;
++    }
++  }
++  return result;
++}
++
++X_RESULT InputSystem::GetUnfilteredState(uint32_t user_index, X_INPUT_STATE* out_state) {
++  SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  return GetStateLocked(user_index, out_state);
++}
++
++void InputSystem::SetStateFilter(std::function<void(uint32_t, X_INPUT_STATE&)> filter) {
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
++  state_filter_ = std::move(filter);
++}
++
++X_RESULT InputSystem::GetStateLocked(uint32_t user_index, X_INPUT_STATE* out_state) {
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -253,6 +285,7 @@ X_RESULT InputSystem::GetState(uint32_t user_index, X_INPUT_STATE* out_state) {
+ 
+ X_RESULT InputSystem::SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -295,6 +328,7 @@ X_RESULT InputSystem::SetState(uint32_t user_index, X_INPUT_VIBRATION* vibration
+ X_RESULT InputSystem::GetKeystroke(uint32_t user_index, uint32_t flags,
+                                    X_INPUT_KEYSTROKE* out_keystroke) {
+   SCOPE_profile_cpu_f("hid");
++  std::lock_guard<std::recursive_mutex> lock(state_mutex_);
+   if (!assignment_) {
+     return X_ERROR_DEVICE_NOT_CONNECTED;
+   }
+@@ -342,7 +376,7 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
      }
  #endif
  
@@ -2643,7 +2995,7 @@ index 1788dd6..223b758 100644
      if (REXCVAR_GET(input_backend) == "sdl") {
        auto sdl_driver = std::make_unique<sdl::SDLInputDriver>(nullptr, 0);
        if (sdl_driver->Setup() == X_STATUS_SUCCESS) {
-@@ -351,6 +355,15 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+@@ -351,6 +385,15 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
      }
  #endif
  
@@ -3096,6 +3448,27 @@ index 77fd8f8..10db81b 100644
  #include <arpa/inet.h>
  #include <netinet/in.h>
  #include <netinet/ip.h>
+diff --git a/src/kernel/xboxkrnl/xboxkrnl_video.cpp b/src/kernel/xboxkrnl/xboxkrnl_video.cpp
+index 1254710..77c75f8 100644
+--- a/src/kernel/xboxkrnl/xboxkrnl_video.cpp
++++ b/src/kernel/xboxkrnl/xboxkrnl_video.cpp
+@@ -12,6 +12,7 @@
+ // Disable warnings about unused parameters for kernel functions
+ #pragma GCC diagnostic ignored "-Wunused-parameter"
+ 
++#include <rex/host_stats.h>
+ #include <algorithm>
+ #include <atomic>
+ #include <string>
+@@ -445,6 +446,8 @@ void VdSwap_entry(mapped_void buffer_ptr,      // ptr into primary ringbuffer
+                   mapped_u32 frontbuffer_ptr,  // ptr to frontbuffer address
+                   mapped_u32 texture_format_ptr, mapped_u32 color_space_ptr, mapped_u32 width,
+                   mapped_u32 height) {
++  rex::host_stats::guest_swaps.fetch_add(1, std::memory_order_relaxed);
++
+   // All of these parameters are REQUIRED.
+   assert(buffer_ptr);
+   assert(fetch_ptr);
 diff --git a/src/system/CMakeLists.txt b/src/system/CMakeLists.txt
 index fc46d86..f353e69 100644
 --- a/src/system/CMakeLists.txt
@@ -3332,7 +3705,7 @@ index 5bd3dc5..a4cdf9f 100644
      pkg_check_modules(X11_XCB REQUIRED x11-xcb)
      # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
 diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
-index b94fe9e..6d0f1b9 100644
+index b94fe9e..21bee72 100644
 --- a/src/ui/rex_app.cpp
 +++ b/src/ui/rex_app.cpp
 @@ -26,7 +26,11 @@
@@ -3363,7 +3736,7 @@ index b94fe9e..6d0f1b9 100644
  #include <rex/system/xthread.h>
  #include <rex/ui/graphics_provider.h>
  #include <rex/ui/keybinds.h>
-@@ -142,8 +155,16 @@ bool ReXApp::SetupEnvironment() {
+@@ -142,8 +155,20 @@ bool ReXApp::SetupEnvironment() {
      metadata_dir = metadata_root_cvar;
    }
  
@@ -3371,18 +3744,38 @@ index b94fe9e..6d0f1b9 100644
 -                         cache_dir, metadata_dir, exe_dir / (std::string(GetName()) + ".toml")};
 +  std::filesystem::path default_config = exe_dir / (std::string(GetName()) + ".toml");
 +#if REX_PLATFORM_PROSPERO
-+  // Prefer a writable override in /data/<app>/<app>.toml over read-only /app0/<app>.toml.
-+  std::error_code cfg_ec;
-+  auto user_cfg = user_dir / (std::string(GetName()) + ".toml");
-+  if (std::filesystem::exists(user_cfg, cfg_ec)) {
-+    default_config = std::move(user_cfg);
++  // The title's /app0/<app>.toml is read-only; a writable /data/<app>/<app>.toml (written by an
++  // in-game settings menu) is layered on top of it after it loads. Without a title config the
++  // user file is the config.
++  std::filesystem::path user_override_config = user_dir / (std::string(GetName()) + ".toml");
++  {
++    std::error_code cfg_ec;
++    if (!std::filesystem::exists(default_config, cfg_ec)) {
++      default_config = user_override_config;
++    }
 +  }
 +#endif
 +  PathConfig path_config{game_dir, user_dir, update_dir, cache_dir, metadata_dir, default_config};
    OnConfigurePaths(path_config);
    game_data_root_ = path_config.game_data_root;
    user_data_root_ = path_config.user_data_root;
-@@ -168,7 +189,11 @@ bool ReXApp::SetupEnvironment() {
+@@ -156,6 +181,15 @@ bool ReXApp::SetupEnvironment() {
+   // Load config FIRST so log cvars have final values
+   if (std::filesystem::exists(config_path_))
+     rex::cvar::LoadConfig(config_path_);
++#if REX_PLATFORM_PROSPERO
++  {
++    std::error_code cfg_ec;
++    if (user_override_config != config_path_ &&
++        std::filesystem::exists(user_override_config, cfg_ec)) {
++      rex::cvar::LoadConfig(user_override_config);
++    }
++  }
++#endif
+ 
+   // Late-phase logging
+   std::string log_file_cvar = REXCVAR_GET(log_file);
+@@ -168,7 +202,11 @@ bool ReXApp::SetupEnvironment() {
                                          log_level_str, category_levels);
    if (log_file_cvar.empty()) {
      log_config.app_name = std::string(GetName());
@@ -3394,7 +3787,7 @@ index b94fe9e..6d0f1b9 100644
    }
  
    rex::InitLogging(log_config);
-@@ -307,7 +332,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
+@@ -307,7 +345,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
  
  bool ReXApp::SetupPresentation() {
    config_.gpu_plugin = REXCVAR_GET(gpu_plugin);
@@ -3406,7 +3799,44 @@ index b94fe9e..6d0f1b9 100644
    config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
    config_.kernel_init = rex::kernel::InitializeKernel;
  
-@@ -508,7 +537,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+@@ -394,14 +436,8 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+   // gated eager font upload in SetImmediateDrawer is skipped (font uploads
+   // lazily on the first Draw instead).
+   imgui_drawer_->SetPresenterAndImmediateDrawer(presenter, drawer);
+-  rex::ui::RegisterBind("bind_debug_overlay", "F3", "Toggle debug overlay", [this] {
+-    if (debug_overlay_) {
+-      debug_overlay_.reset();
+-    } else {
+-      debug_overlay_ =
+-          std::make_unique<ui::DebugOverlayDialog>(imgui_drawer_.get(), frame_stats_provider_);
+-    }
+-  });
++  rex::ui::RegisterBind("bind_debug_overlay", "F3", "Toggle debug overlay",
++                        [this] { ToggleDebugOverlay(); });
+   rex::ui::RegisterBind("bind_console", "Backtick", "Toggle console overlay", [this] {
+     if (console_overlay_) {
+       console_overlay_.reset();
+@@ -427,6 +463,19 @@ void ReXApp::SetupOverlays(rex::ui::Presenter* presenter, rex::ui::ImmediateDraw
+   OnCreateDialogs(imgui_drawer_.get());
+ }
+ 
++void ReXApp::ToggleDebugOverlay() {
++  if (debug_overlay_) {
++    debug_overlay_.reset();
++  } else if (imgui_drawer_) {
++    debug_overlay_ =
++        std::make_unique<ui::DebugOverlayDialog>(imgui_drawer_.get(), frame_stats_provider_);
++  }
++}
++
++bool ReXApp::IsDebugOverlayVisible() const {
++  return debug_overlay_ != nullptr;
++}
++
+ void ReXApp::LaunchModule() {
+   app_context().CallInUIThreadDeferred([this]() {
+     // Register the achievement notification callback now that the runtime and
+@@ -508,7 +557,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
    // reclaims the rest.
    REXLOG_INFO("Title terminated; hard-exiting process.");
    rex::FlushLogging();
@@ -3421,6 +3851,19 @@ index b94fe9e..6d0f1b9 100644
  }
  
  bool ReXApp::OnCloseRequested(ui::UIEvent& e) {
+diff --git a/src/ui/vulkan/vulkan_device.cpp b/src/ui/vulkan/vulkan_device.cpp
+index d1c37df..10a5abe 100644
+--- a/src/ui/vulkan/vulkan_device.cpp
++++ b/src/ui/vulkan/vulkan_device.cpp
+@@ -633,6 +633,8 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
+   XE_UI_VULKAN_LIMIT(optimalBufferCopyOffsetAlignment)
+   XE_UI_VULKAN_LIMIT(optimalBufferCopyRowPitchAlignment)
+   XE_UI_VULKAN_LIMIT(nonCoherentAtomSize)
++  XE_UI_VULKAN_LIMIT(timestampPeriod)
++  XE_UI_VULKAN_LIMIT(timestampComputeAndGraphics)
+ 
+   if (with_gpu_emulation) {
+     XE_UI_VULKAN_FEATURE(robustBufferAccess)
 diff --git a/src/ui/vulkan/vulkan_instance.cpp b/src/ui/vulkan/vulkan_instance.cpp
 index bff53a1..9bd0691 100644
 --- a/src/ui/vulkan/vulkan_instance.cpp

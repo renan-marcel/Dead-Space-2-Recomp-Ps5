@@ -55,6 +55,8 @@ cmake --build build/ps5
 
 The title folder goes to `build/ps5/dist/PPSA99205/` (`DS2_PS5_DIST`). `ps5/sce_sys/param.json` uses the base-console `attribute3` (`0x140040`). To change keys locally without committing them, put a git-ignored `ps5/local/param_overrides.json`, for example the Pro value `"attribute3": 139722816`.
 
+In game, touchpad + Options opens the settings menu; see [PS5-SETTINGS.md](PS5-SETTINGS.md). Its pure logic has host unit tests: `bash tools/run_cpp_tests.sh` (g++ 13+, no SDK needed).
+
 ## Build the Linux host baseline
 
 Build the pinned, patched ReXGlue SDK from `sdk/REXGLUE_BASE.txt` with Clang, Vulkan enabled, and `-DCMAKE_CXX_FLAGS=-march=x86-64-v2` on x86-64. The SDK's Linux UI requires X11/XCB and Wayland development headers (`libx11-xcb-dev` and `libwayland-dev` on Debian). Configure the game against that Linux installation.
