@@ -35,7 +35,11 @@
 #include <rex/ui/keybinds.h>
 #include "ds2_startup_provenance.h"
 #if REX_PLATFORM_PROSPERO
+#include <imgui.h>
+#include <rex/input/input_system.h>
+#include "ds2_menu_theme.h"
 #include "ds2_settings_cvars.h"
+#include "ds2_settings_menu.h"
 #endif
 
 #include <algorithm>
@@ -73,7 +77,31 @@ class Ds2App : public rex::ReXApp {
   }
 
 #if REX_PLATFORM_PROSPERO
-  void OnPostSetup() override { ds2::settings::InstallAudioGain(); }
+  // In-game settings menu (docs/PS5-SETTINGS.md). The font is added while the ImGui drawer is
+  // created (before the runtime); the menu starts once the runtime and its pad input exist.
+  void OnConfigureFonts(ImFontAtlas* atlas) override {
+    menu_font_ = ds2::theme::LoadMenuFont(atlas, 30.0f);
+  }
+
+  void OnPostSetup() override {
+    ds2::settings::InstallAudioGain();
+    ds2::SettingsMenu::Host host;
+    host.input = static_cast<rex::input::InputSystem*>(runtime()->input_system());
+    host.drawer = imgui_drawer();
+    host.font = menu_font_;
+    host.save_path = user_data_root() / "ds2.toml";
+    host.post_to_ui = [this](std::function<void()> fn) {
+      app_context().CallInUIThreadDeferred(std::move(fn));
+    };
+    host.toggle_debug_overlay = [this] { ToggleDebugOverlay(); };
+    host.debug_overlay_visible = [this] { return IsDebugOverlayVisible(); };
+    settings_menu_ = std::make_unique<ds2::SettingsMenu>(std::move(host));
+    settings_menu_->Start();
+  }
+
+  void OnShutdown() override {
+    if (settings_menu_) settings_menu_->Stop();
+  }
 #endif
 
   // game_data_root must be a folder holding default.xex: ConstructRuntime checks
@@ -164,6 +192,10 @@ class Ds2App : public rex::ReXApp {
 
  private:
   bool p4_cache_seeded_ = false;
+#if REX_PLATFORM_PROSPERO
+  ImFont* menu_font_ = nullptr;
+  std::unique_ptr<ds2::SettingsMenu> settings_menu_;
+#endif
   static void DefaultFlag(const char* name, const char* value) {
     if (!rex::cvar::GetFlagInfo(name) || rex::cvar::GetFlagSource(name) != rex::cvar::Source::kDefault) return;
     rex::cvar::SetFlagByName(name, value);

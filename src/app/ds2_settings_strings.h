@@ -48,8 +48,9 @@ inline constexpr StringEntry kStrings[] = {
     {"on", "Ligado", "On"},
     {"off", "Desligado", "Off"},
     {"after_restart", "Após reiniciar", "After restart"},
-    {"footer", "\xE2\x9C\x95 Selecionar   \xE2\x97\x8B Voltar   L1/R1 Aba",
-     "\xE2\x9C\x95 Select   \xE2\x97\x8B Back   L1/R1 Tab"},
+    {"footer_select", "Selecionar", "Select"},
+    {"footer_back", "Voltar", "Back"},
+    {"footer_tab", "L1/R1  Aba", "L1/R1  Tab"},
     {"restart_notice", "Algumas mudanças valem na próxima vez que o jogo iniciar.",
      "Some changes take effect the next time the game starts."},
     {"action_show", "Mostrar", "Show"},
@@ -58,9 +59,9 @@ inline constexpr StringEntry kStrings[] = {
 
 // Ids used by the menu chrome (not referenced from the row table).
 inline constexpr std::string_view kUiStringIds[] = {
-    "tab_graphics", "tab_audio", "tab_gameplay", "tab_debug",   "menu_title",
-    "on",           "off",       "after_restart", "footer",     "restart_notice",
-    "action_show",  "action_hide",
+    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_debug",      "menu_title",
+    "on",            "off",         "after_restart", "footer_select", "footer_back",
+    "footer_tab",    "restart_notice", "action_show", "action_hide",
 };
 
 inline std::string_view Text(std::string_view id, std::string_view lang) {
