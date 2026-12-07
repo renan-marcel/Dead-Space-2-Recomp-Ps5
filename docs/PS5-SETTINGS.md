@@ -19,9 +19,10 @@ Enquanto o menu está aberto, o jogo não recebe os comandos do controle.
 
 | Aba | O que você pode ajustar |
 | --- | --- |
-| **Gráficos** (*Graphics*) | **Resolução de saída** (*Output resolution*): 720p, 1080p, 1440p ou 4K. **Escala de renderização** (*Render scale*): 1x a 3x. **Upscaler** e **Nitidez** (*Sharpness*): só aparecem em builds com AMD FidelityFX (CAS ou FSR); o build atual do PS5 não tem. **VSync**. |
+| **Gráficos** (*Graphics*) | **Resolução de saída** (*Output resolution*): 720p, 1080p, 1440p ou 4K. **Escala de renderização** (*Render scale*): 1x a 3x. **Upscaler** e **Nitidez** (*Sharpness*): só aparecem em builds com AMD FidelityFX (CAS ou FSR); o build atual do PS5 não tem. **Taxa de quadros** (*Frame rate*): 30 FPS (original) ou 60 FPS (experimental), vale na hora. **VSync**. |
 | **Áudio** (*Audio*) | **Volume**, de 0 a 100%. **Mudo** (*Mute*). Valem na hora. |
 | **Jogo** (*Gameplay*) | **Idioma do jogo** (*Game language*): English, Français ou Español, os idiomas do disco. **Idioma do menu** (*Menu language*): Português ou English, vale na hora. |
+| **Conquistas** (*Achievements*) | Ainda em desenvolvimento: a aba existe e avisa que as conquistas aparecerão ali. |
 | **Desempenho** (*Performance*) | Indicadores na tela, cada um ligado à parte e valendo na hora: **Contador de FPS** (*FPS counter*), **Uso de CPU** (*CPU usage*), **Uso de memória** (*Memory usage*) e **Uso de GPU** (*GPU usage*). **Posição dos indicadores** (*Indicator position*): um dos quatro cantos da tela. |
 | **Depuração** (*Debug*) | **Overlay de depuração** (*Debug overlay*): mostra ou oculta. **Nível de log** (*Log level*): Info, Debug ou Trace. |
 
@@ -50,5 +51,7 @@ Para voltar às configurações originais, apague `/data/ds2/ds2.toml` pelo FTP.
 
 - Pressione o touchpad e **Options** juntos. Se um deles for pressionado antes do outro, o jogo
   pode receber esse primeiro botão sozinho (por exemplo, o Options abre a pausa do jogo).
-- Ainda não há remapeamento de botões, intensidade de vibração, mods (FOV e 60 FPS), geração de
+- **60 FPS** é experimental, como o mod `framerate` do PC: a lógica, a física, as animações e as
+  cenas do jogo não foram testadas a 60, e em cenas pesadas a taxa pode cair abaixo de 60.
+- Ainda não há remapeamento de botões, intensidade de vibração, mods (como o FOV), geração de
   quadros nem HDR.

@@ -352,6 +352,11 @@ void SettingsMenu::Draw() {
   const float row_h = 56.0f * s;
   float y = tab_y + tab_h + 28.0f * s;
   const auto rows = settings::Rows();
+  if (menu::FirstVisibleRow(refs, tab_) < 0) {
+    // A tab with nothing to set yet (Achievements): say so instead of an empty panel.
+    Text(dl, font, body, ImVec2(min.x + pad + 36.0f * s, y + 12.0f * s), theme::kTextDim,
+         settings::Text("achievements_placeholder", lang));
+  }
   for (size_t i = 0; i < rows.size(); ++i) {
     if (refs[i].tab != tab_ || !refs[i].visible) continue;
     const Row& row = rows[i];

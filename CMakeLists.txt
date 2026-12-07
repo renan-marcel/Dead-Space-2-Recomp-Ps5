@@ -54,6 +54,11 @@ if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
         "${DS2_SRC}/app/ds2_settings_menu.cpp"
         "${DS2_SRC}/app/ds2_perf_hud.cpp"
         "${DS2_SRC}/app/ds2_menu_theme.cpp")
+    # The 60 FPS option replaces the two guest functions mods/framerate hooks, so it is left out
+    # when the mod API is built.
+    if(NOT DS2_MODS)
+        target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_frame_rate.cpp")
+    endif()
     include(cmake/ds2_embed_font.cmake)
     ds2_embed_font(ds2_rex_diagnostic "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/Roboto-Medium.ttf")
 endif()

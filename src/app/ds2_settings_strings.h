@@ -17,6 +17,7 @@ inline constexpr StringEntry kStrings[] = {
     {"tab_graphics", "Gráficos", "Graphics"},
     {"tab_audio", "Áudio", "Audio"},
     {"tab_gameplay", "Jogo", "Gameplay"},
+    {"tab_achievements", "Conquistas", "Achievements"},
     {"tab_performance", "Desempenho", "Performance"},
     {"tab_debug", "Depuração", "Debug"},
     // Rows
@@ -25,6 +26,7 @@ inline constexpr StringEntry kStrings[] = {
     {"row_upscaler", "Upscaler", "Upscaler"},
     {"row_sharpness_fsr", "Redução de nitidez (FSR)", "Sharpness reduction (FSR)"},
     {"row_sharpness_cas", "Nitidez extra (CAS)", "Extra sharpness (CAS)"},
+    {"row_frame_rate", "Taxa de quadros", "Frame rate"},
     {"row_vsync", "VSync", "VSync"},
     {"row_volume", "Volume", "Volume"},
     {"row_mute", "Mudo", "Mute"},
@@ -41,6 +43,8 @@ inline constexpr StringEntry kStrings[] = {
     {"up_bilinear", "Bilinear", "Bilinear"},
     {"up_cas", "AMD CAS", "AMD CAS"},
     {"up_fsr", "AMD FSR", "AMD FSR"},
+    {"fps_30", "30 FPS (original)", "30 FPS (original)"},
+    {"fps_60", "60 FPS (experimental)", "60 FPS (experimental)"},
     {"lang_en", "English", "English"},
     {"lang_fr", "Français", "Français"},
     {"lang_es", "Español", "Español"},
@@ -65,13 +69,15 @@ inline constexpr StringEntry kStrings[] = {
      "Some changes take effect the next time the game starts."},
     {"action_show", "Mostrar", "Show"},
     {"action_hide", "Ocultar", "Hide"},
+    {"achievements_placeholder", "Em desenvolvimento: as conquistas do jogo aparecerão aqui.",
+     "In development: the game's achievements will appear here."},
 };
 
 // Ids used by the menu chrome (not referenced from the row table).
 inline constexpr std::string_view kUiStringIds[] = {
-    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_performance", "tab_debug",      "menu_title",
+    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_achievements", "tab_performance", "tab_debug",      "menu_title",
     "on",            "off",         "after_restart", "footer_select", "footer_back",
-    "footer_tab",    "restart_notice", "action_show", "action_hide",
+    "footer_tab",    "restart_notice", "action_show", "action_hide", "achievements_placeholder",
 };
 
 inline std::string_view Text(std::string_view id, std::string_view lang) {

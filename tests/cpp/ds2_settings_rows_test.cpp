@@ -146,5 +146,22 @@ TEST_CASE(performance_tab_has_the_indicators) {
   CHECK(StepValue(pos, "top_right", +1) == "top_left");
   CHECK(StepValue(pos, "bottom_left", +1) == "bottom_left");
   CHECK(std::string_view(TabId(Tab::kPerformance)) == "tab_performance");
-  CHECK(kTabCount == 5);
+  CHECK(kTabCount == 6);
+}
+
+TEST_CASE(achievements_tab_is_a_placeholder) {
+  CHECK(std::string_view(TabId(Tab::kAchievements)) == "tab_achievements");
+  for (const Row& r : Rows()) CHECK(r.tab != Tab::kAchievements);
+  CHECK(Text("achievements_placeholder", "pt") != "achievements_placeholder");
+}
+
+TEST_CASE(frame_rate_row_offers_30_and_60) {
+  const Row& fps = RowFor("ds2_frame_rate");
+  CHECK(fps.tab == Tab::kGraphics);
+  CHECK(fps.kind == Kind::kList);
+  CHECK(!fps.restart);
+  CHECK(fps.choices.size() == 2);
+  CHECK(StepValue(fps, "30", +1) == "60");
+  CHECK(StepValue(fps, "60", +1) == "60");
+  CHECK(StepValue(fps, "60", -1) == "30");
 }

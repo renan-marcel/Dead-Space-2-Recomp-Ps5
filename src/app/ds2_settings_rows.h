@@ -13,13 +13,15 @@
 
 namespace ds2::settings {
 
-enum class Tab { kGraphics, kAudio, kGameplay, kPerformance, kDebug };
-inline constexpr int kTabCount = 5;
+// kAchievements has no rows yet: the menu shows a placeholder there.
+enum class Tab { kGraphics, kAudio, kGameplay, kAchievements, kPerformance, kDebug };
+inline constexpr int kTabCount = 6;
 
 // String id of a tab's name.
 constexpr std::string_view TabId(Tab tab) {
-  constexpr std::string_view kIds[kTabCount] = {"tab_graphics", "tab_audio", "tab_gameplay",
-                                                "tab_performance", "tab_debug"};
+  constexpr std::string_view kIds[kTabCount] = {"tab_graphics",     "tab_audio",
+                                                "tab_gameplay",     "tab_achievements",
+                                                "tab_performance",  "tab_debug"};
   return kIds[static_cast<int>(tab)];
 }
 
@@ -52,6 +54,7 @@ inline constexpr Choice kFsrSharpness[] = {{"0", ""},    {"0.25", ""}, {"0.5", "
 inline constexpr Choice kCasSharpness[] = {{"0", ""},   {"0.1", ""}, {"0.2", ""}, {"0.3", ""},
                                            {"0.4", ""}, {"0.5", ""}, {"0.6", ""}, {"0.7", ""},
                                            {"0.8", ""}, {"0.9", ""}, {"1", ""}};
+inline constexpr Choice kFrameRates[] = {{"30", "fps_30"}, {"60", "fps_60"}};
 inline constexpr Choice kGameLanguages[] = {{"1", "lang_en"}, {"4", "lang_fr"}, {"5", "lang_es"}};
 inline constexpr Choice kMenuLanguages[] = {{"pt", "menu_pt"}, {"en", "menu_en"}};
 inline constexpr Choice kHudPositions[] = {{"top_right", "pos_top_right"},
@@ -69,6 +72,7 @@ inline constexpr Row kRows[] = {
      kFsrSharpness, 0, 0, 1, true},
     {Tab::kGraphics, "row_sharpness_cas", "present_cas_additional_sharpness", Kind::kList,
      kCasSharpness, 0, 0, 1, true},
+    {Tab::kGraphics, "row_frame_rate", "ds2_frame_rate", Kind::kList, kFrameRates, 0, 0, 1, false},
     {Tab::kGraphics, "row_vsync", "vsync", Kind::kBool, {}, 0, 0, 1, true},
     {Tab::kAudio, "row_volume", "ds2_audio_volume", Kind::kIntRange, {}, 0, 100, 5, false},
     {Tab::kAudio, "row_mute", "ds2_audio_mute", Kind::kBool, {}, 0, 0, 1, false},
