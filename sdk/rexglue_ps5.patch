@@ -1,26 +1,339 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9b3cdf5..8567666 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -18,10 +18,21 @@ project(ReXGlue
+ #==========================================================
+ # Build Options
+ #==========================================================
++set(REXGLUE_PROSPERO OFF)
++if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5" OR CMAKE_SYSTEM_NAME STREQUAL "Prospero")
++    set(REXGLUE_PROSPERO ON)
++endif()
++
+ option(REXGLUE_BUILD_TESTS       "Build PPC instruction and unit tests" OFF)
+ option(REXGLUE_ENABLE_SANITIZERS "Enable UndefinedBehaviorSanitizer" OFF)
+ option(REXGLUE_ENABLE_FIDELITYFX "Enable optional AMD FidelityFX integration (experimental)" OFF)
+-option(REXGLUE_ENABLE_TRACY                "Enable Tracy profiler integration" ON)
++if(REXGLUE_PROSPERO)
++    option(REXGLUE_ENABLE_TRACY "Enable Tracy profiler integration" OFF)
++    option(REXGLUE_BUILD_TOOLS  "Build host codegen library and rexglue CLI" OFF)
++else()
++    option(REXGLUE_ENABLE_TRACY "Enable Tracy profiler integration" ON)
++    option(REXGLUE_BUILD_TOOLS  "Build host codegen library and rexglue CLI" ON)
++endif()
+ option(REXGLUE_ENABLE_PERF_COUNTERS        "Enable lightweight perf counter registry and overlay" ON)
+ # Propagate profiling defines globally (compiled out in Release)
+ if(REXGLUE_ENABLE_TRACY)
+@@ -116,10 +127,10 @@ endfunction()
+ 
+ if(NOT WIN32)
+     # Use appropriate code model based on architecture
+-    if(CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64" AND NOT APPLE)
++    if(CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64" AND NOT APPLE AND NOT REXGLUE_PROSPERO)
+         # Large code model on Linux x86_64 for linking with very large recompiled executables (35MB+).
+-        # macOS uses small: the ld64 linker on macOS 15+ rejects text relocations produced
+-        # by -mcmodel=large, and macOS maps binaries in the low address space so ±2GB is sufficient.
++        # macOS and Prospero PIE use small: +-2GB covers the recompiled title and avoids GOT64/text
++        # relocations rejected by platform PIE linkers.
+         add_compile_options(-mcmodel=large)
+     else()
+         add_compile_options(-mcmodel=small)
+@@ -158,6 +169,10 @@ if(WIN32)
+         message(FATAL_ERROR "Unsupported Windows architecture: ${REX_TARGET_PROCESSOR}")
+     endif()
+     add_compile_definitions(REX_PLATFORM_WINDOWS=1)
++elseif(REXGLUE_PROSPERO)
++    set(REX_PLATFORM "prospero-amd64")
++    add_compile_definitions(REX_PLATFORM_PROSPERO=1)
++    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fexceptions> $<$<COMPILE_LANGUAGE:CXX>:-frtti>)
+ elseif(UNIX AND NOT APPLE)
+     if(REX_TARGET_PROCESSOR MATCHES "AMD64|x86_64")
+         set(REX_PLATFORM "linux-amd64")
+@@ -259,8 +274,10 @@ add_subdirectory(src/audio)
+ add_subdirectory(src/graphics)
+ add_subdirectory(src/system)
+ add_subdirectory(src/kernel)
+-add_subdirectory(src/codegen)
+-add_subdirectory(src/rexglue)
++if(REXGLUE_BUILD_TOOLS)
++    add_subdirectory(src/codegen)
++    add_subdirectory(src/rexglue)
++endif()
+ 
+ # Add tests subdirectory if tests are enabled
+ if(REXGLUE_BUILD_TESTS)
+diff --git a/cmake/rexglueConfig.cmake.in b/cmake/rexglueConfig.cmake.in
+index ff7f132..c7b3b0b 100644
+--- a/cmake/rexglueConfig.cmake.in
++++ b/cmake/rexglueConfig.cmake.in
+@@ -12,10 +12,14 @@ include("${CMAKE_CURRENT_LIST_DIR}/rexglue_helpers.cmake")
+ 
+ list(PREPEND CMAKE_PREFIX_PATH "${PACKAGE_PREFIX_DIR}")
+ 
++set(REXGLUE_PROSPERO @REXGLUE_PROSPERO@)
++
+ find_dependency(fmt CONFIG)
+ find_dependency(spdlog CONFIG)
+ find_dependency(utf8cpp CONFIG)
+-find_dependency(SDL3 CONFIG)
++if(NOT REXGLUE_PROSPERO)
++    find_dependency(SDL3 CONFIG)
++endif()
+ 
+ set(REXGLUE_USE_VULKAN @REXGLUE_USE_VULKAN@)
+ if(REXGLUE_USE_VULKAN)
+diff --git a/cmake/rexglue_helpers.cmake b/cmake/rexglue_helpers.cmake
+index 41e6dce..a17f7ca 100644
+--- a/cmake/rexglue_helpers.cmake
++++ b/cmake/rexglue_helpers.cmake
+@@ -45,7 +45,15 @@ endfunction()
+ # runtime DLL staging is the host's job (see rexglue_configure_target).
+ #==========================================================
+ function(rexglue_apply_target_settings target_name)
+-    if(UNIX AND NOT APPLE)
++    set(_rex_is_prospero OFF)
++    if(REXGLUE_PROSPERO OR CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5" OR
++       CMAKE_SYSTEM_NAME STREQUAL "Prospero")
++        set(_rex_is_prospero ON)
++    endif()
++
++    if(_rex_is_prospero)
++        target_compile_options(${target_name} PRIVATE -mcmodel=small)
++    elseif(UNIX AND NOT APPLE)
+         # Large executable support
+         if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+             target_link_options(${target_name} PRIVATE -Wl,--no-relax)
+@@ -77,14 +85,26 @@ endfunction()
+ function(rexglue_configure_target target_name)
+     cmake_parse_arguments(ARG "" "" "GPU_PLUGINS" ${ARGN})
+ 
+-    target_sources(${target_name} PRIVATE
+-        ${REXGLUE_SHARE_DIR}/windowed_app_main_sdl.cpp
+-        ${REXGLUE_SHARE_DIR}/rex_app.cpp)
++    set(_rex_is_prospero OFF)
++    if(REXGLUE_PROSPERO OR CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5" OR
++       CMAKE_SYSTEM_NAME STREQUAL "Prospero")
++        set(_rex_is_prospero ON)
++    endif()
++
++    if(_rex_is_prospero)
++        target_sources(${target_name} PRIVATE
++            ${REXGLUE_SHARE_DIR}/windowed_app_main_prospero.cpp
++            ${REXGLUE_SHARE_DIR}/rex_app.cpp)
++    else()
++        target_sources(${target_name} PRIVATE
++            ${REXGLUE_SHARE_DIR}/windowed_app_main_sdl.cpp
++            ${REXGLUE_SHARE_DIR}/rex_app.cpp)
++    endif()
+ 
+     target_compile_definitions(${target_name} PRIVATE
+         REXGLUE_BUILD_CONFIG="$<CONFIG>")
+ 
+-    if(UNIX AND NOT APPLE)
++    if(UNIX AND NOT APPLE AND NOT _rex_is_prospero)
+         set_target_properties(${target_name} PROPERTIES
+             INSTALL_RPATH "$ORIGIN"
+             BUILD_WITH_INSTALL_RPATH ON
+@@ -157,12 +177,18 @@ function(rexglue_configure_target target_name)
+                 "rexglue_configure_target: unknown GPU plugin '${_plugin}' "
+                 "(no target rexgpu-${_plugin} or rex::gpu-${_plugin})")
+         endif()
+-        add_custom_command(TARGET ${target_name} POST_BUILD
+-            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+-                $<TARGET_FILE:${_plugin_target}>
+-                $<TARGET_FILE_DIR:${target_name}>
+-            VERBATIM
+-        )
++        if(_rex_is_prospero)
++            target_link_options(${target_name} PRIVATE
++                "-Wl,--whole-archive" "$<TARGET_FILE:${_plugin_target}>" "-Wl,--no-whole-archive")
++            target_link_libraries(${target_name} PRIVATE ${_plugin_target})
++        else()
++            add_custom_command(TARGET ${target_name} POST_BUILD
++                COMMAND ${CMAKE_COMMAND} -E copy_if_different
++                    $<TARGET_FILE:${_plugin_target}>
++                    $<TARGET_FILE_DIR:${target_name}>
++                VERBATIM
++            )
++        endif()
+         unset(_plugin_target)
+     endforeach()
+ 
+diff --git a/cmake/rexglue_install.cmake b/cmake/rexglue_install.cmake
+index d9a64eb..4a22754 100644
+--- a/cmake/rexglue_install.cmake
++++ b/cmake/rexglue_install.cmake
+@@ -7,7 +7,9 @@ set_target_properties(rexui PROPERTIES EXPORT_NAME ui)
+ set_target_properties(rexinput PROPERTIES EXPORT_NAME input)
+ set_target_properties(rexaudio PROPERTIES EXPORT_NAME audio)
+ set_target_properties(rexruntime PROPERTIES EXPORT_NAME runtime)
+-set_target_properties(rexcodegen PROPERTIES EXPORT_NAME codegen)
++if(TARGET rexcodegen)
++    set_target_properties(rexcodegen PROPERTIES EXPORT_NAME codegen)
++endif()
+ 
+ include(${CMAKE_CURRENT_LIST_DIR}/rexglue_helpers.cmake)
+ 
+@@ -52,11 +54,13 @@ install(TARGETS ${REXGLUE_INSTALL_TARGETS}
+ )
+ 
+ # A Debug codegen tool runs an order of magnitude slower, so only Release ships.
+-install(TARGETS rexglue
+-    EXPORT rexglueTargets
+-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+-    CONFIGURATIONS Release
+-)
++if(TARGET rexglue)
++    install(TARGETS rexglue
++        EXPORT rexglueTargets
++        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
++        CONFIGURATIONS Release
++    )
++endif()
+ 
+ if(REXGLUE_INSTALL_FIDELITYFX_TARGETS)
+     install(TARGETS ${REXGLUE_INSTALL_FIDELITYFX_TARGETS}
+@@ -124,6 +128,7 @@ endif()
+ # Install the entry point source and ReXApp for SDK consumers
+ install(FILES
+     src/ui/windowed_app_main_sdl.cpp
++    src/ui/windowed_app_main_prospero.cpp
+     src/ui/rex_app.cpp
+     DESTINATION ${CMAKE_INSTALL_DATADIR}/rexglue
+ )
+diff --git a/include/rex/audio/prospero/prospero_audio_system.h b/include/rex/audio/prospero/prospero_audio_system.h
+new file mode 100644
+index 0000000..886647b
+--- /dev/null
++++ b/include/rex/audio/prospero/prospero_audio_system.h
+@@ -0,0 +1,27 @@
++/**
++ * @file        rex/audio/prospero/prospero_audio_system.h
++ * @brief       Prospero (PS5) libSceAudioOut audio backend
++ */
++
++#pragma once
++
++#include <memory>
++
++#include <rex/audio/audio_system.h>
++
++namespace rex::audio::prospero {
++
++class ProsperoAudioSystem final : public AudioSystem {
++ public:
++  explicit ProsperoAudioSystem(runtime::FunctionDispatcher* function_dispatcher);
++  ~ProsperoAudioSystem() override;
++
++  static bool IsAvailable() { return true; }
++  static std::unique_ptr<AudioSystem> Create(runtime::FunctionDispatcher* function_dispatcher);
++
++  X_STATUS CreateDriver(size_t index, rex::thread::Semaphore* semaphore,
++                        AudioDriver** out_driver) override;
++  void DestroyDriver(AudioDriver* driver) override;
++};
++
++}  // namespace rex::audio::prospero
+diff --git a/include/rex/chrono/chrono.h b/include/rex/chrono/chrono.h
+index 3a54432..dd4a833 100644
+--- a/include/rex/chrono/chrono.h
++++ b/include/rex/chrono/chrono.h
+@@ -116,8 +116,8 @@ using XSystemClock = detail::NtSystemClock<detail::Domain::Guest>;
+ 
+ namespace std::chrono {
+ 
+-#if defined(__APPLE__) || defined(__NX__)
+-// Apple libc++ (and NX libc++ 13) does not expose clock_time_conversion or clock_cast.
++#if defined(__APPLE__) || defined(__NX__) || defined(__PROSPERO__)
++// Apple libc++ (and NX / Prospero libc++) does not expose clock_time_conversion or clock_cast.
+ template <class, class>
+ struct clock_time_conversion {};
+ 
+diff --git a/include/rex/input/prospero/prospero_pad_input_driver.h b/include/rex/input/prospero/prospero_pad_input_driver.h
+new file mode 100644
+index 0000000..888be9a
+--- /dev/null
++++ b/include/rex/input/prospero/prospero_pad_input_driver.h
+@@ -0,0 +1,16 @@
++/**
++ * @file        rex/input/prospero/prospero_pad_input_driver.h
++ * @brief       Prospero (PS5) libScePad DualSense input driver
++ */
++
++#pragma once
++
++#include <memory>
++
++#include <rex/input/input_driver.h>
++
++namespace rex::input::prospero {
++
++std::unique_ptr<InputDriver> CreateProsperoPadInputDriver();
++
++}  // namespace rex::input::prospero
+diff --git a/include/rex/memory/mapped_memory.h b/include/rex/memory/mapped_memory.h
+index 7738a7f..27af72e 100644
+--- a/include/rex/memory/mapped_memory.h
++++ b/include/rex/memory/mapped_memory.h
+@@ -61,9 +61,9 @@ class MappedMemory {
+     (void)length;
+     return false;
+   }
+-#if REX_PLATFORM_NX
+-  // N2 (Horizon): a read-only file mapping is a reserved region filled on demand (no fault
+-  // resume on NX). Callers make [offset, offset+length) resident before dereferencing data().
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
++  // N2 / Prospero: large read-only file mappings (e.g. 7 GiB ISOs) are reserved regions filled on
++  // demand in direct memory. Callers make [offset, offset+length) resident before touching data().
+   virtual bool Prefetch(size_t offset, size_t length) {
+     (void)offset;
+     (void)length;
 diff --git a/include/rex/platform.h b/include/rex/platform.h
+index 577a92a..c522cbb 100644
 --- a/include/rex/platform.h
 +++ b/include/rex/platform.h
-@@ -32,6 +32,8 @@
- #define REX_PLATFORM_MAC 1
- #elif defined(WIN32) || defined(_WIN32)
- #define REX_PLATFORM_WIN32 1
+@@ -41,6 +41,9 @@
+ #elif defined(__NX__) || defined(__HORIZON__)
+ // N1 (2026-10-06): Nintendo Switch / Horizon (official NX SDK, nx-clang).
+ #define REX_PLATFORM_NX 1
 +#elif defined(__PROSPERO__)
++#define REX_PLATFORM_PROSPERO 1
 +#define REX_PLATFORM_PS5 1
- #elif defined(__ANDROID__)
- #define REX_PLATFORM_ANDROID 1
- #define REX_PLATFORM_LINUX 1
-@@ -64,6 +66,9 @@
+ #else
+ #error Unsupported target OS.
  #endif
+@@ -65,6 +68,12 @@
  #ifndef REX_PLATFORM_NX
  #define REX_PLATFORM_NX 0
+ #endif
++#ifndef REX_PLATFORM_PROSPERO
++#define REX_PLATFORM_PROSPERO 0
 +#endif
 +#ifndef REX_PLATFORM_PS5
 +#define REX_PLATFORM_PS5 0
- #endif
++#endif
  
  #if defined(__clang__)
+ #define REX_COMPILER_CLANG 1
+diff --git a/include/rex/platform/dynlib.h b/include/rex/platform/dynlib.h
+index 066010c..80ed145 100644
+--- a/include/rex/platform/dynlib.h
++++ b/include/rex/platform/dynlib.h
+@@ -71,9 +71,9 @@ inline constexpr const char* kVulkanLoader = "libvulkan.1.dylib";
+ inline constexpr const char* kRenderDoc = "librenderdoc.dylib";
+ inline constexpr const char* kSpirvToolsSdkPath = "lib/libSPIRV-Tools-shared.dylib";
+ 
+-#elif REX_PLATFORM_NX
++#elif REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+ 
+-// NX: no dynamic loading; the Vulkan loader is the SDK's vulkan.nss, linked directly.
++// NX / Prospero: no dynamic loading of Vulkan; the Vulkan runtime is linked directly.
+ inline constexpr const char* kVulkanLoader = "";
+ inline constexpr const char* kRenderDoc = "";
+ inline constexpr const char* kSpirvToolsSdkPath = "";
 diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
+index 658f40c..a9ca805 100644
 --- a/include/rex/string/numeric.h
 +++ b/include/rex/string/numeric.h
 @@ -26,7 +26,7 @@
@@ -28,63 +341,3433 @@ diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
  #include <rex/vec128.h>
  
 -#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
-+#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO  // libc++ without floating-point from_chars
  #include <locale.h>
  #endif
  
-@@ -114,7 +114,7 @@
+@@ -114,7 +114,7 @@ inline T ifs(const std::string_view value, bool force_hex) {
    return result;
  }
  
 -#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
-+#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO  // libc++ without floating-point from_chars
  template <typename T>
  inline std::from_chars_result portable_float_from_chars(const char* first, const char* last,
                                                          T& value) {
-@@ -189,7 +189,7 @@
+@@ -189,7 +189,7 @@ inline T fpfs(const std::string_view value, bool force_hex) {
      }
      std::memcpy(&result, &pun, sizeof(PUN));
    } else {
 -#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
-+#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO  // libc++ without floating-point from_chars
      auto [p, error] = portable_float_from_chars(range.data(), range.data() + range.size(), result);
  #else
      auto [p, error] = std::from_chars(range.data(), range.data() + range.size(), result,
-@@ -316,7 +316,7 @@
+@@ -316,7 +316,7 @@ inline vec128_t from_string<vec128_t>(const std::string_view value, bool force_h
          assert_always();
          return vec128_t();
        }
 -#if REX_PLATFORM_MAC || REX_PLATFORM_NX  // libc++ without floating-point from_chars
-+#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PS5  // libc++ without floating-point from_chars
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO  // libc++ without floating-point from_chars
        auto result = detail::portable_float_from_chars(p, end, v.f32[i]);
  #else
        auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);
-diff --git a/include/rex/chrono/chrono.h b/include/rex/chrono/chrono.h
---- a/include/rex/chrono/chrono.h
-+++ b/include/rex/chrono/chrono.h
-@@ -116,7 +116,7 @@
+diff --git a/include/rex/thread/fiber.h b/include/rex/thread/fiber.h
+index b0935e2..1243e19 100644
+--- a/include/rex/thread/fiber.h
++++ b/include/rex/thread/fiber.h
+@@ -13,6 +13,7 @@
  
- namespace std::chrono {
+ #include <rex/platform.h>
+ #include <cstddef>
++#include <cstdint>
  
--#if defined(__APPLE__) || defined(__NX__)
-+#if defined(__APPLE__) || defined(__NX__) || defined(__PROSPERO__)
- // Apple libc++ (and NX libc++ 13) does not expose clock_time_conversion or clock_cast.
- template <class, class>
- struct clock_time_conversion {};
-diff --git a/include/rex/platform/dynlib.h b/include/rex/platform/dynlib.h
---- a/include/rex/platform/dynlib.h
-+++ b/include/rex/platform/dynlib.h
-@@ -78,6 +78,13 @@
- inline constexpr const char* kRenderDoc = "";
- inline constexpr const char* kSpirvToolsSdkPath = "";
- 
-+#elif REX_PLATFORM_PS5
+ #if REX_PLATFORM_LINUX || REX_PLATFORM_MAC
+ #if REX_PLATFORM_MAC && !defined(_XOPEN_SOURCE)
+@@ -71,6 +72,15 @@ struct Fiber {
+   void (*entry_)(void*) = nullptr;
+   void* arg_ = nullptr;
+   bool is_thread_fiber_ = false;
++#elif REX_PLATFORM_PROSPERO
++  uint64_t regs_[9]{};
++  void* stack_ = nullptr;
++  size_t stack_size_ = 0;
++  void (*entry_)(void*) = nullptr;
++  void* arg_ = nullptr;
++  bool is_thread_fiber_ = false;
 +
-+// PS5 Vulkan is linked into the title; a loader shim still needs integration.
-+inline constexpr const char* kVulkanLoader = "";
-+inline constexpr const char* kRenderDoc = "";
-+inline constexpr const char* kSpirvToolsSdkPath = "";
-+
- #else
- #error No library names provided for the target platform.
++  static void Trampoline();
  #endif
+ };
+ 
+diff --git a/include/rex/ui/surface.h b/include/rex/ui/surface.h
+index d89b646..46071ec 100644
+--- a/include/rex/ui/surface.h
++++ b/include/rex/ui/surface.h
+@@ -39,6 +39,9 @@ class Surface {
+     kTypeIndex_CAMetalLayer,
+ #if REX_PLATFORM_NX
+     kTypeIndex_ViNN,  // N2: nn::vi layer (VK_NN_vi_surface)
++#endif
++#if REX_PLATFORM_PROSPERO
++    kTypeIndex_DisplayKHR,  // Prospero: VideoOut via VK_KHR_display
+ #endif
+   };
+   using TypeFlags = uint32_t;
+@@ -50,6 +53,9 @@ class Surface {
+     kTypeFlag_CAMetalLayer = TypeFlags(1) << kTypeIndex_CAMetalLayer,
+ #if REX_PLATFORM_NX
+     kTypeFlag_ViNN = TypeFlags(1) << kTypeIndex_ViNN,
++#endif
++#if REX_PLATFORM_PROSPERO
++    kTypeFlag_DisplayKHR = TypeFlags(1) << kTypeIndex_DisplayKHR,
+ #endif
+   };
+ 
+diff --git a/include/rex/ui/surface_prospero.h b/include/rex/ui/surface_prospero.h
+new file mode 100644
+index 0000000..f255acb
+--- /dev/null
++++ b/include/rex/ui/surface_prospero.h
+@@ -0,0 +1,34 @@
++/**
++ * @file        rex/ui/surface_prospero.h
++ * @brief       Prospero (PS5) VK_KHR_display surface wrapper
++ */
++
++#pragma once
++
++#include <rex/platform.h>
++#include <rex/ui/surface.h>
++
++#if REX_PLATFORM_PROSPERO
++
++namespace rex::ui {
++
++class DisplayKHRSurface final : public Surface {
++ public:
++  DisplayKHRSurface(uint32_t width, uint32_t height) : width_(width), height_(height) {}
++  TypeIndex GetType() const override { return kTypeIndex_DisplayKHR; }
++
++ protected:
++  bool GetSizeImpl(uint32_t& width_out, uint32_t& height_out) const override {
++    width_out = width_;
++    height_out = height_;
++    return true;
++  }
++
++ private:
++  uint32_t width_;
++  uint32_t height_;
++};
++
++}  // namespace rex::ui
++
++#endif  // REX_PLATFORM_PROSPERO
+diff --git a/include/rex/ui/vulkan/api.h b/include/rex/ui/vulkan/api.h
+index 36f3878..d386feb 100644
+--- a/include/rex/ui/vulkan/api.h
++++ b/include/rex/ui/vulkan/api.h
+@@ -68,6 +68,13 @@
+ #endif
+ #endif
+ 
++#if REX_PLATFORM_PROSPERO
++// Prospero links RADV (libvulkan_radeon.ps5.a) directly and presents via VK_KHR_display.
++#ifndef VULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL
++#define VULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL 0
++#endif
++#endif
++
+ #if REX_PLATFORM_MAC
+ #ifndef VK_USE_PLATFORM_METAL_EXT
+ #define VK_USE_PLATFORM_METAL_EXT
+diff --git a/include/rex/ui/vulkan/instance.h b/include/rex/ui/vulkan/instance.h
+index 38e528d..12d744c 100644
+--- a/include/rex/ui/vulkan/instance.h
++++ b/include/rex/ui/vulkan/instance.h
+@@ -108,6 +108,9 @@ class VulkanInstance {
+ #endif
+ #ifdef VK_USE_PLATFORM_VI_NN
+     bool ext_NN_vi_surface = false;  // #63 (N2)
++#endif
++#if REX_PLATFORM_PROSPERO
++    bool ext_KHR_display = false;  // #3
+ #endif
+     bool ext_1_1_KHR_get_physical_device_properties2 = false;  // #60
+     bool ext_EXT_debug_utils = false;                          // #129
+diff --git a/include/rex/ui/windowed_app_context_prospero.h b/include/rex/ui/windowed_app_context_prospero.h
+new file mode 100644
+index 0000000..97d9d14
+--- /dev/null
++++ b/include/rex/ui/windowed_app_context_prospero.h
+@@ -0,0 +1,40 @@
++/**
++ * @file        rex/ui/windowed_app_context_prospero.h
++ * @brief       Prospero (PS5) UI loop context
++ */
++
++#pragma once
++
++#include <rex/platform.h>
++
++#if REX_PLATFORM_PROSPERO
++
++#include <condition_variable>
++#include <mutex>
++
++#include <rex/ui/windowed_app_context.h>
++
++namespace rex::ui {
++
++class ProsperoWindowedAppContext final : public WindowedAppContext {
++ public:
++  ProsperoWindowedAppContext() = default;
++  ~ProsperoWindowedAppContext() override;
++
++  bool Initialize();
++  int RunMainMessageLoop();
++
++ protected:
++  void NotifyUILoopOfPendingFunctions() override;
++  void PlatformQuitFromUIThread() override;
++
++ private:
++  std::mutex mutex_;
++  std::condition_variable cv_;
++  bool pending_ = false;
++  bool quit_ = false;
++};
++
++}  // namespace rex::ui
++
++#endif  // REX_PLATFORM_PROSPERO
+diff --git a/src/audio/CMakeLists.txt b/src/audio/CMakeLists.txt
+index d55f16a..abbf374 100644
+--- a/src/audio/CMakeLists.txt
++++ b/src/audio/CMakeLists.txt
+@@ -11,10 +11,15 @@ add_library(rexaudio OBJECT
+     xma_register_file.cpp
+     # NOP backend (always available)
+     nop/nop_audio_system.cpp
+-    # SDL backend
+-    sdl/sdl_audio_system.cpp
+-    sdl/sdl_audio_driver.cpp
+ )
++if(REXGLUE_PROSPERO)
++    target_sources(rexaudio PRIVATE prospero/prospero_audio_system.cpp)
++else()
++    target_sources(rexaudio PRIVATE
++        sdl/sdl_audio_system.cpp
++        sdl/sdl_audio_driver.cpp
++    )
++endif()
+ add_library(rex::audio ALIAS rexaudio)
+ 
+ rex_target_pch(rexaudio
+@@ -36,6 +41,9 @@ target_include_directories(rexaudio PUBLIC
+ )
+ 
+ target_link_libraries(rexaudio
+-    PUBLIC rexcore SDL3::SDL3
++    PUBLIC rexcore
+     PRIVATE libavcodec libavutil
+ )
++if(NOT REXGLUE_PROSPERO)
++    target_link_libraries(rexaudio PUBLIC SDL3::SDL3)
++endif()
+diff --git a/src/audio/prospero/prospero_audio_system.cpp b/src/audio/prospero/prospero_audio_system.cpp
+new file mode 100644
+index 0000000..8acb1ad
+--- /dev/null
++++ b/src/audio/prospero/prospero_audio_system.cpp
+@@ -0,0 +1,190 @@
++/**
++ * @file        audio/prospero/prospero_audio_system.cpp
++ * @brief       Prospero (PS5) libSceAudioOut 48 kHz 256-sample stereo PCM16 driver
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/audio/audio_driver.h>
++#include <rex/audio/conversion.h>
++#include <rex/audio/downmix.h>
++#include <rex/audio/prospero/prospero_audio_system.h>
++#include <rex/logging.h>
++#include <rex/thread.h>
++
++#include <algorithm>
++#include <atomic>
++#include <cstdint>
++#include <cstring>
++#include <deque>
++#include <mutex>
++#include <thread>
++#include <vector>
++
++extern "C" {
++int sceAudioOutInit(void);
++int sceAudioOutOpen(int32_t user, int32_t type, int32_t index, uint32_t grain, uint32_t rate,
++                    uint32_t format);
++int sceAudioOutOutput(int32_t port, const void* samples);
++int sceAudioOutClose(int32_t port);
++int sceKernelUsleep(uint32_t microseconds);
++}
++
++namespace rex::audio::prospero {
++
++namespace {
++
++constexpr uint32_t kRate = 48000;
++constexpr uint32_t kGuestChannels = 6;
++constexpr uint32_t kChannelSamples = 256;
++constexpr uint32_t kGuestFrameFloats = kGuestChannels * kChannelSamples;
++constexpr int kAudioAlreadyInitialised = static_cast<int>(0x8026000e);
++
++class ProsperoAudioDriver final : public AudioDriver {
++ public:
++  ProsperoAudioDriver(memory::Memory* memory, rex::thread::Semaphore* semaphore)
++      : AudioDriver(memory), semaphore_(semaphore) {}
++
++  bool Initialize() {
++    const int init_rc = sceAudioOutInit();
++    if (init_rc < 0 && init_rc != kAudioAlreadyInitialised) {
++      REXAPU_WARN("ProsperoAudio: sceAudioOutInit returned 0x{:08X}; running timed null drain",
++                  uint32_t(init_rc));
++    } else {
++      // System user (0xff), main port (0), 256 frames, 48 kHz, 16-bit stereo (format=1).
++      port_ = sceAudioOutOpen(0xff, 0, 0, kChannelSamples, kRate, 1);
++      if (port_ < 0) {
++        REXAPU_WARN("ProsperoAudio: sceAudioOutOpen returned 0x{:08X}; running timed null drain",
++                    uint32_t(port_));
++        port_ = -1;
++      } else {
++        REXAPU_INFO("ProsperoAudio: opened 48 kHz stereo PCM16 output on port {}", port_);
++      }
++    }
++
++    worker_ = std::thread([this] { WorkerLoop(); });
++    return true;
++  }
++
++  ~ProsperoAudioDriver() override {
++    stop_.store(true, std::memory_order_release);
++    if (worker_.joinable()) {
++      worker_.join();
++    }
++    if (port_ >= 0) {
++      (void)sceAudioOutOutput(port_, nullptr);
++      (void)sceAudioOutClose(port_);
++      port_ = -1;
++    }
++    for (float* f : queued_) {
++      delete[] f;
++    }
++    for (float* f : free_list_) {
++      delete[] f;
++    }
++  }
++
++  void SubmitFrame(uint32_t frame_ptr) override {
++    const float* in = memory_->TranslateVirtual<const float*>(frame_ptr);
++    float* frame = nullptr;
++    {
++      std::lock_guard<std::mutex> lock(mutex_);
++      if (!free_list_.empty()) {
++        frame = free_list_.back();
++        free_list_.pop_back();
++      } else {
++        frame = new float[kGuestFrameFloats];
++      }
++    }
++    std::memcpy(frame, in, kGuestFrameFloats * sizeof(float));
++    {
++      std::lock_guard<std::mutex> lock(mutex_);
++      queued_.push_back(frame);
++    }
++  }
++
++ private:
++  void WorkerLoop() {
++    alignas(64) int16_t grain[kChannelSamples * 2]{};
++    float mix[kChannelSamples * 2]{};
++    bool logged_output_error = false;
++
++    while (!stop_.load(std::memory_order_acquire)) {
++      float* frame = nullptr;
++      {
++        std::lock_guard<std::mutex> lock(mutex_);
++        if (!queued_.empty()) {
++          frame = queued_.front();
++          queued_.pop_front();
++        }
++      }
++
++      if (frame) {
++        conversion::sequential_6_BE_to_interleaved_2_LE(mix, frame, kChannelSamples,
++                                                        GetStereoFold(), GetOutputGain());
++        for (uint32_t i = 0; i < kChannelSamples * 2; ++i) {
++          const float clamped = std::clamp(mix[i], -1.0f, 1.0f);
++          grain[i] = static_cast<int16_t>(clamped * 32767.0f);
++        }
++        {
++          std::lock_guard<std::mutex> lock(mutex_);
++          free_list_.push_back(frame);
++        }
++        semaphore_->Release(1, nullptr);
++      } else {
++        std::memset(grain, 0, sizeof(grain));
++      }
++
++      if (port_ >= 0) {
++        if (sceAudioOutOutput(port_, grain) < 0) {
++          if (!logged_output_error) {
++            REXAPU_WARN("ProsperoAudio: sceAudioOutOutput failed; pacing via sleep");
++            logged_output_error = true;
++          }
++          sceKernelUsleep(5333);
++        }
++      } else {
++        sceKernelUsleep(5333);
++      }
++    }
++  }
++
++  rex::thread::Semaphore* semaphore_ = nullptr;
++  int32_t port_ = -1;
++  std::atomic<bool> stop_{false};
++  std::thread worker_;
++  std::mutex mutex_;
++  std::deque<float*> queued_;
++  std::vector<float*> free_list_;
++};
++
++}  // namespace
++
++std::unique_ptr<AudioSystem> ProsperoAudioSystem::Create(
++    runtime::FunctionDispatcher* function_dispatcher) {
++  return std::make_unique<ProsperoAudioSystem>(function_dispatcher);
++}
++
++ProsperoAudioSystem::ProsperoAudioSystem(runtime::FunctionDispatcher* function_dispatcher)
++    : AudioSystem(function_dispatcher) {}
++
++ProsperoAudioSystem::~ProsperoAudioSystem() = default;
++
++X_STATUS ProsperoAudioSystem::CreateDriver(size_t index, rex::thread::Semaphore* semaphore,
++                                           AudioDriver** out_driver) {
++  (void)index;
++  auto* driver = new ProsperoAudioDriver(memory_, semaphore);
++  if (!driver->Initialize()) {
++    delete driver;
++    return X_STATUS_UNSUCCESSFUL;
++  }
++  *out_driver = driver;
++  return X_STATUS_SUCCESS;
++}
++
++void ProsperoAudioSystem::DestroyDriver(AudioDriver* driver) {
++  delete driver;
++}
++
++}  // namespace rex::audio::prospero
+diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
+index 1ddafd0..bf00b50 100644
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -24,8 +24,8 @@ add_library(rexcore OBJECT
+ )
+ add_library(rex::core ALIAS rexcore)
+ 
+-if(APPLE)
+-    # Apple's libc++ still gates std::jthread/std::stop_token behind the
++if(APPLE OR REXGLUE_PROSPERO)
++    # Apple's and Prospero's libc++ gate std::jthread/std::stop_token behind the
+     # experimental-library feature flag. Only timer_queue.cpp uses them, and
+     # neither type crosses a header boundary.
+     set_source_files_properties(timer_queue.cpp PROPERTIES
+@@ -53,6 +53,25 @@ if(WIN32)
+         threading_win.cpp
+     )
+     target_compile_definitions(rexcore PUBLIC NOMINMAX WIN32_LEAN_AND_MEAN)
++elseif(REXGLUE_PROSPERO)
++    target_sources(rexcore PRIVATE
++        atomic_posix.cpp
++        clock_posix.cpp
++        dbg_posix.cpp
++        dynlib_posix.cpp
++        exception_handler_posix.cpp
++        filesystem_posix.cpp
++        fiber_prospero.cpp
++        mapped_memory_prospero.cpp
++        math_gcc.cpp
++        memory_prospero.cpp
++        platform/console_posix.cpp
++        platform/env_posix.cpp
++        seh_posix.cpp
++        socket_posix.cpp
++        system_posix.cpp
++        threading_posix.cpp
++    )
+ elseif(UNIX)
+     # Linux and macOS/Darwin share the POSIX sources; Darwin-specific behavior
+     # is selected inside them with #if defined(__APPLE__).
+@@ -100,7 +119,7 @@ target_include_directories(rexcore PRIVATE
+ 
+ if(APPLE)
+     target_link_libraries(rexcore PRIVATE pthread)
+-elseif(UNIX)
++elseif(UNIX AND NOT REXGLUE_PROSPERO)
+     target_link_libraries(rexcore PRIVATE pthread rt dl)
+ endif()
+ 
+diff --git a/src/core/atomic_posix.cpp b/src/core/atomic_posix.cpp
+index 0d4e0a1..c244148 100644
+--- a/src/core/atomic_posix.cpp
++++ b/src/core/atomic_posix.cpp
+@@ -1,7 +1,8 @@
+ #include <rex/platform.h>
+ #include <rex/thread/atomic.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ namespace rex::thread {
+ 
+diff --git a/src/core/clock_posix.cpp b/src/core/clock_posix.cpp
+index d40b361..fb9dbb5 100644
+--- a/src/core/clock_posix.cpp
++++ b/src/core/clock_posix.cpp
+@@ -10,9 +10,11 @@
+ #include <rex/chrono/clock.h>
+ #include <rex/platform.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ #include <sys/time.h>
++#include <time.h>
+ 
+ #ifdef __APPLE__
+ #include <mach/mach_time.h>
+@@ -20,6 +22,9 @@ static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This f
+ #if REX_PLATFORM_NX
+ #include <nn/os.h>
+ #endif
++#if REX_PLATFORM_PROSPERO
++#include <ps5platform/kernel.h>
++#endif
+ 
+ namespace rex::chrono {
+ 
+@@ -30,6 +35,9 @@ uint64_t Clock::host_tick_frequency_platform() {
+   // so the guest clock ran on garbage (vblank storm: 570,609,396 vblanks in ~40 s, r3).
+   // The system tick and its frequency are a consistent pair (19.2 MHz).
+   return uint64_t(nn::os::GetSystemTickFrequency());
++#elif REX_PLATFORM_PROSPERO
++  const uint64_t tsc_freq = sceKernelGetTscFrequency();
++  return tsc_freq ? tsc_freq : 1000000000ull;
+ #elif defined(__APPLE__)
+   mach_timebase_info_data_t info;
+   mach_timebase_info(&info);
+@@ -48,6 +56,13 @@ uint64_t Clock::host_tick_frequency_platform() {
+ uint64_t Clock::host_tick_count_platform() {
+ #if REX_PLATFORM_NX
+   return uint64_t(nn::os::GetSystemTick().GetInt64Value());
++#elif REX_PLATFORM_PROSPERO
++  if (sceKernelGetTscFrequency() != 0) {
++    return sceKernelReadTsc();
++  }
++  timespec tp{};
++  clock_gettime(CLOCK_MONOTONIC, &tp);
++  return uint64_t(tp.tv_nsec) + uint64_t(tp.tv_sec) * 1000000000ull;
+ #elif defined(__APPLE__)
+   // mach_absolute_time() returns raw hardware ticks; host_tick_frequency_platform()
+   // expresses the rate of these same ticks via mach_timebase_info.
+diff --git a/src/core/dbg_posix.cpp b/src/core/dbg_posix.cpp
+index d1eb7d6..9177e16 100644
+--- a/src/core/dbg_posix.cpp
++++ b/src/core/dbg_posix.cpp
+@@ -28,7 +28,9 @@
+ namespace rex::debug {
+ 
+ bool IsDebuggerAttached() {
+-#if defined(__APPLE__)
++#if REX_PLATFORM_PROSPERO
++  return false;
++#elif defined(__APPLE__)
+   // Darwin has no /proc; query the process's traced flag via sysctl.
+   int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
+   kinfo_proc process_info = {};
+diff --git a/src/core/dynlib_posix.cpp b/src/core/dynlib_posix.cpp
+index fcfd6c9..0ae1597 100644
+--- a/src/core/dynlib_posix.cpp
++++ b/src/core/dynlib_posix.cpp
+@@ -1,9 +1,12 @@
+ #include <rex/platform.h>
+ #include <rex/platform/dynlib.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
++#if !REX_PLATFORM_PROSPERO
+ #include <dlfcn.h>
++#endif
+ 
+ namespace rex::platform {
+ 
+@@ -25,23 +28,38 @@ DynamicLibrary& DynamicLibrary::operator=(DynamicLibrary&& other) noexcept {
+ }
+ 
+ bool DynamicLibrary::Load(const std::filesystem::path& path, SymbolResolution mode) {
++#if REX_PLATFORM_PROSPERO
++  (void)path;
++  (void)mode;
++  return false;
++#else
+   Close();
+   int flags = (mode == SymbolResolution::kImmediate) ? RTLD_NOW : RTLD_LAZY;
+   handle_ = dlopen(path.c_str(), flags);
+   return handle_ != nullptr;
++#endif
+ }
+ 
+ void DynamicLibrary::Close() {
++#if !REX_PLATFORM_PROSPERO
+   if (handle_) {
+     dlclose(handle_);
+     handle_ = nullptr;
+   }
++#else
++  handle_ = nullptr;
++#endif
+ }
+ 
+ void* DynamicLibrary::GetRawSymbol(const char* name) const {
++#if REX_PLATFORM_PROSPERO
++  (void)name;
++  return nullptr;
++#else
+   if (!handle_)
+     return nullptr;
+   return dlsym(handle_, name);
++#endif
+ }
+ 
+ }  // namespace rex::platform
+diff --git a/src/core/exception_handler_posix.cpp b/src/core/exception_handler_posix.cpp
+index 8b1c76a..d30029f 100644
+--- a/src/core/exception_handler_posix.cpp
++++ b/src/core/exception_handler_posix.cpp
+@@ -17,7 +17,7 @@
+ 
+ #include <rex/exception_handler.h>
+ 
+-#if REX_PLATFORM_LINUX || REX_PLATFORM_MAC
++#if REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO
+ 
+ #include <signal.h>
+ 
+@@ -29,14 +29,19 @@
+ #include <rex/math.h>
+ #include <rex/platform.h>
+ 
++#if REX_PLATFORM_PROSPERO
++#include <ps5platform/context.h>
++#include <x86/fpu.h>
++#else
+ #include <ucontext.h>
++#endif
+ 
+ namespace rex::arch {
+ 
+ bool signal_handlers_installed_ = false;
+ struct sigaction original_sigill_handler_;
+ struct sigaction original_sigsegv_handler_;
+-#if REX_PLATFORM_MAC
++#if REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO
+ struct sigaction original_sigbus_handler_;
+ #endif
+ 
+@@ -85,6 +90,27 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
+   thread_context.r15 = uint64_t(mcontext->__ss.__r15);
+   std::memcpy(thread_context.xmm_registers, &mcontext->__fs.__fpu_xmm0,
+               sizeof(thread_context.xmm_registers));
++#elif REX_PLATFORM_PROSPERO
++  thread_context.rip = uint64_t(mcontext.mc_rip);
++  thread_context.eflags = uint32_t(mcontext.mc_rflags);
++  thread_context.rax = uint64_t(mcontext.mc_rax);
++  thread_context.rcx = uint64_t(mcontext.mc_rcx);
++  thread_context.rdx = uint64_t(mcontext.mc_rdx);
++  thread_context.rbx = uint64_t(mcontext.mc_rbx);
++  thread_context.rsp = uint64_t(mcontext.mc_rsp);
++  thread_context.rbp = uint64_t(mcontext.mc_rbp);
++  thread_context.rsi = uint64_t(mcontext.mc_rsi);
++  thread_context.rdi = uint64_t(mcontext.mc_rdi);
++  thread_context.r8 = uint64_t(mcontext.mc_r8);
++  thread_context.r9 = uint64_t(mcontext.mc_r9);
++  thread_context.r10 = uint64_t(mcontext.mc_r10);
++  thread_context.r11 = uint64_t(mcontext.mc_r11);
++  thread_context.r12 = uint64_t(mcontext.mc_r12);
++  thread_context.r13 = uint64_t(mcontext.mc_r13);
++  thread_context.r14 = uint64_t(mcontext.mc_r14);
++  thread_context.r15 = uint64_t(mcontext.mc_r15);
++  const auto* fpu = reinterpret_cast<const struct savefpu*>(mcontext.mc_fpstate);
++  std::memcpy(thread_context.xmm_registers, fpu->sv_xmm, sizeof(thread_context.xmm_registers));
+ #else
+   thread_context.rip = uint64_t(mcontext.gregs[REG_RIP]);
+   thread_context.eflags = uint32_t(mcontext.gregs[REG_EFL]);
+@@ -171,8 +197,8 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
+       // On macOS, SIGBUS (KERN_PROTECTION_FAILURE) is raised for writes to
+       // read-protected pages — the same scenario that raises SIGSEGV on Linux.
+       // Fall through to treat it as an access violation.
+-#if !REX_PLATFORM_MAC
+-      // On non-Mac POSIX, SIGBUS is a bus error (misaligned access), not a
++#if !REX_PLATFORM_MAC && !REX_PLATFORM_PROSPERO
++      // On non-Mac/BSD POSIX, SIGBUS is a bus error (misaligned access), not a
+       // protection fault — don't handle it here.
+       assert_unhandled_case(signal_number);
+       return;
+@@ -187,6 +213,10 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
+       access_violation_operation = (uint64_t(mcontext->__es.__err) & kX86PageFaultErrorCodeWrite)
+                                        ? Exception::AccessViolationOperation::kWrite
+                                        : Exception::AccessViolationOperation::kRead;
++#elif REX_PLATFORM_PROSPERO
++      access_violation_operation = (uint64_t(mcontext.mc_err) & kX86PageFaultErrorCodeWrite)
++                                       ? Exception::AccessViolationOperation::kWrite
++                                       : Exception::AccessViolationOperation::kRead;
+ #else
+       access_violation_operation = (uint64_t(mcontext.gregs[REG_ERR]) & kX86PageFaultErrorCodeWrite)
+                                        ? Exception::AccessViolationOperation::kWrite
+@@ -331,6 +361,41 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
+                         modified_register_index * sizeof(vec128_t),
+                     &thread_context.xmm_registers[modified_register_index], sizeof(vec128_t));
+       }
++#elif REX_PLATFORM_PROSPERO
++      mcontext.mc_rip = __register_t(thread_context.rip);
++      mcontext.mc_rflags = __register_t(thread_context.eflags);
++      uint32_t modified_register_index;
++      uint16_t modified_int_registers_remaining = ex.modified_int_registers();
++      while (rex::bit_scan_forward(modified_int_registers_remaining, &modified_register_index)) {
++        modified_int_registers_remaining &= ~(UINT16_C(1) << modified_register_index);
++        const auto val = __register_t(thread_context.int_registers[modified_register_index]);
++        switch (modified_register_index) {
++          case 0: mcontext.mc_rax = val; break;
++          case 1: mcontext.mc_rcx = val; break;
++          case 2: mcontext.mc_rdx = val; break;
++          case 3: mcontext.mc_rbx = val; break;
++          case 4: mcontext.mc_rsp = val; break;
++          case 5: mcontext.mc_rbp = val; break;
++          case 6: mcontext.mc_rsi = val; break;
++          case 7: mcontext.mc_rdi = val; break;
++          case 8: mcontext.mc_r8 = val; break;
++          case 9: mcontext.mc_r9 = val; break;
++          case 10: mcontext.mc_r10 = val; break;
++          case 11: mcontext.mc_r11 = val; break;
++          case 12: mcontext.mc_r12 = val; break;
++          case 13: mcontext.mc_r13 = val; break;
++          case 14: mcontext.mc_r14 = val; break;
++          case 15: mcontext.mc_r15 = val; break;
++          default: assert_unhandled_case(modified_register_index); break;
++        }
++      }
++      auto* fpu = reinterpret_cast<struct savefpu*>(mcontext.mc_fpstate);
++      uint16_t modified_xmm_registers_remaining = ex.modified_xmm_registers();
++      while (rex::bit_scan_forward(modified_xmm_registers_remaining, &modified_register_index)) {
++        modified_xmm_registers_remaining &= ~(UINT16_C(1) << modified_register_index);
++        std::memcpy(&fpu->sv_xmm[modified_register_index],
++                    &thread_context.xmm_registers[modified_register_index], sizeof(vec128_t));
++      }
+ #else
+       mcontext.gregs[REG_RIP] = greg_t(thread_context.rip);
+       mcontext.gregs[REG_EFL] = greg_t(thread_context.eflags);
+@@ -433,7 +498,7 @@ void ExceptionHandler::Install(Handler fn, void* data) {
+     if (sigaction(SIGSEGV, &signal_handler, &original_sigsegv_handler_) != 0) {
+       assert_always("Failed to install new SIGSEGV handler");
+     }
+-#if REX_PLATFORM_MAC
++#if REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO
+     if (sigaction(SIGBUS, &signal_handler, &original_sigbus_handler_) != 0) {
+       assert_always("Failed to install new SIGBUS handler");
+     }
+@@ -478,7 +543,7 @@ void ExceptionHandler::Uninstall(Handler fn, void* data) {
+       if (sigaction(SIGSEGV, &original_sigsegv_handler_, NULL) != 0) {
+         assert_always("Failed to restore original SIGSEGV handler");
+       }
+-#if REX_PLATFORM_MAC
++#if REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO
+       if (sigaction(SIGBUS, &original_sigbus_handler_, NULL) != 0) {
+         assert_always("Failed to restore original SIGBUS handler");
+       }
+@@ -490,4 +555,4 @@ void ExceptionHandler::Uninstall(Handler fn, void* data) {
+ 
+ }  // namespace rex::arch
+ 
+-#endif  // REX_PLATFORM_LINUX || REX_PLATFORM_MAC
++#endif  // REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO
+diff --git a/src/core/fiber_prospero.cpp b/src/core/fiber_prospero.cpp
+new file mode 100644
+index 0000000..f6a84ac
+--- /dev/null
++++ b/src/core/fiber_prospero.cpp
+@@ -0,0 +1,131 @@
++/**
++ * @file        core/fiber_prospero.cpp
++ * @brief       Prospero (PS5) x86-64 System V ABI cooperative fiber implementation
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/thread/fiber.h>
++
++#include <cassert>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++
++namespace {
++
++// regs layout (72 bytes = 9 x uint64_t):
++//   [0] rbx
++//   [1] rbp
++//   [2] r12
++//   [3] r13
++//   [4] r14
++//   [5] r15
++//   [6] rsp
++//   [7] mxcsr (low 32) | fpucw (bits 32..47)
++extern "C" void rex_prospero_fiber_switch(uint64_t* from_regs, const uint64_t* to_regs);
++
++__asm__(
++    ".text\n"
++    ".p2align 4\n"
++    ".globl rex_prospero_fiber_switch\n"
++    ".type rex_prospero_fiber_switch, @function\n"
++    "rex_prospero_fiber_switch:\n"
++    "  movq %rbx, 0(%rdi)\n"
++    "  movq %rbp, 8(%rdi)\n"
++    "  movq %r12, 16(%rdi)\n"
++    "  movq %r13, 24(%rdi)\n"
++    "  movq %r14, 32(%rdi)\n"
++    "  movq %r15, 40(%rdi)\n"
++    "  movq %rsp, 48(%rdi)\n"
++    "  stmxcsr 56(%rdi)\n"
++    "  fnstcw  60(%rdi)\n"
++    "  movq 0(%rsi), %rbx\n"
++    "  movq 8(%rsi), %rbp\n"
++    "  movq 16(%rsi), %r12\n"
++    "  movq 24(%rsi), %r13\n"
++    "  movq 32(%rsi), %r14\n"
++    "  movq 40(%rsi), %r15\n"
++    "  ldmxcsr 56(%rsi)\n"
++    "  fldcw   60(%rsi)\n"
++    "  movq 48(%rsi), %rsp\n"
++    "  retq\n"
++    ".size rex_prospero_fiber_switch, .-rex_prospero_fiber_switch\n");
++
++}  // namespace
++
++namespace rex::thread {
++
++thread_local Fiber* Fiber::tls_current_ = nullptr;
++
++Fiber* Fiber::ConvertCurrentThread() {
++  auto* f = new Fiber();
++  f->is_thread_fiber_ = true;
++  tls_current_ = f;
++  return f;
++}
++
++Fiber* Fiber::Create(size_t stack_size, void (*entry)(void*), void* arg) {
++  auto* f = new Fiber();
++  f->entry_ = entry;
++  f->arg_ = arg;
++  if (stack_size < 64 * 1024) {
++    stack_size = 64 * 1024;
++  }
++  stack_size = (stack_size + 0x3FFF) & ~size_t(0x3FFF);
++  f->stack_ = std::aligned_alloc(64, stack_size);
++  if (!f->stack_) {
++    delete f;
++    return nullptr;
++  }
++  f->stack_size_ = stack_size;
++
++  // System V AMD64 ABI requires (%rsp % 16) == 8 on entry to a C/C++ function
++  // (as if reached via CALL, which pushes an 8-byte return address onto a
++  // 16-byte-aligned stack). retq in rex_prospero_fiber_switch pops 8 bytes,
++  // leaving %rsp = top - 8 (aligned % 16 == 8) on entry to Trampoline.
++  auto* top = reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(f->stack_) + stack_size);
++  top = reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(top) & ~uintptr_t(0xF));
++  top[-1] = 0;  // Fake return address seen by Trampoline.
++  top[-2] = reinterpret_cast<uint64_t>(&Fiber::Trampoline);
++
++  uint32_t mxcsr = 0x1F80;
++  uint16_t fpucw = 0x037F;
++  __asm__ volatile("stmxcsr %0" : "=m"(mxcsr));
++  __asm__ volatile("fnstcw %0" : "=m"(fpucw));
++
++  std::memset(f->regs_, 0, sizeof(f->regs_));
++  f->regs_[6] = reinterpret_cast<uint64_t>(&top[-2]);
++  std::memcpy(reinterpret_cast<uint8_t*>(&f->regs_[7]), &mxcsr, sizeof(mxcsr));
++  std::memcpy(reinterpret_cast<uint8_t*>(&f->regs_[7]) + 4, &fpucw, sizeof(fpucw));
++  return f;
++}
++
++/*static*/ void Fiber::Trampoline() {
++  Fiber* f = tls_current_;
++  f->entry_(f->arg_);
++  std::abort();
++}
++
++void Fiber::SwitchTo(Fiber* target) {
++  Fiber* from = tls_current_;
++  if (from == target) {
++    return;
++  }
++  tls_current_ = target;
++  rex_prospero_fiber_switch(from->regs_, target->regs_);
++}
++
++void Fiber::Destroy() {
++  if (is_thread_fiber_) {
++    tls_current_ = nullptr;
++  } else {
++    assert(this != tls_current_ && "Destroy called on the currently running fiber");
++    std::free(stack_);
++    stack_ = nullptr;
++  }
++  delete this;
++}
++
++}  // namespace rex::thread
+diff --git a/src/core/filesystem_posix.cpp b/src/core/filesystem_posix.cpp
+index ef5bdf4..3570632 100644
+--- a/src/core/filesystem_posix.cpp
++++ b/src/core/filesystem_posix.cpp
+@@ -31,13 +31,15 @@
+ #include <rex/string.h>
+ 
+ #include <dirent.h>
++#if !REX_PLATFORM_PROSPERO
+ #include <ftw.h>
++#endif
+ #include <libgen.h>
+ #include <pwd.h>
+ 
+-// macOS off_t is 64-bit with no *64 large-file variants; Linux keeps the
+-// explicit *64 forms for legacy 32-bit off_t distributions.
+-#if defined(__APPLE__)
++// macOS and FreeBSD/Prospero off_t are 64-bit with no *64 large-file variants;
++// Linux keeps the explicit *64 forms for legacy 32-bit off_t distributions.
++#if defined(__APPLE__) || REX_PLATFORM_PROSPERO
+ using rex_off64_t = off_t;
+ #define rex_fseeko64 fseeko
+ #define rex_ftello64 ftello
+@@ -70,7 +72,9 @@ std::filesystem::path to_path(const std::u16string_view source) {
+ namespace filesystem {
+ 
+ std::filesystem::path GetExecutablePath() {
+-#if defined(__APPLE__)
++#if REX_PLATFORM_PROSPERO
++  return "/app0/eboot.bin";
++#elif defined(__APPLE__)
+   // Darwin has no /proc; query the executable path via the dyld API. The first
+   // call reports the required buffer size.
+   uint32_t executable_path_size = 0;
+@@ -114,13 +118,17 @@ std::filesystem::path GetUserFolder() {
+     return std::filesystem::path(*home) / ".local" / "share";
+   }
+ 
++#if REX_PLATFORM_PROSPERO
++  return "/data";
++#else
+   // if HOME not set, fall back to passwd entry
+   struct passwd pw1;
+-  struct passwd* pw;
++  struct passwd* pw = nullptr;
+   char buf[4096];  // could potentionally lower this
+   getpwuid_r(getuid(), &pw1, buf, sizeof(buf), &pw);
+   assert(&pw1 == pw);  // sanity check
+   return std::filesystem::path(pw->pw_dir) / ".local" / "share";
++#endif
+ }
+ 
+ FILE* OpenFile(const std::filesystem::path& path, const std::string_view mode) {
+@@ -154,11 +162,13 @@ bool TruncateStdioFile(FILE* file, uint64_t length) {
+   return true;
+ }
+ 
++#if !REX_PLATFORM_PROSPERO
+ static int removeCallback(const char* fpath, const struct stat* sb, int typeflag,
+                           struct FTW* ftwbuf) {
+   int rv = remove(fpath);
+   return rv;
+ }
++#endif
+ 
+ static uint64_t convertUnixtimeToWinFiletime(time_t unixtime) {
+   // Linux uses number of seconds since 1/1/1970, and Windows uses
+diff --git a/src/core/mapped_memory_prospero.cpp b/src/core/mapped_memory_prospero.cpp
+new file mode 100644
+index 0000000..242a369
+--- /dev/null
++++ b/src/core/mapped_memory_prospero.cpp
+@@ -0,0 +1,203 @@
++/**
++ * @file        core/mapped_memory_prospero.cpp
++ * @brief       Prospero (PS5) direct-memory-backed MappedMemory
++ *
++ * Avoids POSIX file mmap (which either fails on title filesystems or charges
++ * the title's small flexible-memory budget). Instead, reserves a virtual range
++ * via ps5_vrange_reserve and populates 256 KiB direct-memory chunks with pread.
++ * Small mappings (<= 64 MiB) and read-write mappings are populated eagerly on
++ * Open(); multi-gigabyte ISOs stay sparse and populate chunks on Prefetch().
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/memory/mapped_memory.h>
++
++#include <ps5platform/shm.h>
++
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <algorithm>
++#include <cstdio>
++#include <mutex>
++#include <vector>
++
++namespace rex::memory {
++
++namespace {
++
++constexpr size_t kChunk = 256 * 1024;
++constexpr size_t kEagerThreshold = 64 * 1024 * 1024;
++
++class ProsperoMappedMemory final : public MappedMemory {
++ public:
++  ProsperoMappedMemory(int fd, Mode mode, uintptr_t region, size_t region_size, size_t file_size,
++                       size_t offset, size_t length)
++      : MappedMemory(reinterpret_cast<void*>(region), length),
++        fd_(fd),
++        mode_(mode),
++        region_(region),
++        region_size_(region_size),
++        file_size_(file_size),
++        offset_(offset),
++        resident_((region_size + kChunk - 1) / kChunk, 0) {}
++
++  ~ProsperoMappedMemory() override { Close(0); }
++
++  void Flush() override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    FlushLocked();
++  }
++
++  void Close(uint64_t truncate_size) override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    if (fd_ >= 0 && mode_ == Mode::kReadWrite) {
++      FlushLocked();
++      if (truncate_size) {
++        (void)ftruncate(fd_, static_cast<off_t>(truncate_size));
++      }
++    }
++    if (region_) {
++      (void)ps5_vrange_release(reinterpret_cast<void*>(region_), region_size_);
++      region_ = 0;
++      data_ = nullptr;
++    }
++    if (fd_ >= 0) {
++      close(fd_);
++      fd_ = -1;
++    }
++  }
++
++  bool Prefetch(size_t offset, size_t length) override {
++    if (!region_) {
++      return false;
++    }
++    if (length == 0) {
++      return true;
++    }
++    if (offset + length > size_) {
++      return false;
++    }
++    std::lock_guard<std::mutex> lock(mutex_);
++    const size_t c0 = offset / kChunk;
++    const size_t c1 = (offset + length + kChunk - 1) / kChunk;
++    const int prot = (mode_ == Mode::kReadWrite) ? (PS5_SHM_READ | PS5_SHM_WRITE) : PS5_SHM_READ;
++    for (size_t c = c0; c < c1; ++c) {
++      if (resident_[c]) {
++        continue;
++      }
++      const uintptr_t at = region_ + c * kChunk;
++      const size_t clen = std::min(kChunk, region_size_ - c * kChunk);
++      const int rc =
++          ps5_vrange_commit(reinterpret_cast<void*>(at), clen, PS5_SHM_READ | PS5_SHM_WRITE);
++      if (rc != 0) {
++        std::fprintf(stderr, "mapped_memory_prospero: ps5_vrange_commit failed 0x%08x\n",
++                     unsigned(rc));
++        return false;
++      }
++      const size_t foff = offset_ + c * kChunk;
++      const size_t want = foff < file_size_ ? std::min(clen, file_size_ - foff) : 0;
++      size_t done = 0;
++      while (done < want) {
++        const ssize_t got = pread(fd_, reinterpret_cast<uint8_t*>(at) + done, want - done,
++                                  static_cast<off_t>(foff + done));
++        if (got <= 0) {
++          std::fprintf(stderr, "mapped_memory_prospero: pread(0x%zx, 0x%zx) failed\n", foff + done,
++                       want - done);
++          (void)ps5_vrange_decommit(reinterpret_cast<void*>(at), clen);
++          return false;
++        }
++        done += static_cast<size_t>(got);
++      }
++      if (prot != (PS5_SHM_READ | PS5_SHM_WRITE)) {
++        (void)ps5_vrange_commit(reinterpret_cast<void*>(at), clen, prot);
++      }
++      resident_[c] = 1;
++    }
++    return true;
++  }
++
++ private:
++  void FlushLocked() {
++    if (fd_ < 0 || !region_ || mode_ != Mode::kReadWrite) {
++      return;
++    }
++    for (size_t c = 0; c < resident_.size(); ++c) {
++      if (!resident_[c]) {
++        continue;
++      }
++      const size_t rel = c * kChunk;
++      if (rel >= size_) {
++        break;
++      }
++      const size_t bytes = std::min(kChunk, size_ - rel);
++      const uint8_t* src = reinterpret_cast<const uint8_t*>(region_ + rel);
++      size_t done = 0;
++      while (done < bytes) {
++        const ssize_t put =
++            pwrite(fd_, src + done, bytes - done, static_cast<off_t>(offset_ + rel + done));
++        if (put <= 0) {
++          break;
++        }
++        done += static_cast<size_t>(put);
++      }
++    }
++    (void)fsync(fd_);
++  }
++
++  int fd_ = -1;
++  Mode mode_;
++  uintptr_t region_ = 0;
++  size_t region_size_ = 0;
++  size_t file_size_ = 0;
++  size_t offset_ = 0;
++  std::vector<uint8_t> resident_;
++  std::mutex mutex_;
++};
++
++}  // namespace
++
++std::unique_ptr<MappedMemory> MappedMemory::Open(const std::filesystem::path& path, Mode mode,
++                                                 size_t offset, size_t length) {
++  const int open_flags = (mode == Mode::kReadWrite) ? O_RDWR : O_RDONLY;
++  const int fd = open(path.c_str(), open_flags);
++  if (fd < 0) {
++    return nullptr;
++  }
++  struct stat st{};
++  if (fstat(fd, &st) != 0 || st.st_size < 0 || static_cast<size_t>(st.st_size) < offset) {
++    close(fd);
++    return nullptr;
++  }
++  const size_t fsize = static_cast<size_t>(st.st_size);
++  const size_t len = length ? std::min(length, fsize - offset) : (fsize - offset);
++  const size_t region_size = std::max<size_t>(((len + kChunk - 1) / kChunk) * kChunk, kChunk);
++
++  void* region = nullptr;
++  if (ps5_vrange_reserve(region_size, nullptr, 64 * 1024, &region) != 0 || !region) {
++    close(fd);
++    return nullptr;
++  }
++
++  auto mapped = std::make_unique<ProsperoMappedMemory>(
++      fd, mode, reinterpret_cast<uintptr_t>(region), region_size, fsize, offset, len);
++  if (mode == Mode::kReadWrite || len <= kEagerThreshold) {
++    if (len > 0 && !mapped->Prefetch(0, len)) {
++      return nullptr;
++    }
++  }
++  return mapped;
++}
++
++std::unique_ptr<ChunkedMappedMemoryWriter> ChunkedMappedMemoryWriter::Open(
++    const std::filesystem::path& path, size_t chunk_size, bool low_address_space) {
++  (void)path;
++  (void)chunk_size;
++  (void)low_address_space;
++  return nullptr;
++}
++
++}  // namespace rex::memory
+diff --git a/src/core/memory_prospero.cpp b/src/core/memory_prospero.cpp
+new file mode 100644
+index 0000000..3ed2007
+--- /dev/null
++++ b/src/core/memory_prospero.cpp
+@@ -0,0 +1,598 @@
++/**
++ * @file        core/memory_prospero.cpp
++ * @brief       Prospero (PS5) virtual memory & multi-view direct-memory guest arena
++ *
++ * Reserves the 4.5 GiB Xbox 360 guest arena outside RADV's GPU window with
++ * zero up-front physical allocation (ps5_vrange_reserve), and backs committed
++ * 64 KiB units on demand from direct memory (ps5platform/shm.h).
++ *
++ * Non-aliased guest ranges (0x00000000..0x7EFFFFFF) use ps5_vrange_commit /
++ * ps5_vrange_decommit directly; aliased guest ranges (0x80<->0x90 XEX and
++ * 0x100<->0x7F/0xA0/0xC0/0xE0 physical RAM) allocate ps5_shm blocks and map
++ * the same physical direct_start into every registered view at fixed addresses.
++ * Page protection and write-watch faults run at the console's 16 KiB kernel
++ * page granularity via sceKernelMprotect / sceKernelQueryMemoryProtection.
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/logging.h>
++#include <rex/math.h>
++#include <rex/memory.h>
++
++#include <ps5platform/kernel.h>
++#include <ps5platform/shm.h>
++
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++#include <mutex>
++#include <vector>
++
++namespace rex::memory {
++
++namespace {
++
++constexpr size_t kPage = PS5_KERNEL_PAGE_SIZE;                          // 16 KiB
++constexpr size_t kDirectUnit = PS5_KERNEL_DIRECT_ALIGNMENT;             // 64 KiB
++constexpr size_t kMaxShmChunkUnits = (16 * 1024 * 1024) / kDirectUnit;  // 16 MiB chunks
++
++constexpr uintptr_t AlignDown(uintptr_t value, size_t alignment) {
++  return value & ~static_cast<uintptr_t>(alignment - 1);
++}
++
++int ToPs5KernelProt(PageAccess access) {
++  switch (access) {
++    case PageAccess::kNoAccess:
++      return 0;
++    case PageAccess::kReadOnly:
++      return PS5_KERNEL_PROT_CPU_READ;
++    case PageAccess::kReadWrite:
++      return PS5_KERNEL_PROT_CPU_READ | PS5_KERNEL_PROT_CPU_WRITE;
++    case PageAccess::kExecuteReadOnly:
++      return PS5_KERNEL_PROT_CPU_READ | PS5_KERNEL_PROT_CPU_EXEC;
++    case PageAccess::kExecuteReadWrite:
++      return PS5_KERNEL_PROT_CPU_READ | PS5_KERNEL_PROT_CPU_WRITE | PS5_KERNEL_PROT_CPU_EXEC;
++    default:
++      return 0;
++  }
++}
++
++int ToPs5ShmProt(PageAccess access) {
++  switch (access) {
++    case PageAccess::kNoAccess:
++      return 0;
++    case PageAccess::kReadOnly:
++      return PS5_SHM_READ;
++    case PageAccess::kReadWrite:
++      return PS5_SHM_READ | PS5_SHM_WRITE;
++    case PageAccess::kExecuteReadOnly:
++      return PS5_SHM_READ | PS5_SHM_EXEC;
++    case PageAccess::kExecuteReadWrite:
++      return PS5_SHM_READ | PS5_SHM_WRITE | PS5_SHM_EXEC;
++    default:
++      return 0;
++  }
++}
++
++PageAccess FromPs5KernelProt(uint32_t prot) {
++  const bool r = (prot & PS5_KERNEL_PROT_CPU_READ) != 0;
++  const bool w = (prot & PS5_KERNEL_PROT_CPU_WRITE) != 0;
++  const bool x = (prot & PS5_KERNEL_PROT_CPU_EXEC) != 0;
++  if (!r && !w && !x) {
++    return PageAccess::kNoAccess;
++  }
++  if (x) {
++    return w ? PageAccess::kExecuteReadWrite : PageAccess::kExecuteReadOnly;
++  }
++  return w ? PageAccess::kReadWrite : PageAccess::kReadOnly;
++}
++
++struct MappingView {
++  uintptr_t base = 0;
++  size_t length = 0;
++  size_t file_offset = 0;
++};
++
++struct ShmBlock {
++  size_t start_unit = 0;
++  size_t unit_count = 0;
++  ps5_shm shm{};
++  bool live = false;
++};
++
++struct FileMapping {
++  uintptr_t base = 0;
++  size_t size = 0;
++  std::vector<MappingView> views;
++  // Per 64 KiB backing unit: -1 = uncommitted, -2 = single-view ps5_vrange_commit,
++  // >= 0 = index into shm_blocks.
++  std::vector<int32_t> unit_state;
++  std::vector<ShmBlock> shm_blocks;
++  bool live = false;
++};
++
++struct PrivateRegion {
++  uintptr_t base = 0;
++  size_t size = 0;
++  bool live = false;
++};
++
++std::mutex g_mutex;
++std::vector<FileMapping> g_mappings;
++std::vector<PrivateRegion> g_private_regions;
++
++FileMapping* FindMappingByAddress(uintptr_t addr, MappingView** out_view = nullptr) {
++  for (auto& fm : g_mappings) {
++    if (!fm.live) {
++      continue;
++    }
++    for (auto& v : fm.views) {
++      if (addr >= v.base && addr < v.base + v.length) {
++        if (out_view) {
++          *out_view = &v;
++        }
++        return &fm;
++      }
++    }
++    if (addr >= fm.base && addr < fm.base + fm.size) {
++      if (out_view) {
++        *out_view = nullptr;
++      }
++      return &fm;
++    }
++  }
++  return nullptr;
++}
++
++PrivateRegion* FindPrivateRegion(uintptr_t addr) {
++  for (auto& r : g_private_regions) {
++    if (r.live && addr >= r.base && addr < r.base + r.size) {
++      return &r;
++    }
++  }
++  return nullptr;
++}
++
++uint32_t ViewsMaskForUnit(const FileMapping& fm, size_t unit) {
++  const size_t off = unit * kDirectUnit;
++  uint32_t mask = 0;
++  for (size_t i = 0; i < fm.views.size() && i < 32; ++i) {
++    const auto& v = fm.views[i];
++    if (off >= v.file_offset && off + kDirectUnit <= v.file_offset + v.length) {
++      mask |= (1u << i);
++    }
++  }
++  return mask;
++}
++
++void MaskUncommittedSubpages(uintptr_t unit_vaddr, size_t unit_count, uintptr_t commit_begin,
++                             uintptr_t commit_end) {
++  const uintptr_t block_begin = unit_vaddr;
++  const uintptr_t block_end = unit_vaddr + unit_count * kDirectUnit;
++  if (commit_begin > block_begin) {
++    (void)sceKernelMprotect(reinterpret_cast<void*>(block_begin), commit_begin - block_begin, 0);
++  }
++  if (block_end > commit_end) {
++    (void)sceKernelMprotect(reinterpret_cast<void*>(commit_end), block_end - commit_end, 0);
++  }
++}
++
++bool CommitFileMappingRange(FileMapping& fm, const MappingView& view, uintptr_t addr, size_t length,
++                            PageAccess access) {
++  const uintptr_t page_begin = AlignDown(addr, kPage);
++  const uintptr_t page_end = rex::round_up(addr + length, kPage);
++  if (page_end > view.base + view.length) {
++    return false;
++  }
++
++  const size_t rel_begin = AlignDown(page_begin - view.base, kDirectUnit);
++  const size_t rel_end = rex::round_up(page_end - view.base, kDirectUnit);
++  const size_t u0 = (view.file_offset + rel_begin) / kDirectUnit;
++  const size_t u1 = (view.file_offset + rel_end) / kDirectUnit;
++  if (u1 > fm.unit_state.size()) {
++    return false;
++  }
++
++  size_t u = u0;
++  while (u < u1) {
++    if (fm.unit_state[u] != -1) {
++      ++u;
++      continue;
++    }
++
++    const uint32_t mask = ViewsMaskForUnit(fm, u);
++    const bool multi_view = (mask & (mask - 1)) != 0;
++    size_t j = u + 1;
++    if (!multi_view) {
++      while (j < u1 && fm.unit_state[j] == -1) {
++        const uint32_t m = ViewsMaskForUnit(fm, j);
++        if ((m & (m - 1)) != 0) {
++          break;
++        }
++        ++j;
++      }
++      const uintptr_t block_vaddr = view.base + (u * kDirectUnit - view.file_offset);
++      const size_t block_bytes = (j - u) * kDirectUnit;
++      const int rc = ps5_vrange_commit(reinterpret_cast<void*>(block_vaddr), block_bytes,
++                                       PS5_SHM_READ | PS5_SHM_WRITE);
++      if (rc != 0) {
++        REXSYS_ERROR("memory_prospero: ps5_vrange_commit(0x{:X}, 0x{:X}) failed 0x{:08X}",
++                     block_vaddr, block_bytes, uint32_t(rc));
++        return false;
++      }
++      for (size_t k = u; k < j; ++k) {
++        fm.unit_state[k] = -2;
++      }
++      MaskUncommittedSubpages(block_vaddr, j - u, page_begin, page_end);
++    } else {
++      while (j < u1 && (j - u) < kMaxShmChunkUnits && fm.unit_state[j] == -1 &&
++             ViewsMaskForUnit(fm, j) == mask) {
++        ++j;
++      }
++      const size_t block_units = j - u;
++      const size_t block_bytes = block_units * kDirectUnit;
++      ShmBlock blk{};
++      blk.start_unit = u;
++      blk.unit_count = block_units;
++      const int rc = ps5_shm_create(block_bytes, &blk.shm);
++      if (rc != 0) {
++        REXSYS_ERROR("memory_prospero: ps5_shm_create(0x{:X}) failed 0x{:08X}", block_bytes,
++                     uint32_t(rc));
++        return false;
++      }
++      for (size_t vi = 0; vi < fm.views.size() && vi < 32; ++vi) {
++        if (!(mask & (1u << vi))) {
++          continue;
++        }
++        const auto& target_v = fm.views[vi];
++        const uintptr_t vaddr = target_v.base + (u * kDirectUnit - target_v.file_offset);
++        void* mapped = nullptr;
++        const int mrc = ps5_shm_map(&blk.shm, 0, block_bytes, reinterpret_cast<void*>(vaddr),
++                                    PS5_SHM_READ | PS5_SHM_WRITE, PS5_SHM_FIXED, &mapped);
++        if (mrc != 0) {
++          REXSYS_ERROR("memory_prospero: ps5_shm_map(view={}, 0x{:X}, 0x{:X}) failed 0x{:08X}", vi,
++                       vaddr, block_bytes, uint32_t(mrc));
++          for (size_t undo = 0; undo < vi; ++undo) {
++            if (mask & (1u << undo)) {
++              const uintptr_t uv =
++                  fm.views[undo].base + (u * kDirectUnit - fm.views[undo].file_offset);
++              (void)ps5_shm_unmap(reinterpret_cast<void*>(uv), block_bytes, PS5_SHM_KEEP_RESERVED);
++            }
++          }
++          ps5_shm_destroy(&blk.shm);
++          return false;
++        }
++      }
++      blk.live = true;
++      const int32_t block_idx = static_cast<int32_t>(fm.shm_blocks.size());
++      fm.shm_blocks.push_back(blk);
++      for (size_t k = u; k < j; ++k) {
++        fm.unit_state[k] = block_idx;
++      }
++      const uintptr_t primary_vaddr = view.base + (u * kDirectUnit - view.file_offset);
++      MaskUncommittedSubpages(primary_vaddr, block_units, page_begin, page_end);
++    }
++    u = j;
++  }
++
++  const int prot = ToPs5KernelProt(access);
++  if (sceKernelMprotect(reinterpret_cast<void*>(page_begin), page_end - page_begin, prot) != 0) {
++    REXSYS_ERROR("memory_prospero: sceKernelMprotect(0x{:X}, 0x{:X}, 0x{:X}) failed", page_begin,
++                 page_end - page_begin, prot);
++    return false;
++  }
++  return true;
++}
++
++}  // namespace
++
++size_t page_size() {
++  return kPage;
++}
++
++size_t allocation_granularity() {
++  return kDirectUnit;
++}
++
++bool IsWritableExecutableMemorySupported() {
++  return true;
++}
++
++void* AllocFixed(void* base_address, size_t length, AllocationType allocation_type,
++                 PageAccess access) {
++  if (length == 0) {
++    return nullptr;
++  }
++  std::lock_guard<std::mutex> lock(g_mutex);
++  const bool want_reserve = allocation_type == AllocationType::kReserve ||
++                            allocation_type == AllocationType::kReserveCommit;
++  const bool want_commit = allocation_type == AllocationType::kCommit ||
++                           allocation_type == AllocationType::kReserveCommit;
++
++  if (base_address != nullptr) {
++    const uintptr_t addr = reinterpret_cast<uintptr_t>(base_address);
++    MappingView* view = nullptr;
++    if (FileMapping* fm = FindMappingByAddress(addr, &view)) {
++      if (!view) {
++        // Inside the reserved 4.5 GiB arena hole (between guest views).
++        if (want_commit) {
++          if (ps5_vrange_commit(base_address, length, ToPs5ShmProt(access)) != 0) {
++            return nullptr;
++          }
++        }
++        return base_address;
++      }
++      if (!want_commit) {
++        // kReserve inside an existing guest view: if any pages were pre-committed and the caller
++        // reserves with kNoAccess (e.g. physical guard page), revoke CPU access on them.
++        if (access == PageAccess::kNoAccess) {
++          const uintptr_t p0 = AlignDown(addr, kPage);
++          const uintptr_t p1 = rex::round_up(addr + length, kPage);
++          (void)sceKernelMprotect(reinterpret_cast<void*>(p0), p1 - p0, 0);
++        }
++        return base_address;
++      }
++      return CommitFileMappingRange(*fm, *view, addr, length, access) ? base_address : nullptr;
++    }
++
++    if (PrivateRegion* pr = FindPrivateRegion(addr)) {
++      if (addr + length > pr->base + pr->size) {
++        return nullptr;
++      }
++      if (want_commit && ps5_vrange_commit(base_address, length, ToPs5ShmProt(access)) != 0) {
++        return nullptr;
++      }
++      return base_address;
++    }
++
++    if (!want_reserve) {
++      return nullptr;
++    }
++    const uintptr_t aligned_base = AlignDown(addr, kDirectUnit);
++    const size_t aligned_size = rex::round_up((addr + length) - aligned_base, kDirectUnit);
++    if (ps5_vrange_reserve_at(reinterpret_cast<void*>(aligned_base), aligned_size) != 0) {
++      return nullptr;
++    }
++    if (want_commit && ps5_vrange_commit(base_address, length, ToPs5ShmProt(access)) != 0) {
++      (void)ps5_vrange_release(reinterpret_cast<void*>(aligned_base), aligned_size);
++      return nullptr;
++    }
++    g_private_regions.push_back({aligned_base, aligned_size, true});
++    return base_address;
++  }
++
++  // base_address == nullptr: allocate a new private virtual range outside the GPU window.
++  const size_t aligned_size = rex::round_up(length, kDirectUnit);
++  void* reserved = nullptr;
++  if (ps5_vrange_reserve(aligned_size, nullptr, kDirectUnit, &reserved) != 0 || !reserved) {
++    return nullptr;
++  }
++  if (want_commit && ps5_vrange_commit(reserved, length, ToPs5ShmProt(access)) != 0) {
++    (void)ps5_vrange_release(reserved, aligned_size);
++    return nullptr;
++  }
++  g_private_regions.push_back({reinterpret_cast<uintptr_t>(reserved), aligned_size, true});
++  return reserved;
++}
++
++bool DeallocFixed(void* base_address, size_t length, DeallocationType deallocation_type) {
++  if (!base_address) {
++    return false;
++  }
++  std::lock_guard<std::mutex> lock(g_mutex);
++  const uintptr_t addr = reinterpret_cast<uintptr_t>(base_address);
++
++  MappingView* view = nullptr;
++  if (FileMapping* fm = FindMappingByAddress(addr, &view)) {
++    if (length == 0) {
++      return true;
++    }
++    const uintptr_t p0 = AlignDown(addr, kPage);
++    const uintptr_t p1 = rex::round_up(addr + length, kPage);
++    (void)sceKernelMprotect(reinterpret_cast<void*>(p0), p1 - p0, 0);
++
++    if (view) {
++      const uintptr_t u_vbegin = rex::round_up(p0, kDirectUnit);
++      const uintptr_t u_vend = AlignDown(p1, kDirectUnit);
++      if (u_vend > u_vbegin) {
++        const size_t u0 = (view->file_offset + (u_vbegin - view->base)) / kDirectUnit;
++        const size_t u1 = (view->file_offset + (u_vend - view->base)) / kDirectUnit;
++        size_t u = u0;
++        while (u < u1 && u < fm->unit_state.size()) {
++          if (fm->unit_state[u] != -2) {
++            ++u;
++            continue;
++          }
++          size_t j = u + 1;
++          while (j < u1 && j < fm->unit_state.size() && fm->unit_state[j] == -2) {
++            ++j;
++          }
++          const uintptr_t dv = view->base + (u * kDirectUnit - view->file_offset);
++          if (ps5_vrange_decommit(reinterpret_cast<void*>(dv), (j - u) * kDirectUnit) == 0) {
++            for (size_t k = u; k < j; ++k) {
++              fm->unit_state[k] = -1;
++            }
++          }
++          u = j;
++        }
++      }
++    }
++    return true;
++  }
++
++  if (PrivateRegion* pr = FindPrivateRegion(addr)) {
++    if (deallocation_type == DeallocationType::kRelease && addr == pr->base) {
++      const bool ok = ps5_vrange_release(reinterpret_cast<void*>(pr->base), pr->size) == 0;
++      pr->live = false;
++      return ok;
++    }
++    const size_t decommit_len = length ? length : (pr->base + pr->size - addr);
++    return ps5_vrange_decommit(base_address, decommit_len) == 0;
++  }
++
++  return false;
++}
++
++bool Protect(void* base_address, size_t length, PageAccess access, PageAccess* out_old_access) {
++  if (out_old_access) {
++    *out_old_access = PageAccess::kNoAccess;
++    size_t old_len = 0;
++    QueryProtect(base_address, old_len, *out_old_access);
++  }
++  if (!base_address || length == 0) {
++    return false;
++  }
++  const uintptr_t p0 = AlignDown(reinterpret_cast<uintptr_t>(base_address), kPage);
++  const uintptr_t p1 = rex::round_up(reinterpret_cast<uintptr_t>(base_address) + length, kPage);
++  const int prot = ToPs5KernelProt(access);
++  const int32_t rc = sceKernelMprotect(reinterpret_cast<void*>(p0), p1 - p0, prot);
++  if (rc != 0) {
++    REXSYS_ERROR("memory_prospero: Protect(0x{:X}, 0x{:X}, 0x{:X}) failed 0x{:08X}", p0, p1 - p0,
++                 prot, uint32_t(rc));
++    return false;
++  }
++  return true;
++}
++
++bool QueryProtect(void* base_address, size_t& length, PageAccess& access_out) {
++  length = 0;
++  access_out = PageAccess::kNoAccess;
++  if (!base_address) {
++    return false;
++  }
++  void* start = nullptr;
++  void* end = nullptr;
++  uint32_t prot = 0;
++  if (sceKernelQueryMemoryProtection(base_address, &start, &end, &prot) != 0) {
++    return false;
++  }
++  const uintptr_t addr = reinterpret_cast<uintptr_t>(base_address);
++  const uintptr_t region_end = reinterpret_cast<uintptr_t>(end);
++  if (region_end <= addr) {
++    return false;
++  }
++  length = region_end - addr;
++  access_out = FromPs5KernelProt(prot);
++  return true;
++}
++
++FileMappingHandle CreateFileMappingHandle(const std::filesystem::path& path, size_t length,
++                                          PageAccess access, bool commit) {
++  (void)path;
++  if (length == 0) {
++    return kFileMappingHandleInvalid;
++  }
++  std::lock_guard<std::mutex> lock(g_mutex);
++  const size_t rounded = rex::round_up(length, kDirectUnit);
++  void* base = nullptr;
++  const int rc = ps5_vrange_reserve(rounded, nullptr, kDirectUnit, &base);
++  if (rc != 0 || !base) {
++    REXSYS_ERROR("memory_prospero: ps5_vrange_reserve(0x{:X}) failed 0x{:08X}", rounded,
++                 uint32_t(rc));
++    return kFileMappingHandleInvalid;
++  }
++
++  FileMapping fm;
++  fm.base = reinterpret_cast<uintptr_t>(base);
++  fm.size = rounded;
++  fm.unit_state.assign(rounded / kDirectUnit, -1);
++  fm.live = true;
++
++  if (commit) {
++    if (ps5_vrange_commit(base, rounded, ToPs5ShmProt(access)) != 0) {
++      (void)ps5_vrange_release(base, rounded);
++      return kFileMappingHandleInvalid;
++    }
++    std::fill(fm.unit_state.begin(), fm.unit_state.end(), -2);
++  }
++
++  for (size_t i = 0; i < g_mappings.size(); ++i) {
++    if (!g_mappings[i].live) {
++      g_mappings[i] = std::move(fm);
++      return static_cast<FileMappingHandle>(i + 1);
++    }
++  }
++  g_mappings.push_back(std::move(fm));
++  return static_cast<FileMappingHandle>(g_mappings.size());
++}
++
++void CloseFileMappingHandle(FileMappingHandle handle, const std::filesystem::path& path) {
++  (void)path;
++  std::lock_guard<std::mutex> lock(g_mutex);
++  if (handle <= 0 || static_cast<size_t>(handle) > g_mappings.size()) {
++    return;
++  }
++  FileMapping& fm = g_mappings[static_cast<size_t>(handle - 1)];
++  if (!fm.live) {
++    return;
++  }
++  for (auto& blk : fm.shm_blocks) {
++    if (!blk.live) {
++      continue;
++    }
++    const size_t block_bytes = blk.unit_count * kDirectUnit;
++    const size_t off = blk.start_unit * kDirectUnit;
++    for (const auto& v : fm.views) {
++      if (off >= v.file_offset && off + block_bytes <= v.file_offset + v.length) {
++        const uintptr_t vaddr = v.base + (off - v.file_offset);
++        (void)ps5_shm_unmap(reinterpret_cast<void*>(vaddr), block_bytes, PS5_SHM_KEEP_RESERVED);
++      }
++    }
++    ps5_shm_destroy(&blk.shm);
++    blk.live = false;
++  }
++  (void)ps5_vrange_release(reinterpret_cast<void*>(fm.base), fm.size);
++  fm.views.clear();
++  fm.shm_blocks.clear();
++  fm.unit_state.clear();
++  fm.live = false;
++}
++
++void* MapFileView(FileMappingHandle handle, void* base_address, size_t length, PageAccess access,
++                  size_t file_offset) {
++  (void)access;
++  std::lock_guard<std::mutex> lock(g_mutex);
++  if (handle <= 0 || static_cast<size_t>(handle) > g_mappings.size()) {
++    return nullptr;
++  }
++  FileMapping& fm = g_mappings[static_cast<size_t>(handle - 1)];
++  if (!fm.live || file_offset % kDirectUnit != 0) {
++    return nullptr;
++  }
++  if (base_address == nullptr && length == 0) {
++    return reinterpret_cast<void*>(fm.base + file_offset);
++  }
++  if (length == 0 || file_offset + length > fm.size) {
++    return nullptr;
++  }
++
++  uintptr_t view_base =
++      base_address ? reinterpret_cast<uintptr_t>(base_address) : (fm.base + file_offset);
++  if (view_base < fm.base || view_base + length > fm.base + fm.size) {
++    return nullptr;
++  }
++
++  fm.views.push_back({view_base, length, file_offset});
++  return reinterpret_cast<void*>(view_base);
++}
++
++bool UnmapFileView(FileMappingHandle handle, void* base_address, size_t length) {
++  (void)length;
++  std::lock_guard<std::mutex> lock(g_mutex);
++  if (handle <= 0 || static_cast<size_t>(handle) > g_mappings.size()) {
++    return false;
++  }
++  FileMapping& fm = g_mappings[static_cast<size_t>(handle - 1)];
++  if (!fm.live) {
++    return false;
++  }
++  const uintptr_t target = reinterpret_cast<uintptr_t>(base_address);
++  fm.views.erase(std::remove_if(fm.views.begin(), fm.views.end(),
++                                [target](const MappingView& v) { return v.base == target; }),
++                 fm.views.end());
++  return true;
++}
++
++}  // namespace rex::memory
+diff --git a/src/core/platform/console_posix.cpp b/src/core/platform/console_posix.cpp
+index fa3f4f1..147815d 100644
+--- a/src/core/platform/console_posix.cpp
++++ b/src/core/platform/console_posix.cpp
+@@ -12,17 +12,25 @@
+ #include <rex/platform.h>
+ #include <rex/platform/console.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
++#if !REX_PLATFORM_PROSPERO
+ #include <unistd.h>
++#endif
+ 
+ namespace rex::platform::console {
+ 
+ bool is_tty(FILE* stream) {
++#if REX_PLATFORM_PROSPERO
++  (void)stream;
++  return false;
++#else
+   if (!stream) {
+     return false;
+   }
+   return ::isatty(::fileno(stream)) != 0;
++#endif
+ }
+ 
+ bool enable_ansi_escapes(FILE* stream) {
+diff --git a/src/core/platform/env_posix.cpp b/src/core/platform/env_posix.cpp
+index bc20356..4b8f52c 100644
+--- a/src/core/platform/env_posix.cpp
++++ b/src/core/platform/env_posix.cpp
+@@ -12,7 +12,8 @@
+ #include <rex/platform.h>
+ #include <rex/platform/env.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ #include <cstdlib>
+ #include <string>
+diff --git a/src/core/seh_posix.cpp b/src/core/seh_posix.cpp
+index 5e0a932..1014a88 100644
+--- a/src/core/seh_posix.cpp
++++ b/src/core/seh_posix.cpp
+@@ -9,7 +9,8 @@
+ #include <rex/platform.h>
+ #include <rex/platform/seh.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ #include <signal.h>
+ #include <cstdlib>  // std::abort()
+diff --git a/src/core/socket_posix.cpp b/src/core/socket_posix.cpp
+index 4a67e6c..9d9b3fa 100644
+--- a/src/core/socket_posix.cpp
++++ b/src/core/socket_posix.cpp
+@@ -1,7 +1,8 @@
+ #include <rex/net/socket.h>
+ #include <rex/platform.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ #include <sys/ioctl.h>
+ #include <unistd.h>
+diff --git a/src/core/threading_posix.cpp b/src/core/threading_posix.cpp
+index bed1e59..3934a3f 100644
+--- a/src/core/threading_posix.cpp
++++ b/src/core/threading_posix.cpp
+@@ -9,9 +9,14 @@
+ #include <rex/platform.h>
+ #include <rex/thread.h>
+ 
+-static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX, "This file is POSIX-only");
++static_assert(REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO,
++              "This file is POSIX-only");
+ 
+ #include <signal.h>
++#if REX_PLATFORM_PROSPERO
++#include <ps5platform/kernel.h>
++#include <pthread_np.h>
++#endif
+ #if REX_PLATFORM_NX
+ #include <nn/os/os_Thread.h>
+ #include <nn/nn_TimeSpan.h>
+@@ -66,7 +71,9 @@ uint32_t NxKernelPriority() {
+ 
+ #include <fcntl.h>
+ #endif
++#if !REX_PLATFORM_PROSPERO
+ #include <sys/syscall.h>
++#endif
+ #include <sys/time.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+@@ -151,7 +158,7 @@ enum class SignalType {
+ };
+ 
+ int GetSystemSignal(SignalType num) {
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || REX_PLATFORM_PROSPERO
+   // macOS has no realtime signals (SIGRTMIN..SIGRTMAX); map the runtime's
+   // signals onto the two user-defined signals.
+   switch (num) {
+@@ -171,7 +178,7 @@ int GetSystemSignal(SignalType num) {
+ }
+ 
+ SignalType GetSystemSignalType(int num) {
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || REX_PLATFORM_PROSPERO
+   switch (num) {
+     case SIGUSR1:
+       return SignalType::kThreadSuspend;
+@@ -217,6 +224,8 @@ uint32_t current_thread_system_id() {
+ #elif REX_PLATFORM_NX
+   // N2: Horizon has no gettid; the nn::os thread id is the system id.
+   return static_cast<uint32_t>(nn::os::GetThreadId(nn::os::GetCurrentThread()));
++#elif REX_PLATFORM_PROSPERO
++  return static_cast<uint32_t>(pthread_getthreadid_np());
+ #else
+   return static_cast<uint32_t>(syscall(SYS_gettid));
+ #endif
+@@ -698,7 +707,7 @@ class PosixCondition<Thread> : public PosixConditionBase {
+       pthread_attr_destroy(&attr);
+       return false;
+     }
+-    if (params.initial_priority != 0 && !REX_PLATFORM_NX) {  // N2: no SCHED_FIFO on Horizon
++    if (params.initial_priority != 0 && !REX_PLATFORM_NX && !REX_PLATFORM_PROSPERO) {  // N2: no SCHED_FIFO on Horizon / Prospero
+       sched_param sched{};
+       sched.sched_priority = params.initial_priority + 1;
+       if (pthread_attr_setschedpolicy(&attr, SCHED_FIFO) != 0) {
+@@ -761,6 +770,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+         std::lock_guard<std::mutex> lock(android_pre_api_26_name_mutex_);
+         rex::string::copy_truncating(result.data(), android_pre_api_26_name_, result.size());
+       }
++#elif REX_PLATFORM_PROSPERO
++      pthread_get_name_np(thread_, result.data(), result.size() - 1);
+ #else
+       if (pthread_getname_np(thread_, result.data(), result.size() - 1) != 0) {
+         assert_always();
+@@ -779,6 +790,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+       if (pthread_equal(thread_, pthread_self())) {
+         pthread_setname_np(std::string(name).c_str());
+       }
++#elif REX_PLATFORM_PROSPERO
++      pthread_set_name_np(thread_, std::string(name).c_str());
+ #else
+       pthread_setname_np(thread_, std::string(name).c_str());
+ #endif
+@@ -810,6 +823,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+ 
+ #if defined(__APPLE__)
+   uint32_t system_id() const { return static_cast<uint32_t>(pthread_mach_thread_np(thread_)); }
++#elif REX_PLATFORM_PROSPERO
++  uint32_t system_id() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(thread_)); }
+ #else
+   uint32_t system_id() const { return static_cast<uint32_t>(thread_); }
+ #endif
+@@ -824,6 +839,12 @@ class PosixCondition<Thread> : public PosixConditionBase {
+       return std::numeric_limits<uint64_t>::max();
+     }
+     return (uint64_t(1) << cpu_count) - 1;
++#elif REX_PLATFORM_PROSPERO
++    uint64_t mask = 0;
++    if (scePthreadGetaffinity(thread_, &mask) != 0) {
++      return 0x1FFFull;
++    }
++    return mask;
+ #else
+     cpu_set_t cpu_set;
+ #if REX_PLATFORM_ANDROID
+@@ -851,6 +872,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+     // macOS doesn't expose Linux-style pthread affinity masks; keep this a
+     // no-op so higher layers can build and run.
+     (void)mask;
++#elif REX_PLATFORM_PROSPERO
++    (void)scePthreadSetaffinity(thread_, mask);
+ #else
+     cpu_set_t cpu_set;
+     CPU_ZERO(&cpu_set);
+@@ -885,8 +908,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+ 
+   void set_priority(int new_priority) {
+     WaitStarted();
+-#if REX_PLATFORM_NX
+-    (void)new_priority;  // N2: one priority for every host thread on Horizon (see ThreadStartRoutine)
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
++    (void)new_priority;  // N2: one priority for every host thread on Horizon / Prospero
+     return;
+ #endif
+     sched_param param{};
+@@ -924,8 +947,8 @@ class PosixCondition<Thread> : public PosixConditionBase {
+       return;
+     }
+ 
+-#if defined(__APPLE__) || REX_PLATFORM_NX
+-    // macOS has no sigqueue/pthread_sigqueue; pthread_kill delivers the signal
++#if defined(__APPLE__) || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
++    // macOS / NX / Prospero have no pthread_sigqueue; pthread_kill delivers the signal
+     // without the sigval payload.
+     int result = pthread_kill(thread_, GetSystemSignal(SignalType::kThreadUserCallback));
+ #else
+@@ -1458,7 +1481,7 @@ class PosixThread : public PosixConditionHandle<Thread> {
+ thread_local PosixThread* current_thread_ = nullptr;
+ 
+ void* PosixCondition<Thread>::ThreadStartRoutine(void* parameter) {
+-#if !REX_PLATFORM_ANDROID && !REX_PLATFORM_NX
++#if !REX_PLATFORM_ANDROID && !REX_PLATFORM_NX && !REX_PLATFORM_PROSPERO
+   if (pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, nullptr) != 0) {
+     assert_always();
+   }
+@@ -1588,6 +1611,8 @@ void Thread::Exit(int exit_code) {
+ void set_current_thread_name(const std::string_view name) {
+ #if defined(__APPLE__)
+   pthread_setname_np(std::string(name).c_str());
++#elif REX_PLATFORM_PROSPERO
++  pthread_set_name_np(pthread_self(), std::string(name).c_str());
+ #else
+   pthread_setname_np(pthread_self(), std::string(name).c_str());
+ #endif
+diff --git a/src/filesystem/devices/disc_image_device.cpp b/src/filesystem/devices/disc_image_device.cpp
+index 78dd2dd..7a57d00 100644
+--- a/src/filesystem/devices/disc_image_device.cpp
++++ b/src/filesystem/devices/disc_image_device.cpp
+@@ -45,7 +45,7 @@ bool DiscImageDevice::Initialize() {
+     return false;
+   }
+ 
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+   // N2: the NX disc image is a lazily-read region; fetch the bytes before touching them.
+   if (!mmap_->Prefetch(state.root_offset, state.root_size)) {
+     REXFS_ERROR("Disc image root directory read failed");
+@@ -99,7 +99,7 @@ DiscImageDevice::Error DiscImageDevice::Verify(ParseState* state) {
+   if (state->size < state->game_offset + (32 * kXESectorSize)) {
+     return Error::kErrorReadError;
+   }
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+   // N2: the NX disc image is a lazily-read region; fetch the bytes before touching them.
+   if (!mmap_->Prefetch(state->game_offset + (32 * kXESectorSize), kXESectorSize)) {
+     return Error::kErrorReadError;
+@@ -125,7 +125,7 @@ bool DiscImageDevice::VerifyMagic(ParseState* state, size_t offset) {
+   if (offset >= state->size) {
+     return false;
+   }
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+   // N2: the NX disc image is a lazily-read region; fetch the bytes before touching them.
+   if (!mmap_->Prefetch(offset, 20)) {
+     return false;
+@@ -188,7 +188,7 @@ bool DiscImageDevice::ReadEntry(ParseState* state, const uint8_t* buffer, uint16
+         return false;
+       }
+       // Read child list.
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+       if (!mmap_->Prefetch(state->game_offset + (sector * kXESectorSize), length)) {
+         return false;
+       }
+diff --git a/src/filesystem/devices/disc_image_entry.cpp b/src/filesystem/devices/disc_image_entry.cpp
+index 3ae4c12..db7d99b 100644
+--- a/src/filesystem/devices/disc_image_entry.cpp
++++ b/src/filesystem/devices/disc_image_entry.cpp
+@@ -46,7 +46,7 @@ std::unique_ptr<memory::MappedMemory> DiscImageEntry::OpenMapped(memory::MappedM
+ 
+   size_t real_offset = data_offset_ + offset;
+   size_t real_length = length ? std::min(length, data_size_) : data_size_;
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+   // N2: the NX disc image is a lazily-read region; fetch the bytes before touching them.
+   if (!mmap_->Prefetch(real_offset, real_length)) {
+     return nullptr;
+diff --git a/src/filesystem/devices/disc_image_file.cpp b/src/filesystem/devices/disc_image_file.cpp
+index c5516b5..efd08fd 100644
+--- a/src/filesystem/devices/disc_image_file.cpp
++++ b/src/filesystem/devices/disc_image_file.cpp
+@@ -32,7 +32,7 @@ X_STATUS DiscImageFile::ReadSync(std::span<uint8_t> buffer, size_t byte_offset,
+   }
+   size_t real_offset = entry_->data_offset() + byte_offset;
+   size_t real_length = std::min(buffer.size(), entry_->data_size() - byte_offset);
+-#if REX_PLATFORM_NX
++#if REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+   // N2: the NX disc image is a lazily-read region; fetch the bytes before touching them.
+   if (!entry_->mmap()->Prefetch(real_offset, real_length)) {
+     return X_STATUS_UNSUCCESSFUL;
+diff --git a/src/graphics/CMakeLists.txt b/src/graphics/CMakeLists.txt
+index 0d8f8af..9824d6d 100644
+--- a/src/graphics/CMakeLists.txt
++++ b/src/graphics/CMakeLists.txt
+@@ -96,7 +96,11 @@ if(REXGLUE_USE_D3D12)
+         ${REXGPU_XENOS_D3D12_SOURCES})
+ endif()
+ 
+-add_library(rexgpu-xenos SHARED ${REXGPU_XENOS_SOURCES})
++if(REXGLUE_PROSPERO)
++    add_library(rexgpu-xenos STATIC ${REXGPU_XENOS_SOURCES})
++else()
++    add_library(rexgpu-xenos SHARED ${REXGPU_XENOS_SOURCES})
++endif()
+ add_library(rex::gpu-xenos ALIAS rexgpu-xenos)
+ 
+ set_target_properties(rexgpu-xenos PROPERTIES
+diff --git a/src/input/CMakeLists.txt b/src/input/CMakeLists.txt
+index 3ea3535..4845891 100644
+--- a/src/input/CMakeLists.txt
++++ b/src/input/CMakeLists.txt
+@@ -31,8 +31,13 @@ target_include_directories(rexinput PUBLIC
+ )
+ if(WIN32)
+     target_sources(rexinput PRIVATE sdl/sdl_input_driver.cpp xinput/xinput_input_driver.cpp)
++elseif(REXGLUE_PROSPERO)
++    target_sources(rexinput PRIVATE prospero/prospero_pad_input_driver.cpp)
+ else()
+     target_sources(rexinput PRIVATE sdl/sdl_input_driver.cpp)
+ endif()
+ 
+-target_link_libraries(rexinput PUBLIC rexcore rexui SDL3::SDL3)
++target_link_libraries(rexinput PUBLIC rexcore rexui)
++if(NOT REXGLUE_PROSPERO)
++    target_link_libraries(rexinput PUBLIC SDL3::SDL3)
++endif()
+diff --git a/src/input/input_system.cpp b/src/input/input_system.cpp
+index 1788dd6..223b758 100644
+--- a/src/input/input_system.cpp
++++ b/src/input/input_system.cpp
+@@ -19,7 +19,11 @@
+ #include <rex/input/input_system.h>
+ #include <rex/input/mnk/mnk_input_driver.h>
+ #include <rex/input/nop/nop_input_driver.h>
++#if REX_PLATFORM_PROSPERO
++#include <rex/input/prospero/prospero_pad_input_driver.h>
++#elif !REX_PLATFORM_NX
+ #include <rex/input/sdl/sdl_input_driver.h>
++#endif
+ #include <rex/input/state_merge.h>
+ #include <rex/input/xinput/xinput_input_driver.h>
+ #include <rex/logging.h>
+@@ -342,7 +346,7 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+     }
+ #endif
+ 
+-#if !REX_PLATFORM_NX  // N2: no SDL on Horizon; the NOP driver below is the NX input until nn::hid lands
++#if !REX_PLATFORM_NX && !REX_PLATFORM_PROSPERO  // N2 / Prospero: no SDL
+     if (REXCVAR_GET(input_backend) == "sdl") {
+       auto sdl_driver = std::make_unique<sdl::SDLInputDriver>(nullptr, 0);
+       if (sdl_driver->Setup() == X_STATUS_SUCCESS) {
+@@ -351,6 +355,15 @@ std::unique_ptr<InputSystem> CreateDefaultInputSystem(bool tool_mode) {
+     }
+ #endif
+ 
++#if REX_PLATFORM_PROSPERO
++    {
++      auto ps5_driver = prospero::CreateProsperoPadInputDriver();
++      if (ps5_driver && ps5_driver->Setup() == X_STATUS_SUCCESS) {
++        input->AddDriver(std::move(ps5_driver));
++      }
++    }
++#endif
++
+ #if REX_PLATFORM_NX
+     if (nx::CreateNxHidInputDriver) {
+       auto nx_driver = nx::CreateNxHidInputDriver();
+diff --git a/src/input/prospero/prospero_pad_input_driver.cpp b/src/input/prospero/prospero_pad_input_driver.cpp
+new file mode 100644
+index 0000000..b505476
+--- /dev/null
++++ b/src/input/prospero/prospero_pad_input_driver.cpp
+@@ -0,0 +1,387 @@
++/**
++ * @file        input/prospero/prospero_pad_input_driver.cpp
++ * @brief       Prospero (PS5) libScePad DualSense input driver
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/input/input.h>
++#include <rex/input/prospero/prospero_pad_input_driver.h>
++#include <rex/logging.h>
++
++#include <algorithm>
++#include <array>
++#include <chrono>
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <mutex>
++
++extern "C" {
++struct Ps5UserList {
++  int32_t user_id[4];
++};
++int sceUserServiceInitialize(const void* params);
++int sceUserServiceGetInitialUser(int32_t* user_id);
++int sceUserServiceGetLoginUserIdList(Ps5UserList* list);
++int scePadInit(void);
++int scePadOpen(int32_t user_id, int32_t port_type, int32_t index, const void* params);
++int scePadGetHandle(int32_t user_id, int32_t port_type, int32_t index);
++int scePadRead(int32_t handle, void* samples, int32_t capacity);
++int scePadClose(int32_t handle);
++int scePadSetVibrationMode(int32_t handle, int32_t mode);
++int scePadSetVibration(int32_t handle, const void* vibration);
++}
++
++namespace rex::input::prospero {
++
++namespace {
++
++constexpr size_t kMaxPads = 4;
++constexpr uint64_t kBaseDeviceId = 0x50533530ull;  // "PS50"
++constexpr int32_t kVibrationCompatible = 2;
++
++enum Ps5PadButtons : uint32_t {
++  kPadL3 = 0x000002,
++  kPadR3 = 0x000004,
++  kPadOptions = 0x000008,
++  kPadUp = 0x000010,
++  kPadRight = 0x000020,
++  kPadDown = 0x000040,
++  kPadLeft = 0x000080,
++  kPadL1 = 0x000400,
++  kPadR1 = 0x000800,
++  kPadTriangle = 0x001000,
++  kPadCircle = 0x002000,
++  kPadCross = 0x004000,
++  kPadSquare = 0x008000,
++  kPadTouchPad = 0x100000,
++  kPadIntercepted = 0x80000000u,
++};
++
++struct Ps5PadSample {
++  uint32_t buttons;
++  uint8_t left_x;
++  uint8_t left_y;
++  uint8_t right_x;
++  uint8_t right_y;
++  uint8_t l2;
++  uint8_t r2;
++  uint8_t reserved[66];
++  int32_t connected;
++  uint64_t timestamp_us;
++  uint8_t extension[16];
++  uint8_t connected_count;
++  uint8_t remaining[15];
++};
++static_assert(sizeof(Ps5PadSample) == 120, "PS5 pad samples must be 120 bytes");
++static_assert(offsetof(Ps5PadSample, connected) == 0x4C, "connected offset must be 0x4C");
++static_assert(offsetof(Ps5PadSample, timestamp_us) == 0x50, "timestamp_us offset must be 0x50");
++
++int16_t ConvertAxis(uint8_t raw, bool invert) {
++  int32_t centered = static_cast<int32_t>(raw) - 128;
++  if (invert) {
++    centered = -centered;
++  }
++  int32_t scaled = centered * 256;
++  if (scaled > 32767) {
++    scaled = 32767;
++  } else if (scaled < -32768) {
++    scaled = -32768;
++  }
++  return static_cast<int16_t>(scaled);
++}
++
++class ProsperoPadInputDriver final : public InputDriver {
++ public:
++  ProsperoPadInputDriver() : InputDriver(nullptr, 0) {
++    for (auto& slot : slots_) {
++      ResetSlot(slot);
++    }
++  }
++
++  ~ProsperoPadInputDriver() override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    for (auto& slot : slots_) {
++      if (slot.handle >= 0 && slot.owned) {
++        (void)scePadClose(slot.handle);
++      }
++      ResetSlot(slot);
++    }
++  }
++
++  X_STATUS Setup() override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    (void)sceUserServiceInitialize(nullptr);
++    if (scePadInit() < 0) {
++      REXLOG_WARN("ProsperoPad: scePadInit failed");
++      return X_STATUS_SUCCESS;
++    }
++    service_ready_ = true;
++    int32_t initial_user = -1;
++    if (sceUserServiceGetInitialUser(&initial_user) >= 0 && initial_user >= 0) {
++      (void)OpenSlotLocked(0, initial_user);
++    }
++    ScanUsersLocked(true);
++    return X_STATUS_SUCCESS;
++  }
++
++  void EnumerateDevices(std::vector<DeviceInfo>& out) override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    ScanUsersLocked(false);
++    for (size_t i = 0; i < kMaxPads; ++i) {
++      if (slots_[i].handle < 0) {
++        continue;
++      }
++      DeviceInfo info;
++      info.id = static_cast<DeviceId>(kBaseDeviceId + i);
++      info.name = "DualSense Wireless Controller";
++      info.guid = "prospero-pad-" + std::to_string(i);
++      info.synthetic = false;
++      out.push_back(std::move(info));
++    }
++  }
++
++  X_RESULT GetDeviceState(DeviceId id, X_INPUT_STATE* out_state) override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    PadSlot* slot = SlotForDeviceLocked(id);
++    if (!slot || slot->handle < 0) {
++      return X_ERROR_DEVICE_NOT_CONNECTED;
++    }
++
++    Ps5PadSample samples[64]{};
++    const int count = scePadRead(slot->handle, samples, 64);
++    if (count < 0) {
++      return X_ERROR_DEVICE_NOT_CONNECTED;
++    }
++    for (int i = 0; i < count && i < 64; ++i) {
++      const Ps5PadSample& s = samples[i];
++      slot->connected = (s.connected != 0);
++      if (slot->connected && !(s.buttons & kPadIntercepted)) {
++        slot->last = s;
++      }
++    }
++    if (!slot->connected) {
++      return X_ERROR_DEVICE_NOT_CONNECTED;
++    }
++
++    if (out_state) {
++      std::memset(out_state, 0, sizeof(*out_state));
++      out_state->packet_number = ++slot->packet_number;
++      if (is_active()) {
++        const uint32_t b = slot->last.buttons;
++        uint16_t xb = 0;
++        if (b & kPadCross)
++          xb |= X_INPUT_GAMEPAD_A;
++        if (b & kPadCircle)
++          xb |= X_INPUT_GAMEPAD_B;
++        if (b & kPadSquare)
++          xb |= X_INPUT_GAMEPAD_X;
++        if (b & kPadTriangle)
++          xb |= X_INPUT_GAMEPAD_Y;
++        if (b & kPadL1)
++          xb |= X_INPUT_GAMEPAD_LEFT_SHOULDER;
++        if (b & kPadR1)
++          xb |= X_INPUT_GAMEPAD_RIGHT_SHOULDER;
++        if (b & kPadL3)
++          xb |= X_INPUT_GAMEPAD_LEFT_THUMB;
++        if (b & kPadR3)
++          xb |= X_INPUT_GAMEPAD_RIGHT_THUMB;
++        if (b & kPadOptions)
++          xb |= X_INPUT_GAMEPAD_START;
++        if (b & kPadTouchPad)
++          xb |= X_INPUT_GAMEPAD_BACK;
++        if (b & kPadUp)
++          xb |= X_INPUT_GAMEPAD_DPAD_UP;
++        if (b & kPadDown)
++          xb |= X_INPUT_GAMEPAD_DPAD_DOWN;
++        if (b & kPadLeft)
++          xb |= X_INPUT_GAMEPAD_DPAD_LEFT;
++        if (b & kPadRight)
++          xb |= X_INPUT_GAMEPAD_DPAD_RIGHT;
++
++        out_state->gamepad.buttons = xb;
++        out_state->gamepad.left_trigger = slot->last.l2;
++        out_state->gamepad.right_trigger = slot->last.r2;
++        out_state->gamepad.thumb_lx = ConvertAxis(slot->last.left_x, false);
++        out_state->gamepad.thumb_ly = ConvertAxis(slot->last.left_y, true);
++        out_state->gamepad.thumb_rx = ConvertAxis(slot->last.right_x, false);
++        out_state->gamepad.thumb_ry = ConvertAxis(slot->last.right_y, true);
++      }
++    }
++    return X_ERROR_SUCCESS;
++  }
++
++  X_RESULT GetDeviceCapabilities(DeviceId id, uint32_t flags,
++                                 X_INPUT_CAPABILITIES* out_caps) override {
++    (void)flags;
++    std::lock_guard<std::mutex> lock(mutex_);
++    PadSlot* slot = SlotForDeviceLocked(id);
++    if (!slot || slot->handle < 0) {
++      return X_ERROR_DEVICE_NOT_CONNECTED;
++    }
++    if (out_caps) {
++      std::memset(out_caps, 0, sizeof(*out_caps));
++      out_caps->type = 0x01;      // XINPUT_DEVTYPE_GAMEPAD
++      out_caps->sub_type = 0x01;  // XINPUT_DEVSUBTYPE_GAMEPAD
++      out_caps->gamepad.buttons = 0xF3FF;
++      out_caps->gamepad.left_trigger = 0xFF;
++      out_caps->gamepad.right_trigger = 0xFF;
++      out_caps->gamepad.thumb_lx = static_cast<int16_t>(0xFFFFu);
++      out_caps->gamepad.thumb_ly = static_cast<int16_t>(0xFFFFu);
++      out_caps->gamepad.thumb_rx = static_cast<int16_t>(0xFFFFu);
++      out_caps->gamepad.thumb_ry = static_cast<int16_t>(0xFFFFu);
++      out_caps->vibration.left_motor_speed = 0xFFFFu;
++      out_caps->vibration.right_motor_speed = 0xFFFFu;
++    }
++    return X_ERROR_SUCCESS;
++  }
++
++  X_RESULT SetDeviceVibration(DeviceId id, X_INPUT_VIBRATION* vibration) override {
++    std::lock_guard<std::mutex> lock(mutex_);
++    PadSlot* slot = SlotForDeviceLocked(id);
++    if (!slot || slot->handle < 0) {
++      return X_ERROR_DEVICE_NOT_CONNECTED;
++    }
++    uint8_t motors[2] = {0, 0};
++    if (vibration && is_active()) {
++      motors[0] = static_cast<uint8_t>(uint16_t(vibration->left_motor_speed) >> 8);
++      motors[1] = static_cast<uint8_t>(uint16_t(vibration->right_motor_speed) >> 8);
++    }
++    (void)scePadSetVibration(slot->handle, motors);
++    return X_ERROR_SUCCESS;
++  }
++
++  X_RESULT GetDeviceKeystroke(DeviceId id, uint32_t flags,
++                              X_INPUT_KEYSTROKE* out_keystroke) override {
++    (void)flags;
++    (void)out_keystroke;
++    std::lock_guard<std::mutex> lock(mutex_);
++    PadSlot* slot = SlotForDeviceLocked(id);
++    return (slot && slot->handle >= 0) ? X_ERROR_EMPTY : X_ERROR_DEVICE_NOT_CONNECTED;
++  }
++
++ private:
++  struct PadSlot {
++    int32_t user_id = -1;
++    int32_t handle = -1;
++    bool owned = false;
++    bool connected = true;
++    uint32_t packet_number = 0;
++    Ps5PadSample last{};
++  };
++
++  static void ResetSlot(PadSlot& slot) {
++    slot = PadSlot{};
++    slot.last.left_x = 128;
++    slot.last.left_y = 128;
++    slot.last.right_x = 128;
++    slot.last.right_y = 128;
++  }
++
++  PadSlot* SlotForDeviceLocked(DeviceId id) {
++    const uint64_t raw_id = static_cast<uint64_t>(id);
++    if (raw_id < kBaseDeviceId || raw_id >= kBaseDeviceId + kMaxPads) {
++      return nullptr;
++    }
++    return &slots_[static_cast<size_t>(raw_id - kBaseDeviceId)];
++  }
++
++  bool OpenSlotLocked(size_t index, int32_t user_id) {
++    PadSlot& slot = slots_[index];
++    ResetSlot(slot);
++    bool owned = true;
++    int32_t handle = scePadOpen(user_id, 0, 0, nullptr);
++    if (handle < 0) {
++      owned = false;
++      handle = scePadGetHandle(user_id, 0, 0);
++    }
++    if (handle < 0) {
++      return false;
++    }
++    (void)scePadSetVibrationMode(handle, kVibrationCompatible);
++    slot.user_id = user_id;
++    slot.handle = handle;
++    slot.owned = owned;
++    slot.connected = true;
++    REXLOG_INFO("ProsperoPad: opened controller slot {} for user {} (handle={})", index, user_id,
++                handle);
++    return true;
++  }
++
++  void ScanUsersLocked(bool force) {
++    if (!service_ready_) {
++      return;
++    }
++    const auto now = std::chrono::steady_clock::now();
++    if (!force && now < next_scan_) {
++      return;
++    }
++    next_scan_ = now + std::chrono::seconds(1);
++
++    if (slots_[0].handle < 0) {
++      int32_t initial_user = -1;
++      if (sceUserServiceGetInitialUser(&initial_user) >= 0 && initial_user >= 0) {
++        (void)OpenSlotLocked(0, initial_user);
++      }
++    }
++
++    Ps5UserList list{{-1, -1, -1, -1}};
++    if (sceUserServiceGetLoginUserIdList(&list) < 0) {
++      return;
++    }
++    for (size_t s = 1; s < kMaxPads; ++s) {
++      if (slots_[s].handle < 0) {
++        continue;
++      }
++      bool still_in = false;
++      for (int32_t u : list.user_id) {
++        if (u >= 0 && u == slots_[s].user_id) {
++          still_in = true;
++          break;
++        }
++      }
++      if (!still_in) {
++        if (slots_[s].owned) {
++          (void)scePadClose(slots_[s].handle);
++        }
++        ResetSlot(slots_[s]);
++      }
++    }
++    for (int32_t u : list.user_id) {
++      if (u < 0) {
++        continue;
++      }
++      bool known = false;
++      for (const auto& slot : slots_) {
++        if (slot.handle >= 0 && slot.user_id == u) {
++          known = true;
++          break;
++        }
++      }
++      if (known) {
++        continue;
++      }
++      for (size_t s = 0; s < kMaxPads; ++s) {
++        if (slots_[s].handle < 0) {
++          (void)OpenSlotLocked(s, u);
++          break;
++        }
++      }
++    }
++  }
++
++  std::mutex mutex_;
++  bool service_ready_ = false;
++  std::chrono::steady_clock::time_point next_scan_{};
++  std::array<PadSlot, kMaxPads> slots_{};
++};
++
++}  // namespace
++
++std::unique_ptr<InputDriver> CreateProsperoPadInputDriver() {
++  return std::make_unique<ProsperoPadInputDriver>();
++}
++
++}  // namespace rex::input::prospero
+diff --git a/src/kernel/CMakeLists.txt b/src/kernel/CMakeLists.txt
+index 984b97d..9305d49 100644
+--- a/src/kernel/CMakeLists.txt
++++ b/src/kernel/CMakeLists.txt
+@@ -66,4 +66,16 @@ set(REXKERNEL_SOURCES
+ list(TRANSFORM REXKERNEL_SOURCES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
+ target_sources(rexruntime PRIVATE ${REXKERNEL_SOURCES})
+ 
+-target_link_libraries(rexruntime PRIVATE o1heap rexcore rexfilesystem rexui rexaudio rexinput imgui)
++if(REXGLUE_PROSPERO)
++    target_sources(rexruntime PRIVATE
++        $<TARGET_OBJECTS:rexcore>
++        $<TARGET_OBJECTS:rexfilesystem>
++        $<TARGET_OBJECTS:rexui>
++        $<TARGET_OBJECTS:rexaudio>
++        $<TARGET_OBJECTS:rexinput>
++        $<TARGET_OBJECTS:imgui>
++    )
++    target_link_libraries(rexruntime PRIVATE o1heap)
++else()
++    target_link_libraries(rexruntime PRIVATE o1heap rexcore rexfilesystem rexui rexaudio rexinput imgui)
++endif()
+diff --git a/src/kernel/xam/xam_net.cpp b/src/kernel/xam/xam_net.cpp
+index 77fd8f8..10db81b 100644
+--- a/src/kernel/xam/xam_net.cpp
++++ b/src/kernel/xam/xam_net.cpp
+@@ -14,7 +14,7 @@
+ 
+ #include <cstring>
+ 
+-#if REX_PLATFORM_MAC || REX_PLATFORM_NX
++#if REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+ #include <sys/select.h>
+ #endif
+ 
+@@ -37,7 +37,7 @@
+ // NOTE: must be included last as it expects windows.h to already be included.
+ #define _WINSOCK_DEPRECATED_NO_WARNINGS  // inet_addr
+ #include <winsock2.h>                    // NOLINT(build/include_order)
+-#elif REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX
++#elif REX_PLATFORM_LINUX || REX_PLATFORM_MAC || REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
+ #include <arpa/inet.h>
+ #include <netinet/in.h>
+ #include <netinet/ip.h>
+diff --git a/src/system/CMakeLists.txt b/src/system/CMakeLists.txt
+index fc46d86..f353e69 100644
+--- a/src/system/CMakeLists.txt
++++ b/src/system/CMakeLists.txt
+@@ -48,7 +48,11 @@ set(REXSYSTEM_SOURCES
+     xex_module.cpp
+ )
+ 
+-add_library(rexruntime SHARED ${REXSYSTEM_SOURCES})
++if(REXGLUE_PROSPERO)
++    add_library(rexruntime STATIC ${REXSYSTEM_SOURCES})
++else()
++    add_library(rexruntime SHARED ${REXSYSTEM_SOURCES})
++endif()
+ add_library(rex::runtime ALIAS rexruntime)
+ add_library(rex::system ALIAS rexruntime)
+ add_library(rex::kernel ALIAS rexruntime)
+@@ -83,12 +87,27 @@ target_link_libraries(rexruntime
+         fmt::fmt
+         spdlog::spdlog
+         tomlplusplus
+-        SDL3::SDL3
+     PRIVATE
+         aes128
+         mspack
+         xxHash::xxhash
+ )
++if(REXGLUE_PROSPERO)
++    target_include_directories(rexruntime PUBLIC
++        $<BUILD_INTERFACE:${REXGLUE_ROOT}/thirdparty/imgui>
++    )
++    target_link_libraries(rexruntime
++        PUBLIC
++            renderdoc
++        PRIVATE
++            disruptorplus
++            utf8cpp
++            libavcodec
++            libavutil
++    )
++else()
++    target_link_libraries(rexruntime PUBLIC SDL3::SDL3)
++endif()
+ 
+ if(REXGLUE_ENABLE_TRACY)
+     # TARGET_NAME is what tells install(EXPORT) this text is a target to
+diff --git a/src/system/gpu_plugin_loader.cpp b/src/system/gpu_plugin_loader.cpp
+index 754fa13..632abd7 100644
+--- a/src/system/gpu_plugin_loader.cpp
++++ b/src/system/gpu_plugin_loader.cpp
+@@ -22,6 +22,14 @@
+ #include <rex/platform.h>
+ #include <rex/platform/dynlib.h>
+ 
++#if REX_PLATFORM_PROSPERO
++extern "C" {
++__attribute__((weak)) uint32_t rex_gpu_abi_version(void);
++__attribute__((weak)) rex::system::IGraphicsSystem* rex_gpu_create(
++    uint32_t abi_version, const rex::system::GpuCreateInfo* info);
++}
++#endif
++
+ namespace rex::system {
+ 
+ namespace {
+@@ -55,6 +63,30 @@ std::vector<platform::DynamicLibrary>& LoadedPlugins() {
+ }  // namespace
+ 
+ std::unique_ptr<IGraphicsSystem> LoadGpuPlugin(std::string_view name, std::string_view backend) {
++#if REX_PLATFORM_PROSPERO
++  if (name == "xenos" && rex_gpu_abi_version && rex_gpu_create) {
++    uint32_t plugin_abi = rex_gpu_abi_version();
++    if (plugin_abi != kGpuPluginAbiVersion) {
++      REXSYS_ERROR("Static GPU plugin '{}' has ABI version {}, host expects {}", name, plugin_abi,
++                   kGpuPluginAbiVersion);
++      return nullptr;
++    }
++    std::string backend_str(backend);
++    GpuCreateInfo info{};
++    info.struct_size = sizeof(GpuCreateInfo);
++    info.backend = backend_str.c_str();
++    IGraphicsSystem* graphics_system = rex_gpu_create(kGpuPluginAbiVersion, &info);
++    if (!graphics_system) {
++      REXSYS_ERROR("Static GPU plugin '{}' factory returned no graphics system (backend '{}')",
++                   name, backend_str);
++      return nullptr;
++    }
++    REXSYS_DEBUG("Static GPU plugin '{}' initialized", name);
++    return std::unique_ptr<IGraphicsSystem>(graphics_system);
++  }
++  REXSYS_ERROR("Static GPU plugin '{}' is not linked into this executable", name);
++  return nullptr;
++#else
+   auto path = rex::filesystem::GetExecutableFolder() / PluginFileName(name);
+   if (!std::filesystem::exists(path)) {
+     REXSYS_ERROR(
+@@ -100,6 +132,7 @@ std::unique_ptr<IGraphicsSystem> LoadGpuPlugin(std::string_view name, std::strin
+   LoadedPlugins().push_back(std::move(library));
+   REXSYS_DEBUG("GPU plugin '{}' loaded ({})", name, path.filename().string());
+   return std::unique_ptr<IGraphicsSystem>(graphics_system);
++#endif
+ }
+ 
+ }  // namespace rex::system
+diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
+index ef0c6e6..b922efd 100644
+--- a/src/system/xmemory.cpp
++++ b/src/system/xmemory.cpp
+@@ -165,17 +165,17 @@ bool Memory::Initialize() {
+     return false;
+   }
+   mapping_base_ = views_.all_views[0];
+-#elif REX_PLATFORM_NX
+-  // N2 (Horizon): the OS picks the region address (AllocateAddressRegion inside
+-  // CreateFileMappingHandle); a null-target MapFileView of offset 0 returns it and the
+-  // canonical views are carved at that base.
++#elif REX_PLATFORM_NX || REX_PLATFORM_PROSPERO
++  // N2 / Prospero: the OS / platform layer picks the reserved region address inside
++  // CreateFileMappingHandle (outside the GPU window on Prospero); a null-target MapFileView of
++  // offset 0 returns it and the views are carved at that base.
+   {
+     auto* nx_base = reinterpret_cast<uint8_t*>(rex::memory::MapFileView(
+         mapping_, nullptr, 0, rex::memory::PageAccess::kReadWrite, 0));
+     mapping_base_ = (nx_base && !MapViews(nx_base)) ? nx_base : nullptr;
+   }
+   if (!mapping_base_) {
+-    REXSYS_ERROR("Unable to map the guest views in the NX address region.");
++    REXSYS_ERROR("Unable to map the guest views in the reserved address region.");
+     return false;
+   }
+ #else
+diff --git a/src/ui/CMakeLists.txt b/src/ui/CMakeLists.txt
+index 5bd3dc5..a4cdf9f 100644
+--- a/src/ui/CMakeLists.txt
++++ b/src/ui/CMakeLists.txt
+@@ -12,13 +12,21 @@ set(REXUI_CORE_SOURCES
+     menu_item.cpp
+     presenter.cpp
+     renderdoc_api.cpp
+-    sdl_virtual_key.cpp
+     window.cpp
+-    window_sdl.cpp
+     windowed_app.cpp
+     windowed_app_context.cpp
+-    windowed_app_context_sdl.cpp
+ )
++if(REXGLUE_PROSPERO)
++    list(APPEND REXUI_CORE_SOURCES
++        window_prospero.cpp
++    )
++else()
++    list(APPEND REXUI_CORE_SOURCES
++        sdl_virtual_key.cpp
++        window_sdl.cpp
++        windowed_app_context_sdl.cpp
++    )
++endif()
+ 
+ # Optional overlay dialogs
+ set(REXUI_OVERLAY_SOURCES
+@@ -72,6 +80,8 @@ elseif(APPLE)
+     set(REXUI_PLATFORM_SOURCES
+         surface_mac.cpp
+     )
++elseif(REXGLUE_PROSPERO)
++    set(REXUI_PLATFORM_SOURCES)
+ else()
+     set(REXUI_PLATFORM_SOURCES
+         surface_gnulinux.cpp
+@@ -112,8 +122,10 @@ target_link_libraries(rexui PUBLIC
+     rexcore
+     renderdoc
+     imgui::imgui
+-    SDL3::SDL3
+ )
++if(NOT REXGLUE_PROSPERO)
++    target_link_libraries(rexui PUBLIC SDL3::SDL3)
++endif()
+ target_link_libraries(rexui PRIVATE utf8cpp)
+ 
+ if(REXGLUE_FIDELITYFX_SOURCE_DIR AND EXISTS "${REXGLUE_FIDELITYFX_SOURCE_DIR}/sdk/include")
+@@ -146,7 +158,7 @@ if(REXGLUE_USE_VULKAN)
+ endif()
+ 
+ # Platform-specific dependencies
+-if(UNIX AND NOT APPLE)
++if(UNIX AND NOT APPLE AND NOT REXGLUE_PROSPERO)
+     find_package(PkgConfig REQUIRED)
+     pkg_check_modules(X11_XCB REQUIRED x11-xcb)
+     # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
+diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
+index b94fe9e..e839577 100644
+--- a/src/ui/rex_app.cpp
++++ b/src/ui/rex_app.cpp
+@@ -26,7 +26,11 @@
+ #include <rex/ui/overlay/debug_overlay.h>
+ #include <rex/ui/overlay/settings_overlay.h>
+ #include <rex/audio/audio_system.h>
++#if REX_PLATFORM_PROSPERO
++#include <rex/audio/prospero/prospero_audio_system.h>
++#else
+ #include <rex/audio/sdl/sdl_audio_system.h>
++#endif
+ #include <rex/input/input_system.h>
+ #include <rex/kernel/init.h>
+ #include <rex/string/numeric.h>
+@@ -142,8 +146,16 @@ bool ReXApp::SetupEnvironment() {
+     metadata_dir = metadata_root_cvar;
+   }
+ 
+-  PathConfig path_config{game_dir,  user_dir,     update_dir,
+-                         cache_dir, metadata_dir, exe_dir / (std::string(GetName()) + ".toml")};
++  std::filesystem::path default_config = exe_dir / (std::string(GetName()) + ".toml");
++#if REX_PLATFORM_PROSPERO
++  // Prefer a writable override in /data/<app>/<app>.toml over read-only /app0/<app>.toml.
++  std::error_code cfg_ec;
++  auto user_cfg = user_dir / (std::string(GetName()) + ".toml");
++  if (std::filesystem::exists(user_cfg, cfg_ec)) {
++    default_config = std::move(user_cfg);
++  }
++#endif
++  PathConfig path_config{game_dir, user_dir, update_dir, cache_dir, metadata_dir, default_config};
+   OnConfigurePaths(path_config);
+   game_data_root_ = path_config.game_data_root;
+   user_data_root_ = path_config.user_data_root;
+@@ -168,7 +180,11 @@ bool ReXApp::SetupEnvironment() {
+                                         log_level_str, category_levels);
+   if (log_file_cvar.empty()) {
+     log_config.app_name = std::string(GetName());
++#if REX_PLATFORM_PROSPERO
++    log_config.log_dir = (user_dir / "logs").string();
++#else
+     log_config.log_dir = (exe_dir / "logs").string();
++#endif
+   }
+ 
+   rex::InitLogging(log_config);
+@@ -307,7 +323,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
+ 
+ bool ReXApp::SetupPresentation() {
+   config_.gpu_plugin = REXCVAR_GET(gpu_plugin);
++#if REX_PLATFORM_PROSPERO
++  config_.audio_factory = REX_AUDIO_BACKEND(rex::audio::prospero::ProsperoAudioSystem);
++#else
+   config_.audio_factory = REX_AUDIO_BACKEND(rex::audio::sdl::SDLAudioSystem);
++#endif
+   config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
+   config_.kernel_init = rex::kernel::InitializeKernel;
+ 
+@@ -508,7 +528,16 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+   // reclaims the rest.
+   REXLOG_INFO("Title terminated; hard-exiting process.");
+   rex::FlushLogging();
++#if REX_PLATFORM_PROSPERO
++  extern int sceSystemServiceLoadExec(const char* path, const char* const* argv);
++  extern int sceKernelUsleep(uint32_t microseconds);
++  (void)sceSystemServiceLoadExec("exit", nullptr);
++  for (;;) {
++    sceKernelUsleep(100000);
++  }
++#else
+   std::_Exit(0);
++#endif
+ }
+ 
+ bool ReXApp::OnCloseRequested(ui::UIEvent& e) {
+diff --git a/src/ui/vulkan/vulkan_instance.cpp b/src/ui/vulkan/vulkan_instance.cpp
+index bff53a1..9bd0691 100644
+--- a/src/ui/vulkan/vulkan_instance.cpp
++++ b/src/ui/vulkan/vulkan_instance.cpp
+@@ -32,6 +32,12 @@ extern "C" VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInst
+ extern "C" VKAPI_ATTR void VKAPI_CALL vkDestroyInstance(VkInstance instance,
+                                                      const VkAllocationCallbacks* pAllocator);
+ #endif
++#if REX_PLATFORM_PROSPERO
++// Prospero: RADV (libvulkan_radeon.ps5.a) is linked directly into the title and exports its ICD
++// dispatch entry point; vkDestroyInstance is resolved through it once the instance exists.
++extern "C" VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vk_icdGetInstanceProcAddr(VkInstance instance,
++                                                                              const char* pName);
++#endif
+ 
+ REXCVAR_DEFINE_BOOL(vulkan_log_debug_messages, true, "UI/Vulkan", "Log Vulkan debug messages");
+ 
+@@ -86,6 +92,14 @@ std::unique_ptr<VulkanInstance> VulkanInstance::Create(const bool with_surface,
+   loader_loaded = true;
+   ifn.vkGetInstanceProcAddr = &::vkGetInstanceProcAddr;
+   ifn.vkDestroyInstance = &::vkDestroyInstance;
++#elif REX_PLATFORM_PROSPERO
++  loader_loaded = true;
++  ifn.vkGetInstanceProcAddr = &::vk_icdGetInstanceProcAddr;
++  functions_loaded &= ifn.vkGetInstanceProcAddr != nullptr;
++  if (ifn.vkGetInstanceProcAddr) {
++    ifn.vkDestroyInstance =
++        PFN_vkDestroyInstance(ifn.vkGetInstanceProcAddr(nullptr, "vkDestroyInstance"));
++  }
+ #else
+   loader_loaded = vulkan_instance->loader_.Load(platform::lib_names::kVulkanLoader);
+   if (!loader_loaded) {
+@@ -94,7 +108,7 @@ std::unique_ptr<VulkanInstance> VulkanInstance::Create(const bool with_surface,
+   }
+ #endif
+ 
+-#if !REX_PLATFORM_NX
++#if !REX_PLATFORM_NX && !REX_PLATFORM_PROSPERO
+ #define XE_VULKAN_LOAD_LOADER_FUNCTION(name) \
+   functions_loaded &= (ifn.name = vulkan_instance->loader_.GetSymbol<PFN_##name>(#name)) != nullptr;
+   XE_VULKAN_LOAD_LOADER_FUNCTION(vkGetInstanceProcAddr);
+@@ -183,6 +197,11 @@ std::unique_ptr<VulkanInstance> VulkanInstance::Create(const bool with_surface,
+     // #63 (N2).
+     requested_extensions.emplace("VK_NN_vi_surface",
+                                  &vulkan_instance->extensions_.ext_NN_vi_surface);
++#endif
++#if REX_PLATFORM_PROSPERO
++    // #3.
++    requested_extensions.emplace("VK_KHR_display",
++                                 &vulkan_instance->extensions_.ext_KHR_display);
+ #endif
+   }
+ 
+@@ -403,6 +422,12 @@ std::unique_ptr<VulkanInstance> VulkanInstance::Create(const bool with_surface,
+     return nullptr;
+   }
+ 
++#if REX_PLATFORM_PROSPERO
++  functions_loaded &=
++      (ifn.vkDestroyInstance = PFN_vkDestroyInstance(
++           ifn.vkGetInstanceProcAddr(vulkan_instance->instance_, "vkDestroyInstance"))) != nullptr;
++#endif
++
+   // Load instance functions.
+ 
+ #define XE_UI_VULKAN_FUNCTION(name)                                                            \
+diff --git a/src/ui/vulkan/vulkan_presenter.cpp b/src/ui/vulkan/vulkan_presenter.cpp
+index 0c5dc1e..ab01e27 100644
+--- a/src/ui/vulkan/vulkan_presenter.cpp
++++ b/src/ui/vulkan/vulkan_presenter.cpp
+@@ -48,6 +48,9 @@
+ #if REX_PLATFORM_NX
+ #include <rex/ui/surface_nx.h>
+ #endif
++#if REX_PLATFORM_PROSPERO
++#include <rex/ui/surface_prospero.h>
++#endif
+ 
+ REXCVAR_DEFINE_BOOL(present_render_pass_clear, true, "UI/Presenter",
+                     "Clear render pass during presentation");
+@@ -453,6 +456,11 @@ Surface::TypeFlags VulkanPresenter::GetSurfaceTypesSupportedByInstance(
+   if (instance_extensions.ext_NN_vi_surface) {
+     type_flags |= Surface::kTypeFlag_ViNN;
+   }
++#endif
++#if REX_PLATFORM_PROSPERO
++  if (instance_extensions.ext_KHR_display) {
++    type_flags |= Surface::kTypeFlag_DisplayKHR;
++  }
+ #endif
+   return type_flags;
+ }
+@@ -881,6 +889,124 @@ VulkanPresenter::ConnectOrReconnectPaintingToSurfaceFromUIThread(Surface& new_su
+                                                   &paint_context_.vulkan_surface)
+                               : VK_ERROR_EXTENSION_NOT_PRESENT;
+       } break;
++#endif
++#if REX_PLATFORM_PROSPERO
++      case Surface::kTypeIndex_DisplayKHR: {
++        uint32_t wanted_w = 1920, wanted_h = 1080;
++        new_surface.GetSize(wanted_w, wanted_h);
++
++        auto get_displays = PFN_vkGetPhysicalDeviceDisplayPropertiesKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkGetPhysicalDeviceDisplayPropertiesKHR"));
++        auto get_planes = PFN_vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkGetPhysicalDeviceDisplayPlanePropertiesKHR"));
++        auto get_modes = PFN_vkGetDisplayModePropertiesKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkGetDisplayModePropertiesKHR"));
++        auto get_plane_displays = PFN_vkGetDisplayPlaneSupportedDisplaysKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkGetDisplayPlaneSupportedDisplaysKHR"));
++        auto get_plane_caps = PFN_vkGetDisplayPlaneCapabilitiesKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkGetDisplayPlaneCapabilitiesKHR"));
++        auto create_display_surface = PFN_vkCreateDisplayPlaneSurfaceKHR(
++            ifn.vkGetInstanceProcAddr(instance, "vkCreateDisplayPlaneSurfaceKHR"));
++
++        if (!get_displays || !get_planes || !get_modes || !get_plane_displays || !get_plane_caps ||
++            !create_display_surface) {
++          vulkan_surface_create_result = VK_ERROR_EXTENSION_NOT_PRESENT;
++          break;
++        }
++
++        const VkPhysicalDevice phys = vulkan_device_->physical_device();
++        uint32_t display_count = 0;
++        if (get_displays(phys, &display_count, nullptr) != VK_SUCCESS || display_count == 0) {
++          vulkan_surface_create_result = VK_ERROR_SURFACE_LOST_KHR;
++          break;
++        }
++        std::vector<VkDisplayPropertiesKHR> displays(display_count);
++        get_displays(phys, &display_count, displays.data());
++
++        uint32_t plane_count = 0;
++        if (get_planes(phys, &plane_count, nullptr) != VK_SUCCESS || plane_count == 0) {
++          vulkan_surface_create_result = VK_ERROR_SURFACE_LOST_KHR;
++          break;
++        }
++        std::vector<VkDisplayPlanePropertiesKHR> planes(plane_count);
++        get_planes(phys, &plane_count, planes.data());
++
++        VkDisplayKHR chosen_display = VK_NULL_HANDLE;
++        VkDisplayModeKHR chosen_mode = VK_NULL_HANDLE;
++        VkExtent2D chosen_extent{wanted_w, wanted_h};
++        bool found_mode = false;
++        for (const auto& disp : displays) {
++          uint32_t mode_count = 0;
++          if (get_modes(phys, disp.display, &mode_count, nullptr) != VK_SUCCESS ||
++              mode_count == 0) {
++            continue;
++          }
++          std::vector<VkDisplayModePropertiesKHR> modes(mode_count);
++          get_modes(phys, disp.display, &mode_count, modes.data());
++          chosen_display = disp.display;
++          chosen_mode = modes[0].displayMode;
++          chosen_extent = modes[0].parameters.visibleRegion;
++          found_mode = true;
++          for (const auto& m : modes) {
++            if (m.parameters.visibleRegion.width == wanted_w &&
++                m.parameters.visibleRegion.height == wanted_h) {
++              chosen_mode = m.displayMode;
++              chosen_extent = m.parameters.visibleRegion;
++              break;
++            }
++          }
++          break;
++        }
++        if (!found_mode) {
++          vulkan_surface_create_result = VK_ERROR_SURFACE_LOST_KHR;
++          break;
++        }
++
++        uint32_t chosen_plane = UINT32_MAX;
++        for (uint32_t pi = 0; pi < plane_count; ++pi) {
++          uint32_t supp_count = 0;
++          if (get_plane_displays(phys, pi, &supp_count, nullptr) != VK_SUCCESS || supp_count == 0) {
++            continue;
++          }
++          std::vector<VkDisplayKHR> supp(supp_count);
++          get_plane_displays(phys, pi, &supp_count, supp.data());
++          if (std::find(supp.begin(), supp.end(), chosen_display) != supp.end()) {
++            chosen_plane = pi;
++            break;
++          }
++        }
++        if (chosen_plane == UINT32_MAX) {
++          vulkan_surface_create_result = VK_ERROR_SURFACE_LOST_KHR;
++          break;
++        }
++
++        VkDisplayPlaneCapabilitiesKHR plane_caps{};
++        get_plane_caps(phys, chosen_mode, chosen_plane, &plane_caps);
++        VkDisplayPlaneAlphaFlagBitsKHR alpha_mode = VK_DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR;
++        if (plane_caps.supportedAlpha & VK_DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR) {
++          alpha_mode = VK_DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR;
++        } else if (plane_caps.supportedAlpha & VK_DISPLAY_PLANE_ALPHA_GLOBAL_BIT_KHR) {
++          alpha_mode = VK_DISPLAY_PLANE_ALPHA_GLOBAL_BIT_KHR;
++        } else if (plane_caps.supportedAlpha &
++                   VK_DISPLAY_PLANE_ALPHA_PER_PIXEL_PREMULTIPLIED_BIT_KHR) {
++          alpha_mode = VK_DISPLAY_PLANE_ALPHA_PER_PIXEL_PREMULTIPLIED_BIT_KHR;
++        } else if (plane_caps.supportedAlpha & VK_DISPLAY_PLANE_ALPHA_PER_PIXEL_BIT_KHR) {
++          alpha_mode = VK_DISPLAY_PLANE_ALPHA_PER_PIXEL_BIT_KHR;
++        }
++
++        VkDisplaySurfaceCreateInfoKHR surface_create_info{};
++        surface_create_info.sType = VK_STRUCTURE_TYPE_DISPLAY_SURFACE_CREATE_INFO_KHR;
++        surface_create_info.displayMode = chosen_mode;
++        surface_create_info.planeIndex = chosen_plane;
++        surface_create_info.planeStackIndex = planes[chosen_plane].currentStackIndex;
++        surface_create_info.transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
++        surface_create_info.globalAlpha = 1.0f;
++        surface_create_info.alphaMode = alpha_mode;
++        surface_create_info.imageExtent = chosen_extent;
++
++        vulkan_surface_create_result = create_display_surface(
++            instance, &surface_create_info, nullptr, &paint_context_.vulkan_surface);
++      } break;
+ #endif
+       default:
+         assert_unhandled_case(surface_type);
+diff --git a/src/ui/window_prospero.cpp b/src/ui/window_prospero.cpp
+new file mode 100644
+index 0000000..8700609
+--- /dev/null
++++ b/src/ui/window_prospero.cpp
+@@ -0,0 +1,132 @@
++/**
++ * @file        ui/window_prospero.cpp
++ * @brief       Prospero (PS5) VK_KHR_display window and UI loop
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <rex/logging.h>
++#include <rex/ui/surface_prospero.h>
++#include <rex/ui/window.h>
++#include <rex/ui/windowed_app_context_prospero.h>
++
++#include <ps5platform/klog.h>
++
++#include <atomic>
++#include <chrono>
++#include <cstdlib>
++
++extern "C" int sceSystemServiceHideSplashScreen(void);
++
++namespace rex::ui {
++
++ProsperoWindowedAppContext::~ProsperoWindowedAppContext() = default;
++
++bool ProsperoWindowedAppContext::Initialize() {
++  (void)ps5_klog_capture_stderr("[Dead Space 2] ");
++  (void)sceSystemServiceHideSplashScreen();
++  return true;
++}
++
++void ProsperoWindowedAppContext::NotifyUILoopOfPendingFunctions() {
++  {
++    std::lock_guard<std::mutex> lock(mutex_);
++    pending_ = true;
++  }
++  cv_.notify_one();
++}
++
++void ProsperoWindowedAppContext::PlatformQuitFromUIThread() {
++  std::lock_guard<std::mutex> lock(mutex_);
++  quit_ = true;
++}
++
++int ProsperoWindowedAppContext::RunMainMessageLoop() {
++  for (;;) {
++    {
++      std::unique_lock<std::mutex> lock(mutex_);
++      cv_.wait_for(lock, std::chrono::milliseconds(8), [this] { return pending_ || quit_; });
++      pending_ = false;
++      if (quit_) {
++        return EXIT_SUCCESS;
++      }
++    }
++    ExecutePendingFunctionsFromUIThread();
++    if (HasQuitFromUIThread()) {
++      return EXIT_SUCCESS;
++    }
++  }
++}
++
++namespace {
++constexpr uint32_t kDisplayWidth = 1920;
++constexpr uint32_t kDisplayHeight = 1080;
++}  // namespace
++
++class WindowProspero final : public Window {
++ public:
++  WindowProspero(WindowedAppContext& app_context, const std::string_view title, uint32_t w,
++                 uint32_t h)
++      : Window(app_context, title, w ? w : kDisplayWidth, h ? h : kDisplayHeight),
++        width_(kDisplayWidth),
++        height_(kDisplayHeight) {}
++
++  ~WindowProspero() override { EnterDestructor(); }
++
++  void* GetNativeWindowHandle() const override {
++    return reinterpret_cast<void*>(static_cast<uintptr_t>(1));
++  }
++
++ protected:
++  bool OpenImpl() override {
++    WindowDestructionReceiver destruction_receiver(this);
++    OnActualSizeUpdate(width_, height_, destruction_receiver);
++    if (destruction_receiver.IsWindowDestroyed()) {
++      return true;
++    }
++    OnFocusUpdate(true, destruction_receiver);
++    REXLOG_INFO("WindowProspero: VK_KHR_display target open ({}x{})", width_, height_);
++    return true;
++  }
++
++  void RequestCloseImpl() override {
++    WindowDestructionReceiver destruction_receiver(this);
++    OnBeforeClose(destruction_receiver);
++    if (destruction_receiver.IsWindowDestroyed()) {
++      return;
++    }
++    OnAfterClose();
++  }
++
++  std::unique_ptr<Surface> CreateSurfaceImpl(Surface::TypeFlags allowed_types) override {
++    if (!(allowed_types & Surface::kTypeFlag_DisplayKHR)) {
++      return nullptr;
++    }
++    return std::make_unique<DisplayKHRSurface>(width_, height_);
++  }
++
++  void RequestPaintImpl() override {
++    if (paint_pending_.exchange(true, std::memory_order_acq_rel)) {
++      return;
++    }
++    app_context().CallInUIThreadDeferred([this] {
++      paint_pending_.store(false, std::memory_order_release);
++      OnPaint();
++    });
++  }
++
++ private:
++  uint32_t width_;
++  uint32_t height_;
++  std::atomic<bool> paint_pending_{false};
++};
++
++std::unique_ptr<Window> Window::Create(WindowedAppContext& app_context,
++                                       const std::string_view title, uint32_t desired_logical_width,
++                                       uint32_t desired_logical_height) {
++  return std::make_unique<WindowProspero>(app_context, title, desired_logical_width,
++                                          desired_logical_height);
++}
++
++}  // namespace rex::ui
+diff --git a/src/ui/windowed_app_main_prospero.cpp b/src/ui/windowed_app_main_prospero.cpp
+new file mode 100644
+index 0000000..142aa1f
+--- /dev/null
++++ b/src/ui/windowed_app_main_prospero.cpp
+@@ -0,0 +1,67 @@
++/**
++ * @file        ui/windowed_app_main_prospero.cpp
++ * @brief       Entry point for ReXGlue windowed applications on Prospero (PS5)
++ */
++
++#include <rex/platform.h>
++static_assert(REX_PLATFORM_PROSPERO, "This file is Prospero-only");
++
++#include <algorithm>
++#include <cstdlib>
++#include <map>
++#include <memory>
++#include <string>
++
++#include <rex/cvar.h>
++#include <rex/logging.h>
++#include <rex/ui/windowed_app.h>
++#include <rex/ui/windowed_app_context_prospero.h>
++
++extern "C" {
++int sceSystemServiceLoadExec(const char* path, const char* const* argv);
++int sceKernelUsleep(uint32_t microseconds);
++}
++
++namespace {
++
++[[noreturn]] void ProsperoExitTitle() {
++  rex::FlushLogging();
++  (void)sceSystemServiceLoadExec("exit", nullptr);
++  for (;;) {
++    sceKernelUsleep(100000);
++  }
++}
++
++int RunWindowedApp(int argc, char** argv) {
++  auto remaining = rex::cvar::Init(argc, argv);
++  rex::cvar::ApplyEnvironment();
++  rex::InitLoggingEarly();
++
++  int result = EXIT_FAILURE;
++  {
++    rex::ui::ProsperoWindowedAppContext app_context;
++    if (!app_context.Initialize()) {
++      return EXIT_FAILURE;
++    }
++
++    std::unique_ptr<rex::ui::WindowedApp> app = rex::ui::GetWindowedAppCreator()(app_context);
++    const auto& option_names = app->GetPositionalOptions();
++    std::map<std::string, std::string> parsed;
++    const size_t count = std::min(remaining.size(), option_names.size());
++    for (size_t i = 0; i < count; ++i) {
++      parsed[option_names[i]] = remaining[i];
++    }
++    app->SetParsedArguments(std::move(parsed));
++
++    result = app->OnInitialize() ? app_context.RunMainMessageLoop() : EXIT_FAILURE;
++    app->InvokeOnDestroy();
++  }
++  return result;
++}
++
++}  // namespace
++
++int main(int argc, char* argv[]) {
++  (void)RunWindowedApp(argc, argv);
++  ProsperoExitTitle();
++}
+diff --git a/thirdparty/CMakeLists.txt b/thirdparty/CMakeLists.txt
+index f102b56..ea18b44 100644
+--- a/thirdparty/CMakeLists.txt
++++ b/thirdparty/CMakeLists.txt
+@@ -41,8 +41,10 @@ set(REQUIRED_SUBMODULES
+     fmt
+     utfcpp
+     imgui
+-    sdl3
+ )
++if(NOT REXGLUE_PROSPERO)
++    list(APPEND REQUIRED_SUBMODULES sdl3)
++endif()
+ 
+ if(REXGLUE_USE_VULKAN)
+     list(APPEND REQUIRED_SUBMODULES
+@@ -242,8 +244,9 @@ target_include_directories(imgui PUBLIC
+ target_compile_options(imgui PRIVATE -w)
+ 
+ #=============================================================================
+-# SDL3 - Cross-platform media layer
++# SDL3 - Cross-platform media layer (not used on Prospero)
+ #=============================================================================
++if(NOT REXGLUE_PROSPERO)
+ set(SDL_INSTALL ON CACHE BOOL "" FORCE)
+ set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+ set(SDL_STATIC ON CACHE BOOL "" FORCE)
+@@ -302,6 +305,7 @@ if(UNIX AND NOT APPLE)
+ endif()
+ 
+ add_subdirectory(sdl3)
++endif()
+ 
+ #=============================================================================
+ # DXC API headers (vendored from DirectXShaderCompiler, runtime-loaded)
+@@ -339,7 +343,15 @@ if(REXGLUE_USE_VULKAN)
+ 
+     # Set policy minimum for older glslang versions with outdated cmake_minimum_required
+     set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
++    set(_rex_restore_unix OFF)
++    if(REXGLUE_PROSPERO AND NOT UNIX)
++        set(_rex_restore_unix ON)
++        set(UNIX TRUE)
++    endif()
+     add_subdirectory(glslang)
++    if(_rex_restore_unix)
++        set(UNIX FALSE)
++    endif()
+     # Create alias for older glslang versions that don't provide it
+     if(NOT TARGET glslang::SPIRV)
+         add_library(glslang::SPIRV ALIAS SPIRV)
+@@ -426,6 +438,10 @@ configure_file(
+   "${FFMPEG_OVERLAY_SRC_DIR}/bsf_list.c" "${FFMPEG_OVERLAY_BUILD_DIR}/libavcodec/bsf_list.c"
+   COPYONLY
+ )
++configure_file(
++  "${FFMPEG_OVERLAY_SRC_DIR}/config.h" "${FFMPEG_OVERLAY_BUILD_DIR}/config.h"
++  COPYONLY
++)
+ 
+ # Common defines for both libraries
+ set(FFMPEG_COMMON_DEFINES
+@@ -553,6 +569,7 @@ if(IS_ARM64)
+     )
+ endif()
+ 
++target_include_directories(libavutil BEFORE PRIVATE "${FFMPEG_OVERLAY_BUILD_DIR}")
+ target_include_directories(libavutil
+     PUBLIC
+         $<BUILD_INTERFACE:${FFMPEG_DIR}>
+diff --git a/thirdparty/crypto/sha256.cpp b/thirdparty/crypto/sha256.cpp
+index e96b4da..d24ba92 100644
+--- a/thirdparty/crypto/sha256.cpp
++++ b/thirdparty/crypto/sha256.cpp
+@@ -9,7 +9,7 @@
+ 
+ // big endian architectures need #define __BYTE_ORDER __BIG_ENDIAN
+ #ifndef _MSC_VER
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(__PROSPERO__)
+ #if !defined(__BYTE_ORDER) && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)
+ #define __BYTE_ORDER __BYTE_ORDER__
+ #define __BIG_ENDIAN __ORDER_BIG_ENDIAN__
+diff --git a/thirdparty/ffmpeg-overlay/config.h b/thirdparty/ffmpeg-overlay/config.h
+new file mode 100644
+index 0000000..1bca650
+--- /dev/null
++++ b/thirdparty/ffmpeg-overlay/config.h
+@@ -0,0 +1,41 @@
++#if defined(WIN32) || defined(_WIN32)
++#if defined(__aarch64__) || defined(_M_ARM64)
++#include "config_windows_aarch64.h"
++#else
++#include "config_windows_x86_64.h"
++#endif
++#elif defined(__APPLE__) && defined(__MACH__)
++#if defined(__aarch64__) || defined(__arm64__)
++#include "config_macos_aarch64.h"
++#else
++#include "config_macos_x86_64.h"
++#endif
++#elif defined(__gnu_linux__)
++#if defined(__aarch64__)
++#include "config_linux_aarch64.h"
++#else
++#include "config_linux_x86_64.h"
++#endif
++#elif defined(__ANDROID__)
++#if defined(__aarch64__)
++#include "config_android_aarch64.h"
++#elif defined(__amd64__) || defined(__x86_64__)
++#include "config_android_x86_64.h"
++#else
++#error "android arch unsupported"
++#endif
++#elif defined(__PROSPERO__)
++#include "config_linux_x86_64.h"
++#undef HAVE_MALLOC_H
++#define HAVE_MALLOC_H 0
++#undef HAVE_MEMALIGN
++#define HAVE_MEMALIGN 0
++#undef HAVE_SYS_SELECT_H
++#define HAVE_SYS_SELECT_H 1
++#undef HAVE_ARC4RANDOM
++#define HAVE_ARC4RANDOM 1
++#undef CONFIG_ICONV
++#define CONFIG_ICONV 0
++#else
++#error "no config"
++#endif
+diff --git a/thirdparty/renderdoc/renderdoc_app.h b/thirdparty/renderdoc/renderdoc_app.h
+index 7ef9b60..83ce7e0 100644
+--- a/thirdparty/renderdoc/renderdoc_app.h
++++ b/thirdparty/renderdoc/renderdoc_app.h
+@@ -30,7 +30,7 @@
+ 
+ #if defined(WIN32) || defined(_WIN32)
+ 	#define RENDERDOC_CC __cdecl
+-#elif defined(__linux__) || defined(__NX__)
++#elif defined(__linux__) || defined(__NX__) || defined(__PROSPERO__)
+ 	#define RENDERDOC_CC
+ #else
+ 	#error "Unknown platform"
