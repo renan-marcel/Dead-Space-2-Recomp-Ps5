@@ -9,6 +9,11 @@ if(NOT EXISTS "${DS2_PS5_SDK_ROOT}/target/include/ps5platform/kernel.h" OR
     message(FATAL_ERROR "Set DS2_PS5_SDK_ROOT to a PS5_PayloadSDK installation with ps5platform and libc++ headers")
 endif()
 
+if(NOT CMAKE_CXX_COMPILER)
+    set(CMAKE_CXX_COMPILER "${DS2_PS5_SDK_ROOT}/bin/prospero-clang++" CACHE FILEPATH
+        "PS5_PayloadSDK compiler wrapper")
+endif()
+
 set(CMAKE_CXX_COMPILER_TARGET x86_64-sie-ps5)
 set(CMAKE_SYSROOT "${DS2_PS5_SDK_ROOT}")
 set(CMAKE_CXX_FLAGS_INIT

@@ -19,3 +19,9 @@ target_include_directories(ds2_ps5_probe SYSTEM PRIVATE
     "${DS2_PS5_SDK_ROOT}/target/include"
     "${DS2_PS5_VULKAN_INCLUDE}")
 target_compile_definitions(ds2_ps5_probe PRIVATE VK_NO_PROTOTYPES)
+
+# Verify that the official SDK wrapper can link the target's startup objects,
+# libc++, and kernel imports before attempting the much larger ReXGlue title.
+add_executable(ds2_ps5_link_probe link_probe_main.cpp $<TARGET_OBJECTS:ds2_ps5_probe>)
+target_compile_features(ds2_ps5_link_probe PRIVATE cxx_std_23)
+set_target_properties(ds2_ps5_link_probe PROPERTIES CXX_EXTENSIONS OFF)
