@@ -59,3 +59,32 @@ diff --git a/include/rex/string/numeric.h b/include/rex/string/numeric.h
        auto result = detail::portable_float_from_chars(p, end, v.f32[i]);
  #else
        auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);
+diff --git a/include/rex/chrono/chrono.h b/include/rex/chrono/chrono.h
+--- a/include/rex/chrono/chrono.h
++++ b/include/rex/chrono/chrono.h
+@@ -116,7 +116,7 @@
+ 
+ namespace std::chrono {
+ 
+-#if defined(__APPLE__) || defined(__NX__)
++#if defined(__APPLE__) || defined(__NX__) || defined(__PROSPERO__)
+ // Apple libc++ (and NX libc++ 13) does not expose clock_time_conversion or clock_cast.
+ template <class, class>
+ struct clock_time_conversion {};
+diff --git a/include/rex/platform/dynlib.h b/include/rex/platform/dynlib.h
+--- a/include/rex/platform/dynlib.h
++++ b/include/rex/platform/dynlib.h
+@@ -78,6 +78,13 @@
+ inline constexpr const char* kRenderDoc = "";
+ inline constexpr const char* kSpirvToolsSdkPath = "";
+ 
++#elif REX_PLATFORM_PS5
++
++// PS5 Vulkan is linked into the title; a loader shim still needs integration.
++inline constexpr const char* kVulkanLoader = "";
++inline constexpr const char* kRenderDoc = "";
++inline constexpr const char* kSpirvToolsSdkPath = "";
++
+ #else
+ #error No library names provided for the target platform.
+ #endif

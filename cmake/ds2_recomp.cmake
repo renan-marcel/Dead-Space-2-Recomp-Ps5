@@ -45,6 +45,11 @@ macro(ds2_setup_target target_name)
     target_compile_options(${target_name}_recomp PRIVATE ${REXGLUE_RECOMP_OPTIONS})
     target_link_libraries(${target_name} PRIVATE ${target_name}_recomp)
     target_include_directories(${target_name} PRIVATE "${DS2_GEN}" "${DS2_SRC}/app")
+    # Clang's Prospero target disables exceptions by default; the host app and
+    # disc-mount support use C++ exceptions for recoverable startup errors.
+    if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
+        target_compile_options(${target_name} PRIVATE -fexceptions)
+    endif()
     target_link_libraries(${target_name} PRIVATE rex::runtime)
     rexglue_configure_target(${target_name} ${ARGN})
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
