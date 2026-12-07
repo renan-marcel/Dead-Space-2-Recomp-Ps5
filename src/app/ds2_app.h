@@ -34,6 +34,9 @@
 #include <rex/system.h>
 #include <rex/ui/keybinds.h>
 #include "ds2_startup_provenance.h"
+#if REX_PLATFORM_PROSPERO
+#include "ds2_settings_cvars.h"
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -68,6 +71,10 @@ class Ds2App : public rex::ReXApp {
       window()->RequestClose();
     });
   }
+
+#if REX_PLATFORM_PROSPERO
+  void OnPostSetup() override { ds2::settings::InstallAudioGain(); }
+#endif
 
   // game_data_root must be a folder holding default.xex: ConstructRuntime checks
   // game_data_root/default.xex before loading (rex_app.cpp:265-284). tools/build.py stages

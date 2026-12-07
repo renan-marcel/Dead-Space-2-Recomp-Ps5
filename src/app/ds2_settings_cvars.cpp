@@ -1,0 +1,41 @@
+// Settings the in-game menu owns (docs/PS5-SETTINGS.md): the menu's own language and the output
+// volume. Volume and mute scale the shared output gain that every audio driver applies
+// (rex::audio::SetOutputGain), so they act live without touching the drivers.
+
+#include "ds2_settings_cvars.h"
+
+#include <algorithm>
+#include <string_view>
+
+#include <rex/audio/downmix.h>
+#include <rex/cvar.h>
+
+REXCVAR_DEFINE_STRING(ds2_menu_language, "pt", "DS2", "Settings menu language: pt, en")
+    .allowed({"pt", "en"})
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_INT32(ds2_audio_volume, 100, "DS2", "Output volume, 0-100")
+    .range(0, 100)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_BOOL(ds2_audio_mute, false, "DS2", "Mute audio output")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
+namespace ds2::settings {
+
+void ApplyAudioGain() {
+  const int volume = std::clamp(static_cast<int>(REXCVAR_GET(ds2_audio_volume)), 0, 100);
+  rex::audio::SetOutputGain(REXCVAR_GET(ds2_audio_mute) ? 0.0f : volume / 100.0f);
+}
+
+void InstallAudioGain() {
+  ApplyAudioGain();
+  rex::cvar::RegisterChangeCallback("ds2_audio_volume",
+                                    [](std::string_view, std::string_view) { ApplyAudioGain(); });
+  rex::cvar::RegisterChangeCallback("ds2_audio_mute",
+                                    [](std::string_view, std::string_view) { ApplyAudioGain(); });
+}
+
+std::string MenuLanguage() {
+  return REXCVAR_GET(ds2_menu_language);
+}
+
+}  // namespace ds2::settings

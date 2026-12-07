@@ -48,6 +48,8 @@ endif()
 if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
     include(ps5/title.cmake)
     ds2_ps5_title(ds2_rex_diagnostic)
+    # In-game settings menu (docs/PS5-SETTINGS.md)
+    target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_settings_cvars.cpp")
 endif()
 
 # Mod API (docs/MODDING.md). OFF: nothing below is compiled and the app is the plain build.
