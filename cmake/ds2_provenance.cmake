@@ -25,4 +25,6 @@ file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ds2-provenance")
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/ds2-provenance/ds2_build_provenance.h"
     "#pragma once\nnamespace ds2::provenance { inline constexpr const char* kBuildSources = \"${_ds2_provenance_text}\"; }\n")
 target_include_directories(ds2_rex_diagnostic PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/ds2-provenance")
-target_link_libraries(ds2_rex_diagnostic PRIVATE bcrypt shell32)
+if(WIN32)
+    target_link_libraries(ds2_rex_diagnostic PRIVATE bcrypt shell32)
+endif()

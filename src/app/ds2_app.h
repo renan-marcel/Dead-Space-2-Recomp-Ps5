@@ -28,6 +28,7 @@
 #include <rex/filesystem/devices/host_path_device.h>
 #include <rex/filesystem/vfs.h>
 #include <rex/logging.h>
+#include <rex/platform.h>
 #include <rex/rex_app.h>
 #include <rex/runtime.h>
 #include <rex/system.h>
@@ -97,7 +98,11 @@ class Ds2App : public rex::ReXApp {
     // Override it with --p4_vk_pipeline_cache_path or that env var; ds2.toml ranks below env.
     if (!cache_root().empty() && !std::getenv("REX_P4_VK_PIPELINE_CACHE_PATH")) {
       auto value = (cache_root() / "vk_pipelines.bin").string();
+#if REX_PLATFORM_WIN32
       p4_cache_seeded_ = _putenv_s("REX_P4_VK_PIPELINE_CACHE_PATH", value.c_str()) == 0;
+#else
+      p4_cache_seeded_ = setenv("REX_P4_VK_PIPELINE_CACHE_PATH", value.c_str(), 0) == 0;
+#endif
     }
   }
 

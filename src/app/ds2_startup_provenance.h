@@ -5,12 +5,15 @@
 #include <rex/cvar.h>
 #include <rex/filesystem.h>
 #include <rex/logging.h>
+#include <rex/platform.h>
 #include "ds2_build_provenance.h"
 
+#if REX_PLATFORM_WIN32
 #include <Windows.h>
 #include <bcrypt.h>
 #include <shellapi.h>
 #include <tlhelp32.h>
+#endif
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -47,10 +50,12 @@ inline constexpr const char* kKeys[] = {
     "window_height", "fullscreen", "ds2_mods", "ds2_mods_dir", "ds2_iso", "game_data_root",
     "user_data_root", "cache_root"};
 
+#if REX_PLATFORM_WIN32
 inline bool Allowed(std::string_view key) {
   for (auto candidate : kKeys) if (key == candidate) return true;
   return false;
 }
+#endif
 inline const char* SourceName(rex::cvar::Source source) {
   switch (source) {
     case rex::cvar::Source::kDefault: return "default";
@@ -72,6 +77,7 @@ inline std::string Quote(std::string_view value) {
   }
   return out + '"';
 }
+#if REX_PLATFORM_WIN32
 inline std::string Utf8(const wchar_t* value) {
   const int n = WideCharToMultiByte(CP_UTF8, 0, value, -1, nullptr, 0, nullptr, nullptr);
   if (n <= 0) return {};
@@ -108,6 +114,11 @@ inline std::string Sha256(const std::filesystem::path& path) {
   for (auto c : digest) { out += hex[c >> 4]; out += hex[c & 15]; }
   return out;
 }
+#else
+inline std::string Sha256(const std::filesystem::path&) {
+  return "unavailable";
+}
+#endif
 inline void LogFlag(std::string_view phase, const char* name) {
   if (!rex::cvar::GetFlagInfo(name)) {
     REXLOG_INFO("DS2_SETTING phase={} key={} registered=false", phase, name);
@@ -122,6 +133,7 @@ inline void Dump(bool p4_seeded) {
               Quote(kBuildSources));
   auto exe = rex::filesystem::GetExecutablePath();
   REXLOG_INFO("DS2_IDENTITY role=exe path={} sha256={}", Quote(exe.string()), Sha256(exe));
+#if REX_PLATFORM_WIN32
   // Inspect loaded modules rather than assuming the Release DLL naming variant.
   HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, GetCurrentProcessId());
   if (snapshot != INVALID_HANDLE_VALUE) {
@@ -136,6 +148,7 @@ inline void Dump(bool p4_seeded) {
     } while (Module32NextW(snapshot, &module));
     CloseHandle(snapshot);
   } else REXLOG_INFO("DS2_IDENTITY role=loaded_dll status=unavailable");
+#endif
   auto registered = rex::cvar::ListFlags();
   REXLOG_INFO("DS2_STARTUP registered_count={} planned_count={}", registered.size(), std::size(kKeys));
   for (auto key : kKeys) {
@@ -146,6 +159,7 @@ inline void Dump(bool p4_seeded) {
       REXLOG_INFO("DS2_ENV key={} value={} origin={}", env, Quote(value),
           env == "REX_P4_VK_PIPELINE_CACHE_PATH" && p4_seeded ? "ds2_seeded" : "user_env");
   }
+#if REX_PLATFORM_WIN32
   int argc = 0, omitted = 0;
   wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc);
   if (argv) {
@@ -162,6 +176,7 @@ inline void Dump(bool p4_seeded) {
     LocalFree(argv);
   }
   REXLOG_INFO("DS2_STARTUP argv_omitted={} argv_status={}", omitted, argv ? "parsed" : "unavailable");
+#endif
   REXLOG_INFO("DS2_STARTUP guest_scalar={} scalar_source=Clock::guest_time_scalar",
               rex::chrono::Clock::guest_time_scalar());
   auto mods_dir = rex::cvar::GetFlagByName("ds2_mods_dir");
@@ -175,12 +190,14 @@ inline void Dump(bool p4_seeded) {
     REXLOG_INFO("DS2_MOD_MANIFEST path={} sha256={} status=present_not_activation_proof",
                 Quote(path.string()), Sha256(path));
   REXLOG_INFO("DS2_STARTUP mod_manifest_count={} enumeration_error={}", manifests.size(), ec.value());
+#if REX_PLATFORM_WIN32
   using GetHint = const char* (__cdecl*)(const char*);
   auto sdl = GetModuleHandleW(L"SDL3.dll");
   auto get_hint = sdl ? reinterpret_cast<GetHint>(GetProcAddress(sdl, "SDL_GetHint")) : nullptr;
   const char* hint = get_hint ? get_hint("SDL_TIMER_RESOLUTION") : nullptr;
   REXLOG_INFO("DS2_STARTUP SDL_TIMER_RESOLUTION={} query_status={}",
               Quote(hint ? hint : "unset"), get_hint ? "queried" : "unavailable");
+#endif
   REXLOG_INFO("DS2_STARTUP presentation_identity_source=GPU_STARTUP_GPU_SURFACE_WINDOW_STARTUP");
   REXLOG_INFO("DS2_STARTUP end runtime_qualification=HOLD_NOT_MEASURED");
 }
