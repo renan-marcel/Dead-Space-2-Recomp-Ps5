@@ -250,6 +250,48 @@ index 3a54432..dd4a833 100644
  template <class, class>
  struct clock_time_conversion {};
  
+diff --git a/include/rex/hook.h b/include/rex/hook.h
+index 4ce4f9b..1656cf6 100644
+--- a/include/rex/hook.h
++++ b/include/rex/hook.h
+@@ -18,6 +18,7 @@
+ #include <fmt/format.h>
+ 
+ #include <rex/logging.h>
++#include <rex/platform.h>
+ #include <rex/ppc/context.h>
+ #include <rex/ppc/function.h>
+ #include <rex/system/kernel_state.h>
+@@ -68,16 +69,29 @@
+     ctx.r3.u64 = (value);                                                                 \
+   }
+ 
++// Static platforms link the runtime into the title, where no DLL boundary lets the
++// application's own definition of an export (e.g. a game's __imp__XamSwapDisc) take
++// precedence over the runtime's. There the runtime's exports are weak: a strong
++// application symbol replaces them, as an executable's does over the DLL on Windows.
++#if REX_PLATFORM_PROSPERO
++#define REX_EXPORT_LINKAGE(name) extern "C" __attribute__((weak)) REX_FUNC(name);
++#else
++#define REX_EXPORT_LINKAGE(name)
++#endif
++
+ // Export: hook + register in global registry for kernel ordinal lookup.
+ #define REX_EXPORT(name, function) \
++  REX_EXPORT_LINKAGE(name)         \
+   REX_HOOK(name, function)         \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
+ #define REX_EXPORT_STUB(name) \
++  REX_EXPORT_LINKAGE(name)    \
+   REX_STUB(name)              \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
+ #define REX_EXPORT_STUB_RETURN(name, retval) \
++  REX_EXPORT_LINKAGE(name)                   \
+   REX_STUB_RETURN(name, retval)              \
+   static rex::ppc::detail::PPCFuncRegistrar _ppc_reg_##name(#name, &name);
+ 
 diff --git a/include/rex/input/prospero/prospero_pad_input_driver.h b/include/rex/input/prospero/prospero_pad_input_driver.h
 new file mode 100644
 index 0000000..888be9a
@@ -289,6 +331,32 @@ index 7738a7f..27af72e 100644
    virtual bool Prefetch(size_t offset, size_t length) {
      (void)offset;
      (void)length;
+diff --git a/include/rex/memory/utils.h b/include/rex/memory/utils.h
+index 8ccb52c..843de40 100644
+--- a/include/rex/memory/utils.h
++++ b/include/rex/memory/utils.h
+@@ -98,6 +98,21 @@ bool IsWritableExecutableMemoryPreferred();
+ void* AllocFixed(void* base_address, size_t length, AllocationType allocation_type,
+                  PageAccess access);
+ 
++// Gives physical backing to every page of [base_address, base_address + length)
++// that has none, leaving newly backed pages without access and every page that
++// was already backed untouched. Guest heaps whose pages are smaller than host
++// pages never call AllocFixed for a commit; they only reconcile protection.
++// That suffices where guest views are file mappings the kernel fills on first
++// touch, and there this is a no-op. Prospero's arena is reserved without
++// backing, so a protection change alone leaves the page unbacked.
++#if REX_PLATFORM_PROSPERO
++bool EnsureCommitted(void* base_address, size_t length);
++#else
++inline bool EnsureCommitted(void*, size_t) {
++  return true;
++}
++#endif
++
+ // Deallocates and/or releases the given block of memory.
+ // When releasing memory length must be zero, as all pages in the region are
+ // released.
 diff --git a/include/rex/platform.h b/include/rex/platform.h
 index 577a92a..c522cbb 100644
 --- a/include/rex/platform.h
@@ -372,6 +440,33 @@ index 658f40c..a9ca805 100644
        auto result = detail::portable_float_from_chars(p, end, v.f32[i]);
  #else
        auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);
+diff --git a/include/rex/system/xmemory.h b/include/rex/system/xmemory.h
+index 0c39a42..7fe54bf 100644
+--- a/include/rex/system/xmemory.h
++++ b/include/rex/system/xmemory.h
+@@ -36,10 +36,11 @@ namespace rex::memory::detail {
+ /// sets host_address_offset when allocation_granularity() > 0x1000:
+ ///   - Windows:        64KB granularity  -> offset
+ ///   - macOS arm64:    16KB granularity  -> offset
++///   - Prospero:       64KB direct-memory unit -> offset
+ ///   - macOS x86_64:    4KB granularity  -> no offset
+ ///   - Linux (any):     4KB granularity  -> no offset (mmap handles it natively)
+ constexpr u32 PhysicalHostOffset([[maybe_unused]] u32 guest_addr) noexcept {
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && defined(__aarch64__))
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && defined(__aarch64__))
+   return (guest_addr >= 0xE0000000u) ? 0x1000u : 0u;
+ #else
+   return 0u;
+@@ -233,6 +234,9 @@ class BaseHeap {
+   // Callers must hold the global critical region - see
+   // AcquireHostPageReconcileLock.
+   bool SyncHostPageAccess(uint32_t start_page_number, uint32_t end_page_number);
++  // Backs the host pages under a commit when guest pages are smaller than host pages
++  // (rex::memory::EnsureCommitted); SyncHostPageAccess then grants their access.
++  bool EnsureHostBacking(uint32_t start_page_number, uint32_t end_page_number);
+ 
+   // Acquires the global critical region for operations that will run the host
+   // page reconcile pass, which reads watch state guarded by it.
 diff --git a/include/rex/thread/fiber.h b/include/rex/thread/fiber.h
 index b0935e2..1243e19 100644
 --- a/include/rex/thread/fiber.h
@@ -542,6 +637,32 @@ index 0000000..97d9d14
 +}  // namespace rex::ui
 +
 +#endif  // REX_PLATFORM_PROSPERO
+diff --git a/resources/templates/codegen/pch_h.inja b/resources/templates/codegen/pch_h.inja
+index 36f6004..5ffb99a 100644
+--- a/resources/templates/codegen/pch_h.inja
++++ b/resources/templates/codegen/pch_h.inja
+@@ -124,7 +124,7 @@ extern PPCFuncMapping PPCFuncMappings[];
+ // Memory Access
+ //=============================================================================
+ 
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
+ #define REX_PHYS_HOST_OFFSET(addr) (((u32)(addr) >= 0xE0000000u) ? 0x1000u : 0u)
+ #else
+ #define REX_PHYS_HOST_OFFSET(addr) 0u
+diff --git a/resources/templates/test/ppc_config_h.inja b/resources/templates/test/ppc_config_h.inja
+index 0c334f8..1d881bb 100644
+--- a/resources/templates/test/ppc_config_h.inja
++++ b/resources/templates/test/ppc_config_h.inja
+@@ -73,7 +73,7 @@
+ #endif
+ #endif
+ 
+-#if REX_PLATFORM_WIN32 || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
++#if REX_PLATFORM_WIN32 || REX_PLATFORM_PROSPERO || (REX_PLATFORM_MAC && REX_ARCH_ARM64)
+ #define REX_PHYS_HOST_OFFSET(addr) (((u32)(addr) >= 0xE0000000u) ? 0x1000u : 0u)
+ #else
+ #define REX_PHYS_HOST_OFFSET(addr) 0u
 diff --git a/src/audio/CMakeLists.txt b/src/audio/CMakeLists.txt
 index d55f16a..abbf374 100644
 --- a/src/audio/CMakeLists.txt
@@ -1522,12 +1643,25 @@ index 0000000..242a369
 +}
 +
 +}  // namespace rex::memory
+diff --git a/src/core/math_gcc.cpp b/src/core/math_gcc.cpp
+index 1ec7192..0477a67 100644
+--- a/src/core/math_gcc.cpp
++++ b/src/core/math_gcc.cpp
+@@ -34,7 +34,7 @@ uint8_t tzcnt(uint64_t v) {
+ }
+ 
+ bool bit_scan_forward(uint32_t v, uint32_t* out_first_set_index) {
+-  int i = ffs(v);
++  int i = __builtin_ffs(static_cast<int>(v));  // libc ffs is absent on Prospero
+   *out_first_set_index = i - 1;
+   return i != 0;
+ }
 diff --git a/src/core/memory_prospero.cpp b/src/core/memory_prospero.cpp
 new file mode 100644
-index 0000000..3ed2007
+index 0000000..44633ec
 --- /dev/null
 +++ b/src/core/memory_prospero.cpp
-@@ -0,0 +1,598 @@
+@@ -0,0 +1,626 @@
 +/**
 + * @file        core/memory_prospero.cpp
 + * @brief       Prospero (PS5) virtual memory & multi-view direct-memory guest arena
@@ -1709,8 +1843,10 @@ index 0000000..3ed2007
 +  }
 +}
 +
++// only_new: back the units that have no backing yet and leave them without access, touching
++// neither the protection of units already backed nor the range as a whole (EnsureCommitted).
 +bool CommitFileMappingRange(FileMapping& fm, const MappingView& view, uintptr_t addr, size_t length,
-+                            PageAccess access) {
++                            PageAccess access, bool only_new = false) {
 +  const uintptr_t page_begin = AlignDown(addr, kPage);
 +  const uintptr_t page_end = rex::round_up(addr + length, kPage);
 +  if (page_end > view.base + view.length) {
@@ -1755,7 +1891,11 @@ index 0000000..3ed2007
 +      for (size_t k = u; k < j; ++k) {
 +        fm.unit_state[k] = -2;
 +      }
-+      MaskUncommittedSubpages(block_vaddr, j - u, page_begin, page_end);
++      if (only_new) {
++        (void)sceKernelMprotect(reinterpret_cast<void*>(block_vaddr), block_bytes, 0);
++      } else {
++        MaskUncommittedSubpages(block_vaddr, j - u, page_begin, page_end);
++      }
 +    } else {
 +      while (j < u1 && (j - u) < kMaxShmChunkUnits && fm.unit_state[j] == -1 &&
 +             ViewsMaskForUnit(fm, j) == mask) {
@@ -1802,11 +1942,18 @@ index 0000000..3ed2007
 +        fm.unit_state[k] = block_idx;
 +      }
 +      const uintptr_t primary_vaddr = view.base + (u * kDirectUnit - view.file_offset);
-+      MaskUncommittedSubpages(primary_vaddr, block_units, page_begin, page_end);
++      if (only_new) {
++        (void)sceKernelMprotect(reinterpret_cast<void*>(primary_vaddr), block_bytes, 0);
++      } else {
++        MaskUncommittedSubpages(primary_vaddr, block_units, page_begin, page_end);
++      }
 +    }
 +    u = j;
 +  }
 +
++  if (only_new) {
++    return true;
++  }
 +  const int prot = ToPs5KernelProt(access);
 +  if (sceKernelMprotect(reinterpret_cast<void*>(page_begin), page_end - page_begin, prot) != 0) {
 +    REXSYS_ERROR("memory_prospero: sceKernelMprotect(0x{:X}, 0x{:X}, 0x{:X}) failed", page_begin,
@@ -1905,6 +2052,21 @@ index 0000000..3ed2007
 +  }
 +  g_private_regions.push_back({reinterpret_cast<uintptr_t>(reserved), aligned_size, true});
 +  return reserved;
++}
++
++bool EnsureCommitted(void* base_address, size_t length) {
++  if (!base_address || length == 0) {
++    return true;
++  }
++  std::lock_guard<std::mutex> lock(g_mutex);
++  const uintptr_t addr = reinterpret_cast<uintptr_t>(base_address);
++  MappingView* view = nullptr;
++  FileMapping* fm = FindMappingByAddress(addr, &view);
++  if (!fm || !view) {
++    // Outside the guest views (private regions, the arena hole): AllocFixed backs those itself.
++    return true;
++  }
++  return CommitFileMappingRange(*fm, *view, addr, length, PageAccess::kNoAccess, /*only_new=*/true);
 +}
 +
 +bool DeallocFixed(void* base_address, size_t length, DeallocationType deallocation_type) {
@@ -3039,7 +3201,7 @@ index 754fa13..632abd7 100644
  
  }  // namespace rex::system
 diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
-index ef0c6e6..b922efd 100644
+index ef0c6e6..a5f7e00 100644
 --- a/src/system/xmemory.cpp
 +++ b/src/system/xmemory.cpp
 @@ -165,17 +165,17 @@ bool Memory::Initialize() {
@@ -3065,6 +3227,51 @@ index ef0c6e6..b922efd 100644
      return false;
    }
  #else
+@@ -989,6 +989,22 @@ std::unique_lock<std::recursive_mutex> BaseHeap::AcquireHostPageReconcileLock()
+   return rex::thread::global_critical_region::AcquireDirect();
+ }
+ 
++bool BaseHeap::EnsureHostBacking(uint32_t start_page_number, uint32_t end_page_number) {
++  const uint32_t host_page_size = memory_->system_page_size_;
++  if (page_size_ >= host_page_size) {
++    return true;
++  }
++  // The host pages SyncHostPageAccess will protect for these guest pages.
++  const uint64_t guest_byte_start = uint64_t(start_page_number) << page_size_shift_;
++  const uint64_t guest_byte_end = ((uint64_t(end_page_number) + 1) << page_size_shift_) - 1;
++  const uint32_t host_page_first =
++      uint32_t((guest_byte_start + host_address_offset_) / host_page_size);
++  const uint32_t host_page_last = uint32_t((guest_byte_end + host_address_offset_) / host_page_size);
++  uint8_t* const pointer = membase_ + heap_base_ + size_t(host_page_first) * host_page_size;
++  const size_t length = (size_t(host_page_last - host_page_first) + 1) * host_page_size;
++  return rex::memory::EnsureCommitted(pointer, length);
++}
++
+ bool BaseHeap::SyncHostPageAccess(uint32_t start_page_number, uint32_t end_page_number) {
+   const uint32_t host_page_size = memory_->system_page_size_;
+   if (page_size_ >= host_page_size) {
+@@ -1434,6 +1450,10 @@ bool BaseHeap::AllocFixed(uint32_t base_address, uint32_t size, uint32_t alignme
+       REXSYS_ERROR("BaseHeap::AllocFixed failed to alloc range from host");
+       return false;
+     }
++  } else if ((allocation_type & memory::kMemoryAllocationCommit) &&
++             !EnsureHostBacking(start_page_number, end_page_number)) {
++    REXSYS_ERROR("BaseHeap::AllocFixed failed to back range on host");
++    return false;
+   }
+ 
+   // Set page state.
+@@ -1597,6 +1617,10 @@ bool BaseHeap::AllocRange(uint32_t low_address, uint32_t high_address, uint32_t
+       REXSYS_ERROR("BaseHeap::Alloc failed to alloc range from host");
+       return false;
+     }
++  } else if ((allocation_type & memory::kMemoryAllocationCommit) &&
++             !EnsureHostBacking(start_page_number, end_page_number)) {
++    REXSYS_ERROR("BaseHeap::Alloc failed to back range on host");
++    return false;
+   }
+ 
+   // Set page state.
 diff --git a/src/ui/CMakeLists.txt b/src/ui/CMakeLists.txt
 index 5bd3dc5..a4cdf9f 100644
 --- a/src/ui/CMakeLists.txt
@@ -3125,7 +3332,7 @@ index 5bd3dc5..a4cdf9f 100644
      pkg_check_modules(X11_XCB REQUIRED x11-xcb)
      # Required, not optional: vulkan/api.h pulls in <wayland-client.h> on every
 diff --git a/src/ui/rex_app.cpp b/src/ui/rex_app.cpp
-index b94fe9e..e839577 100644
+index b94fe9e..6d0f1b9 100644
 --- a/src/ui/rex_app.cpp
 +++ b/src/ui/rex_app.cpp
 @@ -26,7 +26,11 @@
@@ -3140,7 +3347,23 @@ index b94fe9e..e839577 100644
  #include <rex/input/input_system.h>
  #include <rex/kernel/init.h>
  #include <rex/string/numeric.h>
-@@ -142,8 +146,16 @@ bool ReXApp::SetupEnvironment() {
+@@ -34,6 +38,15 @@
+ #include <rex/system/achievement_manager.h>
+ #include <rex/system/gpu_plugin.h>
+ #include <rex/system/kernel_state.h>
++
++#if REX_PLATFORM_PROSPERO
++// Sony system imports: C linkage at file scope (a block-scope extern inside
++// namespace rex would name rex::sceSystemServiceLoadExec, which nothing exports).
++extern "C" {
++int sceSystemServiceLoadExec(const char* path, const char* const* argv);
++int sceKernelUsleep(uint32_t microseconds);
++}
++#endif
+ #include <rex/system/xthread.h>
+ #include <rex/ui/graphics_provider.h>
+ #include <rex/ui/keybinds.h>
+@@ -142,8 +155,16 @@ bool ReXApp::SetupEnvironment() {
      metadata_dir = metadata_root_cvar;
    }
  
@@ -3159,7 +3382,7 @@ index b94fe9e..e839577 100644
    OnConfigurePaths(path_config);
    game_data_root_ = path_config.game_data_root;
    user_data_root_ = path_config.user_data_root;
-@@ -168,7 +180,11 @@ bool ReXApp::SetupEnvironment() {
+@@ -168,7 +189,11 @@ bool ReXApp::SetupEnvironment() {
                                          log_level_str, category_levels);
    if (log_file_cvar.empty()) {
      log_config.app_name = std::string(GetName());
@@ -3171,7 +3394,7 @@ index b94fe9e..e839577 100644
    }
  
    rex::InitLogging(log_config);
-@@ -307,7 +323,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
+@@ -307,7 +332,11 @@ bool ReXApp::ConstructRuntime(const PathConfig& paths) {
  
  bool ReXApp::SetupPresentation() {
    config_.gpu_plugin = REXCVAR_GET(gpu_plugin);
@@ -3183,13 +3406,11 @@ index b94fe9e..e839577 100644
    config_.input_factory = REX_INPUT_BACKEND(rex::input::CreateDefaultInputSystem);
    config_.kernel_init = rex::kernel::InitializeKernel;
  
-@@ -508,7 +528,16 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
+@@ -508,7 +537,14 @@ void ReXApp::OnClosing(ui::UIEvent& e) {
    // reclaims the rest.
    REXLOG_INFO("Title terminated; hard-exiting process.");
    rex::FlushLogging();
 +#if REX_PLATFORM_PROSPERO
-+  extern int sceSystemServiceLoadExec(const char* path, const char* const* argv);
-+  extern int sceKernelUsleep(uint32_t microseconds);
 +  (void)sceSystemServiceLoadExec("exit", nullptr);
 +  for (;;) {
 +    sceKernelUsleep(100000);
@@ -3629,7 +3850,7 @@ index 0000000..142aa1f
 +  ProsperoExitTitle();
 +}
 diff --git a/thirdparty/CMakeLists.txt b/thirdparty/CMakeLists.txt
-index f102b56..ea18b44 100644
+index f102b56..e49ad31 100644
 --- a/thirdparty/CMakeLists.txt
 +++ b/thirdparty/CMakeLists.txt
 @@ -41,8 +41,10 @@ set(REQUIRED_SUBMODULES
@@ -3644,7 +3865,18 @@ index f102b56..ea18b44 100644
  
  if(REXGLUE_USE_VULKAN)
      list(APPEND REQUIRED_SUBMODULES
-@@ -242,8 +244,9 @@ target_include_directories(imgui PUBLIC
+@@ -177,6 +179,10 @@ set(SPDLOG_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_BUILD_BENCH OFF CACHE BOOL "" FORCE)
+ set(SPDLOG_INSTALL ON CACHE BOOL "" FORCE)
++if(REX_PLATFORM_PROSPERO OR CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
++  # The console's libc declares fwrite_unlocked but no system module exports it
++  set(SPDLOG_FWRITE_UNLOCKED OFF CACHE BOOL "" FORCE)
++endif()
+ add_subdirectory(spdlog)
+ target_compile_options(spdlog PRIVATE -w)
+ 
+@@ -242,8 +248,9 @@ target_include_directories(imgui PUBLIC
  target_compile_options(imgui PRIVATE -w)
  
  #=============================================================================
@@ -3655,7 +3887,7 @@ index f102b56..ea18b44 100644
  set(SDL_INSTALL ON CACHE BOOL "" FORCE)
  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
  set(SDL_STATIC ON CACHE BOOL "" FORCE)
-@@ -302,6 +305,7 @@ if(UNIX AND NOT APPLE)
+@@ -302,6 +309,7 @@ if(UNIX AND NOT APPLE)
  endif()
  
  add_subdirectory(sdl3)
@@ -3663,7 +3895,7 @@ index f102b56..ea18b44 100644
  
  #=============================================================================
  # DXC API headers (vendored from DirectXShaderCompiler, runtime-loaded)
-@@ -339,7 +343,15 @@ if(REXGLUE_USE_VULKAN)
+@@ -339,7 +347,15 @@ if(REXGLUE_USE_VULKAN)
  
      # Set policy minimum for older glslang versions with outdated cmake_minimum_required
      set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
@@ -3679,7 +3911,7 @@ index f102b56..ea18b44 100644
      # Create alias for older glslang versions that don't provide it
      if(NOT TARGET glslang::SPIRV)
          add_library(glslang::SPIRV ALIAS SPIRV)
-@@ -426,6 +438,10 @@ configure_file(
+@@ -426,6 +442,10 @@ configure_file(
    "${FFMPEG_OVERLAY_SRC_DIR}/bsf_list.c" "${FFMPEG_OVERLAY_BUILD_DIR}/libavcodec/bsf_list.c"
    COPYONLY
  )
@@ -3690,7 +3922,7 @@ index f102b56..ea18b44 100644
  
  # Common defines for both libraries
  set(FFMPEG_COMMON_DEFINES
-@@ -553,6 +569,7 @@ if(IS_ARM64)
+@@ -553,6 +573,7 @@ if(IS_ARM64)
      )
  endif()
  

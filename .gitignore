@@ -36,3 +36,6 @@ ds2.toml
 *.spec
 /build-temp/
 /build-installer/
+
+# PS5: local-only values (param overrides) and title output
+/ps5/local/
