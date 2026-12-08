@@ -19,6 +19,7 @@ inline constexpr StringEntry kStrings[] = {
     {"tab_gameplay", "Jogo", "Gameplay"},
     {"tab_achievements", "Conquistas", "Achievements"},
     {"tab_performance", "Desempenho", "Performance"},
+    {"tab_textures", "Texturas", "Textures"},
     {"tab_debug", "Depuração", "Debug"},
     // Rows
     {"row_resolution", "Resolução de saída", "Output resolution"},
@@ -37,6 +38,12 @@ inline constexpr StringEntry kStrings[] = {
     {"row_hud_memory", "Uso de memória", "Memory usage"},
     {"row_hud_gpu", "Uso de GPU", "GPU usage"},
     {"row_hud_position", "Posição dos indicadores", "Indicator position"},
+    {"row_ct_dump", "Exportar texturas", "Dump textures"},
+    {"row_ct_dump_preview", "Prévia PNG dos dumps", "PNG dump previews"},
+    {"row_ct_replace", "Usar pack de texturas", "Use texture pack"},
+    {"row_ct_memory", "Memória para texturas", "Texture memory"},
+    {"row_ct_max_size", "Tamanho máximo", "Maximum size"},
+    {"row_ct_diagnostics", "Diagnóstico de texturas", "Texture diagnostics"},
     {"row_perf_overlay", "Overlay de depuração", "Debug overlay"},
     {"row_log_level", "Nível de log", "Log level"},
     // Choices
@@ -54,6 +61,10 @@ inline constexpr StringEntry kStrings[] = {
     {"pos_top_left", "Superior esquerdo", "Top left"},
     {"pos_bottom_right", "Inferior direito", "Bottom right"},
     {"pos_bottom_left", "Inferior esquerdo", "Bottom left"},
+    {"ct_mem_256", "256 MB", "256 MB"},
+    {"ct_mem_512", "512 MB", "512 MB"},
+    {"ct_mem_1024", "1024 MB", "1024 MB"},
+    {"ct_mem_2048", "2048 MB", "2048 MB"},
     {"log_info", "Info", "Info"},
     {"log_debug", "Debug", "Debug"},
     {"log_trace", "Trace", "Trace"},
@@ -75,7 +86,7 @@ inline constexpr StringEntry kStrings[] = {
 
 // Ids used by the menu chrome (not referenced from the row table).
 inline constexpr std::string_view kUiStringIds[] = {
-    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_achievements", "tab_performance", "tab_debug",      "menu_title",
+    "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_achievements", "tab_performance", "tab_textures", "tab_debug",      "menu_title",
     "on",            "off",         "after_restart", "footer_select", "footer_back",
     "footer_tab",    "restart_notice", "action_show", "action_hide", "achievements_placeholder",
 };

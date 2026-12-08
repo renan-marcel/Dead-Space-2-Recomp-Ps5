@@ -154,4 +154,17 @@ inline int MoveRow(std::span<const RowRef> rows, int tab, int current, int dir) 
   return current;
 }
 
+// The tab L1 (dir -1) or R1 (dir +1) moves to from `tab`, skipping tabs that are not available
+// in this build, wrapping. Stays on `tab` when no other tab is available.
+inline int StepTab(std::span<const bool> available, int tab, int dir) {
+  const int n = static_cast<int>(available.size());
+  if (n == 0) return tab;
+  int i = tab;
+  for (int step = 0; step < n; ++step) {
+    i = ((i + dir) % n + n) % n;
+    if (available[i]) return i;
+  }
+  return tab;
+}
+
 }  // namespace ds2::menu
