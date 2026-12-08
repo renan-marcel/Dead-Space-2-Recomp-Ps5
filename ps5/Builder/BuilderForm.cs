@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Builder;
 
@@ -31,6 +32,9 @@ internal sealed class BuilderForm : Form
         Font = new Font("Consolas", 10)
     };
     private readonly Label status = new() { AutoSize = true, Text = "Pronto" };
+    private readonly ProgressBar progress = new() { Width = 160, Height = 18, Visible = false };
+    private string currentStep = "";
+    private string pendingLine = "";
     private readonly Button start = new() { Text = "Iniciar build", AutoSize = true };
     private readonly Button openOutput = new() { Text = "Abrir pasta do título", AutoSize = true, Enabled = false };
     private readonly Button openLog = new() { Text = "Abrir log", AutoSize = true, Enabled = false };
@@ -61,7 +65,9 @@ internal sealed class BuilderForm : Form
 
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
         actions.Controls.AddRange([start, openOutput, openDlc, openLog]);
+        progress.Margin = new Padding(12, 8, 0, 0);
         status.Margin = new Padding(12, 9, 0, 0);
+        actions.Controls.Add(progress);
         actions.Controls.Add(status);
 
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), ColumnCount = 1 };
@@ -117,7 +123,8 @@ internal sealed class BuilderForm : Form
             ("Código-fonte ReXGlue", "RexGlueSource"),
             ("ReXGlue instalado", "RexGluePrefix"),
             ("Arquivo RADV", "RadvArchive"),
-            ("Clang do host", "HostClang")
+            ("Clang do host", "HostClang"),
+            ("Cache de dependências", "DepsCache")
         })
         {
             var field = new TextBox { PlaceholderText = "Automático" };
@@ -272,16 +279,20 @@ internal sealed class BuilderForm : Form
             start.Enabled = false;
             options.Enabled = false;
             status.Text = "Em execução. Se o sudo pedir senha, use o terminal do build.";
+            currentStep = "";
+            pendingLine = "";
+            progress.Visible = false;
 
             Task exit = process.WaitForExitAsync();
             while (!exit.IsCompleted)
             {
-                log.AppendText(reader.ReadToEnd());
+                AppendLog(reader.ReadToEnd());
                 await Task.WhenAny(exit, Task.Delay(250));
             }
 
             await exit;
-            log.AppendText(reader.ReadToEnd());
+            AppendLog(reader.ReadToEnd());
+            progress.Visible = false;
 
             if (process.ExitCode == 0)
             {
@@ -310,6 +321,40 @@ internal sealed class BuilderForm : Form
             running = false;
             start.Enabled = true;
             options.Enabled = true;
+        }
+    }
+
+    // "==> [hora | total] etapa" from the script and Ninja's "[feitos/total ..." lines.
+    private static readonly Regex StepLine = new(@"^==> \[[^\]]*\] (.+)$");
+    private static readonly Regex ProgressLine = new(@"^\s*(?:RADV\s+)?\[(\d+)/(\d+)[\s\]]");
+
+    private void AppendLog(string text)
+    {
+        if (text.Length == 0)
+            return;
+        log.AppendText(text);
+
+        // Only whole lines carry the step or the progress; keep the tail for the next read.
+        string[] lines = (pendingLine + text).Split('\n');
+        pendingLine = lines[^1];
+        foreach (string raw in lines[..^1])
+        {
+            string line = raw.TrimEnd('\r');
+            if (StepLine.Match(line) is { Success: true } step)
+            {
+                currentStep = step.Groups[1].Value;
+                progress.Visible = false;
+                status.Text = currentStep;
+            }
+            else if (ProgressLine.Match(line) is { Success: true } count
+                && int.TryParse(count.Groups[1].Value, out int done)
+                && int.TryParse(count.Groups[2].Value, out int total) && total > 0)
+            {
+                progress.Maximum = total;
+                progress.Value = Math.Min(done, total);
+                progress.Visible = true;
+                status.Text = $"{currentStep}: {done}/{total} ({done * 100 / total}%)";
+            }
         }
     }
 
