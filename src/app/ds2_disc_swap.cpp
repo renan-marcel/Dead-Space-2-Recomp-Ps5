@@ -1,147 +1,179 @@
-// DS2 TU2 disc aliases. The executable and update stay mounted at game:.
-#include "ds2_disc_swap.h"
-
-#include <array>
-#include <cstddef>
-#include <mutex>
-
-#include <rex/filesystem/file_system.h>
-#include <rex/kernel/object/event_object.h>
-#include <rex/kernel/object/object_table.h>
-#include <rex/kernel/thread_state.h>
-#include <rex/kernel/title_runtime.h>
-#include <rex/kernel/types/status.h>
-#include <rex/kernel/types/xex.h>
-
+// DS2 TU2 adapter. Protocol: src_tu2/XDK/.../multidisc.cpp:133 and
+// src_tu2/DeadSpace/src/modules/multidisc/multidisc.cpp:685,1311.
+// Persistent-device/transaction design reference: doc-haz/infinite-undiscovery-recomp
+// 614a0a0ebd72103fce8aaa52c715d847b703a53e, src/disc_swap.h:138-181,237-310.
+// This implementation preserves DS2's separate TU2 game: mount.
 #include "ds2_rex_diagnostic_pch.h"
+#include "ds2_disc_swap.h"
+#include <rex/cvar.h>
+#include <rex/filesystem/devices/disc_image_device.h>
+#include <rex/filesystem/devices/host_path_device.h>
+#include <rex/filesystem/vfs.h>
+#include <rex/runtime.h>
+#include <rex/system/kernel_state.h>
+#include <rex/system/function_dispatcher.h>
+#include <rex/system/util/xex2_info.h>
+#include <rex/system/xevent.h>
+#include <array>
+#include <cstring>
+#include <stdexcept>
+using rex::X_STATUS; // SDK status macros use this unqualified typedef.
+
+REXCVAR_DEFINE_STRING(ds2_disc1_iso, "", "DS2", "Disc 1 ISO or extracted folder for automatic swaps.");
+REXCVAR_DEFINE_STRING(ds2_disc2_iso, "", "DS2", "Optional Disc 2 ISO or extracted folder for automatic swaps.");
 
 namespace ds2::disc_swap {
 namespace {
-using namespace rex;
 using namespace rex::filesystem;
-using namespace rex::kernel;
-
-constexpr std::array<std::string_view, 2> kDevices{
-    "\\Device\\Ds2Disc1", "\\Device\\Ds2Disc2"};
-constexpr std::string_view kInspect = "\\Device\\Ds2Inspect";
-constexpr u32 kTitleId = 0x454108DF;
-
-std::mutex disc_mutex;
-std::array<bool, 2> mounted{};
+constexpr std::array<const char*, 2> kDevices{"\\Device\\Ds2Disc1", "\\Device\\Ds2Disc2"};
+constexpr std::array<const char*, 2> kAliases{"d:", "\\Device\\Cdrom0"};
+constexpr const char* kUpdate = "\\Device\\Ds2TitleUpdate";
+// Disc identity measured in launcher/input-evidence.json and test-inputs/disc2/default.json.
+constexpr uint32_t kTitleId = 0x454108DF;
+VirtualFileSystem* fs = nullptr;
+std::array<Entry*, 2> roots{};
+Entry* update_root = nullptr;
 unsigned current_disc = 0;
 
-template <typename T>
-Result<T> Read(IFile& file, u64 offset) {
+struct CloseFile { void operator()(File* f) const { if (f) f->Destroy(); } };
+template <typename T> T Read(File& file, size_t offset) {
   T value{};
-  const u64 size = file.GetInfo().size;
-  if (offset > size || sizeof(T) > size - offset) {
-    return Err<T>(ErrorCategory::kFormat, "Truncated disc XEX header");
-  }
-  auto count = file.Read({reinterpret_cast<u8*>(&value), sizeof(T)}, offset);
-  if (!count || *count != sizeof(T)) {
-    return Err<T>(ErrorCategory::kIO, "Cannot read disc XEX header");
-  }
+  const size_t size = file.entry()->size();
+  if (offset > size || sizeof(T) > size - offset) throw std::runtime_error("Truncated disc XEX header");
+  size_t count = 0;
+  if (file.ReadSync({reinterpret_cast<uint8_t*>(&value), sizeof(T)}, offset, &count) != X_STATUS_SUCCESS ||
+      count != sizeof(T)) throw std::runtime_error("Cannot read disc XEX header");
   return value;
 }
 
-Result<unsigned> Identify(IFileSystem& fs) {
-  REX_TRY(auto opened, fs.Open(std::string(kInspect) + "\\default.xex", {.require_file = true}));
-  auto& file = *opened.file;
-  REX_TRY(auto header, Read<XEXHeader>(file, 0));
-  constexpr size_t kHeaderOffset = offsetof(XEXHeader, headers);
-  if (header.magic != 0x58455832 ||
-      header.header_count > (file.GetInfo().size - kHeaderOffset) / sizeof(XEXOptHeader)) {
-    return Err<unsigned>(ErrorCategory::kFormat, "Invalid disc XEX header");
+unsigned Identify(Device& device) {
+  auto* entry = device.ResolvePath("default.xex");
+  File* raw = nullptr;
+  if (!entry || entry->Open(FileAccess::kGenericRead, &raw) != X_STATUS_SUCCESS)
+    throw std::runtime_error("Disc has no readable default.xex");
+  std::unique_ptr<File, CloseFile> file(raw);
+  // SDK system/util/xex2_info.h supplies the on-disc layout and endian conversion.
+  auto header = Read<rex::xex2_header>(*file, 0);
+  if (header.magic != 0x58455832 || header.header_count >
+      (entry->size() - offsetof(rex::xex2_header, headers)) / sizeof(rex::xex2_opt_header))
+    throw std::runtime_error("Invalid disc XEX header");
+  for (uint32_t i = 0; i < header.header_count; ++i) {
+    auto opt = Read<rex::xex2_opt_header>(*file, offsetof(rex::xex2_header, headers) + i * sizeof(rex::xex2_opt_header));
+    if (opt.key != rex::XEX_HEADER_EXECUTION_INFO) continue;
+    auto info = Read<rex::xex2_opt_execution_info>(*file, opt.offset);
+    if (info.title_id != kTitleId || info.disc_count != 2 || info.disc_number < 1 || info.disc_number > 2)
+      throw std::runtime_error("ISO is not a Dead Space 2 two-disc release");
+    const auto marker = "disc" + std::to_string(info.disc_number) + "_info.txt";
+    if (!device.ResolvePath(marker)) throw std::runtime_error("DS2 disc identity marker is missing");
+    REXLOG_INFO("DS2_DISC_ID disc={} title={:08X} media={:08X}", info.disc_number,
+                uint32_t(info.title_id), uint32_t(info.media_id));
+    return info.disc_number;
   }
-  for (u32 i = 0; i < header.header_count; ++i) {
-    REX_TRY(auto opt, Read<XEXOptHeader>(file, kHeaderOffset + i * sizeof(XEXOptHeader)));
-    if (opt.key != kXEXHeaderExecutionInfo) continue;
-    REX_TRY(auto info, Read<XEXOptExecutionInfo>(file, opt.offset));
-    if (info.title_id != kTitleId || info.disc_count != 2 ||
-        info.disc_number < 1 || info.disc_number > 2) {
-      return Err<unsigned>(ErrorCategory::kValidation, "Source is not a Dead Space 2 disc");
-    }
-    const unsigned disc = info.disc_number;
-    const auto marker = std::string(kInspect) + "\\disc" + std::to_string(disc) + "_info.txt";
-    if (!fs.Stat(marker)) {
-      return Err<unsigned>(ErrorCategory::kValidation, "DS2 disc identity marker is missing");
-    }
-    REXLOG_INFO("DS2_DISC_ID disc={} title={:08X} media={:08X}", disc, kTitleId, u32(info.media_id));
-    return disc;
-  }
-  return Err<unsigned>(ErrorCategory::kFormat, "Disc XEX execution info missing");
+  throw std::runtime_error("Disc XEX execution info missing");
 }
 
-Result<unsigned> MountDisc(IFileSystem& fs, const std::filesystem::path& path,
-                           unsigned expected = 0) {
-  std::error_code ec;
-  const auto type = std::filesystem::is_directory(path, ec) ? ProviderType::kHostDirectory
-                                                           : ProviderType::kDiscImage;
-  REX_TRY_VOID(fs.Mount({std::string(kInspect), type, path}));
-  auto disc = Identify(fs);
-  REX_TRY_VOID(fs.Unmount(kInspect));
-  if (!disc) return std::unexpected(disc.error());
-  if (expected != 0 && *disc != expected) {
-    return Err<unsigned>(ErrorCategory::kValidation, "Configured disc number does not match XEX");
-  }
-  if (!mounted[*disc - 1]) {
-    REX_TRY_VOID(fs.Mount({std::string(kDevices[*disc - 1]), type, path}));
-    mounted[*disc - 1] = true;
-  }
-  return *disc;
+unsigned Mount(const std::filesystem::path& path, unsigned expected = 0) {
+  const bool extracted = std::filesystem::is_directory(path);
+  auto create_device = [&](std::string_view mount) -> std::unique_ptr<Device> {
+    if (extracted) return std::make_unique<HostPathDevice>(mount, path, true);
+    return std::make_unique<DiscImageDevice>(mount, path);
+  };
+  // Identify before registration, so a rejected input cannot alter aliases.
+  auto disc = create_device("\\Device\\Ds2Inspect");
+  if (!disc->Initialize()) throw std::runtime_error("Cannot open disc: " + path.string());
+  const auto number = Identify(*disc);
+  if (expected && number != expected) throw std::runtime_error("Configured disc number does not match disc header");
+  if (roots[number - 1]) return number;
+  disc = create_device(kDevices[number - 1]);
+  if (!disc->Initialize()) throw std::runtime_error("Cannot initialize disc mount");
+  auto* root = disc->ResolvePath("");
+  if (!root || !fs->RegisterDevice(std::move(disc))) throw std::runtime_error("Cannot register disc mount");
+  roots[number - 1] = root;
+  return number;
 }
 
-bool Select(IFileSystem& fs, unsigned number) {
-  if (number < 1 || number > mounted.size() || !mounted[number - 1]) return false;
-  const auto target = kDevices[number - 1];
-  const std::pair<std::string_view, std::string_view> links[] = {
-      {"d:", target}, {"\\Device\\Cdrom0", target}};
-  fs.ReplaceLinks(links);
+// Caller holds the SDK global critical region, also used by VFS path resolution.
+// Devices are never removed: outstanding files keep their original Entry/Device alive.
+bool Select(unsigned number) {
+  if (number < 1 || number > roots.size() || !roots[number - 1]) return false;
+  if (fs->ResolvePath("game:") != update_root) return false;
+  struct Previous { bool present; std::string target; };
+  std::array<Previous, kAliases.size()> previous;
+  for (size_t i = 0; i < kAliases.size(); ++i)
+    previous[i].present = fs->FindSymbolicLink(kAliases[i], previous[i].target);
+  try {
+    for (auto alias : kAliases) {
+      fs->UnregisterSymbolicLink(alias);
+      if (!fs->RegisterSymbolicLink(alias, kDevices[number - 1]) ||
+          fs->ResolvePath(alias) != roots[number - 1]) throw std::runtime_error("Alias verification failed");
+    }
+    if (fs->ResolvePath("game:") != update_root) throw std::runtime_error("TU2 mapping changed");
+  } catch (...) {
+    for (size_t i = 0; i < kAliases.size(); ++i) {
+      fs->UnregisterSymbolicLink(kAliases[i]);
+      if (previous[i].present && !fs->RegisterSymbolicLink(kAliases[i], previous[i].target))
+        throw std::runtime_error("Disc alias rollback failed");
+    }
+    return false;
+  }
   current_disc = number;
-  REXLOG_INFO("DS2_DISC_SELECT disc={} device={} tu2_preserved=true", number, target);
+  REXLOG_INFO("DS2_DISC_SELECT disc={} device={} tu2_preserved=true", number, kDevices[number - 1]);
   return true;
 }
-}  // namespace
+} // namespace
 
-Result<void> Prepare(TitleRuntime& title, const std::filesystem::path& boot_disc,
-                     const std::filesystem::path& disc1, const std::filesystem::path& disc2) {
-  std::lock_guard lock(disc_mutex);
-  mounted = {};
-  current_disc = 0;
-  auto& fs = title.GetFileSystem();
-  if (!fs.Stat("game:\\default.xexp")) {
-    return Err(ErrorCategory::kConfig, "TU2 requires default.xexp next to default.xex");
-  }
-  if (boot_disc.empty()) return Ok();
-  REX_TRY(auto boot, MountDisc(fs, boot_disc));
-  if (!disc1.empty()) REX_TRY_VOID(MountDisc(fs, disc1, 1));
-  if (!disc2.empty()) REX_TRY_VOID(MountDisc(fs, disc2, 2));
-  if (!Select(fs, boot)) {
-    return Err(ErrorCategory::kRuntime, "Cannot select the boot disc");
-  }
-  return Ok();
+void Prepare(rex::Runtime& runtime, const std::filesystem::path& boot_disc,
+             const std::filesystem::path& update_directory) {
+  if (!std::filesystem::is_regular_file(update_directory / "default.xexp"))
+    throw std::runtime_error("TU2 requires default.xexp next to default.xex");
+  fs = runtime.file_system();
+  const auto boot = Mount(boot_disc);
+  const std::array<std::string, 2> paths{REXCVAR_GET(ds2_disc1_iso), REXCVAR_GET(ds2_disc2_iso)};
+  for (unsigned i = 0; i < paths.size(); ++i) if (!paths[i].empty()) Mount(paths[i], i + 1);
+  auto update = std::make_unique<HostPathDevice>(kUpdate, update_directory, true);
+  if (!update->Initialize()) throw std::runtime_error("Cannot initialize TU2 mount");
+  update_root = update->ResolvePath("");
+  if (!update_root || !fs->RegisterDevice(std::move(update))) throw std::runtime_error("Cannot register TU2 mount");
+  auto lock = rex::thread::global_critical_region::AcquireDirect();
+  fs->UnregisterSymbolicLink("game:");
+  if (!fs->RegisterSymbolicLink("game:", kUpdate) || !Select(boot))
+    throw std::runtime_error("Cannot select boot disc and TU2 mapping");
 }
-}  // namespace ds2::disc_swap
+} // namespace ds2::disc_swap
 
-REX_EXTERN(Ds2XamSwapDisc) {
+// Strong application symbol resolves generated direct calls and the import map.
+// No IAT patching and no changes to the SDK or generated guest instructions.
+REX_EXTERN(__imp__XamSwapDisc) {
   using namespace ds2::disc_swap;
-  using namespace rex::kernel;
-  const auto requested = ctx.r3.u32;
-  const auto event_address = ctx.r4.u32;
+  const uint32_t requested = ctx.r3.u32;
+  const uint32_t event_address = ctx.r4.u32;
   ctx.r3.u64 = X_STATUS_UNSUCCESSFUL;
-  std::lock_guard lock(disc_mutex);
   REXLOG_INFO("DS2_DISC_REQUEST requested={} current={} event={:08X} lr={:08X}",
-              requested, current_disc, event_address, ctx.lr);
-  auto& title = GetCurrent();
-  auto event = event_address ? title.GetObjectTable().Resolve<EventObject>(event_address)
-                             : Pinned<EventObject>{};
-  if (!event || !Select(title.GetFileSystem(), requested)) {
-    REXLOG_ERROR("DS2_DISC_FAILED requested={} reason=missing disc or completion event", requested);
-    return;
+              requested, current_disc, event_address, uint32_t(ctx.lr));
+  try {
+    if (!fs || !event_address) throw std::runtime_error("Swap has no mount state or completion event");
+    auto* kernel = rex::system::kernel_state();
+    // GetNativeObject's optional type is a native dispatcher type, NOT XObject::Type.
+    // Follow xeKeSetEvent's default decoding, then check before casting.
+    auto event = rex::system::XObject::GetNativeObject(kernel, base + event_address);
+    if (!event || event->type() != rex::system::XObject::Type::Event)
+      throw std::runtime_error("Invalid swap completion event");
+    auto lock = rex::thread::global_critical_region::AcquireDirect();
+    if (!Select(requested)) throw std::runtime_error("Requested disc unavailable or alias transaction failed");
+    // Same operation as SDK xeKeSetEvent, after obtaining/validating the native event.
+    static_cast<rex::system::XEvent*>(event.get())->Set(1, false);
+    ctx.r3.u64 = X_STATUS_SUCCESS;
+    REXLOG_INFO("DS2_DISC_COMPLETE disc={} event={:08X}", requested, event_address);
+  } catch (const std::exception& error) {
+    REXLOG_ERROR("DS2_DISC_FAILED requested={} reason={}", requested, error.what());
+    // DS2 waits on the event, not the return code: leave it pending on failure.
   }
-  event->Set();
-  ctx.r3.u64 = X_STATUS_SUCCESS;
-  REXLOG_INFO("DS2_DISC_COMPLETE disc={} event={:08X}", current_disc, event_address);
+}
+
+void ds2::disc_swap::RegisterImport(rex::Runtime& runtime) {
+  // TU2 generated registration: src_tu2/ds2_rex_diagnostic_register.cpp.
+  if (!runtime.function_dispatcher()->SetFunction(0x82B0857C, __imp__XamSwapDisc))
+    throw std::runtime_error("Cannot register DS2 TU2 swap import");
 }
 
 // Small observation hooks retain the original guest bodies and log their results.
