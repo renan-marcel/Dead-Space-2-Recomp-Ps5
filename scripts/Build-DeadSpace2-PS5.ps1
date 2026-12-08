@@ -9,6 +9,7 @@ pacotes APT ausentes com sudo e prepara PS5_PayloadSDK, PS5_Vulkan,
 RADV Release e ReXGlue Prospero em um cache no Linux.
 Aceita caminhos Windows (C:\...) ou caminhos absolutos do WSL (/home/...).
 Use -SkipApt se os pacotes do Linux ja estiverem instalados.
+Use -LogPath para gravar a saida do build em um arquivo.
 Os parametros -PayloadSdk, -Ps5Vulkan, -RadvArchive, -RexGlueSource
 e -RexGluePrefix permitem usar dependencias locais.
 Por padrao o build fica no cache Linux e a entrega em build/ps5-package
@@ -35,6 +36,7 @@ param(
     [string] $RadvArchive,
     [string] $HostClang,
     [string] $Distro,
+    [string] $LogPath,
     [switch] $SkipApt,
     [ValidateRange(1, 1024)] [int] $Jobs = 4
 )
@@ -60,6 +62,7 @@ $config = @{
     clang = $HostClang
     jobs = $Jobs
     skip_apt = $SkipApt.IsPresent
+    log = $LogPath
 } | ConvertTo-Json -Compress
 $configArg = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($config))
 
@@ -85,8 +88,8 @@ settings=$(python3 -c '
 import base64, json, sys
 cfg = json.loads(base64.b64decode(sys.argv[1]))
 for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "update",
-            "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt"):
-    value = cfg.get(key, False)
+            "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt", "log"):
+    value = cfg.get(key, False if key == "skip_apt" else None)
     raw = "" if value is None else str(value)
     if any(ord(char) < 32 for char in raw):
         sys.exit(f"Caractere de controle no parametro {key}")
@@ -101,6 +104,28 @@ to_linux() {
     [[ $path == /* ]] || fail "Use um caminho absoluto Windows ou WSL: $path"
     realpath -m -- "$path"
 }
+
+pending=
+work=
+log_pid=
+cleanup() {
+    if [[ -n "$work" ]]; then rm -rf -- "$work"; fi
+    if [[ -n "$pending" ]]; then rm -rf -- "$pending"; fi
+    if [[ -n "$log_pid" ]]; then
+        exec 1>&3 2>&4 3>&- 4>&-
+        wait "$log_pid" || true
+    fi
+}
+trap cleanup EXIT
+if [[ -n ${args[14]:-} ]]; then
+    log=$(to_linux "${args[14]}")
+    mkdir -p -- "$(dirname -- "$log")"
+    touch -- "$log"
+    # Keep the terminal attached for sudo and mirror the build output to disk.
+    exec 3>&1 4>&2
+    exec > >(tee -a -- "$log" >&3) 2>&1
+    log_pid=$!
+fi
 
 repo=$(to_linux "${args[0]}")
 need_file "$repo/ps5/toolchain.cmake"
@@ -357,8 +382,7 @@ exec 9>"$cache/build.lock"
 flock --exclusive 9
 
 pending=$(mktemp -d "$output/.partial.XXXXXX")
-work=$(mktemp -d "$cache/media.XXXXXX") || { rmdir -- "$pending"; exit 1; }
-trap 'rm -rf -- "$work"; if [[ -n "$pending" ]]; then rm -rf -- "$pending"; fi' EXIT
+work=$(mktemp -d "$cache/media.XXXXXX")
 check_hash() {
     local actual
     actual=$(sha256sum < "$1")

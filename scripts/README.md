@@ -1,5 +1,7 @@
 # Build do título PS5
 
+O [PS5 Builder](../ps5/Builder/README.md) oferece uma interface Windows Forms em .NET 10 para configurar e executar este script.
+
 Execute o script a partir da raiz do repositório com PowerShell 7.2 ou superior. No Windows, ele usa uma distribuição Ubuntu 24.04 x64 instalada no WSL 2. Confira o nome e a versão da distribuição com `wsl --list --verbose` e substitua `Ubuntu-24.04` no exemplo se o nome cadastrado for diferente.
 
 ## Compilar sem mídia
