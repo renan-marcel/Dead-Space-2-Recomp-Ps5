@@ -10,8 +10,8 @@
 // (2 in gameplay). A second BEFORE hook caps n at target_vblanks.
 #include "ds2_modapi.h"
 
-#include <rex/logging.h>
-#include "../../../../src/app/ds2_cadence_window.h"
+#include <rex/logging/log_category.h>
+#include "ds2_cadence_window.h"
 
 #include <bit>
 #include <chrono>

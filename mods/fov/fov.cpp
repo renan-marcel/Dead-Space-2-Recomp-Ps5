@@ -12,7 +12,7 @@
 // it is.
 #include "ds2_modapi.h"
 
-#include <rex/logging.h>
+#include <rex/logging/log_category.h>
 
 #include <atomic>
 
