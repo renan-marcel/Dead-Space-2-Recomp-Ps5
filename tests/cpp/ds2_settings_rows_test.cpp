@@ -146,7 +146,6 @@ TEST_CASE(performance_tab_has_the_indicators) {
   CHECK(StepValue(pos, "top_right", +1) == "top_left");
   CHECK(StepValue(pos, "bottom_left", +1) == "bottom_left");
   CHECK(std::string_view(TabId(Tab::kPerformance)) == "tab_performance");
-  CHECK(kTabCount == 6);
 }
 
 TEST_CASE(achievements_tab_is_a_placeholder) {
@@ -164,4 +163,115 @@ TEST_CASE(frame_rate_row_offers_30_and_60) {
   CHECK(StepValue(fps, "30", +1) == "60");
   CHECK(StepValue(fps, "60", +1) == "60");
   CHECK(StepValue(fps, "60", -1) == "30");
+}
+
+// Custom textures (experimental, SDK backport): a Textures tab between Performance and Debug.
+TEST_CASE(textures_tab_sits_between_performance_and_debug) {
+  CHECK(kTabCount == 7);
+  CHECK(static_cast<int>(Tab::kTextures) == static_cast<int>(Tab::kPerformance) + 1);
+  CHECK(static_cast<int>(Tab::kDebug) == static_cast<int>(Tab::kTextures) + 1);
+  CHECK(std::string_view(TabId(Tab::kTextures)) == "tab_textures");
+  CHECK(std::string_view(TabId(Tab::kDebug)) == "tab_debug");
+  CHECK(Text("tab_textures", "pt") == "Texturas");
+  CHECK(Text("tab_textures", "en") == "Textures");
+}
+
+TEST_CASE(textures_tab_rows) {
+  struct Expected {
+    std::string_view cvar;
+    Kind kind;
+    bool restart;
+  };
+  constexpr Expected kExpected[] = {
+      {"custom_textures_dump", Kind::kBool, true},
+      {"custom_textures_dump_preview", Kind::kBool, true},
+      {"custom_textures_replace", Kind::kBool, true},
+      {"custom_textures_memory_limit", Kind::kList, true},
+      {"custom_textures_max_size", Kind::kList, true},
+      {"custom_textures_diagnostics", Kind::kBool, false},
+  };
+  // In this order, and nothing else in the tab: the paths are edited in ds2.toml.
+  std::size_t i = 0;
+  for (const Row& r : Rows()) {
+    if (r.tab != Tab::kTextures) continue;
+    CHECK(i < std::size(kExpected));
+    if (i >= std::size(kExpected)) break;
+    CHECK(r.cvar == kExpected[i].cvar);
+    CHECK(r.kind == kExpected[i].kind);
+    CHECK(r.restart == kExpected[i].restart);
+    ++i;
+  }
+  CHECK(i == std::size(kExpected));
+  CHECK(RowFor("custom_textures_dump_path").cvar.empty());
+  CHECK(RowFor("custom_textures_pack_path").cvar.empty());
+}
+
+TEST_CASE(texture_memory_and_size_choices) {
+  const Row& mem = RowFor("custom_textures_memory_limit");
+  CHECK(mem.choices.size() == 4);
+  CHECK(StepValue(mem, "512", +1) == "1024");
+  CHECK(StepValue(mem, "256", -1) == "256");
+  CHECK(StepValue(mem, "2048", +1) == "2048");
+  // A hand-set value off the list moves to its neighbour.
+  CHECK(StepValue(mem, "700", +1) == "1024");
+  CHECK(StepValue(mem, "700", -1) == "512");
+  CHECK(Text("ct_mem_512", "pt") == "512 MB");
+  CHECK(Text("ct_mem_2048", "en") == "2048 MB");
+
+  const Row& size = RowFor("custom_textures_max_size");
+  CHECK(size.choices.size() == 3);
+  CHECK(StepValue(size, "4096", +1) == "8192");
+  CHECK(StepValue(size, "4096", -1) == "2048");
+  CHECK(StepValue(size, "8192", +1) == "8192");
+}
+
+TEST_CASE(texture_rows_in_both_languages) {
+  for (std::string_view id : {"row_ct_dump", "row_ct_dump_preview", "row_ct_replace",
+                              "row_ct_memory", "row_ct_max_size", "row_ct_diagnostics"}) {
+    CHECK(Text(id, "pt") != id);
+    CHECK(Text(id, "en") != id);
+    CHECK(Text(id, "pt") != Text(id, "en"));
+  }
+  CHECK(Text("row_ct_dump", "pt") == "Exportar texturas");
+  CHECK(Text("row_ct_dump", "en") == "Dump textures");
+  CHECK(Text("row_ct_replace", "pt") == "Usar pack de texturas");
+  CHECK(Text("row_ct_replace", "en") == "Use texture pack");
+}
+
+TEST_CASE(serialize_rows_writes_texture_settings) {
+  auto get = [](std::string_view name) -> std::optional<std::string> {
+    if (name == "custom_textures_dump") return "true";
+    if (name == "custom_textures_dump_preview") return "false";
+    if (name == "custom_textures_replace") return "true";
+    if (name == "custom_textures_memory_limit") return "1024";
+    if (name == "custom_textures_max_size") return "8192";
+    if (name == "custom_textures_diagnostics") return "true";
+    return std::nullopt;
+  };
+  const std::string toml = SerializeRows(Rows(), get);
+  CHECK(toml.find("custom_textures_dump = true\n") != std::string::npos);
+  CHECK(toml.find("custom_textures_dump_preview = false\n") != std::string::npos);
+  CHECK(toml.find("custom_textures_replace = true\n") != std::string::npos);
+  CHECK(toml.find("custom_textures_memory_limit = 1024\n") != std::string::npos);
+  CHECK(toml.find("custom_textures_max_size = 8192\n") != std::string::npos);
+  CHECK(toml.find("custom_textures_diagnostics = true\n") != std::string::npos);
+  // The paths stay in ds2.toml.
+  CHECK(toml.find("_path") == std::string::npos);
+}
+
+TEST_CASE(tabs_without_their_cvars_are_hidden) {
+  auto all = [](std::string_view) { return true; };
+  auto no_textures = [](std::string_view name) {
+    return name.substr(0, std::string_view("custom_textures_").size()) != "custom_textures_";
+  };
+  CHECK(TabAvailable(Tab::kTextures, all));
+  // A build whose SDK has no custom textures (the PC build, or an older SDK) hides the tab.
+  CHECK(!TabAvailable(Tab::kTextures, no_textures));
+  CHECK(TabAvailable(Tab::kGraphics, no_textures));
+  CHECK(TabAvailable(Tab::kDebug, no_textures));
+  // A tab without rows by design (the Achievements placeholder) stays.
+  CHECK(TabAvailable(Tab::kAchievements, no_textures));
+  auto nothing = [](std::string_view) { return false; };
+  CHECK(!TabAvailable(Tab::kPerformance, nothing));
+  CHECK(TabAvailable(Tab::kDebug, nothing));  // The overlay action needs no cvar.
 }

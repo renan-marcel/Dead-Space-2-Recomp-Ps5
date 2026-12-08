@@ -101,3 +101,23 @@ TEST_CASE(gate_strips_combo_and_latches_both) {
   CHECK(g.Filter(0, false) == 0);
   CHECK(g.Filter(kBtnStart, false) == kBtnStart);
 }
+
+// L1/R1 skip tabs the build hides (the Textures tab without the SDK's custom texture cvars).
+TEST_CASE(tab_step_skips_hidden_tabs) {
+  const bool all[] = {true, true, true, true, true, true, true};
+  CHECK(StepTab(all, 0, +1) == 1);
+  CHECK(StepTab(all, 6, +1) == 0);
+  CHECK(StepTab(all, 0, -1) == 6);
+
+  const bool no_textures[] = {true, true, true, true, true, false, true};
+  CHECK(StepTab(no_textures, 4, +1) == 6);
+  CHECK(StepTab(no_textures, 6, -1) == 4);
+  CHECK(StepTab(no_textures, 6, +1) == 0);
+
+  // Only one tab available: stay on it.
+  const bool one[] = {false, false, true, false};
+  CHECK(StepTab(one, 2, +1) == 2);
+  CHECK(StepTab(one, 2, -1) == 2);
+  // Starting on a hidden tab moves to the next available one.
+  CHECK(StepTab(one, 0, +1) == 2);
+}

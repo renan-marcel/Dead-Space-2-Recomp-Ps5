@@ -13,15 +13,17 @@
 
 namespace ds2::settings {
 
-// kAchievements has no rows yet: the menu shows a placeholder there.
-enum class Tab { kGraphics, kAudio, kGameplay, kAchievements, kPerformance, kDebug };
-inline constexpr int kTabCount = 6;
+// kAchievements has no rows yet: the menu shows a placeholder there. kTextures needs the SDK's
+// custom texture cvars and is hidden without them (see TabAvailable).
+enum class Tab { kGraphics, kAudio, kGameplay, kAchievements, kPerformance, kTextures, kDebug };
+inline constexpr int kTabCount = 7;
 
 // String id of a tab's name.
 constexpr std::string_view TabId(Tab tab) {
-  constexpr std::string_view kIds[kTabCount] = {"tab_graphics",     "tab_audio",
-                                                "tab_gameplay",     "tab_achievements",
-                                                "tab_performance",  "tab_debug"};
+  constexpr std::string_view kIds[kTabCount] = {"tab_graphics",    "tab_audio",
+                                                "tab_gameplay",    "tab_achievements",
+                                                "tab_performance", "tab_textures",
+                                                "tab_debug"};
   return kIds[static_cast<int>(tab)];
 }
 
@@ -61,6 +63,12 @@ inline constexpr Choice kHudPositions[] = {{"top_right", "pos_top_right"},
                                            {"top_left", "pos_top_left"},
                                            {"bottom_right", "pos_bottom_right"},
                                            {"bottom_left", "pos_bottom_left"}};
+// Custom textures (experimental): the replacement memory budget in MB and the largest size.
+inline constexpr Choice kTextureMemory[] = {{"256", "ct_mem_256"},
+                                            {"512", "ct_mem_512"},
+                                            {"1024", "ct_mem_1024"},
+                                            {"2048", "ct_mem_2048"}};
+inline constexpr Choice kTextureSizes[] = {{"2048", ""}, {"4096", ""}, {"8192", ""}};
 inline constexpr Choice kLogLevels[] = {
     {"info", "log_info"}, {"debug", "log_debug"}, {"trace", "log_trace"}};
 
@@ -86,6 +94,17 @@ inline constexpr Row kRows[] = {
     {Tab::kPerformance, "row_hud_gpu", "ds2_hud_gpu", Kind::kBool, {}, 0, 0, 1, false},
     {Tab::kPerformance, "row_hud_position", "ds2_hud_position", Kind::kList, kHudPositions, 0, 0,
      1, false},
+    // The dump and pack folders are not rows: they are edited in ds2.toml.
+    {Tab::kTextures, "row_ct_dump", "custom_textures_dump", Kind::kBool, {}, 0, 0, 1, true},
+    {Tab::kTextures, "row_ct_dump_preview", "custom_textures_dump_preview", Kind::kBool, {}, 0, 0,
+     1, true},
+    {Tab::kTextures, "row_ct_replace", "custom_textures_replace", Kind::kBool, {}, 0, 0, 1, true},
+    {Tab::kTextures, "row_ct_memory", "custom_textures_memory_limit", Kind::kList, kTextureMemory,
+     0, 0, 1, true},
+    {Tab::kTextures, "row_ct_max_size", "custom_textures_max_size", Kind::kList, kTextureSizes, 0,
+     0, 1, true},
+    {Tab::kTextures, "row_ct_diagnostics", "custom_textures_diagnostics", Kind::kBool, {}, 0, 0, 1,
+     false},
     {Tab::kDebug, "row_perf_overlay", "", Kind::kAction, {}, 0, 0, 1, false},
     {Tab::kDebug, "row_log_level", "log_level", Kind::kList, kLogLevels, 0, 0, 1, true},
 };
@@ -126,6 +145,20 @@ bool RowAvailable(const Row& row, CvarExists&& cvar_exists) {
   if (row.cvar.empty()) return true;
   if (row.cvar == "present_effect") return cvar_exists("present_fsr_sharpness_reduction");
   return cvar_exists(row.cvar);
+}
+
+// Whether a tab belongs in the menu of this build: it has at least one available row, or it has
+// no rows by design (the Achievements placeholder). The Textures tab disappears when the SDK has
+// no custom texture cvars, as in the PC build.
+template <typename CvarExists>
+bool TabAvailable(Tab tab, CvarExists&& cvar_exists) {
+  bool has_rows = false;
+  for (const Row& row : Rows()) {
+    if (row.tab != tab) continue;
+    has_rows = true;
+    if (RowAvailable(row, cvar_exists)) return true;
+  }
+  return !has_rows;
 }
 
 // The menu's own settings as TOML, one `name = value` line per row whose cvar is registered

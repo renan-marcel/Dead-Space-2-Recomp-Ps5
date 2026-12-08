@@ -1,6 +1,7 @@
 #include "ds2_settings_menu.h"
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <fstream>
 #include <optional>
@@ -52,6 +53,15 @@ std::vector<menu::RowRef> VisibleRows() {
                     settings::RowAvailable(r, CvarExists) && settings::RowVisible(r, upscaler)});
   }
   return refs;
+}
+
+// Tabs this build shows: the Textures tab needs the SDK's custom texture cvars.
+std::array<bool, settings::kTabCount> AvailableTabs() {
+  std::array<bool, settings::kTabCount> available{};
+  for (int t = 0; t < settings::kTabCount; ++t) {
+    available[t] = settings::TabAvailable(static_cast<settings::Tab>(t), CvarExists);
+  }
+  return available;
 }
 
 // Writes the menu's settings to `path` through a temporary file, so a crash mid-write never
@@ -247,6 +257,8 @@ void SettingsMenu::DialogClosed() {
 }
 
 void SettingsMenu::SyncCursor() {
+  const auto available = AvailableTabs();
+  if (!available[tab_]) tab_ = menu::StepTab(available, tab_, +1);
   const auto refs = VisibleRows();
   if (row_ < 0 || row_ >= static_cast<int>(refs.size()) || refs[row_].tab != tab_ ||
       !refs[row_].visible) {
@@ -259,8 +271,7 @@ void SettingsMenu::Apply(menu::Action action) {
   switch (action) {
     case menu::Action::kTabPrev:
     case menu::Action::kTabNext:
-      tab_ = (tab_ + (action == menu::Action::kTabNext ? 1 : settings::kTabCount - 1)) %
-             settings::kTabCount;
+      tab_ = menu::StepTab(AvailableTabs(), tab_, action == menu::Action::kTabNext ? 1 : -1);
       row_ = menu::FirstVisibleRow(refs, tab_);
       return;
     case menu::Action::kUp:
@@ -328,21 +339,33 @@ void SettingsMenu::Draw() {
   Text(dl, font, small, ImVec2(min.x + pad, min.y + 16.0f * s), theme::kTextDim,
        settings::Text("menu_title", lang));
 
-  // Tab strip.
+  // Tab strip. Shrinks as a whole when the tab names do not fit the panel (seven tabs in
+  // Portuguese at 16:9 come close).
   float tab_x = min.x + pad;
   const float tab_y = min.y + 52.0f * s;
   const float tab_h = 44.0f * s;
+  const auto available = AvailableTabs();
+  float strip_width = 0.0f;
   for (int t = 0; t < settings::kTabCount; ++t) {
+    if (!available[t]) continue;
     const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
-    const ImVec2 ts = TextSize(font, body, name);
-    const ImVec2 a(tab_x, tab_y), b(tab_x + ts.x + 36.0f * s, tab_y + tab_h);
+    strip_width += TextSize(font, body, name).x + (36.0f + 12.0f) * s;
+  }
+  const float strip_room = (max.x - pad) - tab_x;
+  const float fit = strip_width > strip_room && strip_width > 0.0f ? strip_room / strip_width : 1.0f;
+  const float tab_text = body * fit;
+  for (int t = 0; t < settings::kTabCount; ++t) {
+    if (!available[t]) continue;
+    const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
+    const ImVec2 ts = TextSize(font, tab_text, name);
+    const ImVec2 a(tab_x, tab_y), b(tab_x + ts.x + 36.0f * s * fit, tab_y + tab_h);
     if (t == tab_) {
       dl->AddRectFilled(a, b, theme::kSelectedFill);
       dl->AddLine(ImVec2(a.x, b.y), ImVec2(b.x, b.y), theme::kSelected, 3.0f * s);
     }
-    Text(dl, font, body, ImVec2(a.x + 18.0f * s, a.y + (tab_h - ts.y) * 0.5f),
+    Text(dl, font, tab_text, ImVec2(a.x + 18.0f * s * fit, a.y + (tab_h - ts.y) * 0.5f),
          t == tab_ ? theme::kSelected : theme::kTextDim, name);
-    tab_x = b.x + 12.0f * s;
+    tab_x = b.x + 12.0f * s * fit;
   }
   dl->AddLine(ImVec2(min.x + pad * 0.5f, tab_y + tab_h + 6.0f * s),
               ImVec2(max.x - pad * 0.5f, tab_y + tab_h + 6.0f * s), theme::kLineDim, 1.0f);

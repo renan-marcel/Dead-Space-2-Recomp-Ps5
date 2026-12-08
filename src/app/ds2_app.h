@@ -158,6 +158,17 @@ class Ds2App : public rex::ReXApp {
     ds2::provenance::LogFlag("before_ds2_default", "vulkan_allow_present_mode_immediate");
     DefaultFlag("vulkan_allow_present_mode_immediate", "false");
     ds2::provenance::LogFlag("after_ds2_default", "vulkan_allow_present_mode_immediate");
+#if REX_PLATFORM_PROSPERO
+    // Custom textures (experimental, docs/PS5-SETTINGS.md): the SDK's relative defaults would
+    // resolve under the read-only /app0, so the dumps and the pack live in the user data folder
+    // (/data/ds2). A path set in ds2.toml, the menu override or REX_<FLAG> still wins. Without the
+    // SDK's custom textures the cvars do not exist and this does nothing.
+    if (!user_data_root().empty()) {
+      const auto textures = user_data_root() / "custom_textures";
+      DefaultFlag("custom_textures_dump_path", (textures / "dump").string().c_str());
+      DefaultFlag("custom_textures_pack_path", (textures / "pack").string().c_str());
+    }
+#endif
     // Keep compiled pipelines between runs (sdk/rexglue_ds2.patch, P4), so a shader only
     // stutters the first time it is seen. That cvar lives in the GPU plugin, registered after
     // this hook, so it is seeded through REX_<FLAG>, which the registry reads at registration.
