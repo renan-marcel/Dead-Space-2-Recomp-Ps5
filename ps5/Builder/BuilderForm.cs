@@ -9,8 +9,10 @@ internal sealed class BuilderForm : Form
     private readonly TextBox repository = new();
     private readonly TextBox distribution = new() { Text = "Ubuntu-24.04" };
     private readonly TextBox disc1 = new();
-    private readonly TextBox titleUpdate = new();
+    private readonly TextBox titleUpdate = new() { PlaceholderText = "default.xexp (ou use a pasta de updates)" };
+    private readonly TextBox updateDir = new() { PlaceholderText = "Pasta com os pacotes TU_… do Title Update 2" };
     private readonly TextBox disc2 = new();
+    private readonly TextBox dlcDir = new() { PlaceholderText = "Opcional: pasta com os pacotes de DLC" };
     private readonly TextBox outputRoot = new() { PlaceholderText = "build/ps5-package no repositório" };
     private readonly NumericUpDown jobs = new() { Minimum = 1, Maximum = 1024 };
     private readonly CheckBox buildOnly = new() { Text = "Compilar sem mídia (-BuildOnly)", AutoSize = true, Checked = true };
@@ -32,7 +34,9 @@ internal sealed class BuilderForm : Form
     private readonly Button start = new() { Text = "Iniciar build", AutoSize = true };
     private readonly Button openOutput = new() { Text = "Abrir pasta do título", AutoSize = true, Enabled = false };
     private readonly Button openLog = new() { Text = "Abrir log", AutoSize = true, Enabled = false };
+    private readonly Button openDlc = new() { Text = "Abrir pasta do DLC", AutoSize = true, Enabled = false };
     private string? outputPath;
+    private string? dlcPath;
     private string? logPath;
     private bool running;
 
@@ -56,7 +60,7 @@ internal sealed class BuilderForm : Form
         AddDependenciesTab();
 
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
-        actions.Controls.AddRange([start, openOutput, openLog]);
+        actions.Controls.AddRange([start, openOutput, openDlc, openLog]);
         status.Margin = new Padding(12, 9, 0, 0);
         actions.Controls.Add(status);
 
@@ -82,6 +86,7 @@ internal sealed class BuilderForm : Form
         start.Click += async (_, _) => await RunBuildAsync();
         openOutput.Click += (_, _) => OpenPath(outputPath);
         openLog.Click += (_, _) => OpenPath(logPath);
+        openDlc.Click += (_, _) => OpenPath(dlcPath);
         UpdateMediaControls();
     }
 
@@ -94,7 +99,9 @@ internal sealed class BuilderForm : Form
         AddRow(fields, "Pasta de saída", outputRoot, FolderButton(outputRoot));
         AddRow(fields, "Disco 1", disc1, FileButton(disc1, "Imagem ISO|*.iso"), FolderButton(disc1));
         AddRow(fields, "Title Update 2", titleUpdate, FileButton(titleUpdate, "Atualização XEXP|*.xexp"));
+        AddRow(fields, "Pasta de updates", updateDir, FolderButton(updateDir));
         AddRow(fields, "Disco 2 (opcional)", disc2, FileButton(disc2, "Imagem ISO|*.iso"), FolderButton(disc2));
+        AddRow(fields, "Pasta de DLC", dlcDir, FolderButton(dlcDir));
         AddRow(fields, "Modo de build", buildOnly);
     }
 
@@ -160,7 +167,7 @@ internal sealed class BuilderForm : Form
             buttons[index].AccessibleName = label + " · " + buttons[index].Text;
             fields.Controls.Add(buttons[index], index + 2, row);
         }
-        if (input == disc1 || input == disc2 || input == titleUpdate)
+        if (input == disc1 || input == disc2 || input == titleUpdate || input == updateDir)
         {
             mediaControls.Add(input);
             mediaControls.AddRange(buttons);
@@ -220,15 +227,22 @@ internal sealed class BuilderForm : Form
         if (!Path.IsPathFullyQualified(repo) || !File.Exists(BuildCommand.ScriptPath(repo)))
             throw new InvalidOperationException("Selecione a pasta do repositório que contém scripts\\Build-DeadSpace2-PS5.ps1.");
 
-        if (!buildOnly.Checked && (string.IsNullOrWhiteSpace(disc1.Text) || string.IsNullOrWhiteSpace(titleUpdate.Text)))
-            throw new InvalidOperationException("Informe o Disco 1 e o arquivo default.xexp do Title Update 2.");
+        if (!buildOnly.Checked)
+        {
+            if (string.IsNullOrWhiteSpace(disc1.Text))
+                throw new InvalidOperationException("Informe o Disco 1.");
+            if (string.IsNullOrWhiteSpace(titleUpdate.Text) == string.IsNullOrWhiteSpace(updateDir.Text))
+                throw new InvalidOperationException(
+                    "Informe o arquivo default.xexp do Title Update 2 ou a pasta de updates, não os dois.");
+        }
 
         var custom = advanced.ToDictionary(field => field.Key, field => field.Value.Text.Trim());
         if (custom["RexGlueSource"].Length > 0 && custom["RexGluePrefix"].Length > 0)
             throw new InvalidOperationException("Escolha o código-fonte do ReXGlue ou um prefixo já instalado.");
 
         return new BuildCommand(repo, distribution.Text.Trim(), (int)jobs.Value, buildOnly.Checked,
-            skipApt.Checked, disc1.Text.Trim(), titleUpdate.Text.Trim(), disc2.Text.Trim(), outputRoot.Text.Trim(), custom);
+            skipApt.Checked, disc1.Text.Trim(), titleUpdate.Text.Trim(), updateDir.Text.Trim(), disc2.Text.Trim(),
+            dlcDir.Text.Trim(), outputRoot.Text.Trim(), custom);
     }
 
     private async Task RunBuildAsync()
@@ -248,8 +262,10 @@ internal sealed class BuilderForm : Form
                 ?? throw new InvalidOperationException("O PowerShell não pôde ser iniciado.");
 
             outputPath = null;
+            dlcPath = null;
             log.Clear();
             openOutput.Enabled = false;
+            openDlc.Enabled = false;
             openLog.Enabled = true;
             running = true;
             start.Enabled = false;
@@ -268,10 +284,11 @@ internal sealed class BuilderForm : Form
 
             if (process.ExitCode == 0)
             {
-                const string outputPrefix = "No Windows: ";
-                outputPath = File.ReadLines(logPath)
-                    .LastOrDefault(line => line.StartsWith(outputPrefix, StringComparison.Ordinal))?[outputPrefix.Length..].Trim();
+                var lines = File.ReadAllLines(logPath);
+                outputPath = LastValue(lines, "No Windows: ");
+                dlcPath = LastValue(lines, "DLC no Windows: ");
                 openOutput.Enabled = Directory.Exists(outputPath);
+                openDlc.Enabled = Directory.Exists(dlcPath);
                 status.Text = "Build concluído";
             }
             else
@@ -294,6 +311,9 @@ internal sealed class BuilderForm : Form
             options.Enabled = true;
         }
     }
+
+    private static string? LastValue(IEnumerable<string> lines, string prefix) =>
+        lines.LastOrDefault(line => line.StartsWith(prefix, StringComparison.Ordinal))?[prefix.Length..].Trim();
 
     private void OpenPath(string? path)
     {

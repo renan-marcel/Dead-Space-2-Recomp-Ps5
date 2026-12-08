@@ -10,6 +10,10 @@ RADV Release e ReXGlue Prospero em um cache no Linux.
 Aceita caminhos Windows (C:\...) ou caminhos absolutos do WSL (/home/...).
 Use -SkipApt se os pacotes do Linux ja estiverem instalados.
 Use -LogPath para gravar a saida do build em um arquivo.
+Em vez de -TitleUpdate, -UpdateDir aceita a pasta com os pacotes do
+Title Update 2 e escolhe o pacote pelo Media ID do Disco 1.
+-DlcDir extrai os pacotes de DLC para a pasta ds2-data da entrega,
+que vai para /data/ds2 no console. Discos NTSC e PAL sao aceitos.
 Os parametros -PayloadSdk, -Ps5Vulkan, -RadvArchive, -RexGlueSource
 e -RexGluePrefix permitem usar dependencias locais.
 Por padrao o build fica no cache Linux e a entrega em build/ps5-package
@@ -20,6 +24,9 @@ dentro do repositorio. Cada entrega bem-sucedida tem sua propria pasta.
 
 .EXAMPLE
 ./Build-DeadSpace2-PS5.ps1 -Distro Ubuntu-24.04 -BuildOnly
+
+.EXAMPLE
+./Build-DeadSpace2-PS5.ps1 -Distro Ubuntu-24.04 -Disc1 'D:\DS2\Disc 1' -Disc2 'D:\DS2\Disc 2' -UpdateDir 'D:\DS2\Updates' -DlcDir 'D:\DS2\DLC'
 #>
 [CmdletBinding(DefaultParameterSetName = 'Package')]
 param(
@@ -29,9 +36,11 @@ param(
     [string] $RexGlueSource,
     [string] $RexGluePrefix,
     [Parameter(Mandatory, ParameterSetName = 'Package')] [string] $Disc1,
-    [Parameter(Mandatory, ParameterSetName = 'Package')] [string] $TitleUpdate,
+    [Parameter(ParameterSetName = 'Package')] [string] $TitleUpdate,
+    [Parameter(ParameterSetName = 'Package')] [string] $UpdateDir,
     [Parameter(ParameterSetName = 'Package')] [string] $Disc2,
     [Parameter(Mandatory, ParameterSetName = 'BuildOnly')] [switch] $BuildOnly,
+    [string] $DlcDir,
     [string] $OutputRoot,
     [string] $RadvArchive,
     [string] $HostClang,
@@ -45,6 +54,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if ($RexGlueSource -and $RexGluePrefix) {
     throw 'Use -RexGlueSource para compilar o ReXGlue ou -RexGluePrefix para usar uma instalacao existente.'
+}
+if (-not $BuildOnly -and [bool]$TitleUpdate -eq [bool]$UpdateDir) {
+    throw 'Informe -TitleUpdate (arquivo default.xexp) ou -UpdateDir (pasta com os pacotes do Title Update 2).'
 }
 
 $config = @{
@@ -63,6 +75,8 @@ $config = @{
     jobs = $Jobs
     skip_apt = $SkipApt.IsPresent
     log = $LogPath
+    update_dir = $UpdateDir
+    dlc = $DlcDir
 } | ConvertTo-Json -Compress
 $configArg = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($config))
 
@@ -88,7 +102,8 @@ settings=$(python3 -c '
 import base64, json, sys
 cfg = json.loads(base64.b64decode(sys.argv[1]))
 for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "update",
-            "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt", "log"):
+            "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt", "log",
+            "update_dir", "dlc"):
     value = cfg.get(key, False if key == "skip_apt" else None)
     raw = "" if value is None else str(value)
     if any(ord(char) < 32 for char in raw):
@@ -383,10 +398,19 @@ flock --exclusive 9
 
 pending=$(mktemp -d "$output/.partial.XXXXXX")
 work=$(mktemp -d "$cache/media.XXXXXX")
+# Discos aceitos (NTSC e PAL) e o default.xexp do TU2 que corresponde a cada Disco 1.
+declare -A disc1_update=(
+    [928597ddb80240b8aefeef0a70a9476ee85d6de733035b326dd155c2094a3408]=8d386d37e8f71937b9d9c4b34bdbf85240101479c8aaece1002d94e7cdc01ec2
+    [9bf5d8c65b4500c8b775b4605ae4a0e4f9c3c06a4cd1ed554827b133c21d76ac]=e58d61332bb58121158959ba7835ad236c998db6218fa34656fbb7ce74fd8efd
+)
+disc2_hashes='78d834922b39a68de45b0da319b9d90d28d62d7db1d12e0c8446dbf302c18a6e c84cccccbe768c71c6326d4cd762ee37b3eb78ba2f2de46ca343682619ab1c94'
 check_hash() {
-    local actual
+    local actual hash
     actual=$(sha256sum < "$1")
-    [[ ${actual%% *} == "$2" ]] || fail "SHA-256 divergente em $1 (esperado $2)."
+    for hash in $2; do
+        [[ ${actual%% *} != "$hash" ]] || return 0
+    done
+    fail "SHA-256 divergente em $1 (${actual%% *}; esperado: $2)."
 }
 read_disc() {
     local path=$1 number=$2 hash=$3
@@ -408,16 +432,40 @@ read_disc() {
 if [[ $build_only == False ]]; then
     step 'Validando a midia local e o TU2'
     disc1=$(to_linux "${args[5]}")
-    update=$(to_linux "${args[6]}")
     disc2=
+    read_disc "$disc1" 1 "${!disc1_update[*]}"
+    disc1_hash=$(sha256sum < "$work/disc1.xex")
+    disc1_hash=${disc1_hash%% *}
+    if [[ -n ${args[15]} ]]; then
+        # Cada pacote do TU2 traz no cabecalho o Media ID do disco que ele atualiza.
+        update_dir=$(to_linux "${args[15]}")
+        media=$(python3 "$repo/tools/find_stfs.py" media "$work/disc1.xex")
+        mapfile -d '' tu_packages < <(python3 "$repo/tools/find_stfs.py" packages "$update_dir" \
+            --type B0000 --media "$media")
+        (( ${#tu_packages[@]} == 1 )) ||
+            fail "Esperado um pacote do Title Update para o Media ID $media em $update_dir; encontrados ${#tu_packages[@]}."
+        printf 'Title Update do Disco 1 (Media ID %s): %s\n' "$media" "${tu_packages[0]}"
+        python3 "$repo/tools/extract_dlc.py" "${tu_packages[0]}" --user-root "$work/tu" >/dev/null
+        update=$(find "$work/tu" -path '*/disc001/default.xexp' -type f -print -quit)
+        [[ -n "$update" ]] || fail "O pacote ${tu_packages[0]} nao contem disc001/default.xexp."
+    else
+        update=$(to_linux "${args[6]}")
+    fi
     need_file "$update"
     cp -- "$update" "$work/default.xexp"
-    check_hash "$work/default.xexp" '8d386d37e8f71937b9d9c4b34bdbf85240101479c8aaece1002d94e7cdc01ec2'
-    read_disc "$disc1" 1 '928597ddb80240b8aefeef0a70a9476ee85d6de733035b326dd155c2094a3408'
+    check_hash "$work/default.xexp" "${disc1_update[$disc1_hash]}"
     if [[ -n ${args[7]} ]]; then
         disc2=$(to_linux "${args[7]}")
-        read_disc "$disc2" 2 '78d834922b39a68de45b0da319b9d90d28d62d7db1d12e0c8446dbf302c18a6e'
+        read_disc "$disc2" 2 "$disc2_hashes"
     fi
+fi
+dlc_packages=()
+if [[ -n ${args[16]} ]]; then
+    step 'Procurando os pacotes de DLC'
+    dlc_dir=$(to_linux "${args[16]}")
+    mapfile -d '' dlc_packages < <(python3 "$repo/tools/find_stfs.py" packages "$dlc_dir" --type 2)
+    (( ${#dlc_packages[@]} )) || fail "Nenhum pacote de DLC do Dead Space 2 em $dlc_dir."
+    printf 'DLC: %s\n' "${dlc_packages[@]}"
 fi
 
 common=(-G Ninja --toolchain "$toolchain" -DCMAKE_BUILD_TYPE=Release "-DDS2_PS5_SDK_ROOT=$sdk")
@@ -478,10 +526,23 @@ if [[ $build_only == False ]]; then
         printf 'ds2_disc2_iso = "%s"\n' "$disc2_path" >> "$app/ds2.toml"
     fi
 fi
+if (( ${#dlc_packages[@]} )); then
+    # O runtime monta o DLC a partir da pasta do usuario (/data/ds2), nao de /app0.
+    step 'Extraindo o DLC para /data/ds2'
+    for package in "${dlc_packages[@]}"; do
+        python3 "$repo/tools/extract_dlc.py" "$package" --user-root "$pending/ds2-data"
+    done
+fi
 
 delivery="$output/$(date -u +%Y%m%dT%H%M%SZ)-${pending##*.}"
 mv -T -- "$pending" "$delivery"
 pending=
+if [[ -d "$delivery/ds2-data" ]]; then
+    printf '\nDLC: envie o conteudo de %s para /data/ds2 no console.\n' "$delivery/ds2-data"
+    if command -v wslpath >/dev/null && windows_path=$(wslpath -w "$delivery/ds2-data"); then
+        printf 'DLC no Windows: %s\n' "$windows_path"
+    fi
+fi
 if [[ $build_only == True ]]; then
     printf '\nPasta do titulo para teste de build: %s/%s\n' "$delivery" "$title_id"
 else

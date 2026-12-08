@@ -11,7 +11,9 @@ internal sealed record BuildCommand(
     bool SkipApt,
     string Disc1,
     string TitleUpdate,
+    string UpdateDir,
     string Disc2,
+    string DlcDir,
     string OutputRoot,
     IReadOnlyDictionary<string, string> Advanced)
 {
@@ -44,8 +46,10 @@ internal sealed record BuildCommand(
         {
             Add("-Disc1", Disc1);
             Add("-TitleUpdate", TitleUpdate);
+            Add("-UpdateDir", UpdateDir);
             Add("-Disc2", Disc2);
         }
+        Add("-DlcDir", DlcDir);
 
         if (SkipApt)
             process.ArgumentList.Add("-SkipApt");

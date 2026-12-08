@@ -27,6 +27,20 @@ Informe o Disco 1 da sua cópia do jogo e o `default.xexp` do Title Update 2 par
   -Jobs 6
 ```
 
+Em vez de `-TitleUpdate`, `-UpdateDir` aceita a pasta com os pacotes do Title Update 2 (`TU_12K226V_…`), inclusive em subpastas. O script lê o Media ID do Disco 1, escolhe o pacote que o atualiza e extrai dele o `disc001/default.xexp`. Discos NTSC e PAL são aceitos; o `default.xexp` precisa corresponder à região do Disco 1.
+
+`-DlcDir` aponta para a pasta com os pacotes de DLC e também funciona com `-BuildOnly`. O script extrai cada pacote para `ds2-data`, ao lado da pasta do título. O jogo lê o DLC de `/data/ds2`, não de `/app0`. Por isso envie o conteúdo de `ds2-data` (a pasta `0000000000000000`) para `/data/ds2` no console.
+
+```powershell
+.\scripts\Build-DeadSpace2-PS5.ps1 `
+  -Distro Ubuntu-24.04 `
+  -Disc1 'D:\DS2\Disc 1' `
+  -Disc2 'D:\DS2\Disc 2' `
+  -UpdateDir 'D:\DS2\Updates' `
+  -DlcDir 'D:\DS2\DLC' `
+  -Jobs 6
+```
+
 A saída padrão é `build/ps5-package/<execução>/PPSA99205`. O script imprime o caminho final depois de validar a pasta. Com `-BuildOnly`, a pasta contém somente os arquivos do título, sem os discos e o TU2.
 
 Use `Get-Help .\scripts\Build-DeadSpace2-PS5.ps1 -Full` para ver as opções de build e os caminhos para reaproveitar dependências locais.
