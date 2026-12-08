@@ -131,6 +131,8 @@ for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "updat
     print(raw)
 ' "$1")
 mapfile -t args <<< "$settings"
+# $(...) removes trailing newlines, so an empty last value (the cache folder) disappears.
+while (( ${#args[@]} < 18 )); do args+=(""); done
 to_linux() {
     local path=$1
     if [[ "$path" =~ ^[a-zA-Z]:[\\/] ]]; then
