@@ -404,7 +404,10 @@ if [[ -n "$rex_source" ]]; then
         -DREXGLUE_USE_VULKAN=ON -DREXGLUE_USE_D3D12=OFF -DREXGLUE_ENABLE_TRACY=OFF \
         -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
     cmake --build "$cache/rexglue-build" --parallel "$jobs"
-    cmake --install "$cache/rexglue-build"
+    # O instalador do ReXGlue grava o registro CMake no HOME. O titulo
+    # encontra o SDK pelo prefixo explicito, sem precisar do registro do usuario.
+    mkdir -p -- "$cache/rexglue-home"
+    HOME="$cache/rexglue-home" cmake --install "$cache/rexglue-build"
 fi
 for lib in librexruntime.a librexgpu-xenos.a; do
     [[ -n $(find "$rex_prefix" -name "$lib" -type f -print -quit) ]] ||
