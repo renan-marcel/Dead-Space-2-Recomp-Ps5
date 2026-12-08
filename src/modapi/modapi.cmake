@@ -26,8 +26,7 @@ else()
     set(DS2_NAMES_TSV "${_ds2_names_default}")
 endif()
 set(_ds2_gen "${CMAKE_BINARY_DIR}/modapi_gen")
-# The registration table that is compiled: the named tree's (organize --ids pdb renames the
-# symbols there, so dispatchers must override the renamed weak symbol) or codegen's.
+# Legacy registration is kept as a symbol index for the hook generator.
 set(_ds2_reg "${DS2_GEN}/ds2_rex_diagnostic_register.cpp")
 set(_ds2_tool "${DS2_ROOT}/tools/modapi/gen_hooks.py")
 
@@ -71,6 +70,7 @@ set_property(TARGET ds2_rex_diagnostic PROPERTY SOURCES
 target_include_directories(ds2_rex_diagnostic PRIVATE
     "${DS2_SRC}/modapi" "${_ds2_gen}")
 target_compile_definitions(ds2_rex_diagnostic PRIVATE DS2_MODS=1)
+target_link_libraries(ds2_rex_diagnostic PRIVATE rex::tomlplusplus)
 
 add_custom_command(TARGET ds2_rex_diagnostic POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${DS2_MODS_DIR}" "$<TARGET_FILE_DIR:ds2_rex_diagnostic>/mods"
