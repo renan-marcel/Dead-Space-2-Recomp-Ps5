@@ -35,7 +35,9 @@ include(cmake/ds2_recomp.cmake)
 add_executable(ds2_rex_diagnostic WIN32 "${DS2_SRC}/app/main.cpp")
 set_target_properties(ds2_rex_diagnostic PROPERTIES OUTPUT_NAME ds2)
 
-ds2_setup_target(ds2_rex_diagnostic)
+# GPU_PLUGINS stages rexgpu-xenos.dll (built from the patched SDK, so it carries the C4
+# compute-write barrier fix) next to ds2.exe; ds2_app.h defaults gpu_plugin=xenos.
+ds2_setup_target(ds2_rex_diagnostic GPU_PLUGINS xenos)
 include(cmake/ds2_provenance.cmake)
 if(DS2_TARGET STREQUAL "tu2")
     target_compile_definitions(ds2_rex_diagnostic PRIVATE DS2_TARGET_TU2=1)
