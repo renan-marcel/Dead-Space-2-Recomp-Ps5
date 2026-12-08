@@ -1,0 +1,529 @@
+#Requires -Version 7.2
+<#
+.SYNOPSIS
+Compila o alvo Prospero de Dead Space 2 Recomp no WSL e prepara a pasta do titulo.
+
+.DESCRIPTION
+Use Ubuntu 24.04 x64 ja instalado no WSL 2. O script instala os
+pacotes APT ausentes com sudo e prepara PS5_PayloadSDK, PS5_Vulkan,
+RADV Release e ReXGlue Prospero em um cache no Linux.
+Aceita caminhos Windows (C:\...) ou caminhos absolutos do WSL (/home/...).
+Use -SkipApt se os pacotes do Linux ja estiverem instalados.
+Os parametros -PayloadSdk, -Ps5Vulkan, -RadvArchive, -RexGlueSource
+e -RexGluePrefix permitem usar dependencias locais.
+Por padrao o build fica no cache Linux e a entrega em build/ps5-package
+dentro do repositorio. Cada entrega bem-sucedida tem sua propria pasta.
+
+.EXAMPLE
+./Build-DeadSpace2-PS5.ps1 -RepoRoot 'C:\Dev\Dead-Space-2-Recomp-Ps5' -Distro Ubuntu-24.04 -Disc1 'D:\DS2\Disc 1.iso' -TitleUpdate 'D:\DS2\TU2\disc001\default.xexp' -Disc2 'D:\DS2\Disc 2.iso' -Jobs 8
+
+.EXAMPLE
+./Build-DeadSpace2-PS5.ps1 -Distro Ubuntu-24.04 -BuildOnly
+#>
+[CmdletBinding(DefaultParameterSetName = 'Package')]
+param(
+    [string] $RepoRoot = (Get-Location).Path,
+    [string] $PayloadSdk,
+    [string] $Ps5Vulkan,
+    [string] $RexGlueSource,
+    [string] $RexGluePrefix,
+    [Parameter(Mandatory, ParameterSetName = 'Package')] [string] $Disc1,
+    [Parameter(Mandatory, ParameterSetName = 'Package')] [string] $TitleUpdate,
+    [Parameter(ParameterSetName = 'Package')] [string] $Disc2,
+    [Parameter(Mandatory, ParameterSetName = 'BuildOnly')] [switch] $BuildOnly,
+    [string] $OutputRoot,
+    [string] $RadvArchive,
+    [string] $HostClang,
+    [string] $Distro,
+    [switch] $SkipApt,
+    [ValidateRange(1, 1024)] [int] $Jobs = 4
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+if ($RexGlueSource -and $RexGluePrefix) {
+    throw 'Use -RexGlueSource para compilar o ReXGlue ou -RexGluePrefix para usar uma instalacao existente.'
+}
+
+$config = @{
+    repo = $RepoRoot
+    sdk = $PayloadSdk
+    vulkan = $Ps5Vulkan
+    rex_source = $RexGlueSource
+    rex_prefix = $RexGluePrefix
+    disc1 = $Disc1
+    update = $TitleUpdate
+    disc2 = $Disc2
+    build_only = $BuildOnly.IsPresent
+    output = $OutputRoot
+    radv = $RadvArchive
+    clang = $HostClang
+    jobs = $Jobs
+    skip_apt = $SkipApt.IsPresent
+} | ConvertTo-Json -Compress
+$configArg = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($config))
+
+$buildScript = @'
+set -Eeuo pipefail
+shopt -s inherit_errexit
+export LC_ALL=C.UTF-8
+umask 022
+
+fail() { printf 'Erro: %s\n' "$*" >&2; exit 1; }
+need_file() { [[ -s "$1" && -f "$1" ]] || fail "Arquivo ausente ou vazio: $1"; }
+need_exe() { [[ -f "$1" && -x "$1" ]] || fail "Executavel Linux ausente ou sem permissao: $1"; }
+step() { printf '\n[%s]\n' "$1"; }
+trap 'printf "Falha na linha %s do fluxo WSL. Veja a mensagem anterior.\n" "$LINENO" >&2' ERR
+
+[[ $(uname -m) == x86_64 ]] || fail 'Use uma distribuicao WSL 2 x86-64.'
+for cmd in python3 sha256sum flock realpath mktemp; do
+    command -v "$cmd" >/dev/null || fail "Instale $cmd na distribuicao Linux."
+done
+
+# JSON mantem os caminhos como dados, inclusive aspas, espacos e caracteres Unicode.
+settings=$(python3 -c '
+import base64, json, sys
+cfg = json.loads(base64.b64decode(sys.argv[1]))
+for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "update",
+            "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt"):
+    value = cfg.get(key, False)
+    raw = "" if value is None else str(value)
+    if any(ord(char) < 32 for char in raw):
+        sys.exit(f"Caractere de controle no parametro {key}")
+    print(raw)
+' "$1")
+mapfile -t args <<< "$settings"
+to_linux() {
+    local path=$1
+    if [[ "$path" =~ ^[a-zA-Z]:[\\/] ]]; then
+        path=$(wslpath -a -u "$path") || fail "Caminho Windows inacessivel: $1"
+    fi
+    [[ $path == /* ]] || fail "Use um caminho absoluto Windows ou WSL: $path"
+    realpath -m -- "$path"
+}
+
+repo=$(to_linux "${args[0]}")
+need_file "$repo/ps5/toolchain.cmake"
+sdk_revision=27d76d74f3c83b65092b4d2ed3b2374a95af5c3b
+vulkan_revision=3929c4528604cedb6775af4ef2d7ee37239e28ac
+rex_revision=d6a3c635e48ede1b188c4d5084a1b1254a1bea3a
+deps="${XDG_CACHE_HOME:-$HOME/.cache}/ds2-ps5/dependencies"
+sdk="$deps/ps5-payload-sdk-${sdk_revision:0:12}"
+if [[ -n ${args[1]} ]]; then sdk=$(to_linux "${args[1]}"); fi
+[[ "$sdk" != *[[:space:]]* ]] ||
+    fail 'Instale o PS5_PayloadSDK em um caminho Linux sem espacos. A toolchain CMake usa esse caminho nas flags.'
+vulkan="$deps/PS5_Vulkan-${vulkan_revision:0:12}"
+if [[ -n ${args[2]} ]]; then vulkan=$(to_linux "${args[2]}"); fi
+rex_source=
+rex_prefix=
+if [[ -n ${args[3]} ]]; then
+    rex_source=$(to_linux "${args[3]}")
+elif [[ -n ${args[4]} ]]; then
+    rex_prefix=$(to_linux "${args[4]}")
+else
+    rex_source="$deps/rexglue-sdk-ps5-${rex_revision:0:12}"
+fi
+output="$repo/build/ps5-package"
+if [[ -n ${args[8]} ]]; then output=$(to_linux "${args[8]}"); fi
+radv="$vulkan/.deps/native/radv-release/lib/libvulkan_radeon.ps5.a"
+if [[ -n ${args[9]} ]]; then radv=$(to_linux "${args[9]}"); fi
+jobs=${args[11]}
+build_only=${args[12]}
+skip_apt=${args[13]}
+
+install_host_packages() {
+    [[ $skip_apt != True ]] || return 0
+    local packages=(build-essential ca-certificates cmake git ninja-build pkg-config python3
+        clang-18 lld-18 llvm-18 llvm-18-dev libclang-rt-18-dev wget unzip rsync
+        python3-venv python3-mako python3-packaging python3-yaml python3-ply
+        bison flex zlib1g-dev libelf-dev libdrm-dev libexpat1-dev
+        libclang-18-dev libclang-cpp18-dev libclc-18 libclc-18-dev
+        libllvmspirvlib-18-dev spirv-tools spirv-headers glslang-tools)
+    local missing=() package
+    local ID= VERSION_ID=
+    source /etc/os-release
+    [[ $ID == ubuntu && $VERSION_ID == 24.04 ]] ||
+        fail 'A preparacao via APT usa Ubuntu 24.04. Em outra distribuicao, prepare as ferramentas equivalentes e use -SkipApt.'
+    for package in "${packages[@]}"; do
+        if [[ $(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null) != installed ]]; then
+            missing+=("$package")
+        fi
+    done
+    if (( ${#missing[@]} )); then
+        local admin=()
+        if (( EUID != 0 )); then
+            command -v sudo >/dev/null || fail 'Instale sudo ou execute como root no WSL.'
+            admin=(sudo)
+        fi
+        step 'Instalando os pacotes ausentes no Ubuntu'
+        "${admin[@]}" apt-get update
+        "${admin[@]}" apt-get install --yes --no-install-recommends "${missing[@]}"
+    fi
+}
+
+checkout_pinned() {
+    local target=$1 origin=$2 revision=$3 staging
+    if [[ -e "$target" ]]; then
+        [[ -d "$target/.git" && $(git -C "$target" rev-parse HEAD) == "$revision" ]] ||
+            fail "Checkout gerenciado fora da revisao $revision: $target"
+        return 0
+    fi
+    staging=$(mktemp -d "$deps/.checkout.XXXXXX")
+    if ! (git -C "$staging" init --quiet &&
+        git -C "$staging" remote add origin "$origin" &&
+        git -C "$staging" fetch --depth=1 origin "$revision" &&
+        git -C "$staging" checkout --quiet --detach FETCH_HEAD &&
+        mv -T -- "$staging" "$target"); then
+        rm -rf -- "$staging"
+        fail "Falha ao obter $origin na revisao $revision."
+    fi
+}
+
+prepare_sdk() (
+    local source_dir="$deps/PS5_PayloadSDK-${sdk_revision:0:12}"
+    checkout_pinned "$source_dir" https://github.com/renan-marcel/PS5_PayloadSDK.git "$sdk_revision"
+    local exported
+    exported=$(mktemp -d "$deps/.sdk-source.XXXXXX")
+    trap 'rm -rf -- "$exported"' EXIT
+    git -C "$source_dir" archive "$sdk_revision" | tar -x -C "$exported"
+    LLVM_CONFIG="$llvm_config" bash "$exported/platform/tools/setup-sdk.sh" "$sdk" "$sdk_revision" "$deps"
+)
+
+prepare_native_tool() {
+    local native="$vulkan/tooling/native" clangxx="$llvm_bin/clang++" archive temp
+    archive=$("$clangxx" -print-file-name=libz.a)
+    need_file "$archive"
+    mkdir -p -- "$vulkan/build/host"
+    temp=$(mktemp "$native_tool.XXXXXX")
+    if ! "$clangxx" -std=c++20 -O2 -Wall -Wextra -Werror \
+        "$native/native_app_builder.cpp" "$native/self_container.cpp" \
+        "$native/elf_object.cpp" "$native/sce_module_writer.cpp" "$archive" -o "$temp"; then
+        rm -f -- "$temp"
+        fail 'Falha ao compilar ps5-native-tool.'
+    fi
+    chmod +x -- "$temp"
+    mv -fT -- "$temp" "$native_tool"
+}
+
+prepare_radv() (
+    local radv_script="$vulkan/tools/build-radv.sh" radv_sdk="$vulkan/.deps/native/ps5-payload-sdk"
+    local mesa_revision mesa meson_env ninja_runner
+    command -v glslangValidator >/dev/null || fail 'Instale o pacote glslang-tools para compilar o RADV.'
+    need_file "$radv_script"
+    need_file "$sdk/.ps5-sdk-revision"
+    mesa_revision=$(sed -nE 's/^mesa_revision=\$\{PS5_MESA_REVISION:-([0-9a-f]{40})\}$/\1/p' "$radv_script")
+    [[ $mesa_revision =~ ^[0-9a-f]{40}$ ]] ||
+        fail 'O checkout PS5_Vulkan nao declara a revisao do Mesa no formato esperado. Use -RadvArchive com um build existente.'
+    mesa="$deps/PS5_Mesa-${mesa_revision:0:12}"
+    checkout_pinned "$mesa" https://github.com/renan-marcel/PS5_Mesa.git "$mesa_revision"
+
+    mkdir -p -- "$(dirname -- "$radv_sdk")"
+    if [[ -e "$radv_sdk" || -L "$radv_sdk" ]]; then
+        [[ $(realpath -e -- "$radv_sdk") == "$(realpath -e -- "$sdk")" ]] ||
+            fail "O PS5_Vulkan ja usa outro SDK em $radv_sdk. Indique esse SDK com -PayloadSdk ou use o checkout gerenciado."
+    else
+        ln -s -- "$sdk" "$radv_sdk"
+    fi
+
+    meson_env="$deps/meson-1.7.2"
+    if [[ ! -x "$meson_env/bin/meson" ]]; then
+        python3 -m venv --system-site-packages "$meson_env"
+        "$meson_env/bin/python" -m pip install --disable-pip-version-check 'meson==1.7.2'
+    fi
+    ninja_runner="$deps/ninja-radv"
+    cat > "$ninja_runner" <<'RUN_NINJA'
+#!/usr/bin/env bash
+exec ninja -j "$DS2_BUILD_JOBS" "$@"
+RUN_NINJA
+    chmod +x -- "$ninja_runner"
+    if [[ -s "$radv" ]]; then return 0; fi
+    # O upstream usa PROVENANCE.txt para decidir se o build pode ser reutilizado.
+    rm -f -- "$(dirname -- "$(dirname -- "$radv")")/PROVENANCE.txt"
+    PATH="$meson_env/bin:$llvm_bin:$PATH" CC="$llvm_bin/clang" CXX="$llvm_bin/clang++" \
+        DS2_BUILD_JOBS="$jobs" NINJA="$ninja_runner" MESON="$meson_env/bin/meson" \
+        PS5_MESA_FORK="$mesa" PS5_MESA_REVISION="$mesa_revision" bash "$radv_script" release
+    need_file "$radv"
+)
+
+native_tool="$vulkan/build/host/ps5-native-tool"
+runtime="$vulkan/runtime/libc.prx"
+mkdir -p -- "$deps"
+exec 8>"$deps/bootstrap.lock"
+flock --exclusive 8
+if [[ -z ${args[1]} && ! -s "$sdk/target/lib/libps5platform.a" ||
+      -z ${args[2]} && ! -d "$vulkan/.git" ||
+      -z ${args[3]} && -z ${args[4]} && ! -d "$rex_source/.git" ||
+      ! -x "$native_tool" || ! -s "$runtime" || ( -z ${args[9]} && ! -s "$radv" ) ]]; then
+    install_host_packages
+fi
+for cmd in cmake ninja; do
+    command -v "$cmd" >/dev/null || fail "Instale $cmd na distribuicao Linux."
+done
+if [[ ( -z ${args[1]} && ! -s "$sdk/target/lib/libps5platform.a" ) ||
+      ! -x "$native_tool" || ! -s "$runtime" || ( -z ${args[9]} && ! -s "$radv" ) ]]; then
+    llvm_config=$(command -v llvm-config-18) || fail 'O bootstrap exige llvm-config-18.'
+    llvm_bin=$("$llvm_config" --bindir)
+fi
+if [[ -z ${args[1]} ]]; then
+    if [[ ! -s "$sdk/target/lib/libps5platform.a" ]]; then
+        step 'Instalando PS5_PayloadSDK e ps5platform'
+        rm -f -- "$sdk/.ps5-sdk-revision"
+        prepare_sdk
+    fi
+    [[ -r "$sdk/.ps5-sdk-revision" && $(<"$sdk/.ps5-sdk-revision") == "$sdk_revision" ]] ||
+        fail "PS5_PayloadSDK gerenciado fora da revisao esperada: $sdk"
+fi
+if [[ -z ${args[2]} ]]; then
+    step 'Preparando o checkout PS5_Vulkan'
+    checkout_pinned "$vulkan" https://github.com/renan-marcel/PS5_Vulkan.git "$vulkan_revision"
+fi
+if [[ ! -x "$native_tool" ]]; then
+    step 'Compilando ps5-native-tool'
+    prepare_native_tool
+fi
+if [[ ! -s "$runtime" ]]; then
+    step 'Gerando o runtime libc.prx do PS5_Vulkan'
+    need_file "$vulkan/tools/rebuild-libc.sh"
+    PATH="$llvm_bin:$PATH" CXX="$llvm_bin/clang++" BUILD_JOBS="$jobs" \
+        TAR_OPTIONS="${TAR_OPTIONS:+$TAR_OPTIONS }--no-same-owner" \
+        bash "$vulkan/tools/rebuild-libc.sh"
+    need_file "$runtime"
+fi
+if [[ -z ${args[9]} && ! -s "$radv" ]]; then
+    step 'Compilando RADV Release para PS5'
+    prepare_radv
+fi
+if [[ -z ${args[3]} && -z ${args[4]} ]]; then
+    step 'Preparando o checkout ReXGlue Prospero'
+    checkout_pinned "$rex_source" https://github.com/renan-marcel/rexglue-sdk-ps5.git "$rex_revision"
+    git -C "$rex_source" submodule update --init --recursive --jobs "$jobs"
+fi
+flock --unlock 8
+exec 8>&-
+
+step 'Validando toolchain e dependencias'
+cmake_version=$(cmake --version)
+[[ "$cmake_version" =~ ^cmake\ version\ ([0-9]+)\.([0-9]+) ]] || fail 'Versao de CMake desconhecida.'
+(( BASH_REMATCH[1] > 3 || (BASH_REMATCH[1] == 3 && BASH_REMATCH[2] >= 25) )) ||
+    fail 'O projeto exige CMake 3.25 ou superior.'
+toolchain=$repo/ps5/toolchain.cmake
+sce_sys=$repo/ps5/sce_sys
+for file in "$repo/CMakeLists.txt" "$toolchain" "$sce_sys/param.json" "$repo/ps5/tools/link.sh" \
+    "$repo/src_tu2/sources.cmake" "$sdk/target/include/ps5platform/kernel.h" \
+    "$sdk/target/include/c++/v1/type_traits" "$sdk/target/lib/libps5platform.a" \
+    "$sdk/target/lib/libc++abi.a" "$sdk/target/lib/libunwind.a" "$radv" \
+    "$vulkan/tools/radv-link.sh" "$vulkan/tooling/prospero-clang18" \
+    "$vulkan/runtime/libc.prx" "$vulkan/runtime/libc.prx.sha256"; do
+    need_file "$file"
+done
+for file in "$sdk/bin/prospero-clang" "$sdk/bin/prospero-clang++" "$sdk/bin/prospero-lld" \
+    "$sdk/bin/llvm-nm" "$vulkan/build/host/ps5-native-tool"; do
+    need_exe "$file"
+done
+if [[ -z ${args[10]} ]]; then
+    clang=$(command -v clang-18 || command -v clang || true)
+elif [[ ${args[10]} == /* || ${args[10]} =~ ^[a-zA-Z]:[\\/] ]]; then
+    clang=$(to_linux "${args[10]}")
+else
+    clang=$(command -v "${args[10]}" || true)
+fi
+[[ -n "$clang" ]] || fail 'Instale Clang com compiler-rt ou informe -HostClang.'
+need_exe "$clang"
+resource_dir=$("$clang" --print-resource-dir)
+need_file "$resource_dir/lib/linux/libclang_rt.builtins-x86_64.a"
+(cd "$vulkan/runtime" && sha256sum --check --strict --quiet libc.prx.sha256)
+
+if [[ -n "$rex_source" ]]; then
+    need_file "$rex_source/CMakeLists.txt"
+    need_file "$rex_source/thirdparty/vulkan-headers/include/vulkan/vulkan.h"
+else
+    [[ -d "$rex_prefix" ]] || fail "Prefixo ReXGlue inexistente: $rex_prefix"
+fi
+title_id=$(python3 - "$sce_sys/param.json" <<'PYTHON'
+import json, re, sys
+with open(sys.argv[1], encoding="utf-8") as file:
+    title = json.load(file)["titleId"]
+if not re.fullmatch(r"[A-Za-z0-9_-]+", title):
+    sys.exit("titleId invalido em ps5/sce_sys/param.json")
+print(title)
+PYTHON
+)
+
+export PS5_PAYLOAD_SDK="$sdk" PS5_VULKAN="$vulkan" RADV_ARCHIVE="$radv" PS5_CLANG="$clang"
+cache_key=$(printf '%s\0' "$repo" "$sdk" "$vulkan" "$rex_source" "$rex_prefix" "$clang" | sha256sum)
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/ds2-ps5/${cache_key:0:16}"
+mkdir -p -- "$cache" "$output"
+exec 9>"$cache/build.lock"
+flock --exclusive 9
+
+pending=$(mktemp -d "$output/.partial.XXXXXX")
+work=$(mktemp -d "$cache/media.XXXXXX") || { rmdir -- "$pending"; exit 1; }
+trap 'rm -rf -- "$work"; if [[ -n "$pending" ]]; then rm -rf -- "$pending"; fi' EXIT
+check_hash() {
+    local actual
+    actual=$(sha256sum < "$1")
+    [[ ${actual%% *} == "$2" ]] || fail "SHA-256 divergente em $1 (esperado $2)."
+}
+read_disc() {
+    local path=$1 number=$2 hash=$3
+    local extracted="$work/disc$number.xex"
+    if [[ -d "$path" ]]; then
+        [[ "$output/" != "$path/"* ]] || fail 'Use -OutputRoot fora da pasta do disco extraido.'
+        need_file "$path/default.xex"
+        [[ -f "$path/disc${number}_info.txt" ]] || fail "Marcador do Disco $number ausente em $path"
+        [[ -z $(find "$path" ! -type f ! -type d -print -quit) ]] ||
+            fail "Use uma pasta extraida com arquivos e diretorios normais: $path"
+        cp -- "$path/default.xex" "$extracted"
+    else
+        need_file "$path"
+        python3 "$repo/tools/extract_xex.py" "$path" "$extracted"
+    fi
+    check_hash "$extracted" "$hash"
+}
+
+if [[ $build_only == False ]]; then
+    step 'Validando a midia local e o TU2'
+    disc1=$(to_linux "${args[5]}")
+    update=$(to_linux "${args[6]}")
+    disc2=
+    need_file "$update"
+    cp -- "$update" "$work/default.xexp"
+    check_hash "$work/default.xexp" '8d386d37e8f71937b9d9c4b34bdbf85240101479c8aaece1002d94e7cdc01ec2'
+    read_disc "$disc1" 1 '928597ddb80240b8aefeef0a70a9476ee85d6de733035b326dd155c2094a3408'
+    if [[ -n ${args[7]} ]]; then
+        disc2=$(to_linux "${args[7]}")
+        read_disc "$disc2" 2 '78d834922b39a68de45b0da319b9d90d28d62d7db1d12e0c8446dbf302c18a6e'
+    fi
+fi
+
+common=(-G Ninja --toolchain "$toolchain" -DCMAKE_BUILD_TYPE=Release "-DDS2_PS5_SDK_ROOT=$sdk")
+if [[ -n "$rex_source" ]]; then
+    step 'Compilando e instalando ReXGlue para Prospero'
+    rex_prefix=$cache/rexglue-install
+    cmake -S "$rex_source" -B "$cache/rexglue-build" "${common[@]}" \
+        -DREXGLUE_USE_VULKAN=ON -DREXGLUE_USE_D3D12=OFF -DREXGLUE_ENABLE_TRACY=OFF \
+        -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
+    cmake --build "$cache/rexglue-build" --parallel "$jobs"
+    cmake --install "$cache/rexglue-build"
+fi
+for lib in librexruntime.a librexgpu-xenos.a; do
+    [[ -n $(find "$rex_prefix" -name "$lib" -type f -print -quit) ]] ||
+        fail "O prefixo ReXGlue precisa conter $lib: $rex_prefix"
+done
+
+step 'Compilando e gerando o titulo PS5'
+# O dist temporario muda o comando de link do Ninja. Isso recria os arquivos
+# do titulo a cada entrega e permite reaproveitar os objetos ja compilados.
+cmake -S "$repo" -B "$cache/app-build" "${common[@]}" "-DCMAKE_PREFIX_PATH=$rex_prefix" \
+    -DDS2_TARGET=tu2 -DDS2_MODS=OFF -DDS2_CRASHDUMP=OFF "-DDS2_PS5_DIST=$pending"
+cmake --build "$cache/app-build" --target ds2_rex_diagnostic --parallel "$jobs"
+
+app="$pending/$title_id"
+need_file "$app/eboot.bin"
+need_file "$app/sce_sys/param.json"
+need_file "$app/sce_module/libc.prx"
+python3 - "$app/sce_sys/param.json" "$title_id" <<'PYTHON'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as file:
+    if json.load(file)["titleId"] != sys.argv[2]:
+        sys.exit("titleId final diverge da pasta. Confira ps5/local/param_overrides.json.")
+PYTHON
+
+stage_disc() {
+    local source=$1 name=$2
+    if [[ -d "$source" ]]; then
+        cp -R --reflink=auto -- "$source" "$app/$name"
+        printf '/app0/%s' "$name"
+    else
+        cp --reflink=auto -- "$source" "$app/$name.iso"
+        printf '/app0/%s.iso' "$name"
+    fi
+}
+if [[ $build_only == False ]]; then
+    step 'Montando a pasta para transferencia'
+    mkdir -- "$app/game"
+    cp -- "$work/disc1.xex" "$app/game/default.xex"
+    cp -- "$work/default.xexp" "$app/game/default.xexp"
+    disc1_path=$(stage_disc "$disc1" disc1)
+    printf 'ds2_iso = "%s"\n' "$disc1_path" > "$app/ds2.toml"
+    if [[ -n "$disc2" ]]; then
+        disc2_path=$(stage_disc "$disc2" disc2)
+        printf 'ds2_disc2_iso = "%s"\n' "$disc2_path" >> "$app/ds2.toml"
+    fi
+fi
+
+delivery="$output/$(date -u +%Y%m%dT%H%M%SZ)-${pending##*.}"
+mv -T -- "$pending" "$delivery"
+pending=
+if [[ $build_only == True ]]; then
+    printf '\nPasta do titulo para teste de build: %s/%s\n' "$delivery" "$title_id"
+else
+    printf '\nPasta do titulo para transferencia: %s/%s\n' "$delivery" "$title_id"
+fi
+if command -v wslpath >/dev/null; then
+    if windows_path=$(wslpath -w "$delivery/$title_id"); then
+        printf 'No Windows: %s\n' "$windows_path"
+    fi
+fi
+'@
+
+$processInfo = [Diagnostics.ProcessStartInfo]::new()
+$processInfo.UseShellExecute = $false
+if ($IsWindows) {
+    $processInfo.FileName = (Get-Command wsl.exe -CommandType Application -TotalCount 1).Source
+    if ($Distro) {
+        $processInfo.ArgumentList.Add('--distribution')
+        $processInfo.ArgumentList.Add($Distro)
+    }
+    $processInfo.ArgumentList.Add('--exec')
+} elseif ($IsLinux) {
+    $processInfo.FileName = (Get-Command bash -CommandType Application -TotalCount 1).Source
+    if ($Distro) { throw '-Distro so se aplica ao WSL iniciado pelo Windows.' }
+} else {
+    throw 'Execute no Windows com WSL 2 ou dentro da distribuicao Linux.'
+}
+
+$body = [Text.Encoding]::UTF8.GetBytes(($buildScript -replace '\r\n', "`n") + "`n")
+$tempScript = [IO.Path]::GetTempFileName()
+try {
+    [IO.File]::WriteAllBytes($tempScript, $body)
+    $scriptPath = $tempScript
+    if ($IsWindows) {
+        $wslArgs = @($processInfo.ArgumentList)
+        foreach ($arg in @('wslpath', '-a', '-u', $tempScript)) {
+            $processInfo.ArgumentList.Add($arg)
+        }
+        $processInfo.RedirectStandardOutput = $true
+        $processInfo.StandardOutputEncoding = [Text.Encoding]::UTF8
+        $resolve = [Diagnostics.Process]::Start($processInfo)
+        try {
+            $scriptPath = $resolve.StandardOutput.ReadToEnd().TrimEnd("`r", "`n")
+            $resolve.WaitForExit()
+            if ($resolve.ExitCode -ne 0 -or -not $scriptPath.StartsWith('/')) {
+                throw 'Falha ao abrir a distribuicao WSL ou resolver o arquivo temporario. Confira o nome em wsl --list --verbose.'
+            }
+        } finally {
+            $resolve.Dispose()
+        }
+        $processInfo.ArgumentList.Clear()
+        foreach ($arg in ($wslArgs + 'bash')) {
+            $processInfo.ArgumentList.Add($arg)
+        }
+        $processInfo.RedirectStandardOutput = $false
+        $processInfo.StandardOutputEncoding = $null
+    }
+    $processInfo.ArgumentList.Add($scriptPath)
+    $processInfo.ArgumentList.Add($configArg)
+    # O stdin fica ligado ao terminal para o sudo solicitar a senha do WSL.
+    $process = [Diagnostics.Process]::Start($processInfo)
+    try {
+        $process.WaitForExit()
+        if ($process.ExitCode -ne 0) {
+            throw "O fluxo Linux encerrou com codigo $($process.ExitCode)."
+        }
+    } finally {
+        $process.Dispose()
+    }
+} finally {
+    [IO.File]::Delete($tempScript)
+}
