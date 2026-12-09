@@ -81,6 +81,9 @@ inline constexpr Row kRows[] = {
     {Tab::kGraphics, "row_sharpness_cas", "present_cas_additional_sharpness", Kind::kList,
      kCasSharpness, 0, 0, 1, true},
     {Tab::kGraphics, "row_frame_rate", "ds2_frame_rate", Kind::kList, kFrameRates, 0, 0, 1, false},
+    // Live: the presenter reads it with each frame (Vulkan only; adds one frame of latency).
+    {Tab::kGraphics, "row_frame_generation", "present_frame_generation", Kind::kBool, {}, 0, 0, 1,
+     false},
     {Tab::kGraphics, "row_vsync", "vsync", Kind::kBool, {}, 0, 0, 1, true},
     {Tab::kAudio, "row_volume", "ds2_audio_volume", Kind::kIntRange, {}, 0, 100, 5, false},
     {Tab::kAudio, "row_mute", "ds2_audio_mute", Kind::kBool, {}, 0, 0, 1, false},
