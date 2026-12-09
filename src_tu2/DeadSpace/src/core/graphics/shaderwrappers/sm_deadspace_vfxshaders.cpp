@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_blurSphereClass__Activate) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-32(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_blurSphereClass__Activate) {
 	// lwz r3,16(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// bl 0x82912f88
 	ctx.lr = 0x822BF1F8;
@@ -129,7 +129,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_blurSphereClass__Activate) {
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-32(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -32);
 	// ld r30,-24(r1)
 	ctx.r30.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
@@ -207,7 +207,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_uvTextureAnimClass__Activate) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-128(r1)
 	ea = -128 + ctx.r1.u32;
@@ -228,7 +228,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_uvTextureAnimClass__Activate) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,40(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 40);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)
@@ -260,7 +260,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_uvTextureAnimClass__Activate) {
 	// lwz r3,16(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// bl 0x82912f88
 	ctx.lr = 0x822BF2D0;
@@ -292,7 +292,7 @@ DEFINE_REX_FUNC(SM_deadspace_vfx_uvTextureAnimClass__Activate) {
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-24(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
 	// ld r31,-16(r1)
 	ctx.r31.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);

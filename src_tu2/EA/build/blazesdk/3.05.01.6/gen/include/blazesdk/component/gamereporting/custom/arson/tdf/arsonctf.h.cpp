@@ -148,7 +148,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_NonDerived__PlayerReport__create)
 	ctx.lr = 0x8242E524;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242e558
 	if (ctx.cr0.eq) goto loc_8242E558;
 	// li r10,1
@@ -239,7 +239,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_NonDerived__GameAttributes__creat
 	ctx.lr = 0x8242E5B8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242e5cc
 	if (ctx.cr0.eq) goto loc_8242E5CC;
 	// mr r4,r31
@@ -313,7 +313,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_Common__GameAttributes__create) {
 	ctx.lr = 0x8242E630;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242e644
 	if (ctx.cr0.eq) goto loc_8242E644;
 	// mr r4,r31
@@ -385,7 +385,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_Derived__PlayerReport__create) {
 	ctx.lr = 0x8242E6A4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242e6d0
 	if (ctx.cr0.eq) goto loc_8242E6D0;
 	// li r11,1
@@ -500,7 +500,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_Common__PlayerReport__create) {
 	ctx.lr = 0x8243302C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243307c
 	if (ctx.cr0.eq) goto loc_8243307C;
 	// lis r9,-32252
@@ -602,7 +602,7 @@ DEFINE_REX_FUNC(sub_8243A390) {
 	ctx.lr = 0x8243A3D8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243a3ec
 	if (ctx.cr0.eq) goto loc_8243A3EC;
 	// mr r4,r31
@@ -675,7 +675,7 @@ DEFINE_REX_FUNC(sub_8243A408) {
 	ctx.lr = 0x8243A450;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243a464
 	if (ctx.cr0.eq) goto loc_8243A464;
 	// mr r4,r31

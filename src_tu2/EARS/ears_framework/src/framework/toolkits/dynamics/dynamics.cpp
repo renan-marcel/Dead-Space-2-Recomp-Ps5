@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Framework__Dynamics__ApplyImpact) {
 	// lwz r10,-18112(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + -18112);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rotlwi r11,r10,0
@@ -79,7 +79,7 @@ DEFINE_REX_FUNC(EARS__Framework__Dynamics__IsDynamic) {
 	// lwz r10,-18116(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + -18116);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82539e5c
 	if (ctx.cr6.eq) goto loc_82539E5C;
 	// rotlwi r11,r10,0

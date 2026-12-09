@@ -74,7 +74,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectType__GetEffectTotalSharedSize) {
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r11,16
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
 	// bgt cr6,0x8249e224
 	if (ctx.cr6.gt) goto loc_8249E224;
 	// li r11,16
@@ -132,7 +132,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectType__GetEffectTotalSize) {
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r11,16
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
 	// bgt cr6,0x8249e27c
 	if (ctx.cr6.gt) goto loc_8249E27C;
 	// li r11,16
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffect__GetValue) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r5)

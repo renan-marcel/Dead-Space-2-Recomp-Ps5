@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(rw__core__controller__DeviceEffect__SetInfo) {
 	// lwz r10,8(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 8);
 	// cmpwi cr6,r10,1
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
 	// bne cr6,0x8226f488
 	if (!ctx.cr6.eq) goto loc_8226F488;
 	// lwz r10,8(r3)

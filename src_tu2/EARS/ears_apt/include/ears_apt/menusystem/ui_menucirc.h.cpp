@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(EARS__Apt__UIMenuCircBase__ShowCircMenuSequence_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82aafdc4
@@ -80,7 +80,7 @@ DEFINE_REX_FUNC(EARS__Apt__UIMenuCircBase__InitMenuSequence_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82aafe08
@@ -154,7 +154,7 @@ DEFINE_REX_FUNC(EARS__Apt__UIMenuCircBase__HideCircMenuSequence_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82aafe7c
@@ -193,7 +193,7 @@ loc_82AAFE7C:
 DEFINE_REX_FUNC(EARS__Apt__UIMenuCircBase__StoreMenuPosSequence_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82aafeb0

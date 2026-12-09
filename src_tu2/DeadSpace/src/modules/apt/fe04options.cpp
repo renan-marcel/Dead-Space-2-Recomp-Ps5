@@ -31,13 +31,13 @@ DEFINE_REX_FUNC(EARS__Apt__FE04Options__OnInput_Select) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r4,1
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// blt cr6,0x82636064
 	if (ctx.cr6.lt) goto loc_82636064;
 	// beq cr6,0x82636058
 	if (ctx.cr6.eq) goto loc_82636058;
 	// cmplwi cr6,r4,3
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
 	// bge cr6,0x8263607c
 	if (!ctx.cr6.lt) goto loc_8263607C;
 	// lis r4,16267

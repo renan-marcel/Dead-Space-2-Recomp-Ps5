@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(bfx__MoverImpl__GetRotVel) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a0edcc
 	if (ctx.cr6.eq) goto loc_82A0EDCC;
 	// lis r11,-32046
@@ -63,7 +63,7 @@ loc_82A0EDCC:
 	// lis r10,-32253
 	ctx.r10.s64 = -2113732608;
 	// lfs f12,0(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f12.f64 = double(temp.f32);
 	// addi r11,r1,80
@@ -209,7 +209,7 @@ DEFINE_REX_FUNC(bfx__MoverImpl__GetGoalArea) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a10cfc
 	if (ctx.cr6.eq) goto loc_82A10CFC;
 	// rotlwi r3,r11,0
@@ -226,7 +226,7 @@ DEFINE_REX_FUNC(bfx__MoverImpl__GetGoalArea) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82a10cfc
 	if (ctx.cr6.eq) goto loc_82A10CFC;
 	// lwz r11,672(r31)
@@ -334,7 +334,7 @@ DEFINE_REX_FUNC(bfx__CommandData__CommandData) {
 	// lwz r6,4(r9)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r9.u32 + 4);
 	// lfs f0,2956(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r6,8(r31)
@@ -391,7 +391,7 @@ DEFINE_REX_FUNC(bfx__MotionState__GetPos) {
 	// lwz r10,320(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 320);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82a208b4
 	if (ctx.cr6.eq) goto loc_82A208B4;
 	// lwz r9,12(r10)
@@ -417,7 +417,7 @@ loc_82A208B4:
 	ctx.r11.s64 = ctx.r11.s64 + -15576;
 loc_82A208BC:
 	// lfs f0,12(r4)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,0(r11)
@@ -466,17 +466,17 @@ DEFINE_REX_FUNC(bfx__MotionState__FollowData__IsPushedToSide) {
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a2b7f8
 	if (ctx.cr6.eq) goto loc_82A2B7F8;
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a2b7f8
 	if (ctx.cr6.eq) goto loc_82A2B7F8;
 	// lfs f0,36(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 36);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32241
@@ -497,7 +497,7 @@ DEFINE_REX_FUNC(bfx__MotionState__FollowData__IsPushedToSide) {
 	// fmadds f9,f11,f11,f10
 	ctx.f9.f64 = double(float(std::fma(ctx.f11.f64, ctx.f11.f64, ctx.f10.f64)));
 	// fcmpu cr6,f9,f0
-	ctx.cr6.compare(ctx.f9.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f9.f64, ctx.f0.f64);
 	// ble cr6,0x82a2b7f8
 	if (!ctx.cr6.gt) goto loc_82A2B7F8;
 	// lis r11,-32256
@@ -511,7 +511,7 @@ DEFINE_REX_FUNC(bfx__MotionState__FollowData__IsPushedToSide) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 loc_82A2B7F8:

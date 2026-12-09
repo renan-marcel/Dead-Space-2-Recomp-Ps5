@@ -89,7 +89,7 @@ DEFINE_REX_FUNC(RealmcCore__MessagePtr__operator) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x8228ed78
 	if (ctx.cr6.eq) goto loc_8228ED78;
 	// bl 0x8228f658

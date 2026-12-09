@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(rw__audio__core__PeakingIir2__CreateInstance) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r7,r11,512
 	ctx.r7.s64 = ctx.r11.s64 + 512;
 	// beq cr6,0x821f2980
@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(rw__audio__core__PeakingIir2__CreateInstance) {
 	// lis r11,-32232
 	ctx.r11.s64 = -2112356352;
 	// lfs f0,156(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 156);
 	ctx.f0.f64 = double(temp.f32);
 	// li r10,8
@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(rw__audio__core__PeakingIir2__CreateInstance) {
 	ctx.ctr.u64 = ctx.r10.u64;
 loc_821F296C:
 	// stfs f0,4(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r11.u32 + 4, temp.u32);
 	// stfs f0,8(r11)
@@ -84,7 +84,7 @@ loc_821F2980:
 	ctx.lr = 0x821F2990;
 	rw__audio__core__PlugIn__DefaultAttributes(ctx, base);
 	// lfs f0,1740(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 1740);
 	ctx.f0.f64 = double(temp.f32);
 	// li r11,0

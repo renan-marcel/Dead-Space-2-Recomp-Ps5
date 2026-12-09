@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(rw__audio__core__DeClick) {
 	// li r9,0
 	ctx.r9.s64 = 0;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x821d7de0
 	if (ctx.cr6.eq) goto loc_821D7DE0;
 	// lis r11,-32232
@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(rw__audio__core__DeClick) {
 	// addi r11,r11,512
 	ctx.r11.s64 = ctx.r11.s64 + 512;
 	// lfs f0,904(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 904);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,900(r11)
@@ -100,7 +100,7 @@ loc_821D7CC0:
 	// lhz r8,14(r3)
 	ctx.r8.u64 = REX_LOAD_U16(ctx.r3.u32 + 14);
 	// lfs f28,4(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	ctx.f28.f64 = double(temp.f32);
 	// lwz r11,4(r3)

@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP14RoundScoring__Tick_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82601ffc
@@ -49,7 +49,7 @@ loc_82601FFC:
 	// subf r9,r10,r11
 	ctx.r9.u64 = ctx.r11.u64 - ctx.r10.u64;
 	// cmplwi cr6,r9,1000
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 1000, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 1000, ctx.xer);
 	// ble cr6,0x82602034
 	if (!ctx.cr6.gt) goto loc_82602034;
 	// lis r11,-32249

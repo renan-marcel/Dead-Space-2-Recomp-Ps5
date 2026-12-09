@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(fclose_nolock_82959678) {
 	// li r30,-1
 	ctx.r30.s64 = -1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x829596ac
 	if (!ctx.cr6.eq) goto loc_829596AC;
 	// bl 0x8295e1b0
@@ -68,9 +68,9 @@ loc_829596AC:
 	ctx.r29.s64 = 0;
 	// andi. r11,r11,131
 	ctx.r11.u64 = ctx.r11.u64 & 131;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// cmpwi r11,0
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82959704
 	if (ctx.cr0.eq) goto loc_82959704;
 	// mr r3,r31
@@ -94,7 +94,7 @@ loc_829596AC:
 	ctx.lr = 0x829596E0;
 	close_82963240(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x829596f0
 	if (!ctx.cr0.lt) goto loc_829596F0;
 	// li r30,-1
@@ -105,7 +105,7 @@ loc_829596F0:
 	// lwz r3,28(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82959704
 	if (ctx.cr6.eq) goto loc_82959704;
 	// bl 0x8295e5d8
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(fclose_82959720) {
 	temp.u8 = (~ctx.r11.u32 + ctx.r3.u32 < ~ctx.r11.u32) | (~ctx.r11.u32 + ctx.r3.u32 + ctx.xer.ca < ctx.xer.ca);
 	ctx.r11.u64 = ~ctx.r11.u64 + ctx.r3.u64 + ctx.xer.ca;
 	ctx.xer.ca = temp.u8;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r10,80(r31)
 	REX_STORE_U32(ctx.r31.u32 + 80, ctx.r10.u32);
 	// bne 0x8295976c
@@ -187,7 +187,7 @@ loc_8295976C:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 12);
 	// rlwinm. r11,r11,0,25,25
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x40;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8295979c
 	if (ctx.cr0.eq) goto loc_8295979C;
 	// li r11,0

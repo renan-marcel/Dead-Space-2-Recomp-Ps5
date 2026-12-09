@@ -348,7 +348,7 @@ DEFINE_REX_FUNC(APT_RegisterShaders_824B2C68) {
 	// lwz r11,-10752(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + -10752);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x824b2ccc
 	if (ctx.cr6.eq) goto loc_824B2CCC;
 	// lis r11,-32044

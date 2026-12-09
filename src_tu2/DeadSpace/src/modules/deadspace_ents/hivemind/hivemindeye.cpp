@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__QueryInterface) {
 	// ori r8,r9,58863
 	ctx.r8.u64 = ctx.r9.u64 | 58863;
 	// cmplw cr6,r11,r8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x8286901c
 	if (!ctx.cr6.eq) goto loc_8286901C;
 	// stw r3,0(r5)
@@ -162,7 +162,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__CalculateProjectileTargetPosition) {
 	// lwz r11,584(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 584);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r11,r11,-16
 	ctx.r11.s64 = ctx.r11.s64 + -16;
 	// bne cr6,0x828742ec
@@ -294,7 +294,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__RestoreHealth) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82886df4
 	if (ctx.cr6.eq) goto loc_82886DF4;
 	// lis r11,-32038
@@ -309,13 +309,13 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__RestoreHealth) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82886df4
 	if (ctx.cr6.eq) goto loc_82886DF4;
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// lfs f1,228(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 228);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r10,32(r11)
@@ -339,7 +339,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__RestoreHealth) {
 	// lwz r7,604(r30)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r30.u32 + 604);
 	// cmpwi cr6,r7,0
-	ctx.cr6.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// bne cr6,0x82886df4
 	if (!ctx.cr6.eq) goto loc_82886DF4;
 	// lwz r11,0(r30)
@@ -394,7 +394,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__HandleEvents) {
 	// lwz r9,376(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 376);
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82897f18
 	if (!ctx.cr6.eq) goto loc_82897F18;
 	// b 0x82886d70
@@ -469,7 +469,7 @@ DEFINE_REX_FUNC(EARS__Modules__HiveMindEye__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828a847c
 	if (ctx.cr6.eq) goto loc_828A847C;
 	// lis r11,-32244

@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(EARS__Modules__TextPage__CompareStartTimes) {
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82673fd8
 	if (!ctx.cr6.lt) goto loc_82673FD8;
 	// li r3,-1

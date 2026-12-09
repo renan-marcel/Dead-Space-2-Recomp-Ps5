@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__AlertVFXComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a12f0
 	if (ctx.cr6.eq) goto loc_822A12F0;
 loc_822A12E0:
@@ -71,7 +71,7 @@ loc_822A12F0:
 	ctx.lr = 0x822A1310;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a12e0
 	if (!ctx.cr6.eq) goto loc_822A12E0;
 loc_822A1318:

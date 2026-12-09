@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(EARS__Framework__ThreadComm__CommandBuffer__scalar_deleting_dest
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x825647ec
 	if (ctx.cr6.eq) goto loc_825647EC;
 	// bl 0x822b6028
@@ -198,7 +198,7 @@ DEFINE_REX_FUNC(EARS__Framework__ThreadComm__CommandBuffer__Dispatch) {
 	// lwz r10,20(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x825648a8
 	if (ctx.cr6.eq) goto loc_825648A8;
 loc_82564874:
@@ -226,7 +226,7 @@ loc_82564874:
 	// lwz r7,20(r31)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplw cr6,r8,r7
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r7.u32, ctx.xer);
 	// bne cr6,0x82564874
 	if (!ctx.cr6.eq) goto loc_82564874;
 loc_825648A8:

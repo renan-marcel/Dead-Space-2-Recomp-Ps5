@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(UnicodeToUTF8_82A361F8) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmpwi cr6,r4,-1
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
 	// bne cr6,0x82a36224
 	if (!ctx.cr6.eq) goto loc_82A36224;
 	// bl 0x8295dc50
@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(UnicodeToUTF8_82A361F8) {
 	ctx.r4.s64 = ctx.r3.s64 + 1;
 loc_82A36224:
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x82a362fc
 	if (!ctx.cr6.gt) goto loc_82A362FC;
 	// mtctr r4
@@ -62,17 +62,17 @@ loc_82A36234:
 	// mr r11,r10
 	ctx.r11.u64 = ctx.r10.u64;
 	// cmplwi cr6,r10,127
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 127, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 127, ctx.xer);
 	// bgt cr6,0x82a36260
 	if (ctx.cr6.gt) goto loc_82A36260;
 	// addi r30,r30,1
 	ctx.r30.s64 = ctx.r30.s64 + 1;
 	// cmpw cr6,r30,r29
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
 	// bgt cr6,0x82a362f4
 	if (ctx.cr6.gt) goto loc_82A362F4;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a362f4
 	if (ctx.cr6.eq) goto loc_82A362F4;
 	// stb r10,0(r31)
@@ -81,17 +81,17 @@ loc_82A36234:
 	goto loc_82A362F0;
 loc_82A36260:
 	// cmplwi cr6,r11,2047
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2047, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2047, ctx.xer);
 	// addi r11,r30,1
 	ctx.r11.s64 = ctx.r30.s64 + 1;
 	// bgt cr6,0x82a36288
 	if (ctx.cr6.gt) goto loc_82A36288;
 	// cmpw cr6,r11,r29
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
 	// bgt cr6,0x82a362d0
 	if (ctx.cr6.gt) goto loc_82A362D0;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a362d0
 	if (ctx.cr6.eq) goto loc_82A362D0;
 	// li r8,192
@@ -102,11 +102,11 @@ loc_82A36260:
 	goto loc_82A362C8;
 loc_82A36288:
 	// cmpw cr6,r11,r29
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
 	// bgt cr6,0x82a362a8
 	if (ctx.cr6.gt) goto loc_82A362A8;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a362a8
 	if (ctx.cr6.eq) goto loc_82A362A8;
 	// li r8,224
@@ -121,11 +121,11 @@ loc_82A362A8:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmpw cr6,r11,r29
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r29.s32, ctx.xer);
 	// bgt cr6,0x82a362d0
 	if (ctx.cr6.gt) goto loc_82A362D0;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a362d0
 	if (ctx.cr6.eq) goto loc_82A362D0;
 	// lhz r10,0(r28)
@@ -143,11 +143,11 @@ loc_82A362D0:
 	// addi r30,r11,1
 	ctx.r30.s64 = ctx.r11.s64 + 1;
 	// cmpw cr6,r30,r29
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
 	// bgt cr6,0x82a362f4
 	if (ctx.cr6.gt) goto loc_82A362F4;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a362f4
 	if (ctx.cr6.eq) goto loc_82A362F4;
 	// lhz r11,0(r28)
@@ -167,11 +167,11 @@ loc_82A362F4:
 	if (ctx.ctr.u32 != 0) goto loc_82A36234;
 loc_82A362FC:
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// beq cr6,0x82a3631c
 	if (ctx.cr6.eq) goto loc_82A3631C;
 	// cmpw cr6,r29,r30
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, ctx.r30.s32, ctx.xer);
 	// bge cr6,0x82a3631c
 	if (!ctx.cr6.lt) goto loc_82A3631C;
 	// li r3,122

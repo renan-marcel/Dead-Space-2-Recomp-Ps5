@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(EA__Allocator__GeneralAllocator__GetChunkSizeFromDataSize) {
 	// addi r11,r3,11
 	ctx.r11.s64 = ctx.r3.s64 + 11;
 	// cmplwi cr6,r11,16
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// rlwinm r3,r11,0,0,28
 	ctx.r3.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0xFFFFFFF8;
 	// bgtlr cr6

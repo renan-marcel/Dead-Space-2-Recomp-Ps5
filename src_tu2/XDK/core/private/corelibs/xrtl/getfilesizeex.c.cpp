@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(GetFileSizeEx_8237DA10) {
 	ctx.lr = 0x8237DA48;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237da5c
 	if (!ctx.cr0.lt) goto loc_8237DA5C;
 	// bl 0x8237e1c0

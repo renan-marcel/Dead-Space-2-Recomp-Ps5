@@ -77,7 +77,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__ImpactEffectUtils__scalar_deleting_dest
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,-18004(r10)
 	REX_STORE_U32(ctx.r10.u32 + -18004, ctx.r11.u32);
 	// beq cr6,0x825411e0
@@ -294,7 +294,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// addi r29,r11,31076
 	ctx.r29.s64 = ctx.r11.s64 + 31076;
 	// lfs f0,2956(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// mr r31,r3
@@ -318,7 +318,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	ctx.lr = 0x82541440;
 	lua_type_82920B80(ctx, base);
 	// cmpwi cr6,r3,2
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
 	// bne cr6,0x8254154c
 	if (!ctx.cr6.eq) goto loc_8254154C;
 	// li r4,1
@@ -331,19 +331,19 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// mr r26,r3
 	ctx.r26.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8254154c
 	if (ctx.cr6.eq) goto loc_8254154C;
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82541548
 	if (ctx.cr6.eq) goto loc_82541548;
 	// lwz r11,32(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82541548
 	if (ctx.cr6.eq) goto loc_82541548;
 	// lwz r10,4(r11)
@@ -366,7 +366,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541548
 	if (ctx.cr6.eq) goto loc_82541548;
 	// lwz r11,0(r3)
@@ -383,7 +383,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// fmr f31,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.f64 = ctx.f1.f64;
 	// lwz r8,20(r9)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r9.u32 + 20);
@@ -397,7 +397,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// fmr f30,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f30.f64 = ctx.f1.f64;
 	// lwz r6,28(r7)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r7.u32 + 28);
@@ -437,7 +437,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// fmr f29,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f29.f64 = ctx.f1.f64;
 	// lwz r8,32(r9)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r9.u32 + 32);
@@ -447,17 +447,17 @@ DEFINE_REX_FUNC(EARS__Modules__ImpactEffectUtils__GetImpactData) {
 	ctx.lr = 0x8254152C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fmr f28,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f28.f64 = ctx.f1.f64;
 	// cmplwi cr6,r28,0
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
 	// bne cr6,0x8254153c
 	if (!ctx.cr6.eq) goto loc_8254153C;
 	// mr r28,r29
 	ctx.r28.u64 = ctx.r29.u64;
 loc_8254153C:
 	// cmplwi cr6,r27,0
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
 	// bne cr6,0x82541548
 	if (!ctx.cr6.eq) goto loc_82541548;
 	// mr r27,r29
@@ -483,7 +483,7 @@ loc_8254154C:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// bl 0x829214a0
 	ctx.lr = 0x82541570;
@@ -507,7 +507,7 @@ loc_8254154C:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// bl 0x829214a0
 	ctx.lr = 0x82541598;
@@ -600,7 +600,7 @@ loc_8254154C:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f29
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f29.f64;
 	// bl 0x829214a0
 	ctx.lr = 0x82541638;
@@ -624,7 +624,7 @@ loc_8254154C:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f28
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f28.f64;
 	// bl 0x829214a0
 	ctx.lr = 0x82541660;

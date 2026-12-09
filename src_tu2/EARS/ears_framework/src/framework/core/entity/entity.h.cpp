@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Framework__Entity__Factory) {
 	ctx.lr = 0x8229BBD4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229bbfc
 	if (ctx.cr6.eq) goto loc_8229BBFC;
 	// li r5,16384
@@ -141,7 +141,7 @@ DEFINE_REX_FUNC(EARS__Framework__Entity__QueryInterface) {
 	// lwz r8,0(r4)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplw cr6,r8,r9
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x822a58c0
 	if (!ctx.cr6.eq) goto loc_822A58C0;
 	// stw r3,0(r5)

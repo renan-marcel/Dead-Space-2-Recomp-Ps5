@@ -74,7 +74,7 @@ DEFINE_REX_FUNC(CreateDirectoryA_8237D980) {
 	ctx.lr = 0x8237D9E0;
 	__imp__NtCreateFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d9f8
 	if (ctx.cr0.lt) goto loc_8237D9F8;
 	// lwz r3,96(r1)

@@ -95,13 +95,13 @@ DEFINE_REX_FUNC(hkpConstraintChainInstanceAction__getEntities) {
 	// lwz r9,4(r30)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r30.u32 + 4);
 	// cmpw cr6,r10,r9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x829a2ef8
 	if (!ctx.cr6.lt) goto loc_829A2EF8;
 	// rlwinm r11,r11,0,0,0
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x829a2ec4
 	if (!ctx.cr6.eq) goto loc_829A2EC4;
 	// lwz r11,0(r13)
@@ -153,7 +153,7 @@ loc_829A2EF8:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r10,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
 	// lwz r9,0(r30)

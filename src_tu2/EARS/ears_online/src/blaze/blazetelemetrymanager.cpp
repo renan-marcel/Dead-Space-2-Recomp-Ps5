@@ -62,7 +62,7 @@ DEFINE_REX_FUNC(EARS__Online__ITelemetryManager__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x8266d3d4
@@ -110,7 +110,7 @@ DEFINE_REX_FUNC(EARS__Online__Event_EARS__Online__IConnectionListener_void__cdec
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828c3b90
 	if (ctx.cr6.eq) goto loc_828C3B90;
 loc_828C3B74:
@@ -126,7 +126,7 @@ loc_828C3B74:
 	ctx.lr = 0x828C3B88;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x828c3b74
 	if (!ctx.cr6.eq) goto loc_828C3B74;
 loc_828C3B90:
@@ -169,7 +169,7 @@ DEFINE_REX_FUNC(EARS__Online__Event_EARS__Online__IConnectionListener_void__cdec
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828c6bd8
 	if (ctx.cr6.eq) goto loc_828C6BD8;
 loc_828C6BAC:
@@ -193,7 +193,7 @@ loc_828C6BAC:
 	ctx.lr = 0x828C6BD0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x828c6bac
 	if (!ctx.cr6.eq) goto loc_828C6BAC;
 loc_828C6BD8:
@@ -221,7 +221,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__LogEvent) {
 	// lwz r3,28(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x82253d20
@@ -463,7 +463,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__EndEvent) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x828c8d5c
 	if (ctx.cr6.eq) goto loc_828C8D5C;
 	// mr r3,r10
@@ -512,7 +512,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__IsEnabled) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828c8dac
 	if (ctx.cr6.eq) goto loc_828C8DAC;
 	// lis r4,26721
@@ -556,7 +556,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__Enable) {
 	// lwz r3,28(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r4,26721
@@ -592,7 +592,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__Disable) {
 	// lwz r3,28(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r4,26721
@@ -642,7 +642,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__FlushBuffer) {
 	// lwz r3,28(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828c8e78
 	if (ctx.cr6.eq) goto loc_828C8E78;
 	// lis r11,29801
@@ -825,7 +825,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__BlazeTelemetryManager_828C8
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828c8f64
 	if (ctx.cr6.eq) goto loc_828C8F64;
 	// li r5,268
@@ -1018,7 +1018,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__scalar_deleting_destructor)
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828c9070
 	if (ctx.cr6.eq) goto loc_828C9070;
 	// bl 0x822b6028
@@ -1090,7 +1090,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__PerformAccessCheck) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828c916c
 	if (ctx.cr6.eq) goto loc_828C916C;
 	// mr r4,r30
@@ -1114,7 +1114,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeTelemetryManager__PerformAccessCheck) {
 	ctx.lr = 0x828C90F4;
 	strstr_82956918(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x828c9118
 	if (!ctx.cr6.eq) goto loc_828C9118;
 	// clrlwi r11,r31,24

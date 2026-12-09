@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(GetFileAttributesA_8237C658) {
 	ctx.lr = 0x8237C694;
 	__imp__NtQueryFullAttributesFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237c6a4
 	if (ctx.cr0.lt) goto loc_8237C6A4;
 	// lwz r3,160(r1)

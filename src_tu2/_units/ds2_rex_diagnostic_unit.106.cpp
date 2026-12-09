@@ -1296,7 +1296,7 @@ DEFINE_REX_FUNC(sub_82ADA0B0) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,12708(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12708);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)

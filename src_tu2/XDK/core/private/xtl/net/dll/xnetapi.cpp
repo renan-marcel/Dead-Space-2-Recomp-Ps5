@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(NetDll_XNetStartup_Override_823D2638) {
 	// ori r11,r11,12800
 	ctx.r11.u64 = ctx.r11.u64 | 12800;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x823d26b0
 	if (ctx.cr6.lt) goto loc_823D26B0;
 	// lis r11,-32255
@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(NetDll_XNetStartup_Override_823D2638) {
 	ctx.lr = 0x823D2680;
 	__imp__XexGetModuleHandle(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x823d26b0
 	if (ctx.cr0.lt) goto loc_823D26B0;
 	// addi r5,r1,80
@@ -113,7 +113,7 @@ loc_823D26B0:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_823D26B4:
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// mr r4,r30
 	ctx.r4.u64 = ctx.r30.u64;
 	// mr r3,r31

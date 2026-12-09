@@ -74,7 +74,7 @@ DEFINE_REX_FUNC(hkpVelocityConstraintMotor__clone) {
 	// stb r10,8(r3)
 	REX_STORE_U8(ctx.r3.u32 + 8, ctx.r10.u8);
 	// lfs f0,12(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)

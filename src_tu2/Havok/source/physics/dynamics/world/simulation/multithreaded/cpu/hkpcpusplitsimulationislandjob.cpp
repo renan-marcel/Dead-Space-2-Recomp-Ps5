@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(hkCpuSplitSimulationIslandJob_822E5788) {
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822e57d4
 	if (!ctx.cr6.lt) goto loc_822E57D4;
 	// lis r9,-32255
@@ -180,7 +180,7 @@ loc_822E57D4:
 	// lwz r6,12(r11)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplw cr6,r10,r6
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
 	// bge cr6,0x822e584c
 	if (!ctx.cr6.lt) goto loc_822E584C;
 	// lis r9,-32256

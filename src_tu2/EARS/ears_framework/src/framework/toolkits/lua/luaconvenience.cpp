@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__PopulateFunctionTable) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82584b70
 	if (ctx.cr6.eq) goto loc_82584B70;
 loc_82584B40:
@@ -127,7 +127,7 @@ loc_82584B40:
 	ctx.r4.u64 = REX_LOAD_U32(ea);
 	ctx.r31.u32 = ea;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82584b40
 	if (!ctx.cr6.eq) goto loc_82584B40;
 loc_82584B70:

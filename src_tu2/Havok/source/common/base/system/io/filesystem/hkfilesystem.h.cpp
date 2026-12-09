@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(hkFileSystem__DirectoryListing__addDirectory) {
 	// clrlwi r9,r11,2
 	ctx.r9.u64 = ctx.r11.u32 & 0x3FFFFFFF;
 	// cmpw cr6,r10,r9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bne cr6,0x8233ad78
 	if (!ctx.cr6.eq) goto loc_8233AD78;
 	// li r4,12
@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(hkFileSystem__DirectoryListing__addFile) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmpw cr6,r10,r9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bne cr6,0x8233ae04
 	if (!ctx.cr6.eq) goto loc_8233AE04;
 	// li r4,12

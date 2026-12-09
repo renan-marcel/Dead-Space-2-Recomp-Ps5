@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(Blaze__TdfInPlaceToBufferTableCopier__initBufferTable) {
 	// lwz r4,8(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82405ec8
 	if (!ctx.cr6.eq) goto loc_82405EC8;
 	// li r11,0
@@ -277,7 +277,7 @@ DEFINE_REX_FUNC(Blaze__TdfBufferTableSizeCalculator__visit_82405FB0) {
 	// lwz r11,4(r7)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82405fe0
 	if (ctx.cr6.eq) goto loc_82405FE0;
 	// lwz r11,0(r3)

@@ -94,7 +94,7 @@ DEFINE_REX_FUNC(EARS__Locale__FormatVariables__DefineVariable_828BBEF8) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmpwi cr6,r8,0
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// ble cr6,0x828bbf60
 	if (!ctx.cr6.gt) goto loc_828BBF60;
 	// extsb r6,r9
@@ -107,7 +107,7 @@ loc_828BBF2C:
 	// extsb r5,r5
 	ctx.r5.s64 = ctx.r5.s8;
 	// cmpw cr6,r5,r6
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, ctx.r6.s32, ctx.xer);
 	// beq cr6,0x828bbf54
 	if (ctx.cr6.eq) goto loc_828BBF54;
 	// lwz r5,0(r3)
@@ -117,7 +117,7 @@ loc_828BBF2C:
 	// addi r10,r10,257
 	ctx.r10.s64 = ctx.r10.s64 + 257;
 	// cmpw cr6,r11,r5
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r5.s32, ctx.xer);
 	// blt cr6,0x828bbf2c
 	if (ctx.cr6.lt) goto loc_828BBF2C;
 	// b 0x828bbf58
@@ -127,7 +127,7 @@ loc_828BBF54:
 	ctx.r7.s64 = 0;
 loc_828BBF58:
 	// cmpwi cr6,r11,16
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
 	// bge cr6,0x828bbfa0
 	if (!ctx.cr6.lt) goto loc_828BBFA0;
 loc_828BBF60:
@@ -255,7 +255,7 @@ DEFINE_REX_FUNC(EARS__Locale__FormatVariables__GetVariable) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmpwi cr6,r9,0
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// ble cr6,0x828bc050
 	if (!ctx.cr6.gt) goto loc_828BC050;
 	// extsb r8,r4
@@ -268,7 +268,7 @@ loc_828BC030:
 	// extsb r6,r7
 	ctx.r6.s64 = ctx.r7.s8;
 	// cmpw cr6,r6,r8
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, ctx.r8.s32, ctx.xer);
 	// beq cr6,0x828bc058
 	if (ctx.cr6.eq) goto loc_828BC058;
 	// addi r11,r11,1
@@ -276,7 +276,7 @@ loc_828BC030:
 	// addi r10,r10,257
 	ctx.r10.s64 = ctx.r10.s64 + 257;
 	// cmpw cr6,r11,r9
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// blt cr6,0x828bc030
 	if (ctx.cr6.lt) goto loc_828BC030;
 loc_828BC050:
@@ -321,7 +321,7 @@ DEFINE_REX_FUNC(EARS__Locale__FormatVariables__AppendVariable) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828bc094
 	if (ctx.cr6.eq) goto loc_828BC094;
 	// mr r3,r5

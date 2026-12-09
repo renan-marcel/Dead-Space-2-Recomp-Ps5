@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(bfx__GotoPosSpec__GotoPosSpec) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f13,16132(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 16132);
 	ctx.f13.f64 = double(temp.f32);
 	// stb r8,8(r31)

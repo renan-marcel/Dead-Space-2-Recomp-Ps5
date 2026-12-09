@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE18ControlMappingHuman__Show) {
 	// rlwinm r9,r10,30,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 30) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82641c1c
 	if (ctx.cr6.eq) goto loc_82641C1C;
 	// lis r11,-32040
@@ -68,7 +68,7 @@ loc_82641C20:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82641c38
 	if (!ctx.cr6.eq) goto loc_82641C38;
 	// li r4,0

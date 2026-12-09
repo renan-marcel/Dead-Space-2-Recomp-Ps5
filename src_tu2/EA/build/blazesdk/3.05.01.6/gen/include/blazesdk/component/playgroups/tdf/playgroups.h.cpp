@@ -401,7 +401,7 @@ DEFINE_REX_FUNC(Blaze__Playgroups__PlaygroupCensusData__create) {
 	ctx.lr = 0x8245482C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8245485c
 	if (ctx.cr0.eq) goto loc_8245485C;
 	// li r10,1
@@ -820,7 +820,7 @@ DEFINE_REX_FUNC(Blaze__Playgroups__PlaygroupInfo__create) {
 	ctx.lr = 0x82456768;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8245677c
 	if (ctx.cr0.eq) goto loc_8245677C;
 	// mr r4,r31
@@ -894,7 +894,7 @@ DEFINE_REX_FUNC(Blaze__Playgroups__PlaygroupMemberInfo__create) {
 	ctx.lr = 0x824567E0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x824567f4
 	if (ctx.cr0.eq) goto loc_824567F4;
 	// mr r4,r31

@@ -28,7 +28,10 @@ set_property(CACHE DS2_TARGET PROPERTY STRINGS tu2)
 if(NOT DS2_TARGET STREQUAL "tu2")
     message(FATAL_ERROR "Only TU2 is supported; configure a fresh build with DS2_TARGET=tu2")
 endif()
-set(DS2_GEN "${CMAKE_CURRENT_SOURCE_DIR}/src_tu2")
+# The generated ReXGlue project the title compiles. The default is the TU2 tree in src_tu2; a
+# codegen output folder (for example the PAL DVD1 build) is passed with -DDS2_GEN_DIR=<folder>.
+set(DS2_GEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src_tu2" CACHE PATH "Generated ReXGlue project folder")
+set(DS2_GEN "${DS2_GEN_DIR}")
 message(STATUS "ds2: target ${DS2_TARGET} (${DS2_GEN})")
 include(cmake/ds2_recomp.cmake)
 
@@ -37,11 +40,11 @@ set_target_properties(ds2_rex_diagnostic PROPERTIES OUTPUT_NAME ds2)
 
 # GPU_PLUGINS stages rexgpu-xenos.dll (built from the patched SDK, so it carries the C4
 # compute-write barrier fix) next to ds2.exe; ds2_app.h defaults gpu_plugin=xenos.
-ds2_setup_target(ds2_rex_diagnostic GPU_PLUGINS xenos)
+ds2_setup_target(ds2_rex_diagnostic)
 include(cmake/ds2_provenance.cmake)
 if(DS2_TARGET STREQUAL "tu2")
     target_compile_definitions(ds2_rex_diagnostic PRIVATE DS2_TARGET_TU2=1)
-    target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_disc_swap.cpp")
+    # ds2_disc_swap.cpp (multi-disc swap) is not ported to ReXGlue 0.14 yet; see the port notes.
 endif()
 
 # PS5: the link makes the title folder (eboot.bin) instead of an executable (docs/PS5.md)
@@ -54,11 +57,9 @@ if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
         "${DS2_SRC}/app/ds2_settings_menu.cpp"
         "${DS2_SRC}/app/ds2_perf_hud.cpp"
         "${DS2_SRC}/app/ds2_menu_theme.cpp")
-    # The 60 FPS option replaces the two guest functions mods/framerate hooks, so it is left out
-    # when the mod API is built.
-    if(NOT DS2_MODS)
-        target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_frame_rate.cpp")
-    endif()
+    # The 60 FPS option (ds2_frame_rate.cpp) patches two TU2 guest functions by address and still
+    # uses the 0.10 cvar API, so it is not built yet: the PAL build has no such symbols. The menu
+    # row stays and has no effect until the option is ported.
     include(cmake/ds2_embed_font.cmake)
     ds2_embed_font(ds2_rex_diagnostic "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/Roboto-Medium.ttf")
 endif()

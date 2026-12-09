@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(CancelWaitableTimer_82AB8FD0) {
 	ctx.lr = 0x82AB8FE4;
 	__imp__NtCancelTimer(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82ab8ff8
 	if (!ctx.cr0.lt) goto loc_82AB8FF8;
 	// bl 0x8237e1c0

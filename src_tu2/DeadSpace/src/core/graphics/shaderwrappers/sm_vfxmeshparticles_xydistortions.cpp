@@ -138,7 +138,7 @@ DEFINE_REX_FUNC(SM_vfxMeshParticlesXYDistortionsClass__Activate) {
 	// lwz r11,160(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 160);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822bf8b4
 	if (ctx.cr6.eq) goto loc_822BF8B4;
 	// bl 0x82459d40

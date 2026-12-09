@@ -197,7 +197,7 @@ DEFINE_REX_FUNC(hkGetShapeTypeName_82310640) {
 	// addi r11,r3,1
 	ctx.r11.s64 = ctx.r3.s64 + 1;
 	// cmplwi cr6,r11,33
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 33, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 33, ctx.xer);
 	// bgt cr6,0x82310884
 	if (ctx.cr6.gt) goto loc_82310884;
 	// lis r12,-32207

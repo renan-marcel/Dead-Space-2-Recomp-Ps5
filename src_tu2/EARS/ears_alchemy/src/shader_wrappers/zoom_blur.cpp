@@ -221,7 +221,7 @@ DEFINE_REX_FUNC(AlchemyZoomBlurShader__SelectMode) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,4
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// addi r10,r11,-26320
 	ctx.r10.s64 = ctx.r11.s64 + -26320;
 	// bgt cr6,0x824a38fc
@@ -229,7 +229,7 @@ DEFINE_REX_FUNC(AlchemyZoomBlurShader__SelectMode) {
 	// mtctr r4
 	ctx.ctr.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x824a38dc
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_824A38DC;
@@ -272,7 +272,7 @@ loc_824A38FC:
 	// lwz r3,20(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x824a3918
 	if (!ctx.cr6.eq) goto loc_824A3918;
 	// lis r11,-32252
@@ -327,7 +327,7 @@ DEFINE_REX_FUNC(AlchemyZoomBlurShader__SetSizeAndCenterZoom) {
 	// lwz r10,192(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 192);
 	// cmplw cr6,r3,r10
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x824a3968
 	if (!ctx.cr6.eq) goto loc_824A3968;
 	// lwz r11,176(r11)

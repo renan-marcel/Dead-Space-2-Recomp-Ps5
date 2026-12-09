@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(hkpWorldCinfo__hkpWorldCinfo_828D0760) {
 	// lwz r3,108(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 108);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828d0794
 	if (ctx.cr6.eq) goto loc_828D0794;
 	// bl 0x82326ab8
@@ -56,7 +56,7 @@ loc_828D0794:
 	// lwz r3,92(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 92);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828d07ac
 	if (ctx.cr6.eq) goto loc_828D07AC;
 	// bl 0x82326ab8
@@ -68,7 +68,7 @@ loc_828D07AC:
 	// lwz r3,88(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 88);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828d07c0
 	if (ctx.cr6.eq) goto loc_828D07C0;
 	// bl 0x82326ab8

@@ -76,7 +76,7 @@ loc_823345F8:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_823345F8;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x823346fc
 	if (!ctx.cr6.gt) goto loc_823346FC;
 	// addi r9,r4,-1
@@ -339,7 +339,7 @@ loc_82334718:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334718;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x82334954
 	if (!ctx.cr6.gt) goto loc_82334954;
 	// addi r10,r4,-1
@@ -423,7 +423,7 @@ loc_82334830:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334830;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x82334954
 	if (!ctx.cr6.gt) goto loc_82334954;
 	// addi r10,r4,-1
@@ -620,7 +620,7 @@ loc_823349E4:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_823349E4;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x82334bac
 	if (!ctx.cr6.gt) goto loc_82334BAC;
 	// addi r9,r4,-1
@@ -1113,7 +1113,7 @@ loc_82334BD0:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334BD0;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x8233504c
 	if (!ctx.cr6.gt) goto loc_8233504C;
 	// addi r10,r4,-1
@@ -1197,7 +1197,7 @@ loc_82334DE8:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334DE8;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x8233504c
 	if (!ctx.cr6.gt) goto loc_8233504C;
 	// addi r10,r4,-1
@@ -1281,7 +1281,7 @@ loc_82334E88:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334E88;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x8233504c
 	if (!ctx.cr6.gt) goto loc_8233504C;
 	// addi r10,r4,-1
@@ -1365,7 +1365,7 @@ loc_82334F28:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_82334F28;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// ble cr6,0x8233504c
 	if (!ctx.cr6.gt) goto loc_8233504C;
 	// addi r10,r4,-1

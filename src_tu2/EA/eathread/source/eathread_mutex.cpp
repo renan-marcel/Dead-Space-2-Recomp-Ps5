@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(EA__Thread__MutexFactory__CreateMutex) {
 	// lwz r3,13812(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 13812);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821d09b8
 	if (ctx.cr6.eq) goto loc_821D09B8;
 	// lwz r11,0(r3)
@@ -54,7 +54,7 @@ DEFINE_REX_FUNC(EA__Thread__MutexFactory__CreateMutex) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_821D09A0:
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821d09c4
 	if (ctx.cr0.eq) goto loc_821D09C4;
 	// li r5,1
@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(EA__Thread__FutexFactory__DestroyFutex) {
 	// lwz r11,13812(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13812);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x821d0a04
 	if (ctx.cr6.eq) goto loc_821D0A04;
 	// lwz r10,0(r11)
@@ -121,7 +121,7 @@ DEFINE_REX_FUNC(EA__Thread__FutexFactory__DestroyFutex) {
 	return;
 loc_821D0A04:
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x822b6028

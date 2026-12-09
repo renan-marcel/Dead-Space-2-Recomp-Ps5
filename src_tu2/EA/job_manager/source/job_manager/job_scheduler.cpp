@@ -78,7 +78,7 @@ DEFINE_REX_FUNC(EA__Jobs__JobScheduler__JobScheduler_821D2438) {
 	// lbz r11,33(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 33);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// b 0x821d25e8
@@ -148,7 +148,7 @@ DEFINE_REX_FUNC(EA__Jobs__JobScheduler__Initialize) {
 	ctx.lr = 0x821D249C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821d24b8
 	if (ctx.cr0.eq) goto loc_821D24B8;
 	// addi r6,r31,32
@@ -235,7 +235,7 @@ loc_821D250C:
 	ctx.lr = 0x821D2520;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x821d257c
 	if (ctx.cr0.eq) goto loc_821D257C;
 	// lwz r3,0(r28)
@@ -251,7 +251,7 @@ loc_821D250C:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821d255c
 	if (ctx.cr0.eq) goto loc_821D255C;
 	// lwz r3,0(r28)
@@ -283,7 +283,7 @@ loc_821D255C:
 	EA__Jobs__Detail__WaitOnYieldHelper(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x821d250c
 	if (!ctx.cr0.eq) goto loc_821D250C;
 loc_821D257C:
@@ -384,7 +384,7 @@ DEFINE_REX_FUNC(EA__Jobs__JobScheduler__Destroy) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821d261c
 	if (ctx.cr6.eq) goto loc_821D261C;
 	// lwz r11,0(r3)

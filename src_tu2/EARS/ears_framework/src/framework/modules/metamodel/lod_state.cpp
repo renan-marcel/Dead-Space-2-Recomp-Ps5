@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(EARS__Framework__LodState__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8253491c
 	if (ctx.cr6.eq) goto loc_8253491C;
 	// bl 0x822b6028
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__Framework__LodState__Factory) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82534984
 	if (ctx.cr6.eq) goto loc_82534984;
 	// mr r5,r29

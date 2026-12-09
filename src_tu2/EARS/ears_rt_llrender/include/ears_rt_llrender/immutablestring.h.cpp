@@ -39,12 +39,12 @@ DEFINE_REX_FUNC(ImmutableStringPoolEntry__ImmutableStringPoolEntry) {
 	// lwzx r11,r8,r9
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r8.u32 + ctx.r9.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 loc_82914F10:
 	// cmplw cr6,r11,r3
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// beq cr6,0x82914f2c
 	if (ctx.cr6.eq) goto loc_82914F2C;
 	// mr r10,r11
@@ -52,7 +52,7 @@ loc_82914F10:
 	// lwz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82914f10
 	if (!ctx.cr6.eq) goto loc_82914F10;
 	// blr 
@@ -61,7 +61,7 @@ loc_82914F2C:
 	// lwz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82914f4c
 	if (ctx.cr6.eq) goto loc_82914F4C;
 	// stw r11,4(r10)
@@ -118,7 +118,7 @@ loc_82915330:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82915330
 	if (!ctx.cr6.eq) goto loc_82915330;
 	// li r31,0
@@ -153,7 +153,7 @@ loc_82915330:
 	ctx.lr = 0x8291537C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x829153c0
 	if (ctx.cr6.eq) goto loc_829153C0;
 	// stw r30,0(r3)
@@ -245,7 +245,7 @@ DEFINE_REX_FUNC(ImmutableStringPoolEntry__Release) {
 	// sth r9,8(r3)
 	REX_STORE_U16(ctx.r3.u32 + 8, ctx.r9.u16);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8291543c
 	if (!ctx.cr6.eq) goto loc_8291543C;
 	// bl 0x82914ef0
@@ -304,7 +304,7 @@ DEFINE_REX_FUNC(ImmutableStringPoolEntry__Fetch) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82915480
 	if (!ctx.cr6.eq) goto loc_82915480;
 	// addi r1,r1,96
@@ -336,27 +336,27 @@ loc_82915480:
 	// lwzx r11,r10,r11
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + ctx.r11.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829154c0
 	if (ctx.cr6.eq) goto loc_829154C0;
 loc_829154A8:
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r10,r4
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x829154c0
 	if (ctx.cr6.eq) goto loc_829154C0;
 	// lwz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x829154a8
 	if (!ctx.cr6.eq) goto loc_829154A8;
 loc_829154C0:
 	// mr r3,r11
 	ctx.r3.u64 = ctx.r11.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x829154d4
 	if (!ctx.cr6.eq) goto loc_829154D4;
 	// mr r3,r31
@@ -406,11 +406,11 @@ DEFINE_REX_FUNC(ImmutableString__operator) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplw cr6,r3,r30
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
 	// beq cr6,0x8291571c
 	if (ctx.cr6.eq) goto loc_8291571C;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x829156fc
 	if (ctx.cr6.eq) goto loc_829156FC;
 	// bl 0x829153e8
@@ -422,7 +422,7 @@ DEFINE_REX_FUNC(ImmutableString__operator) {
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
 loc_829156FC:
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x82915720
@@ -489,7 +489,7 @@ DEFINE_REX_FUNC(ImmutableStringPoolEntry__Init) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq cr6,0x8291bd68

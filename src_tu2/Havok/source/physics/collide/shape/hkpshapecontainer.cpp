@@ -59,7 +59,7 @@ DEFINE_REX_FUNC(hkpShapeContainer__getNumChildShapes) {
 	ctx.lr = 0x82311374;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// beq cr6,0x823113a0
 	if (ctx.cr6.eq) goto loc_823113A0;
 loc_8231137C:
@@ -79,7 +79,7 @@ loc_8231137C:
 	ctx.lr = 0x82311398;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x8231137c
 	if (!ctx.cr6.eq) goto loc_8231137C;
 loc_823113A0:

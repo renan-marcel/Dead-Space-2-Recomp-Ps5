@@ -51,14 +51,14 @@ DEFINE_REX_FUNC(CxxThrowException_8295F2D8) {
 	// stw r31,108(r1)
 	REX_STORE_U32(ctx.r1.u32 + 108, ctx.r31.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8295f330
 	if (ctx.cr6.eq) goto loc_8295F330;
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// rlwinm. r11,r11,0,28,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x8;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8295f330
 	if (ctx.cr0.eq) goto loc_8295F330;
 	// lis r11,409

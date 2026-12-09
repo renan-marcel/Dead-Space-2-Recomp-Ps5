@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(rw__core__stdc__MemFill32) {
 	goto loc_822163D8;
 loc_822163B8:
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822163e0
 	if (ctx.cr6.eq) goto loc_822163E0;
 	// rlwinm r10,r11,8,24,31
@@ -42,17 +42,17 @@ loc_822163B8:
 loc_822163D8:
 	// clrlwi. r10,r3,30
 	ctx.r10.u64 = ctx.r3.u32 & 0x3;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne 0x822163b8
 	if (!ctx.cr0.eq) goto loc_822163B8;
 loc_822163E0:
 	// cmplwi cr6,r4,4
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// blt cr6,0x822163fc
 	if (ctx.cr6.lt) goto loc_822163FC;
 	// rlwinm. r10,r3,0,29,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 0) & 0x4;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x822163fc
 	if (ctx.cr0.eq) goto loc_822163FC;
 	// stw r11,0(r3)
@@ -63,7 +63,7 @@ loc_822163E0:
 	ctx.r4.s64 = ctx.r4.s64 + -4;
 loc_822163FC:
 	// cmplwi cr6,r4,64
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 64, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 64, ctx.xer);
 	// blt cr6,0x82216460
 	if (ctx.cr6.lt) goto loc_82216460;
 	// li r10,1
@@ -84,7 +84,7 @@ loc_82216414:
 	// std r10,16(r3)
 	REX_STORE_U64(ctx.r3.u32 + 16, ctx.r10.u64);
 	// cmplwi cr6,r4,64
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 64, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 64, ctx.xer);
 	// std r10,24(r3)
 	REX_STORE_U64(ctx.r3.u32 + 24, ctx.r10.u64);
 	// std r10,32(r3)
@@ -116,7 +116,7 @@ loc_82216448:
 	ctx.r3.s64 = ctx.r3.s64 + 16;
 loc_82216460:
 	// cmplwi cr6,r4,16
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 16, ctx.xer);
 	// bge cr6,0x82216448
 	if (!ctx.cr6.lt) goto loc_82216448;
 	// b 0x82216478
@@ -130,11 +130,11 @@ loc_8221646C:
 	ctx.r3.s64 = ctx.r3.s64 + 4;
 loc_82216478:
 	// cmplwi cr6,r4,4
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// bge cr6,0x8221646c
 	if (!ctx.cr6.lt) goto loc_8221646C;
 	// cmplwi cr6,r4,1
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 	// mtctr r4

@@ -160,7 +160,7 @@ DEFINE_REX_FUNC(XCOMPRESS__init_decompression_memory_context) {
 	ctx.r25.u64 = ctx.r7.u64;
 	// clrlwi. r26,r7,31
 	ctx.r26.u64 = ctx.r7.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// ori r28,r10,32768
 	ctx.r28.u64 = ctx.r10.u64 | 32768;
 	// addi r11,r11,12304
@@ -176,7 +176,7 @@ DEFINE_REX_FUNC(XCOMPRESS__init_decompression_memory_context) {
 loc_82A37204:
 	// rlwinm. r10,r25,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r25.u32 | (ctx.r25.u64 << 32), 0) & 0x80000000;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x82a37210
 	if (ctx.cr0.eq) goto loc_82A37210;
 	// add r11,r11,r28
@@ -185,7 +185,7 @@ loc_82A37210:
 	// add r11,r11,r28
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r28.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r11,0(r4)
 	REX_STORE_U32(ctx.r4.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x82a372c8
@@ -235,7 +235,7 @@ loc_82A37254:
 	// add r10,r9,r10
 	ctx.r10.u64 = ctx.r9.u64 + ctx.r10.u64;
 	// cmplw cr6,r10,r30
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
 	// blt cr6,0x82a37254
 	if (ctx.cr6.lt) goto loc_82A37254;
 	// add r10,r29,r27
@@ -245,7 +245,7 @@ loc_82A37254:
 	// stw r11,12268(r31)
 	REX_STORE_U32(ctx.r31.u32 + 12268, ctx.r11.u32);
 	// cmplwi cr6,r26,0
-	ctx.cr6.compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
 	// stw r10,12264(r31)
 	REX_STORE_U32(ctx.r31.u32 + 12264, ctx.r10.u32);
 	// add r10,r10,r28
@@ -273,7 +273,7 @@ loc_82A37254:
 loc_82A372BC:
 	// rlwinm. r11,r25,0,0,0
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r25.u32 | (ctx.r25.u64 << 32), 0) & 0x80000000;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a372c8
 	if (ctx.cr0.eq) goto loc_82A372C8;
 	// stw r10,12300(r31)

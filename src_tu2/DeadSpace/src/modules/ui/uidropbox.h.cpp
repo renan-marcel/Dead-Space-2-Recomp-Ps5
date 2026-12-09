@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIDropBox__Factory) {
 	ctx.lr = 0x822A5014;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a5038
 	if (ctx.cr6.eq) goto loc_822A5038;
 	// mr r4,r31
@@ -150,7 +150,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIDropBox__QueryInterface) {
 	// ori r9,r10,50792
 	ctx.r9.u64 = ctx.r10.u64 | 50792;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x826249a8
 	if (!ctx.cr6.eq) goto loc_826249A8;
 loc_8262499C:
@@ -166,7 +166,7 @@ loc_826249A8:
 	// ori r9,r10,29544
 	ctx.r9.u64 = ctx.r10.u64 | 29544;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x8262499c
 	if (ctx.cr6.eq) goto loc_8262499C;
 	// li r3,0

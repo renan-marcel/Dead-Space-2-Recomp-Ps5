@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__HandleEvents) {
 	// lwz r10,0(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x826c5b78
 	if (!ctx.cr6.eq) goto loc_826C5B78;
 	// lis r29,-32047
@@ -112,7 +112,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__HandleEvents) {
 	// addi r4,r31,20
 	ctx.r4.s64 = ctx.r31.s64 + 20;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r1,80
 	ctx.r3.s64 = ctx.r1.s64 + 80;
 	// lwz r30,5844(r29)
@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__HandleEvents) {
 	// li r7,1
 	ctx.r7.s64 = 1;
 	// lfs f1,16(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	ctx.f1.f64 = double(temp.f32);
 	// li r6,0
@@ -150,7 +150,7 @@ loc_826C5B38:
 	// li r7,1
 	ctx.r7.s64 = 1;
 	// lfs f1,16(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	ctx.f1.f64 = double(temp.f32);
 	// li r6,0
@@ -166,14 +166,14 @@ loc_826C5B58:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f13,16(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,2956(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
 	// bne cr6,0x826c5b78
 	if (!ctx.cr6.eq) goto loc_826C5B78;
 	// lwz r11,5844(r29)
@@ -252,7 +252,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826fd69c
 	if (ctx.cr6.eq) goto loc_826FD69C;
 	// lis r11,-32256
@@ -314,7 +314,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__Attributes__Attributes) {
 	// addi r7,r10,13500
 	ctx.r7.s64 = ctx.r10.s64 + 13500;
 	// lfs f1,21368(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,-32180

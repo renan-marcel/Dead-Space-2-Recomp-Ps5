@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(get_daylight_82966C28) {
 	// mr r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82966c58
 	if (!ctx.cr6.eq) goto loc_82966C58;
 	// bl 0x8295e1b0
@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(get_dstbias_82966C78) {
 	// mr r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82966ca8
 	if (!ctx.cr6.eq) goto loc_82966CA8;
 	// bl 0x8295e1b0
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(get_timezone_82966CC8) {
 	// mr r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82966cf8
 	if (!ctx.cr6.eq) goto loc_82966CF8;
 	// bl 0x8295e1b0

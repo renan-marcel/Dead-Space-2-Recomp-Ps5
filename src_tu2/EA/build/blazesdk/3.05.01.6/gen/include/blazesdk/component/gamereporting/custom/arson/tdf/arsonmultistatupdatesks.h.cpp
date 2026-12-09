@@ -115,7 +115,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdatesKeyscopes__GameAttrib
 	ctx.lr = 0x8242FAAC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fadc
 	if (ctx.cr0.eq) goto loc_8242FADC;
 	// li r10,1
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdatesKeyscopes__PlayerRepo
 	ctx.lr = 0x8242FB3C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fb78
 	if (ctx.cr0.eq) goto loc_8242FB78;
 	// li r10,1
@@ -293,7 +293,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdatesKeyscopes__OffensiveA
 	ctx.lr = 0x8242FBD4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fc08
 	if (ctx.cr0.eq) goto loc_8242FC08;
 	// li r10,1
@@ -382,7 +382,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdatesKeyscopes__Report__cr
 	ctx.lr = 0x8243B140;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243b154
 	if (ctx.cr0.eq) goto loc_8243B154;
 	// mr r4,r31

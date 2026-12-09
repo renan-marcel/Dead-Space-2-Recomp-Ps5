@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieTextOverlay__DrawPage) {
 	ctx.lr = 0x82683598;
 	__savegprlr_29(ctx, base);
 	// stfd f31,-40(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
 	// stwu r1,-224(r1)
 	ea = -224 + ctx.r1.u32;
@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieTextOverlay__DrawPage) {
 	ctx.lr = 0x82683614;
 	EARS__Framework__FontRender__SetButtonFont(ctx, base);
 	// lfs f0,24(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 24);
 	ctx.f0.f64 = double(temp.f32);
 	// li r10,-1
@@ -165,7 +165,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieTextOverlay__DrawPage) {
 	ctx.lr = 0x82683680;
 	EARS__Framework__FontRender__RenderTextWordWrapped(ctx, base);
 	// stfs f31,52(r29)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r29.u32 + 52, temp.u32);
 	// addi r1,r1,224
@@ -209,7 +209,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieTextOverlay__Render) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826932dc
 	if (ctx.cr6.eq) goto loc_826932DC;
 	// mr r3,r31

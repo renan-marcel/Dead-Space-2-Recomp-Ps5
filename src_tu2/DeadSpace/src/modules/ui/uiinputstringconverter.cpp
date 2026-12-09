@@ -49,7 +49,7 @@ loc_825F8278:
 	// lwz r8,0(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 0);
 	// cmplw cr6,r4,r8
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r8.u32, ctx.xer);
 	// beq cr6,0x825f8298
 	if (ctx.cr6.eq) goto loc_825F8298;
 	// addi r11,r11,1
@@ -57,7 +57,7 @@ loc_825F8278:
 	// addi r10,r10,8
 	ctx.r10.s64 = ctx.r10.s64 + 8;
 	// cmplwi cr6,r11,12
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 12, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 12, ctx.xer);
 	// blt cr6,0x825f8278
 	if (ctx.cr6.lt) goto loc_825F8278;
 	// b 0x825f82ac

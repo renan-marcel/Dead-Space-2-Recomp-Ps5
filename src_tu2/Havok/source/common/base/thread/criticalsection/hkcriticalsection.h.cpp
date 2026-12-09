@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(hkCriticalSection__SectionList__SectionList) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822c815c
 	if (ctx.cr6.eq) goto loc_822C815C;
 	// lis r11,-32046
@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(hkCriticalSection__SectionList__SectionList) {
 	// lwz r11,8(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822c8154
 	if (ctx.cr6.eq) goto loc_822C8154;
 	// lwz r10,4(r31)

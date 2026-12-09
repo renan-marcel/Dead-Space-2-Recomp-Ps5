@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadAVIHeader) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r27,56
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 56, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 56, ctx.xer);
 	// blt cr6,0x82279a78
 	if (ctx.cr6.lt) goto loc_82279A78;
 	// lwz r30,0(r3)
@@ -400,7 +400,7 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadAVIStreamHeader) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r27,56
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 56, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 56, ctx.xer);
 	// blt cr6,0x82279cdc
 	if (ctx.cr6.lt) goto loc_82279CDC;
 	// lwz r30,0(r3)
@@ -723,7 +723,7 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadBitmapInfoHeader) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r27,40
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 40, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 40, ctx.xer);
 	// blt cr6,0x82279ea4
 	if (ctx.cr6.lt) goto loc_82279EA4;
 	// lwz r30,0(r3)
@@ -974,11 +974,11 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadWaveFormatEx) {
 	// mr r25,r7
 	ctx.r25.u64 = ctx.r7.u64;
 	// cmplw cr6,r26,r5
-	ctx.cr6.compare<uint32_t>(ctx.r26.u32, ctx.r5.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r26.u32, ctx.r5.u32, ctx.xer);
 	// blt cr6,0x8227a024
 	if (ctx.cr6.lt) goto loc_8227A024;
 	// cmplwi cr6,r5,16
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 16, ctx.xer);
 	// blt cr6,0x8227a024
 	if (ctx.cr6.lt) goto loc_8227A024;
 	// lwz r27,0(r3)
@@ -1027,7 +1027,7 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadWaveFormatEx) {
 	// addi r11,r31,16
 	ctx.r11.s64 = ctx.r31.s64 + 16;
 	// cmplwi cr6,r28,18
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 18, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 18, ctx.xer);
 	// lwz r8,4(r31)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// lhz r26,12(r31)
@@ -1117,7 +1117,7 @@ DEFINE_REX_FUNC(rw__movie__AVIUtils__ReadWaveFormatEx) {
 	// sth r9,0(r11)
 	REX_STORE_U16(ctx.r11.u32 + 0, ctx.r9.u16);
 	// cmplwi cr6,r10,64
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 64, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 64, ctx.xer);
 	// ble cr6,0x82279ffc
 	if (!ctx.cr6.gt) goto loc_82279FFC;
 	// li r10,64

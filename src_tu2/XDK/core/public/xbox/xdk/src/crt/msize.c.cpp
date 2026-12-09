@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(msize_829601C0) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x829601f4
 	if (!ctx.cr6.eq) goto loc_829601F4;
 	// bl 0x8295e1b0

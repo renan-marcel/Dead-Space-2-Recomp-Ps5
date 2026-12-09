@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__Release) {
 	// stw r31,8(r3)
 	REX_STORE_U32(ctx.r3.u32 + 8, ctx.r31.u32);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne cr6,0x82562840
 	if (!ctx.cr6.eq) goto loc_82562840;
 	// lwz r11,0(r3)
@@ -124,7 +124,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__Alloc_82562858) {
 	// stw r9,84(r1)
 	REX_STORE_U32(ctx.r1.u32 + 84, ctx.r9.u32);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// stw r8,88(r1)
 	REX_STORE_U32(ctx.r1.u32 + 88, ctx.r8.u32);
 	// addi r3,r3,-4
@@ -217,7 +217,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__Alloc_825628F0) {
 	// stw r9,96(r1)
 	REX_STORE_U32(ctx.r1.u32 + 96, ctx.r9.u32);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// stw r8,104(r1)
 	REX_STORE_U32(ctx.r1.u32 + 104, ctx.r8.u32);
 	// addi r3,r3,-4
@@ -311,7 +311,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__ReAlloc) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82562a38
 	if (ctx.cr6.eq) goto loc_82562A38;
 	// lwz r11,0(r3)
@@ -324,7 +324,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__ReAlloc) {
 	ctx.lr = 0x825629D0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplw cr6,r3,r29
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r29.u32, ctx.xer);
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// blt cr6,0x825629e0
@@ -382,7 +382,7 @@ loc_825629E0:
 	return;
 loc_82562A38:
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82562a5c
 	if (ctx.cr6.eq) goto loc_82562A5C;
 	// lwz r11,0(r31)
@@ -494,7 +494,7 @@ DEFINE_REX_FUNC(EARS__Allocator__Allocator__scalar_deleting_destructor) {
 	// stw r8,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r8.u32);
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82562ae0
 	if (ctx.cr6.eq) goto loc_82562AE0;
 	// bl 0x822b6028

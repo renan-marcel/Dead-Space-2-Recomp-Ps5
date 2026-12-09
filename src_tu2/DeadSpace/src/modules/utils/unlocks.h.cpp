@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__Unlocks__UnlockEntitlements__Info__operator) {
 	// ld r11,104(r30)
 	ctx.r11.u64 = REX_LOAD_U64(ctx.r30.u32 + 104);
 	// cmpdi cr6,r11,0
-	ctx.cr6.compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
+	ctx.cr6.Compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x828a9cb8
@@ -49,7 +49,7 @@ loc_828A9CB8:
 	// lbz r10,16(r31)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r31.u32 + 16);
 	// cmpw cr6,r10,r11
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// bne cr6,0x828a9cf8
 	if (!ctx.cr6.eq) goto loc_828A9CF8;
 	// mr r3,r31
@@ -62,7 +62,7 @@ loc_828A9CB8:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828a9cf8
 	if (ctx.cr6.eq) goto loc_828A9CF8;
 	// addi r3,r31,8
@@ -75,7 +75,7 @@ loc_828A9CB8:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x828a9cfc

@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__Modules__TuningScreen__TuningScreen_82759618) {
 	// clrlwi r7,r3,24
 	ctx.r7.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82759670
 	if (ctx.cr6.eq) goto loc_82759670;
 	// mr r4,r30

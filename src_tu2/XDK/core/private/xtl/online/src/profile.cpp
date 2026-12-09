@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(XUserReadProfileSettings_82A7B158) {
 	ctx.lr = 0x82A7B184;
 	XVerifySameFamily_8237E218(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x82a7b1b4
 	if (!ctx.cr0.eq) goto loc_82A7B1B4;
 	// mr r10,r26

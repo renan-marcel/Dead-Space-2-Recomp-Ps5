@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(Blaze__Collections__upsertAttributeMap) {
 	// lwz r11,8(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 8);
 	// cmplw cr6,r31,r11
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x8240b6c4
 	if (ctx.cr6.eq) goto loc_8240B6C4;
 	// addi r29,r3,4
@@ -63,7 +63,7 @@ loc_8240B69C:
 	// addi r31,r31,24
 	ctx.r31.s64 = ctx.r31.s64 + 24;
 	// cmplw cr6,r31,r11
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8240b69c
 	if (!ctx.cr6.eq) goto loc_8240B69C;
 loc_8240B6C4:

@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(BitVector_Reset_82AB1300) {
 	// add r11,r11,r3
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r3.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// subf r10,r3,r11
@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(BitVector_Reset_82AB1300) {
 	// addic. r10,r8,1
 	ctx.xer.ca = ctx.r8.u32 > 4294967294;
 	ctx.r10.s64 = ctx.r8.s64 + 1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// mtctr r10

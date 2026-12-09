@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player180TurnSM__S_Player180TurnSM_FactoryFn) {
 	ctx.lr = 0x825CB328;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825cb340
 	if (ctx.cr6.eq) goto loc_825CB340;
 	// mr r5,r30

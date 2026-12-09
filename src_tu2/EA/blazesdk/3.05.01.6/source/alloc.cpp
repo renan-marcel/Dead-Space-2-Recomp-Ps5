@@ -29,7 +29,7 @@ loc_823FCFD0:
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x823fcfe0
 	if (!ctx.cr6.eq) goto loc_823FCFE0;
 	// stw r3,0(r11)

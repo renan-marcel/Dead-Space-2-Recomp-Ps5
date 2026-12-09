@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(rw__audio__core__DistortionClip__CreateInstance) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821e9edc
 	if (ctx.cr6.eq) goto loc_821E9EDC;
 	// lis r10,-32232

@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(rw__core__timer__Stopwatch__Start) {
 	// addi r3,r1,80
 	ctx.r3.s64 = ctx.r1.s64 + 80;
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// bne cr6,0x822713dc
 	if (!ctx.cr6.eq) goto loc_822713DC;
 	// bl 0x8237c6c0

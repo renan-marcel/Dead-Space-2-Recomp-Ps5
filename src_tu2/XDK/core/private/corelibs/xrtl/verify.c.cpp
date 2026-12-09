@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(XVerifySameFamily_8237E218) {
 	// li r31,1627
 	ctx.r31.s64 = 1627;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8237e244
 	if (!ctx.cr6.eq) goto loc_8237E244;
 	// li r31,0
@@ -50,7 +50,7 @@ loc_8237E244:
 	ctx.lr = 0x8237E24C;
 	__imp__XamGetExecutionId(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237e270
 	if (ctx.cr0.lt) goto loc_8237E270;
 	// lwz r11,80(r1)

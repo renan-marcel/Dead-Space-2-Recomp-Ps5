@@ -19,24 +19,24 @@ DEFINE_REX_FUNC(frnd_82964A80) {
 	// lis r12,-32243
 	ctx.r12.s64 = -2113077248;
 	// lfd f4,32240(r12)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f4.u64 = REX_LOAD_U64(ctx.r12.u32 + 32240);
 	// lis r12,-32243
 	ctx.r12.s64 = -2113077248;
 	// lfd f5,32248(r12)
 	ctx.f5.u64 = REX_LOAD_U64(ctx.r12.u32 + 32248);
 	// fcmpu cr0,f1,f4
-	ctx.cr0.compare(ctx.f1.f64, ctx.f4.f64);
+	ctx.cr0.Compare(ctx.f1.f64, ctx.f4.f64);
 	// beq- 0x82964ac0
 	if (ctx.cr0.eq) goto loc_82964AC0;
 	// fabs f6,f1
 	ctx.f6.u64 = ctx.f1.u64 & ~0x8000000000000000;
 	// fcmpu cr0,f6,f5
-	ctx.cr0.compare(ctx.f6.f64, ctx.f5.f64);
+	ctx.cr0.Compare(ctx.f6.f64, ctx.f5.f64);
 	// bge- 0x82964ac0
 	if (!ctx.cr0.lt) goto loc_82964AC0;
 	// fcmpu cr0,f1,f4
-	ctx.cr0.compare(ctx.f1.f64, ctx.f4.f64);
+	ctx.cr0.Compare(ctx.f1.f64, ctx.f4.f64);
 	// blt 0x82964ab8
 	if (ctx.cr0.lt) goto loc_82964AB8;
 	// fadd f4,f1,f5
@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(frnd_82964A80) {
 	goto loc_82964AC0;
 loc_82964AB8:
 	// fsub f4,f1,f5
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f4.f64 = ctx.f1.f64 - ctx.f5.f64;
 	// fadd f1,f4,f5
 	ctx.f1.f64 = ctx.f4.f64 + ctx.f5.f64;

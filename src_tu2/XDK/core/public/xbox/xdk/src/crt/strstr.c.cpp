@@ -20,14 +20,14 @@ DEFINE_REX_FUNC(strstr_82956918) {
 	// lbz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r4.u32 + 0);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// extsb. r10,r11
 	ctx.r10.s64 = ctx.r11.s8;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x82956988
 	if (ctx.cr0.eq) goto loc_82956988;
 	// subf r9,r4,r3
@@ -36,7 +36,7 @@ loc_82956934:
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8295696c
 	if (ctx.cr6.eq) goto loc_8295696C;
 loc_82956940:
@@ -44,7 +44,7 @@ loc_82956940:
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 0);
 	// extsb. r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x8295696c
 	if (ctx.cr0.eq) goto loc_8295696C;
 	// lbzx r8,r9,r11
@@ -53,7 +53,7 @@ loc_82956940:
 	ctx.r8.s64 = ctx.r8.s8;
 	// subf. r10,r10,r8
 	ctx.r10.u64 = ctx.r8.u64 - ctx.r10.u64;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne 0x8295696c
 	if (!ctx.cr0.eq) goto loc_8295696C;
 	// addi r11,r11,1
@@ -61,14 +61,14 @@ loc_82956940:
 	// lbzx r10,r9,r11
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r9.u32 + ctx.r11.u32);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne 0x82956940
 	if (!ctx.cr0.eq) goto loc_82956940;
 loc_8295696C:
 	// lbz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r11.u32 + 0);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// lbzu r11,1(r3)
@@ -79,7 +79,7 @@ loc_8295696C:
 	ctx.r9.s64 = ctx.r9.s64 + 1;
 	// extsb. r10,r11
 	ctx.r10.s64 = ctx.r11.s8;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne 0x82956934
 	if (!ctx.cr0.eq) goto loc_82956934;
 loc_82956988:

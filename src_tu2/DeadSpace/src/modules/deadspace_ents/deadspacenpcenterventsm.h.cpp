@@ -89,7 +89,7 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCEnterVentSM__S_DeadSpaceNPCEnterVentSM_FactoryFn
 	ctx.lr = 0x827E16C8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827e16e0
 	if (ctx.cr6.eq) goto loc_827E16E0;
 	// mr r5,r30
@@ -165,7 +165,7 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCVentIdleSM__S_DeadSpaceNPCVentIdleSM_FactoryFn) 
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827e1788
 	if (ctx.cr6.eq) goto loc_827E1788;
 	// mr r5,r29
@@ -186,7 +186,7 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCVentIdleSM__S_DeadSpaceNPCVentIdleSM_FactoryFn) 
 	// addi r9,r10,2588
 	ctx.r9.s64 = ctx.r10.s64 + 2588;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r9,0(r31)

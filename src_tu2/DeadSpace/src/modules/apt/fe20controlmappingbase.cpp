@@ -93,11 +93,11 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__DoUpdateItemAndLabel) {
 	// lwz r11,-284(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -284);
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// bne cr6,0x825ffa90
 	if (!ctx.cr6.eq) goto loc_825FFA90;
 	// cmpwi cr6,r6,1
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
 	// bne cr6,0x825ffa90
 	if (!ctx.cr6.eq) goto loc_825FFA90;
 	// addi r3,r3,92
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__DoUpdateItemAndLabel) {
 	ctx.lr = 0x825FFA74;
 	EARS__Apt__UIExternScrollMenuIterator__ActiveItemIndex(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// bne cr6,0x825ffa88
 	if (!ctx.cr6.eq) goto loc_825FFA88;
 	// lis r11,-32249
@@ -184,13 +184,13 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__OnHide) {
 	ctx.lr = 0x825FFAEC;
 	EARS__Apt__AptSubscriberManager__GetManagerPtr(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825ffb04
 	if (ctx.cr6.eq) goto loc_825FFB04;
 	// addic. r3,r3,116
 	ctx.xer.ca = ctx.r3.u32 > 4294967179;
 	ctx.r3.s64 = ctx.r3.s64 + 116;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x825ffb04
 	if (ctx.cr0.eq) goto loc_825FFB04;
 	// mr r4,r31
@@ -233,7 +233,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__ConditionalChangeTab) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmpw cr6,r4,r5
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r5.s32, ctx.xer);
 	// beq cr6,0x825ffba4
 	if (ctx.cr6.eq) goto loc_825FFBA4;
 	// lis r11,-32040
@@ -271,13 +271,13 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__ConditionalChangeTab) {
 	ctx.lr = 0x825FFB74;
 	EARS__Apt__AptSubscriberManager__GetManagerPtr(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825ffb8c
 	if (ctx.cr6.eq) goto loc_825FFB8C;
 	// addic. r3,r3,116
 	ctx.xer.ca = ctx.r3.u32 > 4294967179;
 	ctx.r3.s64 = ctx.r3.s64 + 116;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x825ffb8c
 	if (ctx.cr0.eq) goto loc_825FFB8C;
 	// mr r4,r30
@@ -346,13 +346,13 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__OnInput_Cancel) {
 	ctx.lr = 0x826375AC;
 	EARS__Apt__AptSubscriberManager__GetManagerPtr(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826375c4
 	if (ctx.cr6.eq) goto loc_826375C4;
 	// addic. r3,r3,116
 	ctx.xer.ca = ctx.r3.u32 > 4294967179;
 	ctx.r3.s64 = ctx.r3.s64 + 116;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x826375c4
 	if (ctx.cr0.eq) goto loc_826375C4;
 	// mr r4,r31
@@ -370,7 +370,7 @@ loc_826375C4:
 	// rlwinm r9,r10,30,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 30) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x826375f0
 	if (ctx.cr6.eq) goto loc_826375F0;
 	// lis r11,-32040
@@ -393,7 +393,7 @@ loc_826375F4:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82637628
 	if (ctx.cr6.eq) goto loc_82637628;
 	// lis r11,-32040
@@ -410,7 +410,7 @@ loc_826375F4:
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82637628
 	if (ctx.cr6.eq) goto loc_82637628;
 	// mr r3,r31
@@ -467,7 +467,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE20ControlMappingBase__Show) {
 	// rlwinm r9,r10,30,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 30) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x826417b4
 	if (ctx.cr6.eq) goto loc_826417B4;
 	// lis r11,-32040
@@ -490,7 +490,7 @@ loc_826417B8:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826417d0
 	if (!ctx.cr6.eq) goto loc_826417D0;
 	// li r4,0

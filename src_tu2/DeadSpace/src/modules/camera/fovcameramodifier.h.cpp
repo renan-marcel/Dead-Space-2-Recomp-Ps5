@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__FOVCameraModifierInfo__Factory) {
 	ctx.lr = 0x8229E63C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229e660
 	if (ctx.cr6.eq) goto loc_8229E660;
 	// mr r4,r31
@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Modules__FOVCameraModifierInfo__QueryInterface) {
 	// ori r9,r10,36343
 	ctx.r9.u64 = ctx.r10.u64 | 36343;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82800ce8
 	if (!ctx.cr6.eq) goto loc_82800CE8;
 	// stw r3,0(r5)

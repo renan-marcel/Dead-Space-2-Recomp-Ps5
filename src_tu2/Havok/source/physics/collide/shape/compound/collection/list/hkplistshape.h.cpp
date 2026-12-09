@@ -38,14 +38,14 @@ DEFINE_REX_FUNC(hkpListShape__getNextKey) {
 	// addi r11,r4,1
 	ctx.r11.s64 = ctx.r4.s64 + 1;
 	// cmpw cr6,r11,r8
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r8.s32, ctx.xer);
 	// bge cr6,0x829af154
 	if (!ctx.cr6.lt) goto loc_829AF154;
 	// li r9,1
 	ctx.r9.s64 = 1;
 loc_829AF11C:
 	// cmplwi cr6,r11,256
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 256, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 256, ctx.xer);
 	// bge cr6,0x829af15c
 	if (!ctx.cr6.lt) goto loc_829AF15C;
 	// rlwinm r10,r11,27,5,31
@@ -63,13 +63,13 @@ loc_829AF11C:
 	// and r7,r5,r10
 	ctx.r7.u64 = ctx.r5.u64 & ctx.r10.u64;
 	// cmpwi cr6,r7,0
-	ctx.cr6.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// bne cr6,0x829af15c
 	if (!ctx.cr6.eq) goto loc_829AF15C;
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmpw cr6,r11,r8
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x829af11c
 	if (ctx.cr6.lt) goto loc_829AF11C;
 loc_829AF154:

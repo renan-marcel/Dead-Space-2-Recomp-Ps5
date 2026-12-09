@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__HavokNavCollider__CollideLineSegmen
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x828b51c4
 	if (ctx.cr6.eq) goto loc_828B51C4;
 	// mr r4,r31

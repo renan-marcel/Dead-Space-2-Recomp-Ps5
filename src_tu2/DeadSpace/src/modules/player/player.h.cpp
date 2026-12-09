@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__Factory) {
 	ctx.lr = 0x8229CBC4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229cbe8
 	if (ctx.cr6.eq) goto loc_8229CBE8;
 	// mr r4,r31
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__SetPlayerFlag_82594D40) {
 	// and r4,r5,r8
 	ctx.r4.u64 = ctx.r5.u64 & ctx.r8.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// addi r10,r3,988
@@ -156,7 +156,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__ClearPlayerFlag) {
 	// and r4,r5,r8
 	ctx.r4.u64 = ctx.r5.u64 & ctx.r8.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addi r10,r3,988
@@ -200,7 +200,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__SetPlayerFlag_82594E00) {
 	// addi r9,r10,247
 	ctx.r9.s64 = ctx.r10.s64 + 247;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// rlwinm r7,r9,2,0,29
 	ctx.r7.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
 	// clrlwi r11,r4,27
@@ -216,7 +216,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__SetPlayerFlag_82594E00) {
 	// beq cr6,0x82594e60
 	if (ctx.cr6.eq) goto loc_82594E60;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// addi r11,r3,988
@@ -244,7 +244,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__SetPlayerFlag_82594E00) {
 	return;
 loc_82594E60:
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addi r11,r3,988
@@ -284,7 +284,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__GetActiveItem) {
 	// lwz r11,3308(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 3308);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bnelr cr6
@@ -319,7 +319,7 @@ DEFINE_REX_FUNC(EARS__Modules__Player__HasUnlimitedAmmo) {
 	ctx.lr = 0x825A98DC;
 	EARS__Modules__Player__GetPlayerFromPlayerManager(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825a9904
 	if (ctx.cr6.eq) goto loc_825A9904;
 	// li r3,0

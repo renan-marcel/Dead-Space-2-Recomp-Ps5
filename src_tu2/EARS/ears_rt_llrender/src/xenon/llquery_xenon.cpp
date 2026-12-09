@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(LLQuery_GetData_82919910) {
 	ctx.lr = 0x82919924;
 	D3DQuery_GetData_82224BC8(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82919940
 	if (!ctx.cr6.eq) goto loc_82919940;
 	// li r3,1

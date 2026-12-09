@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(EARS__Common__neoguid_t__neoguid_t_82294460) {
 	// lwz r31,20(r3)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8229448c
 	if (ctx.cr6.eq) goto loc_8229448C;
 	// mr r3,r31
@@ -92,13 +92,13 @@ DEFINE_REX_FUNC(EARS__Common__neoguid_t__Invalidate) {
 	// stb r11,0(r3)
 	REX_STORE_U8(ctx.r3.u32 + 0, ctx.r11.u8);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x824de720
 	if (ctx.cr6.eq) goto loc_824DE720;
 	// lwz r3,20(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x824de718
 	if (ctx.cr6.eq) goto loc_824DE718;
 	// li r4,1
@@ -162,13 +162,13 @@ DEFINE_REX_FUNC(EARS__Common__neoguidstr_t__Invalidate) {
 	// stb r11,0(r3)
 	REX_STORE_U8(ctx.r3.u32 + 0, ctx.r11.u8);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x824df1f8
 	if (ctx.cr6.eq) goto loc_824DF1F8;
 	// lwz r3,32(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x824df1f0
 	if (ctx.cr6.eq) goto loc_824DF1F0;
 	// li r4,1

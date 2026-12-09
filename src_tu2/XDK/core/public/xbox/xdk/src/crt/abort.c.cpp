@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(abort_8295BCF0) {
 	ctx.lr = 0x8295BD00;
 	get_sigabrt_82965E50(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8295bd10
 	if (ctx.cr0.eq) goto loc_8295BD10;
 	// li r3,22
@@ -48,7 +48,7 @@ loc_8295BD10:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -11280);
 	// rlwinm. r11,r11,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x2;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8295bd34
 	if (ctx.cr0.eq) goto loc_8295BD34;
 	// lis r4,16384

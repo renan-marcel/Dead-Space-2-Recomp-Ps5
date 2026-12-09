@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Factory) {
 	ctx.lr = 0x822A38EC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3910
 	if (ctx.cr6.eq) goto loc_822A3910;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripodGrappleAttacherComponent__MakeNew) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a7170
 	if (ctx.cr6.eq) goto loc_822A7170;
 loc_822A7148:
@@ -149,7 +149,7 @@ loc_822A7170:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a7148
 	if (!ctx.cr6.eq) goto loc_822A7148;
 	// addi r1,r1,128
@@ -184,7 +184,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__QueryInterface) {
 	// ori r9,r10,40135
 	ctx.r9.u64 = ctx.r10.u64 | 40135;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x827ff5e8
 	if (!ctx.cr6.eq) goto loc_827FF5E8;
 	// stw r3,0(r5)

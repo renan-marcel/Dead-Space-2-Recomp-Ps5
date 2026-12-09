@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(UnmountDrives_8237D1F0) {
 	// lwz r11,-4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + -4);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d250
 	if (ctx.cr6.eq) goto loc_8237D250;
 	// li r11,0
@@ -89,7 +89,7 @@ loc_8237D250:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d28c
 	if (ctx.cr6.eq) goto loc_8237D28C;
 	// li r11,0
@@ -123,7 +123,7 @@ loc_8237D28C:
 	// lwz r11,4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d2c8
 	if (ctx.cr6.eq) goto loc_8237D2C8;
 	// li r11,0
@@ -193,7 +193,7 @@ DEFINE_REX_FUNC(XUnmountUtilityDriveInternal_8237D2E0) {
 	// lwz r11,8(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d390
 	if (ctx.cr6.eq) goto loc_8237D390;
 	// bl 0x82b07cec
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(XUnmountUtilityDriveInternal_8237D2E0) {
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d328
 	if (ctx.cr6.eq) goto loc_8237D328;
 	// li r11,0
@@ -281,7 +281,7 @@ loc_8237D390:
 	// lwz r11,4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237d3a0
 	if (ctx.cr6.eq) goto loc_8237D3A0;
 	// bl 0x8237d1f0

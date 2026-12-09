@@ -123,7 +123,7 @@ loc_82791498:
 	ctx.lr = 0x827914B0;
 	EARS__Framework__SimManager__FindBase(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827914f0
 	if (ctx.cr6.eq) goto loc_827914F0;
 	// stw r27,80(r1)
@@ -163,7 +163,7 @@ loc_827914F0:
 	ctx.r3.u64 = ctx.r27.u64;
 loc_827914F4:
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82791520
 	if (ctx.cr6.eq) goto loc_82791520;
 	// lbz r4,70(r28)
@@ -172,7 +172,7 @@ loc_827914F4:
 	ctx.lr = 0x82791504;
 	EARS__Framework__Base__GetComponent(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82791520
 	if (ctx.cr6.eq) goto loc_82791520;
 	// lbz r11,20(r31)
@@ -182,7 +182,7 @@ loc_827914F4:
 	// mr r9,r11
 	ctx.r9.u64 = ctx.r11.u64;
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x82791498
 	if (!ctx.cr6.eq) goto loc_82791498;
 loc_82791520:
@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(EA__ThreatenedComponent__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8279a1e4
 	if (ctx.cr6.eq) goto loc_8279A1E4;
 	// bl 0x824dd720

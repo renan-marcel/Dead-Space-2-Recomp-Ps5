@@ -111,11 +111,11 @@ DEFINE_REX_FUNC(Blaze__Util__UtilAPI__onBlazeStateChange) {
 	ctx.lr = 0x82A9BBE4;
 	Blaze__API__onBlazeStateChange(ctx, base);
 	// cmpwi cr6,r29,9
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 9, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 9, ctx.xer);
 	// blt cr6,0x82a9bc08
 	if (ctx.cr6.lt) goto loc_82A9BC08;
 	// cmpwi cr6,r30,9
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 9, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 9, ctx.xer);
 	// bge cr6,0x82a9bc08
 	if (!ctx.cr6.lt) goto loc_82A9BC08;
 	// lwz r11,8(r31)
@@ -171,7 +171,7 @@ DEFINE_REX_FUNC(Blaze__Util__getLocalDirtyAddr) {
 	ctx.lr = 0x82A9BC38;
 	NetConnStatus_82248110(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82a9bc48
 	if (!ctx.cr0.lt) goto loc_82A9BC48;
 	// li r3,0
@@ -302,7 +302,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilAPI__createAPI) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a9c2a0
 	if (!ctx.cr6.eq) goto loc_82A9C2A0;
 	// lis r11,-32046
@@ -327,7 +327,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilAPI__createAPI) {
 	ctx.lr = 0x82A9C278;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82a9c290
 	if (ctx.cr0.eq) goto loc_82A9C290;
 	// mr r4,r31

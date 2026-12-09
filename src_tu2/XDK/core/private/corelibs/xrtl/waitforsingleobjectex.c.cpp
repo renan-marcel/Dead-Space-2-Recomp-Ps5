@@ -57,15 +57,15 @@ loc_8237E7AC:
 	ctx.lr = 0x8237E7C0;
 	__imp__NtWaitForSingleObjectEx(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237e7dc
 	if (ctx.cr0.lt) goto loc_8237E7DC;
 	// cmpwi cr6,r28,0
-	ctx.cr6.compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
 	// beq cr6,0x8237e7e4
 	if (ctx.cr6.eq) goto loc_8237E7E4;
 	// cmpwi cr6,r3,257
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 257, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 257, ctx.xer);
 	// beq cr6,0x8237e7ac
 	if (ctx.cr6.eq) goto loc_8237E7AC;
 	// b 0x8237e7e4

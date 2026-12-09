@@ -67,7 +67,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PlayerPassiveTargetingS
 	// lwz r10,72(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 72);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// addi r10,r10,-16
 	ctx.r10.s64 = ctx.r10.s64 + -16;
 	// bne cr6,0x825b4ffc
@@ -100,7 +100,7 @@ loc_825B4FFC:
 	// addi r5,r6,14872
 	ctx.r5.s64 = ctx.r6.s64 + 14872;
 	// lfs f0,12772(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 12772);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,104(r31)
@@ -179,19 +179,19 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__ShouldPerformNearbyUsab
 	// lwz r10,1016(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 1016);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x825b511c
 	if (ctx.cr6.eq) goto loc_825B511C;
 	// addic. r10,r10,-16
 	ctx.xer.ca = ctx.r10.u32 > 15;
 	ctx.r10.s64 = ctx.r10.s64 + -16;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x825b511c
 	if (ctx.cr0.eq) goto loc_825B511C;
 	// lwz r31,1012(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + 1012);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x825b511c
 	if (ctx.cr6.eq) goto loc_825B511C;
 	// lwz r11,0(r31)
@@ -208,7 +208,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__ShouldPerformNearbyUsab
 	// rlwinm r9,r3,0,21,21
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 0) & 0x400;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x825b511c
 	if (!ctx.cr6.eq) goto loc_825B511C;
 	// lwz r11,0(r31)
@@ -268,15 +268,15 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__CheckTransition) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r6,11
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 11, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 11, ctx.xer);
 	// beq cr6,0x825b51a0
 	if (ctx.cr6.eq) goto loc_825B51A0;
 	// cmplwi cr6,r6,12
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 12, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 12, ctx.xer);
 	// beq cr6,0x825b5178
 	if (ctx.cr6.eq) goto loc_825B5178;
 	// cmplwi cr6,r6,10
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 10, ctx.xer);
 	// beq cr6,0x825b5160
 	if (ctx.cr6.eq) goto loc_825B5160;
 	// bl 0x82ab1c40
@@ -509,7 +509,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825d182c
 	if (ctx.cr6.eq) goto loc_825D182C;
 	// lwz r11,80(r29)
@@ -521,7 +521,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	// rlwinm r9,r10,31,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x825d1820
 	if (ctx.cr6.eq) goto loc_825D1820;
 	// lis r11,-32047
@@ -541,7 +541,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	ctx.lr = 0x825D17B4;
 	EARS__Modules__TargetingInfo__GetTargetCount(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825d1820
 	if (ctx.cr6.eq) goto loc_825D1820;
 	// mr r3,r31
@@ -552,7 +552,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825d1820
 	if (ctx.cr6.eq) goto loc_825D1820;
 	// lis r11,20182
@@ -567,7 +567,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	ctx.lr = 0x825D17E4;
 	EARS__Framework__QueryInterface_EARS__DirectionalShadowParams(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825d1820
 	if (ctx.cr6.eq) goto loc_825D1820;
 	// lwz r11,0(r3)
@@ -582,7 +582,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__PerformNearbyUsableTest
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x825d1820
 	if (!ctx.cr6.eq) goto loc_825D1820;
 	// lwz r11,80(r29)
@@ -643,11 +643,11 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerPassiveTargetingSM__HandleStateMessage) {
 	// li r30,1
 	ctx.r30.s64 = 1;
 	// cmplwi cr6,r7,23
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
 	// beq cr6,0x825dd644
 	if (ctx.cr6.eq) goto loc_825DD644;
 	// cmplwi cr6,r7,24
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 24, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 24, ctx.xer);
 	// beq cr6,0x825dd634
 	if (ctx.cr6.eq) goto loc_825DD634;
 	// bl 0x8259ed30

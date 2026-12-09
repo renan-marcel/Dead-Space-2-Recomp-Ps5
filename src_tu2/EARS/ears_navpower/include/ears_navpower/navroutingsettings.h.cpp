@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Factory) {
 	ctx.lr = 0x8229D274;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229d298
 	if (ctx.cr6.eq) goto loc_8229D298;
 	// mr r4,r31
@@ -90,7 +90,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__QueryInterface)
 	// lwz r8,0(r4)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplw cr6,r8,r9
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x828b5248
 	if (!ctx.cr6.eq) goto loc_828B5248;
 	// stw r3,0(r5)

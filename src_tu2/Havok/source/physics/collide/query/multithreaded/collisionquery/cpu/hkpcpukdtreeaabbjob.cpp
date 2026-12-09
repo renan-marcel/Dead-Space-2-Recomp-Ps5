@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(hkCpuKdTreeAabbJob_8230F110) {
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8230f15c
 	if (!ctx.cr6.lt) goto loc_8230F15C;
 	// lis r9,-32255
@@ -69,7 +69,7 @@ loc_8230F15C:
 	// lwz r31,36(r26)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r26.u32 + 36);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x8230f1e8
 	if (!ctx.cr6.gt) goto loc_8230F1E8;
 	// mr r24,r11
@@ -84,7 +84,7 @@ loc_8230F174:
 	// lwz r11,44(r26)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r26.u32 + 44);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// lwz r29,36(r31)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r31.u32 + 36);
 	// lwz r30,32(r31)
@@ -97,7 +97,7 @@ loc_8230F194:
 	// lwz r3,0(r27)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r27.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8230f1c8
 	if (ctx.cr6.eq) goto loc_8230F1C8;
 	// mr r6,r30
@@ -129,14 +129,14 @@ loc_8230F1C8:
 	// addi r27,r27,4
 	ctx.r27.s64 = ctx.r27.s64 + 4;
 	// cmpw cr6,r28,r11
-	ctx.cr6.compare<int32_t>(ctx.r28.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r28.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x8230f194
 	if (ctx.cr6.lt) goto loc_8230F194;
 loc_8230F1DC:
 	// addic. r24,r24,-1
 	ctx.xer.ca = ctx.r24.u32 > 0;
 	ctx.r24.s64 = ctx.r24.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
 	// addi r31,r31,48
 	ctx.r31.s64 = ctx.r31.s64 + 48;
 	// bne 0x8230f174
@@ -149,7 +149,7 @@ loc_8230F1E8:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8230f218
 	if (!ctx.cr6.lt) goto loc_8230F218;
 	// lis r9,-32256

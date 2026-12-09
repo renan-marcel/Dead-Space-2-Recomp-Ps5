@@ -70,11 +70,11 @@ DEFINE_REX_FUNC(RwStreamRead_8293DAD8) {
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// beq cr6,0x8293db28
 	if (ctx.cr6.eq) goto loc_8293DB28;
 	// cmpwi cr6,r11,2
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
 	// beq cr6,0x8293db10
 	if (ctx.cr6.eq) goto loc_8293DB10;
 	// li r3,0
@@ -103,7 +103,7 @@ loc_8293DB28:
 	// subf r10,r11,r10
 	ctx.r10.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmplw cr6,r30,r10
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r10.u32, ctx.xer);
 	// ble cr6,0x8293db40
 	if (!ctx.cr6.gt) goto loc_8293DB40;
 	// mr r30,r10

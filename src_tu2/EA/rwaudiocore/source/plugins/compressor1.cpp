@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(rw__audio__core__Compressor1__CreateInstance) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821e827c
 	if (ctx.cr6.eq) goto loc_821E827C;
 	// lis r11,-32232
@@ -102,7 +102,7 @@ loc_821E827C:
 	// addi r11,r11,512
 	ctx.r11.s64 = ctx.r11.s64 + 512;
 	// lfs f0,156(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,252(r31)
@@ -181,13 +181,13 @@ loc_821E82F4:
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r6.u32 + 4);
 loc_821E8300:
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x821e82f4
 	if (!ctx.cr6.eq) goto loc_821E82F4;
 	// lwz r4,8(r6)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r6.u32 + 8);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x821e832c
 	if (ctx.cr6.eq) goto loc_821E832C;
 	// lwz r3,36(r5)
@@ -222,7 +222,7 @@ loc_821E832C:
 DEFINE_REX_FUNC(rw__audio__core__Compressor1__EventEvent) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r9,8(r3)
@@ -291,7 +291,7 @@ DEFINE_REX_FUNC(rw__audio__core__Compressor1__GetSubmixConnectorHandler) {
 	ctx.xer.ca = temp.u8;
 	// clrlwi. r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x821e83b8
 	if (!ctx.cr0.eq) goto loc_821E83B8;
 	// addi r3,r4,184

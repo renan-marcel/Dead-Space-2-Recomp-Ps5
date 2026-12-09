@@ -276,7 +276,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__Activate) {
 	ctx.lr = 0x8291AD68;
 	SM_Shader_Base__Activate(ctx, base);
 	// lfs f1,208(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 208);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r4,248(r31)
@@ -291,7 +291,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__Activate) {
 	// lwz r11,260(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 260);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291ad94
 	if (!ctx.cr6.eq) goto loc_8291AD94;
 	// lwz r5,156(r31)
@@ -304,7 +304,7 @@ loc_8291AD94:
 	// lwz r11,264(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 264);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291adac
 	if (!ctx.cr6.eq) goto loc_8291ADAC;
 	// lwz r5,160(r31)
@@ -317,7 +317,7 @@ loc_8291ADAC:
 	// lwz r11,268(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 268);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291adc4
 	if (!ctx.cr6.eq) goto loc_8291ADC4;
 	// lwz r5,164(r31)
@@ -330,7 +330,7 @@ loc_8291ADC4:
 	// lwz r11,280(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 280);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291addc
 	if (!ctx.cr6.eq) goto loc_8291ADDC;
 	// lwz r5,164(r31)
@@ -343,7 +343,7 @@ loc_8291ADDC:
 	// lwz r11,272(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 272);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291adf4
 	if (!ctx.cr6.eq) goto loc_8291ADF4;
 	// lwz r5,168(r31)
@@ -356,7 +356,7 @@ loc_8291ADF4:
 	// lwz r11,276(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 276);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291ae60
 	if (!ctx.cr6.eq) goto loc_8291AE60;
 	// lwz r5,172(r31)
@@ -416,7 +416,7 @@ loc_8291AE60:
 	// lwz r11,284(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 284);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291ae78
 	if (!ctx.cr6.eq) goto loc_8291AE78;
 	// lwz r5,184(r31)
@@ -517,13 +517,13 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SelectTextureMode) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,6
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 6, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 6, ctx.xer);
 	// bgt cr6,0x8291af54
 	if (ctx.cr6.gt) goto loc_8291AF54;
 	// mtctr r4
 	ctx.ctr.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8291af24
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8291AF24;
@@ -593,7 +593,7 @@ loc_8291AF54:
 	// lwz r11,-7536(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + -7536);
 	// cmplw cr6,r11,r31
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x8291af90
 	if (!ctx.cr6.eq) goto loc_8291AF90;
 	// lwz r3,20(r31)
@@ -602,7 +602,7 @@ loc_8291AF54:
 	ctx.lr = 0x8291AF80;
 	LS_ActivateProgram_82914428(ctx, base);
 	// lfs f1,208(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 208);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r4,248(r31)
@@ -645,7 +645,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetColorTexture) {
 	// lwz r10,-7536(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + -7536);
 	// cmplw cr6,r10,r3
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -653,7 +653,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetColorTexture) {
 	// lwz r10,260(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 260);
 	// cmplw cr6,r3,r10
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r4,212(r11)
@@ -695,7 +695,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetAlphaTexture) {
 	// lwz r10,-7536(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + -7536);
 	// cmplw cr6,r10,r3
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -703,7 +703,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetAlphaTexture) {
 	// lwz r10,264(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 264);
 	// cmplw cr6,r3,r10
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8291b014
 	if (!ctx.cr6.eq) goto loc_8291B014;
 	// lwz r4,216(r11)
@@ -715,7 +715,7 @@ loc_8291B014:
 	// lwz r10,276(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 276);
 	// cmplw cr6,r3,r10
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r4,256(r11)
@@ -772,10 +772,10 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetYUV2Textures) {
 	REX_STORE_U32(ctx.r3.u32 + 160, ctx.r7.u32);
 	// lvx128 v63,r0,r8
 	ea = (ctx.r8.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
 	// stvx128 v63,r0,r27
 	ea = (ctx.r27.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// lwz r11,-7536(r11)
@@ -785,7 +785,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetYUV2Textures) {
 	// mr r28,r7
 	ctx.r28.u64 = ctx.r7.u64;
 	// cmplw cr6,r11,r3
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// bne cr6,0x8291b0d4
 	if (!ctx.cr6.eq) goto loc_8291B0D4;
 	// lwz r11,276(r3)
@@ -793,7 +793,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetYUV2Textures) {
 	// lwz r3,20(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8291b0d4
 	if (!ctx.cr6.eq) goto loc_8291B0D4;
 	// mr r5,r4
@@ -860,13 +860,13 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SetTextureLODBias) {
 	// lis r11,-32027
 	ctx.r11.s64 = -2098921472;
 	// stfs f1,208(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r3.u32 + 208, temp.u32);
 	// lwz r11,-7536(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 	// cmplw cr6,r11,r3
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r4,248(r3)
@@ -929,7 +929,7 @@ DEFINE_REX_FUNC(SM_PrimTexturedClass__SM_PrimTexturedClass) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,2956(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r8,0(r31)
@@ -1013,7 +1013,7 @@ DEFINE_REX_FUNC(dynamic_initializer_for__SM_PrimTextured_82AF33B8) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// lfs f0,2956(r5)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// li r6,0

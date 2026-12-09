@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__Telemetry__TelemetryManager__SinglePlayerEventCou
 	// stw r31,8(r3)
 	REX_STORE_U32(ctx.r3.u32 + 8, ctx.r31.u32);
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r31,4(r3)

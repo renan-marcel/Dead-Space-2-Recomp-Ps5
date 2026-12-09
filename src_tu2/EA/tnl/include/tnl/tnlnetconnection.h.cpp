@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(TNL__NetConnection__allocNotify) {
 	ctx.lr = 0x829450E4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82945110
 	if (ctx.cr6.eq) goto loc_82945110;
 	// li r11,0

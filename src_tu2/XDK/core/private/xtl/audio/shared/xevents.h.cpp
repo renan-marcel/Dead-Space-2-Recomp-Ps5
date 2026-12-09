@@ -57,7 +57,7 @@ loc_823A5F08:
 	// mr r11,r10
 	ctx.r11.u64 = ctx.r10.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x823a5f3c
 	if (!ctx.cr6.eq) goto loc_823A5F3C;
 	// li r11,15

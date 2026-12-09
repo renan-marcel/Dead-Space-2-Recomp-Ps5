@@ -18,18 +18,18 @@
 DEFINE_REX_FUNC(GetAdpcmDecodeFunction_823B45D0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,8
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 8, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 8, ctx.xer);
 	// bne cr6,0x823b4610
 	if (!ctx.cr6.eq) goto loc_823B4610;
 	// li r10,0
 	ctx.r10.s64 = 0;
 loc_823B45DC:
 	// cmplwi cr6,r3,1
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
 	// beq cr6,0x823b45ec
 	if (ctx.cr6.eq) goto loc_823B45EC;
 	// cmplwi cr6,r3,2
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
 	// bne cr6,0x823b4630
 	if (!ctx.cr6.eq) goto loc_823B4630;
 loc_823B45EC:
@@ -53,7 +53,7 @@ loc_823B45EC:
 	return;
 loc_823B4610:
 	// cmplwi cr6,r4,16
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 16, ctx.xer);
 	// bne cr6,0x823b4620
 	if (!ctx.cr6.eq) goto loc_823B4620;
 	// li r10,1
@@ -62,7 +62,7 @@ loc_823B4610:
 	goto loc_823B45DC;
 loc_823B4620:
 	// cmplwi cr6,r4,32
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 32, ctx.xer);
 	// bne cr6,0x823b4630
 	if (!ctx.cr6.eq) goto loc_823B4630;
 	// li r10,2
@@ -94,7 +94,7 @@ DEFINE_REX_FUNC(PcmFramesFromAdpcmBlockSize_823B4638) {
 	// subf r8,r11,r9
 	ctx.r8.u64 = ctx.r9.u64 - ctx.r11.u64;
 	// cmpw cr6,r10,r8
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x823b4668
 	if (ctx.cr6.lt) goto loc_823B4668;
 	// rlwinm r10,r10,1,0,30
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(GetAdpcmBlocksRequired_823B4670) {
 	// subf r8,r11,r9
 	ctx.r8.u64 = ctx.r9.u64 - ctx.r11.u64;
 	// cmpw cr6,r10,r8
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x823b46a0
 	if (ctx.cr6.lt) goto loc_823B46A0;
 	// rlwinm r10,r10,1,0,30
@@ -156,7 +156,7 @@ loc_823B46A4:
 	// clrlwi r11,r11,16
 	ctx.r11.u64 = ctx.r11.u32 & 0xFFFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// add r10,r11,r5
 	ctx.r10.u64 = ctx.r11.u64 + ctx.r5.u64;
 	// addi r10,r10,-1

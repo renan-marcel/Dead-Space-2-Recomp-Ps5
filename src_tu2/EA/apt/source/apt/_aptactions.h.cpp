@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(AptActionInterpreter__stackPush) {
 	// clrlwi r10,r11,17
 	ctx.r10.u64 = ctx.r11.u32 & 0x7FFF;
 	// cmpwi cr6,r10,8
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 8, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 8, ctx.xer);
 	// bne cr6,0x823dbd74
 	if (!ctx.cr6.eq) goto loc_823DBD74;
 	// not r9,r11
@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(AptActionInterpreter__stackPush) {
 	// li r9,1
 	ctx.r9.s64 = 1;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x823dbd78
 	if (ctx.cr6.eq) goto loc_823DBD78;
 loc_823DBD74:
@@ -43,7 +43,7 @@ loc_823DBD78:
 	// clrlwi r9,r9,24
 	ctx.r9.u64 = ctx.r9.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x823dbd98
 	if (ctx.cr6.eq) goto loc_823DBD98;
 	// lwz r11,4(r4)
@@ -59,7 +59,7 @@ loc_823DBD78:
 	return;
 loc_823DBD98:
 	// cmpwi cr6,r10,4
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 4, ctx.xer);
 	// bne cr6,0x823dbdb4
 	if (!ctx.cr6.eq) goto loc_823DBDB4;
 	// not r11,r11
@@ -69,7 +69,7 @@ loc_823DBD98:
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x823dbdb8
 	if (ctx.cr6.eq) goto loc_823DBDB8;
 loc_823DBDB4:
@@ -79,7 +79,7 @@ loc_823DBDB8:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x823dbdd8
 	if (ctx.cr6.eq) goto loc_823DBDD8;
 	// lwz r11,4(r4)

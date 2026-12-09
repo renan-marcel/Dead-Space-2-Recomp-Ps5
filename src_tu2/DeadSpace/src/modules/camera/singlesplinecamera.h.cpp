@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__SingleSplineCameraInfo__Factory) {
 	ctx.lr = 0x8229E5E4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229e608
 	if (ctx.cr6.eq) goto loc_8229E608;
 	// mr r4,r31
@@ -306,7 +306,7 @@ DEFINE_REX_FUNC(EARS__Modules__SingleSplineCameraInfo__QueryInterface) {
 	// ori r9,r10,140
 	ctx.r9.u64 = ctx.r10.u64 | 140;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8276d720
 	if (!ctx.cr6.eq) goto loc_8276D720;
 loc_8276D714:
@@ -322,7 +322,7 @@ loc_8276D720:
 	// ori r9,r10,37555
 	ctx.r9.u64 = ctx.r10.u64 | 37555;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x8276d714
 	if (ctx.cr6.eq) goto loc_8276D714;
 	// li r3,0

@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(SM_Shader_Base__GetShaderLightParams) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x822bc790
 	if (!ctx.cr6.eq) goto loc_822BC790;
 	// li r3,92
@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(SM_Shader_Base__GetShaderLightParams) {
 	ctx.lr = 0x822BC778;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822bc788
 	if (ctx.cr6.eq) goto loc_822BC788;
 	// bl 0x829177a0

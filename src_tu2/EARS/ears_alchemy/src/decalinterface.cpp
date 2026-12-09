@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__CreateDecalManager) {
 	ctx.lr = 0x8248E68C;
 	EARS__Alchemy__VFX_MemAlloc(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8248e698
 	if (ctx.cr6.eq) goto loc_8248E698;
 	// bl 0x8249c6a8
@@ -115,7 +115,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__DestroyDecalManager) {
 	// lwz r3,-18508(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + -18508);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r3)
@@ -201,7 +201,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__DoAddDecal_remote) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8248e748
 	if (ctx.cr6.eq) goto loc_8248E748;
 	// stw r11,112(r1)
@@ -220,7 +220,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__DoAddDecal_remote) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8248e748
 	if (ctx.cr6.eq) goto loc_8248E748;
 	// lbz r11,172(r3)
@@ -228,7 +228,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__DoAddDecal_remote) {
 	// rlwinm r10,r11,0,25,25
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x40;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8248e7ec
 	if (ctx.cr6.eq) goto loc_8248E7EC;
 loc_8248E748:
@@ -240,7 +240,7 @@ loc_8248E748:
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8248e7ec
 	if (ctx.cr6.eq) goto loc_8248E7EC;
 	// addi r3,r1,128
@@ -348,7 +348,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalInterface__AddDecal) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// addi r11,r6,88
 	ctx.r11.s64 = ctx.r6.s64 + 88;
 	// bne cr6,0x8248e814

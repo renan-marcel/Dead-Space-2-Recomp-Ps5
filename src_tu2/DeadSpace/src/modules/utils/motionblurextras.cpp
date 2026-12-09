@@ -21,9 +21,9 @@ DEFINE_REX_FUNC(EARS__Modules__calcBlurIntensityFn_DeadSpace) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// lfs f1,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f1.f64 = double(temp.f32);
 	// beqlr cr6
@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(EARS__Modules__calcBlurIntensityFn_DeadSpace) {
 	// fsel f13,f9,f8,f0
 	ctx.f13.f64 = ctx.f9.f64 >= 0.0 ? ctx.f8.f64 : ctx.f0.f64;
 	// fcmpu cr6,f13,f12
-	ctx.cr6.compare(ctx.f13.f64, ctx.f12.f64);
+	ctx.cr6.Compare(ctx.f13.f64, ctx.f12.f64);
 	// bge cr6,0x8266bc5c
 	if (!ctx.cr6.lt) goto loc_8266BC5C;
 	// fdivs f0,f0,f13
@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(EARS__Modules__calcBlurIntensityFn_DeadSpace) {
 	return;
 loc_8266BC5C:
 	// lfs f13,504(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 504);
 	ctx.f13.f64 = double(temp.f32);
 	// fmr f0,f1

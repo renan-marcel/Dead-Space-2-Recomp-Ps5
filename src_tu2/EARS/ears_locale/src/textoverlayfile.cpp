@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__Locale__TextOverlayFile__GetTrackIndex) {
 	// lwz r9,16(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 16);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828bc17c
 	if (ctx.cr6.eq) goto loc_828BC17C;
 	// lwz r8,8(r31)
@@ -145,7 +145,7 @@ loc_828BC160:
 	// lwzx r7,r11,r8
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r11.u32 + ctx.r8.u32);
 	// cmplw cr6,r7,r3
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r3.u32, ctx.xer);
 	// beq cr6,0x828bc194
 	if (ctx.cr6.eq) goto loc_828BC194;
 	// addi r10,r10,1
@@ -153,7 +153,7 @@ loc_828BC160:
 	// addi r11,r11,12
 	ctx.r11.s64 = ctx.r11.s64 + 12;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x828bc160
 	if (ctx.cr6.lt) goto loc_828BC160;
 loc_828BC17C:

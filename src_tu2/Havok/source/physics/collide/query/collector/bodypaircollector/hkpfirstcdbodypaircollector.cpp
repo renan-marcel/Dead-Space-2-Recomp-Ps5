@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(hkpFirstCdBodyPairCollector__addCdBodyPair) {
 	// mr r10,r4
 	ctx.r10.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829a9718
 	if (ctx.cr6.eq) goto loc_829A9718;
 loc_829A9708:
@@ -29,7 +29,7 @@ loc_829A9708:
 	// lwz r11,12(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x829a9708
 	if (!ctx.cr6.eq) goto loc_829A9708;
 loc_829A9718:
@@ -44,7 +44,7 @@ loc_829A9718:
 	// lwz r11,12(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829a9744
 	if (ctx.cr6.eq) goto loc_829A9744;
 loc_829A9734:
@@ -53,7 +53,7 @@ loc_829A9734:
 	// lwz r11,12(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x829a9734
 	if (!ctx.cr6.eq) goto loc_829A9734;
 loc_829A9744:

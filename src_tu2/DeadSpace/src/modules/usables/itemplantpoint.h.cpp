@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__ItemPlantPoint__Factory) {
 	ctx.lr = 0x822A0DC4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0de8
 	if (ctx.cr6.eq) goto loc_822A0DE8;
 	// mr r4,r31
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(EARS__Modules__ItemPlantPoint__GetItem) {
 	// lwz r11,580(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 580);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bnelr cr6

@@ -89,7 +89,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpHingeConstraintDataAtoms_8299FBD0) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpHingeConstraintData_8299FBD8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32255

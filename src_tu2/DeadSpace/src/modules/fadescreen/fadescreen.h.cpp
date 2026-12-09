@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__Factory) {
 	ctx.lr = 0x822A127C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a12a0
 	if (ctx.cr6.eq) goto loc_822A12A0;
 	// mr r4,r31
@@ -150,7 +150,7 @@ DEFINE_REX_FUNC(EARS__Modules__FadeScreenFx__QueryInterface) {
 	// ori r9,r11,10618
 	ctx.r9.u64 = ctx.r11.u64 | 10618;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x826bf828
 	if (!ctx.cr6.eq) goto loc_826BF828;
 	// stw r3,0(r5)

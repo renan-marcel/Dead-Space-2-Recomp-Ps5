@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptFile__AptSingleListPolicy
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x823d3e50
 	if (ctx.cr6.eq) goto loc_823D3E50;
 	// lis r11,-32046
@@ -50,7 +50,7 @@ loc_823D3E24:
 	// lwz r3,0(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823d3e44
 	if (ctx.cr6.eq) goto loc_823D3E44;
 	// lwz r11,4(r30)
@@ -68,7 +68,7 @@ loc_823D3E44:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x823d3e24
 	if (!ctx.cr6.eq) goto loc_823D3E24;
 loc_823D3E50:
@@ -103,7 +103,7 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptSharedPtr_AptLinkerThingy
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x823d4a54
 	if (ctx.cr6.eq) goto loc_823D4A54;
 	// lis r11,-32046
@@ -114,7 +114,7 @@ loc_823D4A04:
 	// lwz r31,0(r29)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r29.u32 + 0);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x823d4a48
 	if (ctx.cr6.eq) goto loc_823D4A48;
 	// lwz r3,0(r31)
@@ -122,14 +122,14 @@ loc_823D4A04:
 	// lwz r30,4(r31)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823d4a34
 	if (ctx.cr6.eq) goto loc_823D4A34;
 	// bl 0x823d97c8
 	ctx.lr = 0x823D4A24;
 	AptSharedPtrDecRef_823D97C8(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x823d4a34
 	if (!ctx.cr6.eq) goto loc_823D4A34;
 	// lwz r3,0(r31)
@@ -153,7 +153,7 @@ loc_823D4A48:
 	// lwz r11,0(r29)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r29.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x823d4a04
 	if (!ctx.cr6.eq) goto loc_823D4A04;
 loc_823D4A54:
@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptFile__AptSingleListPolicy
 	ctx.lr = 0x823D9814;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823d9834
 	if (ctx.cr6.eq) goto loc_823D9834;
 	// lwz r10,0(r31)
@@ -283,13 +283,13 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptSharedPtr_AptLinkerThingy
 	ctx.lr = 0x823DADC4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823dadf8
 	if (ctx.cr6.eq) goto loc_823DADF8;
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x823dade8
@@ -362,11 +362,11 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptSharedPtr_AptLinkerThingy
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplw cr6,r9,r10
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x823db350
 	if (!ctx.cr6.eq) goto loc_823DB350;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x823db38c
 	if (ctx.cr6.eq) goto loc_823DB38C;
 	// li r4,1
@@ -384,27 +384,27 @@ DEFINE_REX_FUNC(CommonSense__SingleList__SingleList_AptSharedPtr_AptLinkerThingy
 	goto loc_823DB38C;
 loc_823DB350:
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x823db370
 	if (ctx.cr6.eq) goto loc_823DB370;
 loc_823DB358:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x823db370
 	if (ctx.cr6.eq) goto loc_823DB370;
 	// mr r10,r11
 	ctx.r10.u64 = ctx.r11.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x823db358
 	if (!ctx.cr6.eq) goto loc_823DB358;
 loc_823DB370:
 	// lwz r3,4(r10)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823db38c
 	if (ctx.cr6.eq) goto loc_823DB38C;
 	// lwz r11,4(r3)

@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__Factory) {
 	ctx.lr = 0x822A251C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2540
 	if (ctx.cr6.eq) goto loc_822A2540;
 	// mr r4,r31
@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingMinGraphSearchDistance) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 352);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingMaxGraphSearchDistance) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,348(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 348);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -118,7 +118,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingSmallTurnThreshold) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,468(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 468);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingLargeTurnThreshold) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,464(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 464);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -154,7 +154,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingTravelTurnTreshold) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,492(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 492);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -172,7 +172,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingArrivalDistanceLimit) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,480(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 480);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(EARS__Modules__Tripod__GetZGRoutingConstantTravelSpeed) {
 	// lwz r11,-2152(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + -2152);
 	// lfs f1,484(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 484);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

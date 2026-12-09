@@ -170,7 +170,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleEvents) {
 	// lwz r9,512(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 512);
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x827ff658
 	if (!ctx.cr6.eq) goto loc_827FF658;
 	// lbz r11,2404(r31)
@@ -206,7 +206,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetDeadStateTableID) {
 	// lbz r10,505(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 505);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ff68c
 	if (ctx.cr6.eq) goto loc_827FF68C;
 	// lis r11,-32245
@@ -266,7 +266,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetForwardLocomoteAnim) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x827ff710
 	if (!ctx.cr6.eq) goto loc_827FF710;
 	// lwz r11,0(r31)
@@ -285,7 +285,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetForwardLocomoteAnim) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ff704
 	if (ctx.cr6.eq) goto loc_827FF704;
 	// lis r3,-24799
@@ -359,7 +359,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetIdleAnim) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x827ff7a8
 	if (!ctx.cr6.eq) goto loc_827FF7A8;
 	// lwz r11,0(r31)
@@ -378,7 +378,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetIdleAnim) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ff79c
 	if (ctx.cr6.eq) goto loc_827FF79C;
 	// lis r3,1086
@@ -455,24 +455,24 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__RespondToDamage) {
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,1
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// beq cr6,0x827ff820
 	if (ctx.cr6.eq) goto loc_827FF820;
 	// cmplwi cr6,r4,2
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 2, ctx.xer);
 	// beq cr6,0x827ff820
 	if (ctx.cr6.eq) goto loc_827FF820;
 	// cmplwi cr6,r4,8
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 8, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 8, ctx.xer);
 	// beq cr6,0x827ff820
 	if (ctx.cr6.eq) goto loc_827FF820;
 	// cmplwi cr6,r4,10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
 	// b 0x827ff838
 	goto loc_827FF838;
 loc_827FF820:
 	// cmplwi cr6,r4,10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
 	// beq cr6,0x827ff83c
 	if (ctx.cr6.eq) goto loc_827FF83C;
 	// lwz r3,2400(r31)
@@ -483,7 +483,7 @@ loc_827FF820:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 loc_827FF838:
 	// bne cr6,0x827ff848
 	if (!ctx.cr6.eq) goto loc_827FF848;
@@ -548,13 +548,13 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__ShouldSendKnockdown) {
 	// rlwinm r10,r11,10,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 10) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ff8bc
 	if (ctx.cr6.eq) goto loc_827FF8BC;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 10, ctx.xer);
 	// beq cr6,0x827ff8bc
 	if (ctx.cr6.eq) goto loc_827FF8BC;
 	// lwz r3,2400(r31)
@@ -567,7 +567,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__ShouldSendKnockdown) {
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x827ff8c0
 	if (!ctx.cr6.eq) goto loc_827FF8C0;
 loc_827FF8BC:
@@ -627,13 +627,13 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__ShouldSendPainInterrupt) {
 	// rlwinm r10,r11,10,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 10) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x827ff934
 	if (!ctx.cr6.eq) goto loc_827FF934;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r11,10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
 	// beq cr6,0x827ff934
 	if (ctx.cr6.eq) goto loc_827FF934;
 	// mr r5,r29
@@ -702,7 +702,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetPainAnim) {
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x827ff9b8
 	if (!ctx.cr6.eq) goto loc_827FF9B8;
 	// mr r3,r31
@@ -711,7 +711,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetPainAnim) {
 	ctx.lr = 0x827FF988;
 	EARS__Modules__CadaverousNPC__GetLastDismemberState(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x827ff9b4
 	if (!ctx.cr6.eq) goto loc_827FF9B4;
 	// lwz r4,80(r1)
@@ -724,7 +724,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetPainAnim) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827ff9b4
 	if (ctx.cr6.eq) goto loc_827FF9B4;
 	// lis r30,-21260
@@ -738,7 +738,7 @@ loc_827FF9B4:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_827FF9B8:
 	// cmplwi cr6,r11,2
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x827ff9f8
 	if (!ctx.cr6.eq) goto loc_827FF9F8;
 	// mr r3,r31
@@ -747,7 +747,7 @@ loc_827FF9B8:
 	ctx.lr = 0x827FF9C8;
 	EARS__Modules__CadaverousNPC__GetLastDismemberState(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x827ff9f4
 	if (!ctx.cr6.eq) goto loc_827FF9F4;
 	// lwz r4,80(r1)
@@ -760,7 +760,7 @@ loc_827FF9B8:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827ff9f4
 	if (ctx.cr6.eq) goto loc_827FF9F4;
 	// lis r30,-21260
@@ -774,7 +774,7 @@ loc_827FF9F4:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_827FF9F8:
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x827ffa38
 	if (!ctx.cr6.eq) goto loc_827FFA38;
 	// lwz r11,0(r31)
@@ -791,7 +791,7 @@ loc_827FF9F8:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffa2c
 	if (ctx.cr6.eq) goto loc_827FFA2C;
 	// lis r30,5684
@@ -809,7 +809,7 @@ loc_827FFA2C:
 	goto loc_827FFAB8;
 loc_827FFA38:
 	// cmplwi cr6,r11,2
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x827ffa78
 	if (!ctx.cr6.eq) goto loc_827FFA78;
 	// lwz r11,0(r31)
@@ -826,7 +826,7 @@ loc_827FFA38:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffa6c
 	if (ctx.cr6.eq) goto loc_827FFA6C;
 	// lis r30,5684
@@ -844,7 +844,7 @@ loc_827FFA6C:
 	goto loc_827FFAB8;
 loc_827FFA78:
 	// cmplwi cr6,r11,8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
 	// bne cr6,0x827ffab8
 	if (!ctx.cr6.eq) goto loc_827FFAB8;
 	// lwz r11,0(r31)
@@ -863,7 +863,7 @@ loc_827FFA78:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffab0
 	if (ctx.cr6.eq) goto loc_827FFAB0;
 	// lis r30,-31113
@@ -933,7 +933,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetKnockdownAnim) {
 	// lis r3,-6731
 	ctx.r3.s64 = -441122816;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffb24
 	if (ctx.cr6.eq) goto loc_827FFB24;
 	// ori r3,r3,7649
@@ -993,7 +993,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetKnockdownGetupAnim) {
 	// lis r3,-22096
 	ctx.r3.s64 = -1448083456;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffb7c
 	if (ctx.cr6.eq) goto loc_827FFB7C;
 	// ori r3,r3,36013
@@ -1027,13 +1027,13 @@ loc_827FFB7C:
 DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetJumpAnim) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,3
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
 	// bgt cr6,0x827ffbdc
 	if (ctx.cr6.gt) goto loc_827FFBDC;
 	// mtctr r4
 	ctx.ctr.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq cr6,0x827ffbc4
 	if (ctx.cr6.eq) goto loc_827FFBC4;
 	// bdz 0x827ffbd0
@@ -1089,7 +1089,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetTurnRateRad) {
 	// rlwinm r10,r11,20,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 20) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x827ffc1c
 	if (!ctx.cr6.eq) goto loc_827FFC1C;
 	// lwz r11,2164(r3)
@@ -1099,18 +1099,18 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetTurnRateRad) {
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ffc14
 	if (ctx.cr6.eq) goto loc_827FFC14;
 	// lfs f1,312(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 312);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
 	return;
 loc_827FFC14:
 	// lfs f1,308(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 308);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -1119,7 +1119,7 @@ loc_827FFC1C:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -1166,7 +1166,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetStationaryTurnAnim) {
 	// lwz r9,12(r31)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	// stfs f1,0(r29)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r29.u32 + 0, temp.u32);
 	// mr r3,r31
@@ -1187,7 +1187,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetStationaryTurnAnim) {
 	// clrlwi r5,r3,24
 	ctx.r5.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x827ffcac
 	if (ctx.cr6.eq) goto loc_827FFCAC;
 	// clrlwi r11,r30,24
@@ -1195,7 +1195,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetStationaryTurnAnim) {
 	// lis r3,24603
 	ctx.r3.s64 = 1612382208;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827ffca0
 	if (ctx.cr6.eq) goto loc_827FFCA0;
 	// ori r3,r3,17314
@@ -1232,11 +1232,11 @@ loc_827FFCAC:
 	// clrlwi r11,r30,24
 	ctx.r11.u64 = ctx.r30.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffcf8
 	if (ctx.cr6.eq) goto loc_827FFCF8;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// lis r3,8670
 	ctx.r3.s64 = 568197120;
 	// beq cr6,0x827ffcec
@@ -1258,7 +1258,7 @@ loc_827FFCEC:
 	return;
 loc_827FFCF8:
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// lis r3,28803
 	ctx.r3.s64 = 1887633408;
 	// beq cr6,0x827ffd10
@@ -1313,7 +1313,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetDeathAnim) {
 	// lbz r10,505(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 505);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ffe00
 	if (ctx.cr6.eq) goto loc_827FFE00;
 	// lis r30,31698
@@ -1332,7 +1332,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetDeathAnim) {
 	// and r10,r3,r11
 	ctx.r10.u64 = ctx.r3.u64 & ctx.r11.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ffda4
 	if (ctx.cr6.eq) goto loc_827FFDA4;
 	// lwz r11,0(r31)
@@ -1351,7 +1351,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetDeathAnim) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x827ffde4
 	if (!ctx.cr6.eq) goto loc_827FFDE4;
 	// lis r3,18780
@@ -1373,7 +1373,7 @@ loc_827FFDA4:
 	// and r10,r3,r11
 	ctx.r10.u64 = ctx.r3.u64 & ctx.r11.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827ffdfc
 	if (ctx.cr6.eq) goto loc_827FFDFC;
 	// lwz r11,0(r31)
@@ -1392,7 +1392,7 @@ loc_827FFDA4:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x827ffdf0
 	if (ctx.cr6.eq) goto loc_827FFDF0;
 loc_827FFDE4:
@@ -1438,7 +1438,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__AttackDone) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,12772(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12772);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,996(r3)
@@ -1491,7 +1491,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__CheckUseAltTongueAttack) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827ffebc
 	if (ctx.cr6.eq) goto loc_827FFEBC;
 	// addi r4,r1,96
@@ -1534,7 +1534,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__CheckUseAltTongueAttack) {
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// bne cr6,0x827ffec0
 	if (!ctx.cr6.eq) goto loc_827FFEC0;
 loc_827FFEBC:
@@ -1561,7 +1561,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__SetupAttackData) {
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// lfs f0,432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 432);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,2180(r3)
@@ -1726,7 +1726,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__SetupAttackData) {
 DEFINE_REX_FUNC(EARS__Modules__BossTripodGrappleAttacherComponent__GetStageAnimations) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r4,4
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 4, ctx.xer);
 	// beq cr6,0x827fffc8
 	if (ctx.cr6.eq) goto loc_827FFFC8;
 	// li r11,-1
@@ -1812,7 +1812,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__BossTripod) {
 	// addi r10,r10,-19636
 	ctx.r10.s64 = ctx.r10.s64 + -19636;
 	// lfs f0,-32552(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + -32552);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r9,r9,-19728
@@ -2062,7 +2062,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetAttackData) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82814648
 	if (ctx.cr6.eq) goto loc_82814648;
 	// li r30,7
@@ -2075,7 +2075,7 @@ loc_82814648:
 	// rlwinm r10,r11,10,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 10) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82814660
 	if (ctx.cr6.eq) goto loc_82814660;
 	// li r30,6
@@ -2097,7 +2097,7 @@ loc_82814660:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x828146e0
 	if (!ctx.cr6.eq) goto loc_828146E0;
 	// lwz r11,0(r31)
@@ -2118,7 +2118,7 @@ loc_82814660:
 	// li r4,1
 	ctx.r4.s64 = 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x828146c8
@@ -2218,7 +2218,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetAttackAnimData) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x828147a4
 	if (!ctx.cr6.eq) goto loc_828147A4;
 	// lwz r11,0(r30)
@@ -2239,7 +2239,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__GetAttackAnimData) {
 	// li r4,1
 	ctx.r4.s64 = 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// beq cr6,0x82814788
@@ -2301,7 +2301,7 @@ loc_828147A4:
 	// and r5,r11,r10
 	ctx.r5.u64 = ctx.r11.u64 & ctx.r10.u64;
 	// lfs f0,5544(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 5544);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r11,r11,1
@@ -2314,7 +2314,7 @@ loc_828147A4:
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + ctx.r6.u32);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
 	// ble cr6,0x828147e8
 	if (!ctx.cr6.gt) goto loc_828147E8;
 	// li r31,1
@@ -2383,7 +2383,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__ShouldProcessDamage) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x82814868
 	if (!ctx.cr6.eq) goto loc_82814868;
 	// lwz r11,84(r30)
@@ -2391,7 +2391,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__ShouldProcessDamage) {
 	// lis r10,-32768
 	ctx.r10.s64 = -2147483648;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x82814868
 	if (!ctx.cr6.eq) goto loc_82814868;
 	// li r3,0
@@ -2405,13 +2405,13 @@ loc_82814868:
 	// lwz r11,128(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 128);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828148f0
 	if (ctx.cr6.eq) goto loc_828148F0;
 	// rotlwi r11,r11,0
 	ctx.r11.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bne cr6,0x82814888
@@ -2445,13 +2445,13 @@ loc_82814888:
 	// clrlwi r6,r3,24
 	ctx.r6.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x828148f0
 	if (ctx.cr6.eq) goto loc_828148F0;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828148f0
 	if (ctx.cr6.eq) goto loc_828148F0;
 	// lwz r11,0(r31)
@@ -2470,7 +2470,7 @@ loc_82814888:
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x828148f4
 	if (!ctx.cr6.eq) goto loc_828148F4;
 loc_828148F0:
@@ -2484,19 +2484,19 @@ loc_828148F4:
 	// rlwinm r9,r10,24,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 24) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8281493c
 	if (ctx.cr6.eq) goto loc_8281493C;
 	// lwz r11,128(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 128);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8281493c
 	if (ctx.cr6.eq) goto loc_8281493C;
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8281493c
 	if (ctx.cr6.eq) goto loc_8281493C;
 	// lis r11,29116
@@ -2511,7 +2511,7 @@ loc_828148F4:
 	ctx.lr = 0x82814934;
 	EARS__Framework__QueryInterface_EARS__DirectionalShadowParams(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8281494c
 	if (!ctx.cr6.eq) goto loc_8281494C;
 loc_8281493C:
@@ -2520,7 +2520,7 @@ loc_8281493C:
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82814950
 	if (!ctx.cr6.eq) goto loc_82814950;
 loc_8281494C:
@@ -2605,7 +2605,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__SpawnInit) {
 	ctx.lr = 0x8282A958;
 	EARS__Modules__DeadSpaceNPC__SpawnInit(ctx, base);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8282a98c
 	if (ctx.cr6.eq) goto loc_8282A98C;
 	// lis r11,-32038
@@ -2665,7 +2665,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleAttackPartNPCCollision) {
 	ctx.lr = 0x8282A9B0;
 	__savegprlr_23(ctx, base);
 	// stfd f31,-88(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -88, ctx.f31.u64);
 	// stwu r1,-384(r1)
 	ea = -384 + ctx.r1.u32;
@@ -2684,7 +2684,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleAttackPartNPCCollision) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8282ac28
 	if (ctx.cr6.eq) goto loc_8282AC28;
 	// lwz r3,844(r3)
@@ -2695,7 +2695,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleAttackPartNPCCollision) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8282aa2c
 	if (!ctx.cr6.eq) goto loc_8282AA2C;
 	// lis r11,-11777
@@ -2712,7 +2712,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleAttackPartNPCCollision) {
 	ctx.lr = 0x8282AA04;
 	EARS__Framework__QueryInterface_EARS__DirectionalShadowParams(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8282aa2c
 	if (!ctx.cr6.eq) goto loc_8282AA2C;
 	// lwz r11,-976(r30)
@@ -2729,7 +2729,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__HandleAttackPartNPCCollision) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8282ac28
 	if (ctx.cr6.eq) goto loc_8282AC28;
 loc_8282AA2C:
@@ -2755,7 +2755,7 @@ loc_8282AA2C:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8282ab44
 	if (ctx.cr6.eq) goto loc_8282AB44;
 	// addi r11,r1,96
@@ -2774,7 +2774,7 @@ loc_8282AA2C:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8282ab44
 	if (!ctx.cr6.eq) goto loc_8282AB44;
 	// lwz r11,0(r31)
@@ -2791,7 +2791,7 @@ loc_8282AA2C:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8282ab44
 	if (!ctx.cr6.eq) goto loc_8282AB44;
 	// lwz r11,0(r31)
@@ -2823,7 +2823,7 @@ loc_8282AA2C:
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8282ab44
 	if (ctx.cr6.eq) goto loc_8282AB44;
 	// lwz r11,0(r27)
@@ -2838,11 +2838,11 @@ loc_8282AA2C:
 	ctx.lr = 0x8282AAF0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// lfs f0,0(r29)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f1
-	ctx.cr6.compare(ctx.f0.f64, ctx.f1.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f1.f64);
 	// blt cr6,0x8282ab44
 	if (ctx.cr6.lt) goto loc_8282AB44;
 	// lwz r11,0(r31)
@@ -2861,7 +2861,7 @@ loc_8282AA2C:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8282ab3c
 	if (ctx.cr6.eq) goto loc_8282AB3C;
 	// mr r4,r28
@@ -2874,7 +2874,7 @@ loc_8282AA2C:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// mr r11,r25
 	ctx.r11.u64 = ctx.r25.u64;
 	// bne cr6,0x8282ab40
@@ -2889,7 +2889,7 @@ loc_8282AB44:
 	// clrlwi r11,r26,24
 	ctx.r11.u64 = ctx.r26.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8282ab68
 	if (ctx.cr6.eq) goto loc_8282AB68;
 	// lbz r11,1428(r30)
@@ -2901,7 +2901,7 @@ loc_8282AB44:
 	// addi r1,r1,384
 	ctx.r1.s64 = ctx.r1.s64 + 384;
 	// lfd f31,-88(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -88);
 	// b 0x82956734
 	__restgprlr_23(ctx, base);
@@ -2921,7 +2921,7 @@ loc_8282AB68:
 	// lwz r9,804(r30)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r30.u32 + 804);
 	// lfs f31,0(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f31.f64 = double(temp.f32);
 	// mr r29,r3
@@ -2929,7 +2929,7 @@ loc_8282AB68:
 	// rlwinm r8,r9,10,31,31
 	ctx.r8.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 10) & 0x1;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x8282abb0
 	if (ctx.cr6.eq) goto loc_8282ABB0;
 	// lwz r11,-964(r30)
@@ -2941,7 +2941,7 @@ loc_8282AB68:
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 532);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// bge cr6,0x8282abb0
 	if (!ctx.cr6.lt) goto loc_8282ABB0;
 	// lfs f0,536(r11)
@@ -2964,7 +2964,7 @@ loc_8282ABB0:
 	// li r10,0
 	ctx.r10.s64 = 0;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// li r9,-1
 	ctx.r9.s64 = -1;
@@ -3020,7 +3020,7 @@ loc_8282AC28:
 	// addi r1,r1,384
 	ctx.r1.s64 = ctx.r1.s64 + 384;
 	// lfd f31,-88(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -88);
 	// b 0x82956734
 	__restgprlr_23(ctx, base);
@@ -3057,7 +3057,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__CheckInvokeSpecialSM) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8283d384
 	if (ctx.cr6.eq) goto loc_8283D384;
 	// clrlwi r11,r11,24
@@ -3100,7 +3100,7 @@ loc_8283D384:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8283d378
 	if (ctx.cr6.eq) goto loc_8283D378;
 	// li r6,0
@@ -3117,7 +3117,7 @@ loc_8283D384:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8283d378
 	if (ctx.cr6.eq) goto loc_8283D378;
 	// lis r11,-32245
@@ -3157,7 +3157,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	ctx.lr = 0x828597B8;
 	__savegprlr_27(ctx, base);
 	// stfd f29,-72(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -72, ctx.f29.u64);
 	// stfd f30,-64(r1)
 	REX_STORE_U64(ctx.r1.u32 + -64, ctx.f30.u64);
@@ -3202,7 +3202,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82859cd0
 	if (ctx.cr6.eq) goto loc_82859CD0;
 	// lis r11,-32245
@@ -3227,7 +3227,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r4,r5,16748
 	ctx.r4.s64 = ctx.r5.s64 + 16748;
 	// lfs f29,16912(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 16912);
 	ctx.f29.f64 = double(temp.f32);
 	// mr r7,r30
@@ -3254,7 +3254,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r10,-32038
 	ctx.r10.s64 = -2099642368;
 	// lfs f31,12364(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 12364);
 	ctx.f31.f64 = double(temp.f32);
 	// mr r7,r29
@@ -3277,7 +3277,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r9,-32255
 	ctx.r9.s64 = -2113863680;
 	// lfs f30,-14904(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -14904);
 	ctx.f30.f64 = double(temp.f32);
 	// fmr f1,f30
@@ -3313,7 +3313,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r3,-32038
 	ctx.r3.s64 = -2099642368;
 	// fmr f1,f29
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f29.f64;
 	// addi r6,r4,3624
 	ctx.r6.s64 = ctx.r4.s64 + 3624;
@@ -3335,7 +3335,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r10,-32038
 	ctx.r10.s64 = -2099642368;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r29
 	ctx.r7.u64 = ctx.r29.u64;
@@ -3382,7 +3382,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	ctx.lr = 0x82859950;
 	EARS__Framework__ClassDesc__IndexField_825464E8(ctx, base);
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// bl 0x8229bad8
 	ctx.lr = 0x82859958;
@@ -3419,7 +3419,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r7,r10,6824
 	ctx.r7.s64 = ctx.r10.s64 + 6824;
 	// lfs f1,25944(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 25944);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,6796
@@ -3438,7 +3438,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r6,-32245
 	ctx.r6.s64 = -2113208320;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r5,22852
 	ctx.r4.s64 = ctx.r5.s64 + 22852;
@@ -3477,7 +3477,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	ctx.lr = 0x828599FC;
 	EARS__Framework__ClassDesc__IndexField_825464E8(ctx, base);
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// bl 0x8229bad8
 	ctx.lr = 0x82859A04;
@@ -3514,7 +3514,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r4,r5,24304
 	ctx.r4.s64 = ctx.r5.s64 + 24304;
 	// lfs f1,-30528(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -30528);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r6,9240
@@ -3539,7 +3539,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r7,r3,-10236
 	ctx.r7.s64 = ctx.r3.s64 + -10236;
 	// lfs f1,-10216(r4)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + -10216);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r11,9688
@@ -3560,7 +3560,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r4,-32038
 	ctx.r4.s64 = -2099642368;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r29
 	ctx.r7.u64 = ctx.r29.u64;
@@ -3588,7 +3588,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r7,r11,-13616
 	ctx.r7.s64 = ctx.r11.s64 + -13616;
 	// lfs f1,32396(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 32396);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r10,10484
@@ -3615,7 +3615,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r4,r5,25528
 	ctx.r4.s64 = ctx.r5.s64 + 25528;
 	// lfs f1,3108(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 3108);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r7,r7,-5460
@@ -3671,7 +3671,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r4,r5,25972
 	ctx.r4.s64 = ctx.r5.s64 + 25972;
 	// lfs f31,21368(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 21368);
 	ctx.f31.f64 = double(temp.f32);
 	// mr r7,r29
@@ -3742,7 +3742,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r3,-32038
 	ctx.r3.s64 = -2099642368;
 	// lfs f1,-29240(r6)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + -29240);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r4,12796
@@ -3807,7 +3807,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r3,-32038
 	ctx.r3.s64 = -2099642368;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r4,13504
 	ctx.r6.s64 = ctx.r4.s64 + 13504;
@@ -3829,7 +3829,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// lis r10,-32038
 	ctx.r10.s64 = -2099642368;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r29
 	ctx.r7.u64 = ctx.r29.u64;
@@ -3859,7 +3859,7 @@ DEFINE_REX_FUNC(EARS__Modules__BossTripod__Attributes__Attributes) {
 	// addi r4,r5,28148
 	ctx.r4.s64 = ctx.r5.s64 + 28148;
 	// lfs f1,5544(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 5544);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r6,31436
@@ -3879,7 +3879,7 @@ loc_82859CD0:
 	// addi r1,r1,160
 	ctx.r1.s64 = ctx.r1.s64 + 160;
 	// lfd f29,-72(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f29.u64 = REX_LOAD_U64(ctx.r1.u32 + -72);
 	// lfd f30,-64(r1)
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -64);

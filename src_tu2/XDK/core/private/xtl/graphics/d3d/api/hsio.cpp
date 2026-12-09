@@ -54,7 +54,7 @@ DEFINE_REX_FUNC(D3D__TrainEDRAM) {
 	ctx.lr = 0x82231610;
 	__imp__RtlEnterCriticalSection(ctx, base);
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// beq cr6,0x82231620
 	if (ctx.cr6.eq) goto loc_82231620;
 	// li r3,0
@@ -85,11 +85,11 @@ loc_82231620:
 	ctx.lr = 0x82231648;
 	__imp__VdRetrainEDRAM(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x822316b4
 	if (ctx.cr0.eq) goto loc_822316B4;
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// bne cr6,0x82231660
 	if (!ctx.cr6.eq) goto loc_82231660;
 	// mr r3,r31
@@ -140,7 +140,7 @@ loc_82231660:
 	ctx.lr = 0x822316AC;
 	D3DDevice_BlockUntilIdle_8221F330(ctx, base);
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// bne cr6,0x82231660
 	if (!ctx.cr6.eq) goto loc_82231660;
 loc_822316B4:

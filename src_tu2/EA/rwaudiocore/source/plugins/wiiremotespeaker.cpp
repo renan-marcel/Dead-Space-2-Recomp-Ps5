@@ -24,13 +24,13 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__GetSize) {
 	// li r9,0
 	ctx.r9.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x821fc580
 	if (ctx.cr6.eq) goto loc_821FC580;
 	// lis r10,-32232
 	ctx.r10.s64 = -2112356352;
 	// lfs f0,4(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r11,r10,512
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__GetSize) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// lfs f13,88(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 88);
 	ctx.f13.f64 = double(temp.f32);
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__GetSize) {
 	goto loc_821FC530;
 loc_821FC520:
 	// fsubs f0,f0,f13
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f0.f64 - ctx.f13.f64));
 	// fctiwz f0,f0
 	ctx.f0.s64 = std::isnan(ctx.f0.f64) ? int64_t(0x80000000U) : (ctx.f0.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f0.f64));
@@ -70,7 +70,7 @@ loc_821FC530:
 	ctx.r10.u64 = ctx.r11.u32 & 0xFF;
 	// clrlwi. r11,r11,31
 	ctx.r11.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc540
 	if (ctx.cr0.eq) goto loc_821FC540;
 	// li r9,1
@@ -78,7 +78,7 @@ loc_821FC530:
 loc_821FC540:
 	// rlwinm. r11,r10,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x2;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc554
 	if (ctx.cr0.eq) goto loc_821FC554;
 	// clrlwi r11,r9,24
@@ -90,7 +90,7 @@ loc_821FC540:
 loc_821FC554:
 	// rlwinm. r11,r10,0,29,29
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x4;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc568
 	if (ctx.cr0.eq) goto loc_821FC568;
 	// clrlwi r11,r9,24
@@ -102,7 +102,7 @@ loc_821FC554:
 loc_821FC568:
 	// rlwinm. r11,r10,0,28,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x8;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc584
 	if (ctx.cr0.eq) goto loc_821FC584;
 	// clrlwi r11,r9,24
@@ -161,11 +161,11 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__CreateInstance) {
 	// mr r7,r8
 	ctx.r7.u64 = ctx.r8.u64;
 	// lfs f12,156(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f12.f64 = double(temp.f32);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x821fc66c
 	if (ctx.cr6.eq) goto loc_821FC66C;
 	// lfs f0,4(r4)
@@ -175,7 +175,7 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__CreateInstance) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 88);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f12
-	ctx.cr6.compare(ctx.f0.f64, ctx.f12.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f12.f64);
 	// blt cr6,0x821fc5ec
 	if (ctx.cr6.lt) goto loc_821FC5EC;
 	// fadds f0,f0,f13
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__CreateInstance) {
 	goto loc_821FC5FC;
 loc_821FC5EC:
 	// fsubs f0,f0,f13
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f0.f64 - ctx.f13.f64));
 	// fctiwz f0,f0
 	ctx.f0.s64 = std::isnan(ctx.f0.f64) ? int64_t(0x80000000U) : (ctx.f0.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f0.f64));
@@ -203,7 +203,7 @@ loc_821FC5FC:
 	ctx.r10.u64 = ctx.r11.u32 & 0xFF;
 	// clrlwi. r11,r11,31
 	ctx.r11.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc610
 	if (ctx.cr0.eq) goto loc_821FC610;
 	// li r7,1
@@ -213,7 +213,7 @@ loc_821FC5FC:
 loc_821FC610:
 	// rlwinm. r11,r10,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x2;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc630
 	if (ctx.cr0.eq) goto loc_821FC630;
 	// clrlwi r11,r7,24
@@ -231,7 +231,7 @@ loc_821FC610:
 loc_821FC630:
 	// rlwinm. r11,r10,0,29,29
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x4;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc64c
 	if (ctx.cr0.eq) goto loc_821FC64C;
 	// clrlwi r11,r7,24
@@ -247,7 +247,7 @@ loc_821FC630:
 loc_821FC64C:
 	// rlwinm. r11,r10,0,28,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x8;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc674
 	if (ctx.cr0.eq) goto loc_821FC674;
 	// clrlwi r11,r7,24
@@ -271,7 +271,7 @@ loc_821FC674:
 	// lis r11,-32232
 	ctx.r11.s64 = -2112356352;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// addi r6,r11,-428
 	ctx.r6.s64 = ctx.r11.s64 + -428;
 	// beq cr6,0x821fc6a0
@@ -306,7 +306,7 @@ loc_821FC6A0:
 	REX_STORE_U8(ctx.r31.u32 + 104, ctx.r8.u8);
 	// clrlwi. r10,r7,24
 	ctx.r10.u64 = ctx.r7.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// rlwinm r11,r11,0,0,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0xFFFFFFF8;
 	// stw r11,112(r31)
@@ -335,14 +335,14 @@ loc_821FC6D0:
 	// lbz r9,106(r31)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r31.u32 + 106);
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x821fc6d0
 	if (ctx.cr6.lt) goto loc_821FC6D0;
 loc_821FC6F8:
 	// stw r8,84(r31)
 	REX_STORE_U32(ctx.r31.u32 + 84, ctx.r8.u32);
 	// stfs f12,80(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f12.f64);
 	REX_STORE_U32(ctx.r31.u32 + 80, temp.u32);
 	// stw r8,88(r31)
@@ -390,7 +390,7 @@ loc_821FC6F8:
 	rw__audio__core__TimerManager__AddTimer(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x821fc764
 	if (ctx.cr0.eq) goto loc_821FC764;
 	// li r3,0
@@ -427,7 +427,7 @@ DEFINE_REX_FUNC(rw__audio__core__WiiRemoteSpeaker__ReleaseEvent) {
 	// lbz r11,105(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 105);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// addi r4,r3,56

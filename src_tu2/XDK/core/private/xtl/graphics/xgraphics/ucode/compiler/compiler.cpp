@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(XGRAPHICS__Compiler__RSLog) {
 	// stw r11,1500(r31)
 	REX_STORE_U32(ctx.r31.u32 + 1500, ctx.r11.u32);
 	// cmpwi cr6,r11,8192
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 8192, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 8192, ctx.xer);
 	// blt cr6,0x82a7121c
 	if (ctx.cr6.lt) goto loc_82A7121C;
 	// lis r11,-32238

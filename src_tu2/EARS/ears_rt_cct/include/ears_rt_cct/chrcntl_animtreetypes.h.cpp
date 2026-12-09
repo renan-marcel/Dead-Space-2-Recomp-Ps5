@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(ChrCntl_AnimNode_s__IsHappy) {
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,36
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 36, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 36, ctx.xer);
 	// bge cr6,0x828fad18
 	if (!ctx.cr6.lt) goto loc_828FAD18;
 	// lbz r11,1(r3)
@@ -28,11 +28,11 @@ DEFINE_REX_FUNC(ChrCntl_AnimNode_s__IsHappy) {
 	// extsb r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x828fad18
 	if (!ctx.cr6.gt) goto loc_828FAD18;
 	// cmpwi cr6,r11,8
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 8, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 8, ctx.xer);
 	// bge cr6,0x828fad18
 	if (!ctx.cr6.lt) goto loc_828FAD18;
 	// lhz r11,2(r3)
@@ -40,23 +40,23 @@ DEFINE_REX_FUNC(ChrCntl_AnimNode_s__IsHappy) {
 	// extsh r11,r11
 	ctx.r11.s64 = ctx.r11.s16;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// blt cr6,0x828fad18
 	if (ctx.cr6.lt) goto loc_828FAD18;
 	// cmpwi cr6,r11,128
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 128, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 128, ctx.xer);
 	// bge cr6,0x828fad18
 	if (!ctx.cr6.lt) goto loc_828FAD18;
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplw cr6,r11,r3
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// ble cr6,0x828fad18
 	if (!ctx.cr6.gt) goto loc_828FAD18;
 	// addi r10,r3,512
 	ctx.r10.s64 = ctx.r3.s64 + 512;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// blt cr6,0x828fad1c

@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__FixedHeapAllocator_8253D188
 	ctx.lr = 0x8253D1FC;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8253d224
 	if (ctx.cr6.eq) goto loc_8253D224;
 	// li r9,0
@@ -203,18 +203,18 @@ DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__Alloc) {
 	// lwz r5,20(r3)
 	ctx.r5.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253d2d4
 	if (ctx.cr6.eq) goto loc_8253D2D4;
 loc_8253D2B0:
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8253d2d4
 	if (ctx.cr6.eq) goto loc_8253D2D4;
 	// cmplwi cr6,r10,2
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 2, ctx.xer);
 	// bne cr6,0x8253d2c8
 	if (!ctx.cr6.eq) goto loc_8253D2C8;
 	// lwz r5,4(r11)
@@ -223,7 +223,7 @@ loc_8253D2C8:
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8253d2b0
 	if (!ctx.cr6.eq) goto loc_8253D2B0;
 loc_8253D2D4:
@@ -246,7 +246,7 @@ loc_8253D2D4:
 DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__Free) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,24(r3)
@@ -274,13 +274,13 @@ DEFINE_REX_FUNC(sub_8253D2F8) {
 DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__GetAllocSize) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8253d318
 	if (ctx.cr6.eq) goto loc_8253D318;
 	// lwz r3,24(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 24);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8253d318
 	if (ctx.cr6.eq) goto loc_8253D318;
 	// b 0x8293a120
@@ -358,7 +358,7 @@ DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__FixedHeapAllocator_8253D330
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// stw r8,4(r3)
 	REX_STORE_U32(ctx.r3.u32 + 4, ctx.r8.u32);
 	// beq cr6,0x8253d37c
@@ -430,7 +430,7 @@ DEFINE_REX_FUNC(EARS__Allocator__FixedHeapAllocator__scalar_deleting_destructor)
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253d3e0
 	if (ctx.cr6.eq) goto loc_8253D3E0;
 	// bl 0x822b6028

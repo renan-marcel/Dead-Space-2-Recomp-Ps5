@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(anonymous_namespace__LS_ScheduleVertexBufferFree) {
 	ctx.lr = 0x82919980;
 	D3DResource_IsBusy_8221F590(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// bne cr6,0x829199b8
 	if (!ctx.cr6.eq) goto loc_829199B8;
 	// bl 0x82564458
@@ -108,7 +108,7 @@ DEFINE_REX_FUNC(anonymous_namespace__LS_ScheduleIndexBufferFree) {
 	ctx.lr = 0x829199F0;
 	D3DResource_IsBusy_8221F590(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// bne cr6,0x82919a28
 	if (!ctx.cr6.eq) goto loc_82919A28;
 	// bl 0x82564458

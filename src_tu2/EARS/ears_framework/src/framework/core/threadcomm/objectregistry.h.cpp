@@ -35,20 +35,20 @@ DEFINE_REX_FUNC(EARS__Framework__ThreadComm__ObjRegistry__FindObj) {
 	// lwzx r11,r5,r9
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + ctx.r9.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822b9ea8
 	if (ctx.cr6.eq) goto loc_822B9EA8;
 loc_822B9E90:
 	// lwz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r9,r10
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x822b9ea8
 	if (ctx.cr6.eq) goto loc_822B9EA8;
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x822b9e90
 	if (!ctx.cr6.eq) goto loc_822B9E90;
 loc_822B9EA8:
@@ -64,7 +64,7 @@ loc_822B9EA8:
 	// and r11,r7,r8
 	ctx.r11.u64 = ctx.r7.u64 & ctx.r8.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822b9ec8
 	if (ctx.cr6.eq) goto loc_822B9EC8;
 	// lwz r3,0(r11)

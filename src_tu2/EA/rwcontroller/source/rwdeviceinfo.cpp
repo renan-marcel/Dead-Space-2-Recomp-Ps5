@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(rw__core__controller__DeviceInfo__Reset) {
 	// mr r28,r5
 	ctx.r28.u64 = ctx.r5.u64;
 	// cmplw cr6,r11,r4
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x8226f90c
 	if (ctx.cr6.eq) goto loc_8226F90C;
 	// lis r11,-32024
@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(rw__core__controller__DeviceInfo__Reset) {
 	// lwz r4,16(r3)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// lwz r30,14200(r11)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r11.u32 + 14200);
 	// beq cr6,0x8226f8d0
@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(rw__core__controller__DeviceInfo__Reset) {
 	REX_STORE_U32(ctx.r31.u32 + 16, ctx.r11.u32);
 loc_8226F8D0:
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x8226f90c
 	if (ctx.cr6.eq) goto loc_8226F90C;
 	// lwz r11,0(r30)

@@ -1132,7 +1132,7 @@ DEFINE_REX_FUNC(sub_82A9DCF8) {
 	Blaze__Stats__LeaderboardTreeNodeBase__LeaderboardTreeNodeBase_82A9C540(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a9dd28
 	if (ctx.cr0.eq) goto loc_82A9DD28;
 	// mr r3,r31

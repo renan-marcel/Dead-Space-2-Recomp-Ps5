@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Apt__AptAnimationInfo__ClearTextureRef) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// li r10,0
@@ -35,7 +35,7 @@ loc_825FC9A4:
 	// lwzx r8,r11,r10
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + ctx.r10.u32);
 	// cmplw cr6,r8,r9
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x825fca44
 	if (!ctx.cr6.eq) goto loc_825FCA44;
 	// lwz r11,196(r3)
@@ -45,7 +45,7 @@ loc_825FC9A4:
 	// stw r11,196(r3)
 	REX_STORE_U32(ctx.r3.u32 + 196, ctx.r11.u32);
 	// cmpw cr6,r7,r11
-	ctx.cr6.compare<int32_t>(ctx.r7.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r7.s32, ctx.r11.s32, ctx.xer);
 	// bge cr6,0x825fc9fc
 	if (!ctx.cr6.lt) goto loc_825FC9FC;
 	// lwz r8,192(r3)
@@ -82,7 +82,7 @@ loc_825FC9FC:
 	// stw r9,208(r3)
 	REX_STORE_U32(ctx.r3.u32 + 208, ctx.r9.u32);
 	// cmpw cr6,r7,r9
-	ctx.cr6.compare<int32_t>(ctx.r7.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r7.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x825fca44
 	if (!ctx.cr6.lt) goto loc_825FCA44;
 	// lwz r8,0(r11)
@@ -117,7 +117,7 @@ loc_825FCA44:
 	// addi r10,r10,4
 	ctx.r10.s64 = ctx.r10.s64 + 4;
 	// cmpw cr6,r7,r11
-	ctx.cr6.compare<int32_t>(ctx.r7.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r7.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x825fc9a4
 	if (ctx.cr6.lt) goto loc_825FC9A4;
 	// blr 

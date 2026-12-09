@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__DebugText__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82560490
 	if (ctx.cr6.eq) goto loc_82560490;
 	// lis r11,-32232
@@ -137,7 +137,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__DebugText__Attributes__Attributes) {
 	// addi r7,r10,-22584
 	ctx.r7.s64 = ctx.r10.s64 + -22584;
 	// lfs f1,32396(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 32396);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,-11264

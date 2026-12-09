@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Framework__NS_MetaModel__State__Factory) {
 	ctx.lr = 0x8229629C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822962b4
 	if (ctx.cr6.eq) goto loc_822962B4;
 	// mr r5,r30

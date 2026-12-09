@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(OutputDebugStringW_82A35E18) {
 	__imp__RtlUnicodeStringToAnsiString(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bge 0x82a35e58
 	if (!ctx.cr0.lt) goto loc_82A35E58;
 	// lis r11,-32232
@@ -65,7 +65,7 @@ loc_82A35E58:
 	ctx.lr = 0x82A35E60;
 	OutputDebugStringA_82A34D78(ctx, base);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt cr6,0x82a35e70
 	if (ctx.cr6.lt) goto loc_82A35E70;
 	// addi r3,r1,80

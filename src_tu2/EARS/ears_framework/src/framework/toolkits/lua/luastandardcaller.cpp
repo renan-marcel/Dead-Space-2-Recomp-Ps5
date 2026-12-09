@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__LuaCallFuncti
 	// stb r9,9(r3)
 	REX_STORE_U8(ctx.r3.u32 + 9, ctx.r9.u8);
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r8,0(r3)
@@ -108,7 +108,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__Call) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r30)
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__Call) {
 	ctx.lr = 0x8258C944;
 	lua_type_82920B80(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8258c99c
 	if (ctx.cr6.eq) goto loc_8258C99C;
 	// li r11,1
@@ -159,7 +159,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__Call) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8258c99c
 	if (!ctx.cr6.eq) goto loc_8258C99C;
 	// mr r3,r31
@@ -168,7 +168,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__Call) {
 	ctx.lr = 0x8258C984;
 	lua_gettop_82920910(ctx, base);
 	// cmpw cr6,r3,r28
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r28.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r28.s32, ctx.xer);
 	// ble cr6,0x8258c99c
 	if (!ctx.cr6.gt) goto loc_8258C99C;
 	// mr r4,r27
@@ -179,7 +179,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__Call) {
 	ctx.lr = 0x8258C998;
 	lua_tonumber_82920FA0(ctx, base);
 	// stfs f1,12(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r30.u32 + 12, temp.u32);
 loc_8258C99C:
@@ -201,7 +201,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaCallFunction_Number_Void__GetLastResult
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,12(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

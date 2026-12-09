@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(EARS__Modules__TextVFXPart__TextVFXPart) {
 	// lhz r8,32(r30)
 	ctx.r8.u64 = REX_LOAD_U16(ctx.r30.u32 + 32);
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x825073f4
 	if (ctx.cr6.eq) goto loc_825073F4;
 	// mr r29,r11
@@ -83,15 +83,15 @@ loc_82507378:
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// subf. r11,r28,r10
 	ctx.r11.u64 = ctx.r10.u64 - ctx.r28.u64;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x825073cc
 	if (ctx.cr0.eq) goto loc_825073CC;
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// beq cr6,0x825073b4
 	if (ctx.cr6.eq) goto loc_825073B4;
 	// cmplwi cr6,r11,2
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x825073e0
 	if (!ctx.cr6.eq) goto loc_825073E0;
 	// addi r4,r1,80
@@ -144,7 +144,7 @@ loc_825073E0:
 	// addi r29,r29,4
 	ctx.r29.s64 = ctx.r29.s64 + 4;
 	// cmplw cr6,r27,r11
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82507378
 	if (ctx.cr6.lt) goto loc_82507378;
 loc_825073F4:
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(EARS__Modules__TextVFXPart__Update) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x82507474
 	if (!ctx.cr6.gt) goto loc_82507474;
 	// addi r30,r30,56
@@ -216,17 +216,17 @@ loc_82507438:
 	ctx.lr = 0x82507444;
 	EARS__Alchemy__TEffectFXText__FindFXTextChannel(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82507464
 	if (ctx.cr6.eq) goto loc_82507464;
 	// cmpwi cr6,r31,3
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 3, ctx.xer);
 	// bge cr6,0x82507464
 	if (!ctx.cr6.lt) goto loc_82507464;
 	// lwz r11,0(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82507464
 	if (ctx.cr6.eq) goto loc_82507464;
 	// stw r11,24(r3)
@@ -237,7 +237,7 @@ loc_82507464:
 	// addi r30,r30,4
 	ctx.r30.s64 = ctx.r30.s64 + 4;
 	// cmpw cr6,r31,r28
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r28.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r28.s32, ctx.xer);
 	// blt cr6,0x82507438
 	if (ctx.cr6.lt) goto loc_82507438;
 loc_82507474:
@@ -286,7 +286,7 @@ DEFINE_REX_FUNC(EARS__Modules__TextVFXPart__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x825074c4
 	if (ctx.cr6.eq) goto loc_825074C4;
 	// bl 0x822b6028

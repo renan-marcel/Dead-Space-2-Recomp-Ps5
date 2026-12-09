@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(hkPointerMultiMap_void__hkClass_const__removeByIndex) {
 	// mr r11,r29
 	ctx.r11.u64 = ctx.r29.u64;
 	// cmpwi cr6,r29,-1
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, -1, ctx.xer);
 	// beq cr6,0x8296e068
 	if (ctx.cr6.eq) goto loc_8296E068;
 	// rlwinm r8,r29,3,0,28
@@ -78,7 +78,7 @@ loc_8296E068:
 	// lwz r11,4(r8)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r8.u32 + 4);
 	// cmpw cr6,r11,r30
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r30.s32, ctx.xer);
 	// bne cr6,0x8296e098
 	if (!ctx.cr6.eq) goto loc_8296E098;
 	// li r10,-1
@@ -99,7 +99,7 @@ loc_8296E098:
 	// lwz r9,4(r7)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	// cmpw cr6,r9,r30
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r30.s32, ctx.xer);
 	// bne cr6,0x8296e0c0
 	if (!ctx.cr6.eq) goto loc_8296E0C0;
 	// li r10,-1
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(hkPointerMultiMap_void__hkClass_const__removeKey) {
 	ctx.lr = 0x8297851C;
 	hkPointerMapBase_unsigned_long_unsigned_long_hkPointerMapOperations_unsigned_long_unsigned_long__remove_8232EAA8(ctx, base);
 	// cmpwi cr6,r30,-1
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
 	// beq cr6,0x82978570
 	if (ctx.cr6.eq) goto loc_82978570;
 	// lwz r10,0(r31)
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(hkPointerMultiMap_void__hkClass_const__removeKey) {
 	// lwz r8,4(r9)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r9.u32 + 4);
 	// cmpwi cr6,r8,-1
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, -1, ctx.xer);
 	// beq cr6,0x82978560
 	if (ctx.cr6.eq) goto loc_82978560;
 	// rotlwi r8,r10,0
@@ -221,7 +221,7 @@ loc_82978544:
 	// lwz r6,4(r7)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	// cmpwi cr6,r6,-1
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, -1, ctx.xer);
 	// bne cr6,0x82978544
 	if (!ctx.cr6.eq) goto loc_82978544;
 loc_82978560:

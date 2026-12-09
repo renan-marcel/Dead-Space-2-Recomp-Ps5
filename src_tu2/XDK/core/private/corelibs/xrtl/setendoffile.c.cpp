@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(SetEndOfFile_8237D528) {
 	ctx.lr = 0x8237D550;
 	__imp__NtQueryInformationFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d5b0
 	if (ctx.cr0.lt) goto loc_8237D5B0;
 	// ld r11,80(r1)
@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(SetEndOfFile_8237D528) {
 	ctx.lr = 0x8237D578;
 	__imp__NtSetInformationFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d5b0
 	if (ctx.cr0.lt) goto loc_8237D5B0;
 	// ld r11,80(r1)
@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(SetEndOfFile_8237D528) {
 	ctx.lr = 0x8237D5A0;
 	__imp__NtSetInformationFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d5b0
 	if (ctx.cr0.lt) goto loc_8237D5B0;
 	// li r3,1

@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(get_sys_err_msg_8295E038) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x8295e064
 	if (ctx.cr6.lt) goto loc_8295E064;
 	// bl 0x82966e48
@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(get_sys_err_msg_8295E038) {
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpw cr6,r31,r11
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x8295e06c
 	if (ctx.cr6.lt) goto loc_8295E06C;
 loc_8295E064:

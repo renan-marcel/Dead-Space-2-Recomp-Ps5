@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(Blaze__BlazeStateProvider__setState) {
 	// mr r28,r6
 	ctx.r28.u64 = ctx.r6.u64;
 	// cmpw cr6,r30,r4
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r4.s32, ctx.xer);
 	// beq cr6,0x82403ba4
 	if (ctx.cr6.eq) goto loc_82403BA4;
 	// lis r11,-32115

@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(hkpSpringDamperConstraintMotor__hkpSpringDamperConstraintMotor_8
 	// li r6,0
 	ctx.r6.s64 = 0;
 	// lfs f13,9796(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9796);
 	ctx.f13.f64 = double(temp.f32);
 	// addi r5,r8,23084
@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(hkpSpringDamperConstraintMotor__hkpSpringDamperConstraintMotor_8
 	// lis r11,-32242
 	ctx.r11.s64 = -2113011712;
 	// fneg f0,f3
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = ctx.f3.u64 ^ 0x8000000000000000;
 	// li r10,1
 	ctx.r10.s64 = 1;
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(hkpSpringDamperConstraintMotor__clone) {
 	// stb r10,8(r3)
 	REX_STORE_U8(ctx.r3.u32 + 8, ctx.r10.u8);
 	// lfs f0,12(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)

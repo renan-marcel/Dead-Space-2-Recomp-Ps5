@@ -1070,7 +1070,7 @@ DEFINE_REX_FUNC(sub_828C5698) {
 	// addic. r10,r3,-32
 	ctx.xer.ca = ctx.r3.u32 > 31;
 	ctx.r10.s64 = ctx.r3.s64 + -32;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// addi r4,r3,-28
 	ctx.r4.s64 = ctx.r3.s64 + -28;
 	// lwz r11,23656(r11)

@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(TNL__Random__getState) {
 	// lbz r11,4660(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 4660);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8294ab48
 	if (!ctx.cr6.eq) goto loc_8294AB48;
 	// li r11,1
@@ -103,7 +103,7 @@ DEFINE_REX_FUNC(TNL__Random__read) {
 	// lbz r11,4660(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 4660);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8294aba0
 	if (!ctx.cr6.eq) goto loc_8294ABA0;
 	// li r11,1
@@ -164,7 +164,7 @@ DEFINE_REX_FUNC(TNL__Random__readI_8294ABB8) {
 	// lbz r11,4660(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 4660);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8294abf4
 	if (!ctx.cr6.eq) goto loc_8294ABF4;
 	// li r11,1
@@ -302,7 +302,7 @@ DEFINE_REX_FUNC(TNL__Random__readF) {
 	// std r11,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r11.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);

@@ -471,7 +471,7 @@ DEFINE_REX_FUNC(sub_82530F48) {
 	// addi r10,r11,-1
 	ctx.r10.s64 = ctx.r11.s64 + -1;
 	// cmplw cr6,r4,r10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x82530fb0
 	if (ctx.cr6.eq) goto loc_82530FB0;
 	// rlwinm r8,r11,1,0,30
@@ -1047,7 +1047,7 @@ loc_82530FB0:
 DEFINE_REX_FUNC(sub_82988408) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x8298d028

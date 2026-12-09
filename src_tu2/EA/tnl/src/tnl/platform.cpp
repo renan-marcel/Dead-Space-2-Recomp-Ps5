@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(TNL__Platform__getHighPrecisionTimerValue) {
 	// lbz r9,8(r10)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r10.u32 + 8);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8294a95c
 	if (ctx.cr6.eq) goto loc_8294A95C;
 	// addi r3,r1,80
@@ -119,14 +119,14 @@ DEFINE_REX_FUNC(TNL__Platform__getHighPrecisionMilliseconds) {
 	// std r3,16(r1)
 	REX_STORE_U64(ctx.r1.u32 + 16, ctx.r3.u64);
 	// lfd f0,16(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 16);
 	// addi r11,r11,-6752
 	ctx.r11.s64 = ctx.r11.s64 + -6752;
 	// lbz r10,8(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 8);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8294a9a4
 	if (ctx.cr6.eq) goto loc_8294A9A4;
 	// fcfid f13,f0
@@ -139,7 +139,7 @@ DEFINE_REX_FUNC(TNL__Platform__getHighPrecisionMilliseconds) {
 	return;
 loc_8294A9A4:
 	// fcfid f1,f0
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = double(ctx.f0.s64);
 	// blr 
 	return;
@@ -185,13 +185,13 @@ DEFINE_REX_FUNC(TNL__Platform__getRealMilliseconds) {
 	// lwz r11,3152(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 3152);
 	// cmpwi cr6,r11,2
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
 	// bne cr6,0x8294aa54
 	if (!ctx.cr6.eq) goto loc_8294AA54;
 	// lbz r11,3148(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 3148);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8294aa54
 	if (ctx.cr6.eq) goto loc_8294AA54;
 	// lis r10,-32026
@@ -205,7 +205,7 @@ DEFINE_REX_FUNC(TNL__Platform__getRealMilliseconds) {
 	// clrlwi r9,r11,31
 	ctx.r9.u64 = ctx.r11.u32 & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8294aa18
 	if (!ctx.cr6.eq) goto loc_8294AA18;
 	// ori r11,r11,1
@@ -266,13 +266,13 @@ loc_8294AA54:
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// bne cr6,0x8294aafc
 	if (!ctx.cr6.eq) goto loc_8294AAFC;
 	// lbz r11,3148(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 3148);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8294aafc
 	if (ctx.cr6.eq) goto loc_8294AAFC;
 	// lis r10,-32026
@@ -286,7 +286,7 @@ loc_8294AA54:
 	// rlwinm r9,r11,0,30,30
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x2;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8294aaa8
 	if (!ctx.cr6.eq) goto loc_8294AAA8;
 	// ori r11,r11,2
@@ -383,7 +383,7 @@ DEFINE_REX_FUNC(TNL__dynamic_initializer_for__gTimer) {
 	ctx.lr = 0x82AF399C;
 	QueryPerformanceFrequency_82A34A78(ctx, base);
 	// lfd f0,80(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);

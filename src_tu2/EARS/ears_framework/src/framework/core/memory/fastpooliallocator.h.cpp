@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(EARS__Framework__FastPoolIAllocator__Release) {
 	// addic. r31,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r31.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// stw r31,36(r3)
 	REX_STORE_U32(ctx.r3.u32 + 36, ctx.r31.u32);
 	// bgt 0x825208a4

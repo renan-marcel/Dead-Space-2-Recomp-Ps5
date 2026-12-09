@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__FearComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a1048
 	if (ctx.cr6.eq) goto loc_822A1048;
 loc_822A1038:
@@ -72,7 +72,7 @@ loc_822A1048:
 	ctx.lr = 0x822A1068;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a1038
 	if (!ctx.cr6.eq) goto loc_822A1038;
 loc_822A1070:
@@ -119,7 +119,7 @@ DEFINE_REX_FUNC(EARS__Modules__FearSegmentComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a10c0
 	if (ctx.cr6.eq) goto loc_822A10C0;
 loc_822A10B0:
@@ -151,7 +151,7 @@ loc_822A10C0:
 	ctx.lr = 0x822A10E0;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a10b0
 	if (!ctx.cr6.eq) goto loc_822A10B0;
 loc_822A10E8:

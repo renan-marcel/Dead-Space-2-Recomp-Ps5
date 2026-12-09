@@ -59,20 +59,20 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCFileDeviceDriver__scalar_deleting_destructor
 	// lwz r10,4(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82586adc
 	if (ctx.cr6.eq) goto loc_82586ADC;
 loc_82586AC0:
 	// lwz r11,0(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82586adc
 	if (ctx.cr6.eq) goto loc_82586ADC;
 	// stw r9,0(r10)
 	REX_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// mr r10,r11
 	ctx.r10.u64 = ctx.r11.u64;
 	// bne cr6,0x82586ac0
@@ -89,7 +89,7 @@ loc_82586ADC:
 	// stw r9,12(r31)
 	REX_STORE_U32(ctx.r31.u32 + 12, ctx.r9.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82586b00
 	if (ctx.cr6.eq) goto loc_82586B00;
 	// bl 0x822b6028
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(sub_828DF428) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,2504(r10)
 	REX_STORE_U32(ctx.r10.u32 + 2504, ctx.r11.u32);
 	// beq cr6,0x828df468
@@ -246,7 +246,7 @@ DEFINE_REX_FUNC(EARS__PDLC__DLCDevice__Destroy) {
 	// lwz r3,2504(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 2504);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r3)
@@ -351,7 +351,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__Find) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addi r8,r11,4
@@ -371,7 +371,7 @@ loc_828DF59C:
 	// lbz r5,0(r10)
 	ctx.r5.u64 = REX_LOAD_U8(ctx.r10.u32 + 0);
 	// cmpwi cr6,r9,0
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// subf r9,r5,r9
 	ctx.r9.u64 = ctx.r9.u64 - ctx.r5.u64;
 	// beq cr6,0x828df5c0
@@ -381,12 +381,12 @@ loc_828DF59C:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmpwi cr6,r9,0
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beq cr6,0x828df59c
 	if (ctx.cr6.eq) goto loc_828DF59C;
 loc_828DF5C0:
 	// cmpwi cr6,r9,0
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beq cr6,0x828df5dc
 	if (ctx.cr6.eq) goto loc_828DF5DC;
 	// addi r7,r7,1
@@ -394,7 +394,7 @@ loc_828DF5C0:
 	// addi r8,r8,8
 	ctx.r8.s64 = ctx.r8.s64 + 8;
 	// cmplw cr6,r7,r6
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r6.u32, ctx.xer);
 	// blt cr6,0x828df58c
 	if (ctx.cr6.lt) goto loc_828DF58C;
 	// blr 
@@ -433,7 +433,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__DeviceName__DeviceName) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stb r30,0(r3)
 	REX_STORE_U8(ctx.r3.u32 + 0, ctx.r30.u8);
 	// beq cr6,0x828df62c
@@ -441,7 +441,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__DeviceName__DeviceName) {
 	// lbz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r4.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828df62c
 	if (ctx.cr6.eq) goto loc_828DF62C;
 	// li r5,15
@@ -506,7 +506,7 @@ DEFINE_REX_FUNC(EARS__PDLC__DLCDevice__Create) {
 	ctx.lr = 0x828DF674;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828df680
 	if (ctx.cr6.eq) goto loc_828DF680;
 	// bl 0x828df510
@@ -553,7 +553,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCFileDeviceDriver__Close) {
 	// addic. r11,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r11.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r11,20(r31)
 	REX_STORE_U32(ctx.r31.u32 + 20, ctx.r11.u32);
 	// bne 0x828df6c0
@@ -612,7 +612,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__UnMount) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x828df784
 	if (ctx.cr6.lt) goto loc_828DF784;
 	// rlwinm r30,r3,3,0,28
@@ -641,7 +641,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__UnMount) {
 	// addic. r11,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r11.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r11,20(r3)
 	REX_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
 	// bne 0x828df740
@@ -655,13 +655,13 @@ loc_828DF740:
 	// addi r11,r28,4
 	ctx.r11.s64 = ctx.r28.s64 + 4;
 	// cmplw cr6,r29,r10
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r10.u32, ctx.xer);
 	// bge cr6,0x828df784
 	if (!ctx.cr6.lt) goto loc_828DF784;
 	// addi r9,r10,-1
 	ctx.r9.s64 = ctx.r10.s64 + -1;
 	// cmplw cr6,r29,r9
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x828df778
 	if (!ctx.cr6.lt) goto loc_828DF778;
 	// rlwinm r10,r10,3,0,28
@@ -725,7 +725,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonDLCDevice__CreateDriver) {
 	// lwz r31,2056(r31)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r31.u32 + 2056);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828df81c
 	if (ctx.cr6.eq) goto loc_828DF81C;
 	// lwz r9,1540(r11)

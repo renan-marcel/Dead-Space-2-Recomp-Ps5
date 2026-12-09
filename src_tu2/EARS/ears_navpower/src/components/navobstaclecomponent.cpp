@@ -139,7 +139,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacleComponent__NavObstacleCo
 	// clrlwi r7,r3,24
 	ctx.r7.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828b701c
 	if (ctx.cr6.eq) goto loc_828B701C;
 	// mr r3,r30
@@ -293,7 +293,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacleComponent__scalar_deleti
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828b70f0
 	if (ctx.cr6.eq) goto loc_828B70F0;
 	// bl 0x822b6028

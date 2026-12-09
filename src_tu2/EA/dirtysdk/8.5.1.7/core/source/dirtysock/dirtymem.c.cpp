@@ -21,7 +21,7 @@ DEFINE_REX_FUNC(DirtyMemGroupEnter_82243780) {
 	// lwz r11,13976(r9)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r9.u32 + 13976);
 	// cmpwi cr6,r11,16
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 16, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// lis r10,-32048
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(DirtyMemGroupLeave_822437B8) {
 	// lwz r11,13976(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 13976);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// addi r11,r11,-1

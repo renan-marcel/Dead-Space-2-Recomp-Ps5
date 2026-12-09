@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(D3DX__png_read_data) {
 	// lwz r11,1360(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 1360);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a5a8f4
 	if (ctx.cr6.eq) goto loc_82A5A8F4;
 	// mtctr r11
@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(D3DX__png_set_read_fn) {
 	// stw r5,1360(r3)
 	REX_STORE_U32(ctx.r3.u32 + 1360, ctx.r5.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a5a950
 	if (ctx.cr6.eq) goto loc_82A5A950;
 	// stw r30,1356(r3)

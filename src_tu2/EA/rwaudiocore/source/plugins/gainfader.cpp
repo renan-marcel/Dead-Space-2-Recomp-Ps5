@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__CreateInstance) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821ea43c
 	if (ctx.cr6.eq) goto loc_821EA43C;
 	// lis r11,-32232
@@ -76,7 +76,7 @@ loc_821EA43C:
 	// stb r11,121(r8)
 	REX_STORE_U8(ctx.r8.u32 + 121, ctx.r11.u8);
 	// lfs f0,52(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 52);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,108(r8)
@@ -123,7 +123,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__EventEvent) {
 	// addi r6,r11,32
 	ctx.r6.s64 = ctx.r11.s64 + 32;
 	// lfs f13,156(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 156);
 	ctx.f13.f64 = double(temp.f32);
 	// add r11,r9,r11
@@ -154,7 +154,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__EventEvent) {
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + 28);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// lfs f13,88(r10)
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 88);
 	ctx.f13.f64 = double(temp.f32);
@@ -172,7 +172,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__EventEvent) {
 	goto loc_821EA500;
 loc_821EA4F0:
 	// fsubs f0,f0,f13
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f0.f64 - ctx.f13.f64));
 	// fctiwz f0,f0
 	ctx.f0.s64 = std::isnan(ctx.f0.f64) ? int64_t(0x80000000U) : (ctx.f0.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f0.f64));
@@ -198,7 +198,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__StartFadeHandler) {
 	// lis r10,-32232
 	ctx.r10.s64 = -2112356352;
 	// lfd f0,8(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r3.u32 + 8);
 	// lwz r11,4(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
@@ -207,7 +207,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__StartFadeHandler) {
 	// lfd f13,8(r10)
 	ctx.f13.u64 = REX_LOAD_U64(ctx.r10.u32 + 8);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// bne cr6,0x821ea550
 	if (!ctx.cr6.eq) goto loc_821EA550;
 	// lfs f12,16(r3)
@@ -217,7 +217,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__StartFadeHandler) {
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 156);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f13
-	ctx.cr6.compare(ctx.f12.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f12.f64, ctx.f13.f64);
 	// bne cr6,0x821ea550
 	if (!ctx.cr6.eq) goto loc_821EA550;
 	// li r10,0
@@ -240,7 +240,7 @@ DEFINE_REX_FUNC(rw__audio__core__GainFader__StartFadeHandler) {
 	goto loc_821EA570;
 loc_821EA550:
 	// stfd f0,56(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r11.u32 + 56, ctx.f0.u64);
 	// li r10,1
 	ctx.r10.s64 = 1;

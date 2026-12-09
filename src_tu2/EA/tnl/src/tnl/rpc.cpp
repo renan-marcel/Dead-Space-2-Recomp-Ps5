@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(TNL__RPCEvent__process) {
 	ctx.lr = 0x82941DCC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82941dec
 	if (ctx.cr6.eq) goto loc_82941DEC;
 	// lwz r3,20(r31)

@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(XapipCreateThread_8237E138) {
 	// rlwinm r9,r7,30,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r7.u32 | (ctx.r7.u64 << 32), 30) & 0x1;
 	// cmpwi cr6,r8,-1
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, -1, ctx.xer);
 	// beq cr6,0x8237e168
 	if (ctx.cr6.eq) goto loc_8237E168;
 	// li r10,1
@@ -60,7 +60,7 @@ loc_8237E168:
 	ctx.lr = 0x8237E180;
 	__imp__ExCreateThread(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237e194
 	if (!ctx.cr0.lt) goto loc_8237E194;
 	// bl 0x8237e1c0

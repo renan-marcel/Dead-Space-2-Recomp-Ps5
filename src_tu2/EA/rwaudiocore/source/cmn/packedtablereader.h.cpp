@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(rw__audio__core__PackedColumnReader__GetNextValue) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bgt cr6,0x821e1584
 	if (ctx.cr6.gt) goto loc_821E1584;
 	// lwz r30,0(r3)
@@ -61,7 +61,7 @@ DEFINE_REX_FUNC(rw__audio__core__PackedColumnReader__GetNextValue) {
 	// stw r10,0(r30)
 	REX_STORE_U32(ctx.r30.u32 + 0, ctx.r10.u32);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r8,8(r31)
 	REX_STORE_U32(ctx.r31.u32 + 8, ctx.r8.u32);
 	// stb r9,12(r31)
@@ -81,7 +81,7 @@ loc_821E154C:
 	// lbz r11,12(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 12);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821e1584
 	if (ctx.cr0.eq) goto loc_821E1584;
 	// lwz r30,0(r31)
@@ -111,7 +111,7 @@ loc_821E1584:
 	// lbz r11,12(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 12);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x821e15bc
 	if (!ctx.cr0.eq) goto loc_821E15BC;
 	// lwz r30,0(r31)

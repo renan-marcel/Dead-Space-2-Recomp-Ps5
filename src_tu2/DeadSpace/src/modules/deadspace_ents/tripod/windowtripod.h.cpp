@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__WindowTripod__Factory) {
 	ctx.lr = 0x822A2624;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2648
 	if (ctx.cr6.eq) goto loc_822A2648;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__WindowTripodGrappleAttacherComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a2698
 	if (ctx.cr6.eq) goto loc_822A2698;
 loc_822A2688:
@@ -134,7 +134,7 @@ loc_822A2698:
 	ctx.lr = 0x822A26B8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a2688
 	if (!ctx.cr6.eq) goto loc_822A2688;
 loc_822A26C0:
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Modules__BruteGrappleAttacherComponent__GetAttackDamage) {
 	// lis r11,-32254
 	ctx.r11.s64 = -2113798144;
 	// lfs f1,12920(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12920);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

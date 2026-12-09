@@ -31,13 +31,13 @@ DEFINE_REX_FUNC(VirtualFree_8237DCB0) {
 	REX_STORE_U32(ctx.r1.u32 + 116, ctx.r3.u32);
 	// rlwinm. r11,r5,0,16,16
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0x8000;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r4,124(r1)
 	REX_STORE_U32(ctx.r1.u32 + 124, ctx.r4.u32);
 	// beq 0x8237dcf4
 	if (ctx.cr0.eq) goto loc_8237DCF4;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8237dcf4
 	if (ctx.cr6.eq) goto loc_8237DCF4;
 	// lis r3,-16384
@@ -70,7 +70,7 @@ loc_8237DCF4:
 	ctx.lr = 0x8237DD04;
 	__imp__NtFreeVirtualMemory(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237dcdc
 	if (ctx.cr0.lt) goto loc_8237DCDC;
 	// li r3,1

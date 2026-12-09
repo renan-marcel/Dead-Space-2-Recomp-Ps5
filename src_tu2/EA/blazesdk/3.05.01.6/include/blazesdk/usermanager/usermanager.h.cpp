@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(Blaze__UserManager__UserManager__InternalUsersLookupCbJob__execu
 	// addi r5,r1,80
 	ctx.r5.s64 = ctx.r1.s64 + 80;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r3,r1,96
 	ctx.r3.s64 = ctx.r1.s64 + 96;
 	// bne cr6,0x8241ee98
@@ -122,7 +122,7 @@ DEFINE_REX_FUNC(Blaze__UserManager__UserManager__InternalUsersLookupCbJob__cance
 	ctx.lr = 0x8241EEE4;
 	memcpy_82957460(ctx, base);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// stw r29,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r29.u32);
 	// mr r6,r30

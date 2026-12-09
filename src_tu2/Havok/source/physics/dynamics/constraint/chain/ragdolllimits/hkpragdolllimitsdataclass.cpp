@@ -101,13 +101,13 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpRagdollLimitsData_8299F7C8) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8299f810
 	if (ctx.cr6.eq) goto loc_8299F810;
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r10,r11,-23700
 	ctx.r10.s64 = ctx.r11.s64 + -23700;
 	// stw r10,0(r3)
@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpRagdollLimitsData_8299F7C8) {
 	// lbz r11,154(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 154);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8299f810
 	if (ctx.cr6.eq) goto loc_8299F810;
 	// addi r11,r1,80

@@ -143,7 +143,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__MsgData__Clone) {
 	ctx.lr = 0x82585954;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82585964
 	if (ctx.cr6.eq) goto loc_82585964;
 	// bl 0x82585878

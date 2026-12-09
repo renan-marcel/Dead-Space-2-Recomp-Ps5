@@ -90,7 +90,7 @@ DEFINE_REX_FUNC(EARS__Online__IVoIPManager__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x828cb1e4
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__EnableCommunication_828CB218) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb264
 	if (ctx.cr6.eq) goto loc_828CB264;
 	// lwz r10,80(r11)
@@ -230,7 +230,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__EnableCommunication_828CB278) {
 	// lwz r3,0(r4)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828cb2c0
 	if (ctx.cr6.eq) goto loc_828CB2C0;
 	// lwz r11,0(r3)
@@ -295,7 +295,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__DisableCommunication_828CB2D8) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb33c
 	if (ctx.cr6.eq) goto loc_828CB33C;
 	// lwz r11,0(r3)
@@ -371,7 +371,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsCommunicationEnabled_828CB358)
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb3ac
 	if (ctx.cr6.eq) goto loc_828CB3AC;
 	// lwz r10,80(r11)
@@ -437,7 +437,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsCommunicationEnabled_828CB3C0)
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb414
 	if (ctx.cr6.eq) goto loc_828CB414;
 	// lwz r10,0(r11)
@@ -490,17 +490,17 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__onGameDestructing) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addic. r10,r3,-8
 	ctx.xer.ca = ctx.r3.u32 > 7;
 	ctx.r10.s64 = ctx.r3.s64 + -8;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// addi r4,r3,4
 	ctx.r4.s64 = ctx.r3.s64 + 4;
 	// bne 0x828cb450
@@ -544,7 +544,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__onPlayerRemoved) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x828cb4b0
 	if (ctx.cr6.eq) goto loc_828CB4B0;
 	// lwz r11,80(r5)
@@ -606,7 +606,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__onPlaygroupMemberRemoved) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x828cb510
 	if (ctx.cr6.eq) goto loc_828CB510;
 	// lwz r11,0(r4)
@@ -678,13 +678,13 @@ DEFINE_REX_FUNC(anonymous_namespace__GetVoipGroup) {
 	// lwz r11,1428(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 1428);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb594
 	if (ctx.cr6.eq) goto loc_828CB594;
 	// lwz r11,568(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 568);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828cb594
 	if (ctx.cr6.eq) goto loc_828CB594;
 	// mr r3,r11
@@ -693,7 +693,7 @@ DEFINE_REX_FUNC(anonymous_namespace__GetVoipGroup) {
 	ctx.lr = 0x828CB56C;
 	Blaze__BlazeNetworkAdapter__ConnApiAdapter__getConnApiRefT(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb590
 	if (ctx.cr6.eq) goto loc_828CB590;
 	// lis r5,26469
@@ -744,7 +744,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__ClearVoIPEventSource_828CB620) {
 	// lwz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cb654
 	if (ctx.cr6.eq) goto loc_828CB654;
 	// addi r3,r11,288
@@ -753,7 +753,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__ClearVoIPEventSource_828CB620) {
 	ctx.lr = 0x828CB640;
 	anonymous_namespace__GetVoipGroup(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb654
 	if (ctx.cr6.eq) goto loc_828CB654;
 	// li r5,0
@@ -793,14 +793,14 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__ClearVoIPEventSource_828CB668) {
 	// lwz r3,0(r4)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828cb698
 	if (ctx.cr6.eq) goto loc_828CB698;
 	// bl 0x828cb528
 	ctx.lr = 0x828CB684;
 	anonymous_namespace__GetVoipGroup(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb698
 	if (ctx.cr6.eq) goto loc_828CB698;
 	// li r5,0
@@ -845,13 +845,13 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Mute_828CB6A8) {
 	// lwz r30,0(r4)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r30,0
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// beq cr6,0x828cb710
 	if (ctx.cr6.eq) goto loc_828CB710;
 	// lwz r11,84(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 84);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bne cr6,0x828cb6dc
@@ -865,7 +865,7 @@ loc_828CB6DC:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb710
 	if (ctx.cr6.eq) goto loc_828CB710;
 	// lwz r11,80(r30)
@@ -926,7 +926,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Mute_828CB728) {
 	// lwz r31,0(r4)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cb780
 	if (ctx.cr6.eq) goto loc_828CB780;
 	// lwz r3,4(r31)
@@ -937,7 +937,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Mute_828CB728) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb780
 	if (ctx.cr6.eq) goto loc_828CB780;
 	// lwz r11,0(r31)
@@ -1009,19 +1009,19 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Unmute_828CB798) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828cb820
 	if (ctx.cr6.eq) goto loc_828CB820;
 	// lwz r30,0(r31)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r30,0
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// beq cr6,0x828cb820
 	if (ctx.cr6.eq) goto loc_828CB820;
 	// lwz r11,84(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 84);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bne cr6,0x828cb7ec
@@ -1035,7 +1035,7 @@ loc_828CB7EC:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb820
 	if (ctx.cr6.eq) goto loc_828CB820;
 	// lwz r11,80(r30)
@@ -1107,13 +1107,13 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Unmute_828CB838) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828cb8b0
 	if (ctx.cr6.eq) goto loc_828CB8B0;
 	// lwz r31,0(r31)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cb8b0
 	if (ctx.cr6.eq) goto loc_828CB8B0;
 	// lwz r3,4(r31)
@@ -1124,7 +1124,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__Unmute_828CB838) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb8b0
 	if (ctx.cr6.eq) goto loc_828CB8B0;
 	// lwz r11,0(r31)
@@ -1186,13 +1186,13 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsMuted_828CB8C8) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cb93c
 	if (ctx.cr6.eq) goto loc_828CB93C;
 	// lwz r11,84(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 84);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bne cr6,0x828cb8f8
@@ -1206,7 +1206,7 @@ loc_828CB8F8:
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb93c
 	if (ctx.cr6.eq) goto loc_828CB93C;
 	// lwz r11,80(r31)
@@ -1274,7 +1274,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsMuted_828CB948) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cb9ac
 	if (ctx.cr6.eq) goto loc_828CB9AC;
 	// lwz r3,4(r31)
@@ -1285,7 +1285,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsMuted_828CB948) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cb9ac
 	if (ctx.cr6.eq) goto loc_828CB9AC;
 	// lwz r11,0(r31)
@@ -1352,13 +1352,13 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsSpeaking_828CB9B8) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cba5c
 	if (ctx.cr6.eq) goto loc_828CBA5C;
 	// lwz r11,84(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 84);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bne cr6,0x828cb9e8
@@ -1372,7 +1372,7 @@ loc_828CB9E8:
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cba5c
 	if (ctx.cr6.eq) goto loc_828CBA5C;
 	// lwz r11,80(r31)
@@ -1406,7 +1406,7 @@ loc_828CB9E8:
 	// mr r3,r29
 	ctx.r3.u64 = ctx.r29.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828cba48
 	if (ctx.cr6.eq) goto loc_828CBA48;
 	// bl 0x82255bc8
@@ -1464,7 +1464,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsSpeaking_828CBA68) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cbaf8
 	if (ctx.cr6.eq) goto loc_828CBAF8;
 	// lwz r3,4(r31)
@@ -1475,7 +1475,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsSpeaking_828CBA68) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cbaf8
 	if (ctx.cr6.eq) goto loc_828CBAF8;
 	// lwz r11,0(r31)
@@ -1507,7 +1507,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsSpeaking_828CBA68) {
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828cbae4
 	if (ctx.cr6.eq) goto loc_828CBAE4;
 	// bl 0x82255bc8
@@ -1565,13 +1565,13 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsHeadSetReady_828CBB08) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cbbac
 	if (ctx.cr6.eq) goto loc_828CBBAC;
 	// lwz r11,84(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 84);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bne cr6,0x828cbb38
@@ -1585,7 +1585,7 @@ loc_828CBB38:
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cbbac
 	if (ctx.cr6.eq) goto loc_828CBBAC;
 	// lwz r11,80(r31)
@@ -1619,7 +1619,7 @@ loc_828CBB38:
 	// mr r3,r29
 	ctx.r3.u64 = ctx.r29.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828cbb98
 	if (ctx.cr6.eq) goto loc_828CBB98;
 	// bl 0x82255bc8
@@ -1677,7 +1677,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsHeadSetReady_828CBBB8) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq cr6,0x828cbc48
 	if (ctx.cr6.eq) goto loc_828CBC48;
 	// lwz r3,4(r31)
@@ -1688,7 +1688,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsHeadSetReady_828CBBB8) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cbc48
 	if (ctx.cr6.eq) goto loc_828CBC48;
 	// lwz r11,0(r31)
@@ -1720,7 +1720,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__IsHeadSetReady_828CBBB8) {
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828cbc34
 	if (ctx.cr6.eq) goto loc_828CBC34;
 	// bl 0x82255bc8
@@ -1787,19 +1787,19 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__DeactivateListener) {
 	// lwz r31,136(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + 136);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828cbcd0
 	if (ctx.cr6.eq) goto loc_828CBCD0;
 	// lwz r3,1432(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 1432);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828cbca4
 	if (ctx.cr6.eq) goto loc_828CBCA4;
 	// addic. r11,r30,-4
 	ctx.xer.ca = ctx.r30.u32 > 3;
 	ctx.r11.s64 = ctx.r30.s64 + -4;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// addi r4,r30,12
 	ctx.r4.s64 = ctx.r30.s64 + 12;
 	// bne 0x828cbca0
@@ -1814,13 +1814,13 @@ loc_828CBCA4:
 	// lwz r3,1428(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 1428);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828cbcd0
 	if (ctx.cr6.eq) goto loc_828CBCD0;
 	// addic. r11,r30,-4
 	ctx.xer.ca = ctx.r30.u32 > 3;
 	ctx.r11.s64 = ctx.r30.s64 + -4;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// addi r4,r30,4
 	ctx.r4.s64 = ctx.r30.s64 + 4;
 	// bne 0x828cbcc0
@@ -2182,7 +2182,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828cbf08
 	if (ctx.cr6.eq) goto loc_828CBF08;
 	// bl 0x822b6028
@@ -2213,17 +2213,17 @@ loc_828CBF08:
 DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__VoipCallback) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// cmplwi cr6,r4,1
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// blt cr6,0x828cbfcc
 	if (ctx.cr6.lt) goto loc_828CBFCC;
 	// beq cr6,0x828cbfbc
 	if (ctx.cr6.eq) goto loc_828CBFBC;
 	// cmplwi cr6,r4,3
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 3, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// lis r11,-32190
@@ -2247,7 +2247,7 @@ loc_828CBFBC:
 	return;
 loc_828CBFCC:
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// addi r3,r6,20
 	ctx.r3.s64 = ctx.r6.s64 + 20;
 	// beq cr6,0x828cbfe4
@@ -2303,7 +2303,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__SetVoIPEventSource_828CC028) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cc068
 	if (ctx.cr6.eq) goto loc_828CC068;
 	// addi r3,r11,288
@@ -2312,7 +2312,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__SetVoIPEventSource_828CC028) {
 	ctx.lr = 0x828CC050;
 	anonymous_namespace__GetVoipGroup(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cc068
 	if (ctx.cr6.eq) goto loc_828CC068;
 	// lis r11,-32115
@@ -2361,14 +2361,14 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__SetVoIPEventSource_828CC080) {
 	// lwz r3,0(r4)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828cc0bc
 	if (ctx.cr6.eq) goto loc_828CC0BC;
 	// bl 0x828cb528
 	ctx.lr = 0x828CC0A4;
 	anonymous_namespace__GetVoipGroup(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cc0bc
 	if (ctx.cr6.eq) goto loc_828CC0BC;
 	// lis r11,-32115
@@ -2421,7 +2421,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__DisableCommunication_828CC0D0) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828cc164
 	if (ctx.cr6.eq) goto loc_828CC164;
 	// lwz r11,0(r3)
@@ -2459,7 +2459,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__DisableCommunication_828CC0D0) {
 	// or r3,r4,r7
 	ctx.r3.u64 = ctx.r4.u64 | ctx.r7.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// stw r3,44(r31)
 	REX_STORE_U32(ctx.r31.u32 + 44, ctx.r3.u32);
 	// bne cr6,0x828cc164
@@ -2467,7 +2467,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__DisableCommunication_828CC0D0) {
 	// lwz r10,84(r30)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r30.u32 + 84);
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x828cc164
 	if (ctx.cr6.eq) goto loc_828CC164;
 	// stb r11,52(r31)
@@ -2522,7 +2522,7 @@ DEFINE_REX_FUNC(EARS__Online__BlazeVoIPManager__ActivateListener) {
 	// addic. r30,r3,-4
 	ctx.xer.ca = ctx.r3.u32 > 3;
 	ctx.r30.s64 = ctx.r3.s64 + -4;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// addi r4,r3,12
 	ctx.r4.s64 = ctx.r3.s64 + 12;
 	// lwz r11,23656(r11)
@@ -2540,7 +2540,7 @@ loc_828CC1AC:
 	ctx.lr = 0x828CC1B4;
 	Blaze__Playgroups__PlaygroupAPI__addListener(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// addi r4,r31,4
 	ctx.r4.s64 = ctx.r31.s64 + 4;
 	// bne cr6,0x828cc1c4

@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__TentacleClothComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a2250
 	if (ctx.cr6.eq) goto loc_822A2250;
 loc_822A2240:
@@ -71,7 +71,7 @@ loc_822A2250:
 	ctx.lr = 0x822A2270;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a2240
 	if (!ctx.cr6.eq) goto loc_822A2240;
 loc_822A2278:

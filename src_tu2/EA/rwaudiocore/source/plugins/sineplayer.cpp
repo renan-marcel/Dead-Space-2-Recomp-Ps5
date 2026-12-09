@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(rw__audio__core__SinePlayer__CreateInstance) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821f703c
 	if (ctx.cr6.eq) goto loc_821F703C;
 	// lis r11,-32232
@@ -61,7 +61,7 @@ loc_821F703C:
 	// stb r10,68(r8)
 	REX_STORE_U8(ctx.r8.u32 + 68, ctx.r10.u8);
 	// lfs f0,156(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,64(r8)
@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(rw__audio__core__SinePlayer__EventEvent) {
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// lwz r9,204(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 204);
 	// lwz r10,48(r11)
@@ -143,7 +143,7 @@ DEFINE_REX_FUNC(rw__audio__core__SinePlayer__PlayHandler) {
 	// li r10,1
 	ctx.r10.s64 = 1;
 	// lfd f0,8(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r3.u32 + 8);
 	// li r3,16
 	ctx.r3.s64 = 16;

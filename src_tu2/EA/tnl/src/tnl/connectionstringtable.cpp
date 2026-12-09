@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(TNL__GetPacketEntryFreeList) {
 	// clrlwi r9,r11,31
 	ctx.r9.u64 = ctx.r11.u32 & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8293e624
 	if (!ctx.cr6.eq) goto loc_8293E624;
 	// ori r11,r11,1
@@ -140,7 +140,7 @@ DEFINE_REX_FUNC(TNL__ConnectionStringTable__packetReceived) {
 	// lwz r31,0(r4)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8293e6a8
 	if (ctx.cr6.eq) goto loc_8293E6A8;
 	// li r29,1
@@ -155,7 +155,7 @@ loc_8293E664:
 	// lwz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8293e680
 	if (!ctx.cr6.eq) goto loc_8293E680;
 	// stb r29,20(r11)
@@ -169,7 +169,7 @@ loc_8293E680:
 	// lwz r10,16(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// addi r9,r11,-1
 	ctx.r9.s64 = ctx.r11.s64 + -1;
 	// stw r9,8(r3)
@@ -215,7 +215,7 @@ DEFINE_REX_FUNC(TNL__ConnectionStringTable__packetDropped) {
 	// lwz r31,0(r4)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8293e6fc
 	if (ctx.cr6.eq) goto loc_8293E6FC;
 loc_8293E6D0:
@@ -227,7 +227,7 @@ loc_8293E6D0:
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// lwz r10,16(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// addi r9,r11,-1

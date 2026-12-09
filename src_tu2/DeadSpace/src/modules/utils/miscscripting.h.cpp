@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EARS__Modules__StreamVisAssociationComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8229c6a8
 	if (ctx.cr6.eq) goto loc_8229C6A8;
 loc_8229C698:
@@ -73,7 +73,7 @@ loc_8229C6A8:
 	ctx.lr = 0x8229C6C8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8229c698
 	if (!ctx.cr6.eq) goto loc_8229C698;
 loc_8229C6D0:
@@ -120,7 +120,7 @@ DEFINE_REX_FUNC(EARS__Modules__MaterialSwapComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8229c720
 	if (ctx.cr6.eq) goto loc_8229C720;
 loc_8229C710:
@@ -152,7 +152,7 @@ loc_8229C720:
 	ctx.lr = 0x8229C740;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8229c710
 	if (!ctx.cr6.eq) goto loc_8229C710;
 loc_8229C748:
@@ -199,7 +199,7 @@ DEFINE_REX_FUNC(EARS__Modules__ShaderTintComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8229c798
 	if (ctx.cr6.eq) goto loc_8229C798;
 loc_8229C788:
@@ -231,7 +231,7 @@ loc_8229C798:
 	ctx.lr = 0x8229C7B8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8229c788
 	if (!ctx.cr6.eq) goto loc_8229C788;
 loc_8229C7C0:

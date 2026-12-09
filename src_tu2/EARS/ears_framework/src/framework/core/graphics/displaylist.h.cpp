@@ -25,7 +25,7 @@ DEFINE_REX_FUNC(EARS__GetSortedAlphaKey) {
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,15656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15656);
 	ctx.f0.f64 = double(temp.f32);
 	// fadds f12,f1,f0
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__GetSortedAlphaKey) {
 	// fmuls f0,f12,f0
 	ctx.f0.f64 = double(float(ctx.f12.f64 * ctx.f0.f64));
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// blt cr6,0x822b77b8
 	if (ctx.cr6.lt) goto loc_822B77B8;
 	// lis r11,-32256
@@ -48,16 +48,16 @@ DEFINE_REX_FUNC(EARS__GetSortedAlphaKey) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15648);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// ble cr6,0x822b77bc
 	if (!ctx.cr6.gt) goto loc_822B77BC;
 loc_822B77B8:
 	// fmr f0,f13
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = ctx.f13.f64;
 loc_822B77BC:
 	// fctiwz f0,f0
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.s64 = std::isnan(ctx.f0.f64) ? int64_t(0x80000000U) : (ctx.f0.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f0.f64));
 	// mr r3,r4
 	ctx.r3.u64 = ctx.r4.u64;

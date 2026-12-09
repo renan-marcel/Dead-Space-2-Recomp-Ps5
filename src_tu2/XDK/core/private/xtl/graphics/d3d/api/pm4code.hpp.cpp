@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(D3D__PM4LoadShaderConstantsImmediate) {
 	ctx.lr = 0x8222BFDC;
 	D3D__CDevice__BeginRingBig(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8222c060
 	if (ctx.cr0.eq) goto loc_8222C060;
 	// addi r11,r31,4096
@@ -81,7 +81,7 @@ DEFINE_REX_FUNC(D3D__PM4LoadShaderConstantsImmediate) {
 	// rlwinm r10,r10,16,0,15
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 16) & 0xFFFF0000;
 	// cmplwi cr6,r28,0
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
 	// or r11,r11,r10
 	ctx.r11.u64 = ctx.r11.u64 | ctx.r10.u64;
 	// stwu r11,4(r3)
@@ -120,7 +120,7 @@ loc_8222C020:
 	// add r31,r30,r31
 	ctx.r31.u64 = ctx.r30.u64 + ctx.r31.u64;
 	// cmplwi cr6,r27,0
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
 	// beq cr6,0x8222c058
 	if (ctx.cr6.eq) goto loc_8222C058;
 	// rlwinm r30,r27,2,0,29
@@ -179,7 +179,7 @@ DEFINE_REX_FUNC(D3D__PM4SetTextureFetchConstant) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x8222c098
 	if (!ctx.cr6.gt) goto loc_8222C098;
 	// mr r3,r30

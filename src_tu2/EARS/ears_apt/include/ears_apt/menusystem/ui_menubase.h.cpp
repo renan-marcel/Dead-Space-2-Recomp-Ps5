@@ -21,7 +21,7 @@ DECLARE_REX_FUNC(EARS__Apt__UIMenuBase__RemoveMenuControlThreadSequence);
 DEFINE_REX_FUNC(EARS__Apt__UIMenuBase__mMenu_StartUpdate_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825ef780
@@ -52,7 +52,7 @@ loc_825EF780:
 DEFINE_REX_FUNC(EARS__Apt__UIMenuBase__mMenu_UpdateNextElement_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825ef7a8
@@ -83,7 +83,7 @@ loc_825EF7A8:
 DEFINE_REX_FUNC(EARS__Apt__UIMenuBase__MenuControlThread_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825ef7d0
@@ -106,7 +106,7 @@ loc_825EF7D0:
 DEFINE_REX_FUNC(EARS__Apt__UIMenuBase__AddMenuControlThreadSequence_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825ef7e8
@@ -129,7 +129,7 @@ loc_825EF7E8:
 DEFINE_REX_FUNC(EARS__Apt__UIMenuBase__RemoveMenuControlThreadSequence_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825ef800

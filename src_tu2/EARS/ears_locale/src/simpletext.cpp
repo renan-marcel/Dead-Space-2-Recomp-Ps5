@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Locale__SimpleText__BreakLinesIntoStrings) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// mr r9,r7
 	ctx.r9.u64 = ctx.r7.u64;
 	// mr r3,r7
@@ -39,17 +39,17 @@ loc_828BD1A0:
 	// extsb r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
 	// cmpwi cr6,r11,10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 10, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 10, ctx.xer);
 	// beq cr6,0x828bd1d0
 	if (ctx.cr6.eq) goto loc_828BD1D0;
 	// cmpwi cr6,r11,13
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 13, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 13, ctx.xer);
 	// beq cr6,0x828bd1d0
 	if (ctx.cr6.eq) goto loc_828BD1D0;
 	// clrlwi r11,r9,24
 	ctx.r11.u64 = ctx.r9.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x828bd1d8
 	if (!ctx.cr6.eq) goto loc_828BD1D8;
 	// addi r3,r3,1
@@ -88,7 +88,7 @@ DEFINE_REX_FUNC(EARS__Locale__SimpleText__GetLineStarts) {
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addi r9,r5,-4
@@ -101,7 +101,7 @@ loc_828BD200:
 	// add r11,r8,r3
 	ctx.r11.u64 = ctx.r8.u64 + ctx.r3.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// bne cr6,0x828bd218
 	if (!ctx.cr6.eq) goto loc_828BD218;
 	// li r10,0
@@ -112,7 +112,7 @@ loc_828BD218:
 	// clrlwi r7,r10,24
 	ctx.r7.u64 = ctx.r10.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// bne cr6,0x828bd22c
 	if (!ctx.cr6.eq) goto loc_828BD22C;
 	// stwu r11,4(r9)

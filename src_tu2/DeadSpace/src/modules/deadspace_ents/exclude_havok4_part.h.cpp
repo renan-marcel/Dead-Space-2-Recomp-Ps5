@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(EARS__Modules__ExcludeHavok4Part__RequiresSyncs) {
 	// lwz r11,48(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 48);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827b5ee4
 	if (ctx.cr6.eq) goto loc_827B5EE4;
 	// bl 0x82504e70
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__ExcludeHavok4Part__RequiresSyncs) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq cr6,0x827b5ee8

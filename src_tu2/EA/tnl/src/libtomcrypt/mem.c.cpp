@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(zeromem_8294F068) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8294f0a4
 	if (!ctx.cr6.eq) goto loc_8294F0A4;
 	// lis r11,-32243
@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(zeromem_8294F068) {
 	crypt_argchk_8294B838(ctx, base);
 loc_8294F0A4:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8294f0c0
 	if (ctx.cr6.eq) goto loc_8294F0C0;
 	// addi r11,r30,-1

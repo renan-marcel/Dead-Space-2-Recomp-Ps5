@@ -54,11 +54,11 @@ DEFINE_REX_FUNC(TNL__ThreadAlloc__setThreadSafeAllocator) {
 	// lwz r3,-7584(r30)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r30.u32 + -7584);
 	// cmplw cr6,r31,r3
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r3.u32, ctx.xer);
 	// beq cr6,0x82943f00
 	if (ctx.cr6.eq) goto loc_82943F00;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82943ee0
 	if (ctx.cr6.eq) goto loc_82943EE0;
 	// lwz r11,0(r3)
@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(TNL__ThreadAlloc__setThreadSafeAllocator) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_82943EE0:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// stw r31,-7584(r30)
 	REX_STORE_U32(ctx.r30.u32 + -7584, ctx.r31.u32);
 	// beq cr6,0x82943f00

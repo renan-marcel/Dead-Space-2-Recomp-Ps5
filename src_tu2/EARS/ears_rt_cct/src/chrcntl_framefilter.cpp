@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EA__CCT__FrameFilterRef__Externalize) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmplw cr6,r5,r9
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x828e2c04
 	if (ctx.cr6.lt) goto loc_828E2C04;
 	// li r9,0
@@ -70,7 +70,7 @@ loc_828E2C08:
 	// clrlwi r9,r8,24
 	ctx.r9.u64 = ctx.r8.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x828e2c28
 	if (!ctx.cr6.eq) goto loc_828E2C28;
 	// li r3,0
@@ -141,7 +141,7 @@ DEFINE_REX_FUNC(EA__CCT__FrameFilterStack__Initialize) {
 	ctx.lr = 0x828E2C7C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828e2c9c
 	if (ctx.cr6.eq) goto loc_828E2C9C;
 	// mr r5,r30

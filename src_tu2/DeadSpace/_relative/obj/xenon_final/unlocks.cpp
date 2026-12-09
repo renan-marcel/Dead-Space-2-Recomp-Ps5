@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__Unlocks__UnlockEntitlements__scalar_del
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23692(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23692, ctx.r11.u32);
 	// beq cr6,0x82531320

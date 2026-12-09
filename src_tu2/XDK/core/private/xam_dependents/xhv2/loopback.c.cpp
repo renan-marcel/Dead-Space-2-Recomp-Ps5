@@ -78,7 +78,7 @@ DEFINE_REX_FUNC(LBpSubmitCodecPacket_82A7FDD8) {
 	ctx.lr = 0x82A7FE14;
 	CodecSubmit_82A80BA0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82a7fe2c
 	if (!ctx.cr0.lt) goto loc_82A7FE2C;
 	// lwz r11,12(r31)
@@ -135,7 +135,7 @@ DEFINE_REX_FUNC(LoopbackStop_82A7FE48) {
 	ctx.lr = 0x82A7FE6C;
 	ProcModeStop_82A806A0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a7fe84
 	if (ctx.cr0.lt) goto loc_82A7FE84;
 	// li r5,1
@@ -212,7 +212,7 @@ DEFINE_REX_FUNC(LoopbackStart_82A7FEB0) {
 	ctx.lr = 0x82A7FED0;
 	ProcModeStart_82A80678(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a7ff7c
 	if (ctx.cr0.lt) goto loc_82A7FF7C;
 	// li r5,8
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(LoopbackStart_82A7FEB0) {
 	ctx.lr = 0x82A7FF24;
 	RemoteTalkerRegister_82A82B58(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a7ff7c
 	if (ctx.cr0.lt) goto loc_82A7FF7C;
 	// lwz r11,4(r31)
@@ -287,13 +287,13 @@ loc_82A7FF38:
 	ctx.lr = 0x82A7FF58;
 	RemoteTalkerSetPlaybackPriority_82A82DA8(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a7ff7c
 	if (ctx.cr0.lt) goto loc_82A7FF7C;
 	// addi r30,r30,1
 	ctx.r30.s64 = ctx.r30.s64 + 1;
 	// cmplwi cr6,r30,4
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 4, ctx.xer);
 	// blt cr6,0x82a7ff38
 	if (ctx.cr6.lt) goto loc_82A7FF38;
 	// li r5,1
@@ -355,11 +355,11 @@ loc_82A7FFBC:
 	// lwz r10,20(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplw cr6,r29,r10
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r10.u32, ctx.xer);
 	// bge cr6,0x82a800c4
 	if (!ctx.cr6.lt) goto loc_82A800C4;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a80074
 	if (!ctx.cr6.eq) goto loc_82A80074;
 	// lwz r10,4(r31)
@@ -377,7 +377,7 @@ loc_82A7FFBC:
 	// mr r8,r11
 	ctx.r8.u64 = ctx.r11.u64;
 	// cmplw cr6,r9,r11
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x82a7fff8
 	if (ctx.cr6.eq) goto loc_82A7FFF8;
 	// stb r11,40(r31)
@@ -386,7 +386,7 @@ loc_82A7FFF8:
 	// lhz r11,42(r31)
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r31.u32 + 42);
 	// cmplwi cr6,r11,2048
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2048, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2048, ctx.xer);
 	// blt cr6,0x82a8000c
 	if (ctx.cr6.lt) goto loc_82A8000C;
 	// li r11,0
@@ -487,7 +487,7 @@ loc_82A80074:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + ctx.r10.u32);
 loc_82A800BC:
 	// cmpwi cr6,r11,259
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 259, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 259, ctx.xer);
 	// bne cr6,0x82a7ffbc
 	if (!ctx.cr6.eq) goto loc_82A7FFBC;
 loc_82A800C4:
@@ -557,7 +557,7 @@ DEFINE_REX_FUNC(LoopbackInitialize_82A800D0) {
 	PacketBufferCreate_82A81298(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82a8022c
 	if (ctx.cr0.lt) goto loc_82A8022C;
 	// addi r29,r31,44
@@ -579,7 +579,7 @@ DEFINE_REX_FUNC(LoopbackInitialize_82A800D0) {
 	RemoteTalkerCreate_82A82F40(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82a8022c
 	if (ctx.cr0.lt) goto loc_82A8022C;
 	// li r5,8
@@ -624,7 +624,7 @@ DEFINE_REX_FUNC(LoopbackInitialize_82A800D0) {
 	RemoteTalkerRegister_82A82B58(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82a8022c
 	if (ctx.cr0.lt) goto loc_82A8022C;
 	// li r28,0
@@ -641,13 +641,13 @@ loc_82A801AC:
 	RemoteTalkerSetPlaybackPriority_82A82DA8(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82a8022c
 	if (ctx.cr0.lt) goto loc_82A8022C;
 	// addi r28,r28,1
 	ctx.r28.s64 = ctx.r28.s64 + 1;
 	// cmplwi cr6,r28,4
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 4, ctx.xer);
 	// blt cr6,0x82a801ac
 	if (ctx.cr6.lt) goto loc_82A801AC;
 	// mr r3,r27
@@ -662,7 +662,7 @@ loc_82A801AC:
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// ble cr6,0x82a80224
 	if (!ctx.cr6.gt) goto loc_82A80224;
 loc_82A801EC:
@@ -685,7 +685,7 @@ loc_82A801EC:
 	CodecSubmit_82A80BA0(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82a80224
 	if (ctx.cr0.lt) goto loc_82A80224;
 	// lwz r11,20(r31)
@@ -693,7 +693,7 @@ loc_82A801EC:
 	// addi r29,r29,1
 	ctx.r29.s64 = ctx.r29.s64 + 1;
 	// cmplw cr6,r29,r11
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82a801ec
 	if (ctx.cr6.lt) goto loc_82A801EC;
 loc_82A80224:
@@ -733,7 +733,7 @@ DEFINE_REX_FUNC(LoopbackDestroy_82A80238) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a80280
 	if (ctx.cr6.eq) goto loc_82A80280;
 	// lwz r4,44(r3)
@@ -811,7 +811,7 @@ DEFINE_REX_FUNC(LoopbackCreate_82A80298) {
 	ctx.lr = 0x82A802C4;
 	XMemAlloc_822B7088(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x82a802ec
 	if (!ctx.cr0.eq) goto loc_82A802EC;
 	// lis r29,-32761
@@ -869,7 +869,7 @@ DEFINE_REX_FUNC(LoopbackCreateWrapper_82A80320) {
 	REX_FUNC_PROLOGUE();
 	// clrlwi. r11,r5,24
 	ctx.r11.u64 = ctx.r5.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82a80330
 	if (!ctx.cr0.eq) goto loc_82A80330;
 	// mr r5,r6

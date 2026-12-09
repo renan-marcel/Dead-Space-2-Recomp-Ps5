@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(EARS__Framework__SceneMaskComponent__SetSceneMask) {
 	// or r11,r9,r4
 	ctx.r11.u64 = ctx.r9.u64 | ctx.r4.u64;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// stw r11,20(r3)
@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Framework__SceneMaskComponent__SetClearSceneMask) {
 	// andc r11,r9,r5
 	ctx.r11.u64 = ctx.r9.u64 & ~ctx.r5.u64;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// stw r11,20(r3)
@@ -156,7 +156,7 @@ DEFINE_REX_FUNC(EARS__Framework__SceneMaskComponent__Activate) {
 	// lbz r9,8(r11)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r11.u32 + 8);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8254e650
 	if (ctx.cr6.eq) goto loc_8254E650;
 	// addi r3,r1,80
@@ -174,7 +174,7 @@ loc_8254E650:
 	// clrlwi r10,r10,24
 	ctx.r10.u64 = ctx.r10.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8254e66c
 	if (ctx.cr6.eq) goto loc_8254E66C;
 	// addi r3,r1,80
@@ -327,7 +327,7 @@ DEFINE_REX_FUNC(EARS__Framework__SceneMaskComponent__scalar_deleting_destructor)
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x8254e760
 	if (ctx.cr6.eq) goto loc_8254E760;
 	// bl 0x822b6028
@@ -397,7 +397,7 @@ DEFINE_REX_FUNC(EARS__Framework__SceneMaskComponent__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8254e878
 	if (ctx.cr6.eq) goto loc_8254E878;
 	// lis r9,-32043

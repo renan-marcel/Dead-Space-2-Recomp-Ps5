@@ -44,15 +44,15 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCHeadTrackSM__HandleStateMessage) {
 	// li r31,1
 	ctx.r31.s64 = 1;
 	// cmplwi cr6,r7,22
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
 	// beq cr6,0x827d4c5c
 	if (ctx.cr6.eq) goto loc_827D4C5C;
 	// cmplwi cr6,r7,23
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
 	// beq cr6,0x827d4c48
 	if (ctx.cr6.eq) goto loc_827D4C48;
 	// cmplwi cr6,r7,24
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 24, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 24, ctx.xer);
 	// beq cr6,0x827d4c34
 	if (ctx.cr6.eq) goto loc_827D4C34;
 	// bl 0x827c17e8
@@ -127,11 +127,11 @@ loc_827D4C6C:
 DEFINE_REX_FUNC(EA__DeadSpaceNPCHeadTrackSM__CheckTransition) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r6,30
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 30, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 30, ctx.xer);
 	// beq cr6,0x827d4cb8
 	if (ctx.cr6.eq) goto loc_827D4CB8;
 	// cmplwi cr6,r6,31
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 31, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 31, ctx.xer);
 	// beq cr6,0x827d4ca4
 	if (ctx.cr6.eq) goto loc_827D4CA4;
 	// b 0x827c1b80
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCHeadTrackSM__BuildStateTable) {
 	ctx.lr = 0x827E7EF0;
 	EARS__StateMachineSys__StateMachineManager__GetStateTableFromID(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x827e7fa4
 	if (!ctx.cr6.eq) goto loc_827E7FA4;
 	// bl 0x822b5fc0

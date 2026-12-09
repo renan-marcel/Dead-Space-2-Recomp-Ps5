@@ -157,7 +157,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__StartRead) {
 	// lwz r3,8(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x828de5d0
 	if (!ctx.cr6.eq) goto loc_828DE5D0;
 	// lis r11,-32044
@@ -181,7 +181,7 @@ loc_828DE5D0:
 	ctx.lr = 0x828DE5EC;
 	CreateFileA_8237CFF8(ctx, base);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// stw r3,32(r31)
 	REX_STORE_U32(ctx.r31.u32 + 32, ctx.r3.u32);
 	// beq cr6,0x828de644
@@ -201,7 +201,7 @@ loc_828DE5D0:
 	ctx.lr = 0x828DE610;
 	GetLastError_82386228(ctx, base);
 	// cmplwi cr6,r3,997
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 997, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 997, ctx.xer);
 	// beq cr6,0x828de64c
 	if (ctx.cr6.eq) goto loc_828DE64C;
 	// li r11,2
@@ -270,7 +270,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__Update) {
 	// lwz r3,32(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828de6d0
 	if (ctx.cr6.eq) goto loc_828DE6D0;
 	// lwz r11,36(r31)
@@ -278,7 +278,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__Update) {
 	// addi r4,r31,36
 	ctx.r4.s64 = ctx.r31.s64 + 36;
 	// cmplwi cr6,r11,259
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 259, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 259, ctx.xer);
 	// beq cr6,0x828de6d0
 	if (ctx.cr6.eq) goto loc_828DE6D0;
 	// li r6,0
@@ -289,7 +289,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__Update) {
 	ctx.lr = 0x828DE69C;
 	GetOverlappedResult_82A35C50(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828de6b8
 	if (ctx.cr6.eq) goto loc_828DE6B8;
 	// lwz r11,80(r1)
@@ -359,7 +359,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__XenonReadRequest) {
 	// lis r11,-32243
 	ctx.r11.s64 = -2113077248;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r10,r11,-24660
 	ctx.r10.s64 = ctx.r11.s64 + -24660;
 	// stw r10,0(r31)
@@ -405,7 +405,7 @@ loc_828DE72C:
 	// lwz r3,8(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828de760
 	if (ctx.cr6.eq) goto loc_828DE760;
 	// bl 0x822b6028
@@ -456,7 +456,7 @@ DEFINE_REX_FUNC(EARS__PDLC__XenonReadRequest__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828de7b0
 	if (ctx.cr6.eq) goto loc_828DE7B0;
 	// bl 0x822b6028
@@ -528,7 +528,7 @@ DEFINE_REX_FUNC(EARS__PDLC__ResourceReadRequest__scalar_deleting_destructor) {
 	// lwz r3,8(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828de818
 	if (ctx.cr6.eq) goto loc_828DE818;
 	// bl 0x822b6028
@@ -540,7 +540,7 @@ loc_828DE818:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828de830
 	if (ctx.cr6.eq) goto loc_828DE830;
 	// bl 0x822b6028
@@ -595,7 +595,7 @@ DEFINE_REX_FUNC(EARS__PDLC__ResourceReadRequest__Create) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828de8a8
 	if (ctx.cr6.eq) goto loc_828DE8A8;
 	// mr r4,r30

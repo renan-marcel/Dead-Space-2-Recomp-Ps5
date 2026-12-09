@@ -26,11 +26,11 @@ DEFINE_REX_FUNC(CompressedString_Init_82AB1038) {
 	ctx.r11.s64 = ctx.r11.s64 + -11368;
 loc_82AB1048:
 	// cmpwi cr6,r10,97
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 97, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 97, ctx.xer);
 	// blt cr6,0x82ab106c
 	if (ctx.cr6.lt) goto loc_82AB106C;
 	// cmpwi cr6,r10,122
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 122, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 122, ctx.xer);
 	// bgt cr6,0x82ab106c
 	if (ctx.cr6.gt) goto loc_82AB106C;
 	// addi r9,r11,24
@@ -45,11 +45,11 @@ loc_82AB1048:
 	goto loc_82AB10FC;
 loc_82AB106C:
 	// cmpwi cr6,r10,65
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 65, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 65, ctx.xer);
 	// blt cr6,0x82ab1090
 	if (ctx.cr6.lt) goto loc_82AB1090;
 	// cmpwi cr6,r10,90
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 90, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 90, ctx.xer);
 	// bgt cr6,0x82ab1090
 	if (ctx.cr6.gt) goto loc_82AB1090;
 	// addi r9,r11,24
@@ -64,11 +64,11 @@ loc_82AB106C:
 	goto loc_82AB10FC;
 loc_82AB1090:
 	// cmpwi cr6,r10,48
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 48, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 48, ctx.xer);
 	// blt cr6,0x82ab10b4
 	if (ctx.cr6.lt) goto loc_82AB10B4;
 	// cmpwi cr6,r10,57
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 57, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 57, ctx.xer);
 	// bgt cr6,0x82ab10b4
 	if (ctx.cr6.gt) goto loc_82AB10B4;
 	// addi r9,r11,24
@@ -83,7 +83,7 @@ loc_82AB1090:
 	goto loc_82AB10FC;
 loc_82AB10B4:
 	// cmpwi cr6,r10,32
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 32, ctx.xer);
 	// bne cr6,0x82ab10c8
 	if (!ctx.cr6.eq) goto loc_82AB10C8;
 	// li r9,37
@@ -94,7 +94,7 @@ loc_82AB10B4:
 	goto loc_82AB10FC;
 loc_82AB10C8:
 	// cmpwi cr6,r10,95
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 95, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 95, ctx.xer);
 	// bne cr6,0x82ab10dc
 	if (!ctx.cr6.eq) goto loc_82AB10DC;
 	// li r9,38
@@ -105,7 +105,7 @@ loc_82AB10C8:
 	goto loc_82AB10FC;
 loc_82AB10DC:
 	// cmpwi cr6,r10,46
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 46, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 46, ctx.xer);
 	// bne cr6,0x82ab10f0
 	if (!ctx.cr6.eq) goto loc_82AB10F0;
 	// li r9,39
@@ -125,7 +125,7 @@ loc_82AB10FC:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmpwi cr6,r10,256
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 256, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 256, ctx.xer);
 	// blt cr6,0x82ab1048
 	if (ctx.cr6.lt) goto loc_82AB1048;
 	// li r9,1

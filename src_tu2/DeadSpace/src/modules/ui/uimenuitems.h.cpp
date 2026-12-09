@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemBase__Factory) {
 	ctx.lr = 0x822A4364;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4388
 	if (ctx.cr6.eq) goto loc_822A4388;
 	// mr r4,r31
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemEntry__Factory) {
 	ctx.lr = 0x822A43BC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a43e0
 	if (ctx.cr6.eq) goto loc_822A43E0;
 	// mr r4,r31
@@ -168,7 +168,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemLoadSlot__Factory) {
 	ctx.lr = 0x822A4414;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4438
 	if (ctx.cr6.eq) goto loc_822A4438;
 	// mr r4,r31
@@ -229,7 +229,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemSlider__Factory) {
 	ctx.lr = 0x822A446C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4490
 	if (ctx.cr6.eq) goto loc_822A4490;
 	// mr r4,r31
@@ -290,7 +290,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemToggle__Factory) {
 	ctx.lr = 0x822A44C4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a44e8
 	if (ctx.cr6.eq) goto loc_822A44E8;
 	// mr r4,r31
@@ -351,7 +351,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemScrollBox__Factory) {
 	ctx.lr = 0x822A451C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4540
 	if (ctx.cr6.eq) goto loc_822A4540;
 	// mr r4,r31
@@ -412,7 +412,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemControlConfig__Factory) {
 	ctx.lr = 0x822A4574;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4598
 	if (ctx.cr6.eq) goto loc_822A4598;
 	// mr r4,r31
@@ -536,7 +536,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemBase__GetName) {
 	// lwz r3,88(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 88);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lis r11,-32044
@@ -663,7 +663,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemBase__QueryInterface) {
 	// ori r9,r11,36535
 	ctx.r9.u64 = ctx.r11.u64 | 36535;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82612f08
 	if (!ctx.cr6.eq) goto loc_82612F08;
 	// stw r3,0(r5)
@@ -697,7 +697,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemEntry__QueryInterface) {
 	// ori r9,r10,59628
 	ctx.r9.u64 = ctx.r10.u64 | 59628;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82613328
 	if (!ctx.cr6.eq) goto loc_82613328;
 loc_8261331C:
@@ -713,7 +713,7 @@ loc_82613328:
 	// ori r9,r10,36535
 	ctx.r9.u64 = ctx.r10.u64 | 36535;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x8261331c
 	if (ctx.cr6.eq) goto loc_8261331C;
 	// li r3,0
@@ -738,7 +738,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemToggle__QueryInterface) {
 	// ori r9,r10,7354
 	ctx.r9.u64 = ctx.r10.u64 | 7354;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82613ad0
 	if (!ctx.cr6.eq) goto loc_82613AD0;
 loc_82613AC4:
@@ -754,7 +754,7 @@ loc_82613AD0:
 	// ori r9,r10,36535
 	ctx.r9.u64 = ctx.r10.u64 | 36535;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x82613ac4
 	if (ctx.cr6.eq) goto loc_82613AC4;
 	// li r3,0
@@ -774,7 +774,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemToggle__GetValue) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,240(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 240);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -795,7 +795,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemControlConfig__QueryInterface) {
 	// ori r9,r10,25049
 	ctx.r9.u64 = ctx.r10.u64 | 25049;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82613d28
 	if (!ctx.cr6.eq) goto loc_82613D28;
 loc_82613D1C:
@@ -811,7 +811,7 @@ loc_82613D28:
 	// ori r9,r10,36535
 	ctx.r9.u64 = ctx.r10.u64 | 36535;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x82613d1c
 	if (ctx.cr6.eq) goto loc_82613D1C;
 	// li r3,0
@@ -849,7 +849,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemScrollBox__QueryInterface) {
 	// ori r9,r10,34232
 	ctx.r9.u64 = ctx.r10.u64 | 34232;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82629ac8
 	if (!ctx.cr6.eq) goto loc_82629AC8;
 loc_82629ABC:
@@ -865,7 +865,7 @@ loc_82629AC8:
 	// ori r9,r10,36535
 	ctx.r9.u64 = ctx.r10.u64 | 36535;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x82629abc
 	if (ctx.cr6.eq) goto loc_82629ABC;
 	// li r3,0
@@ -898,7 +898,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIMenuItemScrollBox__GetValue) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,236(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 236);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

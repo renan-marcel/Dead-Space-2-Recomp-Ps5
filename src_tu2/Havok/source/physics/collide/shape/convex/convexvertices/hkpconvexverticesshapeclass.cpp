@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(hkpConvexVerticesShape__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829acd00
 	if (ctx.cr6.eq) goto loc_829ACD00;
 	// lwz r11,0(r13)

@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__Guardian__Factory) {
 	ctx.lr = 0x822A3894;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a38b8
 	if (ctx.cr6.eq) goto loc_822A38B8;
 	// mr r4,r31
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(EARS__Modules__Guardian__GetCCTAngerBlend) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,2360(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 2360);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -111,7 +111,7 @@ DEFINE_REX_FUNC(EARS__Modules__Guardian__GetCCTAimYaw) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,48(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 48);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(EARS__Modules__Guardian__GetCCTAimPitch) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,52(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 52);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

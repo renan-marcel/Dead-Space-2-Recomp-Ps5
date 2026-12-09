@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpEntitySpuCollisionCallback_822EB3E8) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpEntity_822EB3F0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x822d8130

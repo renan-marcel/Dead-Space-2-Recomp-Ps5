@@ -20,7 +20,7 @@ DECLARE_REX_FUNC(malloc_8295E510);
 DEFINE_REX_FUNC(aligned_free_82958530) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rlwinm r11,r3,0,0,29
@@ -67,7 +67,7 @@ DEFINE_REX_FUNC(aligned_malloc_82958548) {
 	ctx.r11.s64 = ctx.r4.s64 + -1;
 	// and. r11,r11,r4
 	ctx.r11.u64 = ctx.r11.u64 & ctx.r4.u64;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82958580
 	if (ctx.cr0.eq) goto loc_82958580;
 	// bl 0x8295e1b0
@@ -87,7 +87,7 @@ loc_82958578:
 	goto loc_829585D0;
 loc_82958580:
 	// cmplwi cr6,r4,4
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// bgt cr6,0x8295858c
 	if (ctx.cr6.gt) goto loc_8295858C;
 	// li r4,4
@@ -100,7 +100,7 @@ loc_8295858C:
 	// add r11,r30,r3
 	ctx.r11.u64 = ctx.r30.u64 + ctx.r3.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x829585b4
 	if (!ctx.cr6.gt) goto loc_829585B4;
 	// bl 0x8295e1b0
@@ -121,7 +121,7 @@ loc_829585B4:
 	ctx.lr = 0x829585BC;
 	malloc_8295E510(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82958578
 	if (ctx.cr0.eq) goto loc_82958578;
 	// add r11,r3,r30

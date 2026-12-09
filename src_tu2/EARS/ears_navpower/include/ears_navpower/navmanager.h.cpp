@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavSpaceMsgData__Clone) {
 	ctx.lr = 0x828B48D4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828b48fc
 	if (ctx.cr6.eq) goto loc_828B48FC;
 	// lwz r11,8(r31)

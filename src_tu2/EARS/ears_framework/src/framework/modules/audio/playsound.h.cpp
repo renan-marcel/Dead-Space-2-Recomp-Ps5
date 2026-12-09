@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__PlaySound__Factory) {
 	ctx.lr = 0x8229EE24;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229ee48
 	if (ctx.cr6.eq) goto loc_8229EE48;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__PlayEntitySound__Factory) {
 	ctx.lr = 0x8229EE7C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229eea0
 	if (ctx.cr6.eq) goto loc_8229EEA0;
 	// mr r4,r31
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__PlayLightSound__Factory) {
 	ctx.lr = 0x8229EED4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229eef8
 	if (ctx.cr6.eq) goto loc_8229EEF8;
 	// mr r4,r31

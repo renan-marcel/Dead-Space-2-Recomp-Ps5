@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(tolua_tonumber_8292BDA0) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-32(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -56,11 +56,11 @@ DEFINE_REX_FUNC(tolua_tonumber_8292BDA0) {
 	// subf r9,r11,r10
 	ctx.r9.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmpw cr6,r3,r9
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8292bde4
 	if (!ctx.cr6.lt) goto loc_8292BDE4;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// b 0x8292bdf0
 	goto loc_8292BDF0;
@@ -80,7 +80,7 @@ loc_8292BDF0:
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-32(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -32);
 	// ld r30,-24(r1)
 	ctx.r30.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(tolua_tostring_8292BE10) {
 	// subf r9,r11,r10
 	ctx.r9.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmpw cr6,r3,r9
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8292be4c
 	if (!ctx.cr6.lt) goto loc_8292BE4C;
 	// mr r3,r29
@@ -187,7 +187,7 @@ DEFINE_REX_FUNC(tolua_tousertype_8292BE60) {
 	// subf r9,r11,r10
 	ctx.r9.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmpw cr6,r3,r9
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8292be9c
 	if (!ctx.cr6.lt) goto loc_8292BE9C;
 	// mr r3,r29
@@ -206,7 +206,7 @@ loc_8292BE9C:
 	ctx.lr = 0x8292BEA8;
 	lua_touserdata_829212B8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8292beb8
 	if (!ctx.cr6.eq) goto loc_8292BEB8;
 	// addi r1,r1,112

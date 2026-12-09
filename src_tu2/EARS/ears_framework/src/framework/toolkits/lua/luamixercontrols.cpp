@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__SetMixValue) {
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8253fcf0
 	if (ctx.cr6.eq) goto loc_8253FCF0;
 	// li r4,1
@@ -158,13 +158,13 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__SetMixValue) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8253fcf0
 	if (ctx.cr6.eq) goto loc_8253FCF0;
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fcf0
 	if (ctx.cr6.eq) goto loc_8253FCF0;
 	// li r4,2
@@ -175,11 +175,11 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__SetMixValue) {
 	ctx.lr = 0x8253FC9C;
 	lua_type_82920B80(ctx, base);
 	// cmpwi cr6,r3,3
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 3, ctx.xer);
 	// beq cr6,0x8253fcdc
 	if (ctx.cr6.eq) goto loc_8253FCDC;
 	// cmpwi cr6,r3,4
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 4, ctx.xer);
 	// bne cr6,0x8253fcf0
 	if (!ctx.cr6.eq) goto loc_8253FCF0;
 	// li r4,2
@@ -192,13 +192,13 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__SetMixValue) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8253fcf0
 	if (ctx.cr6.eq) goto loc_8253FCF0;
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fcf0
 	if (ctx.cr6.eq) goto loc_8253FCF0;
 	// mr r3,r30
@@ -276,7 +276,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__ApplySnapshot) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// mr r5,r30
@@ -291,7 +291,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__ApplySnapshot) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// li r4,1
@@ -313,23 +313,23 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__ApplySnapshot) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// lbz r11,0(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253fdb4
 	if (ctx.cr6.eq) goto loc_8253FDB4;
 	// mr r3,r30
@@ -388,7 +388,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__SetMasterVolume) {
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8253fe10
 	if (ctx.cr6.eq) goto loc_8253FE10;
 	// li r4,1
@@ -449,7 +449,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__LuaMixerControls__scalar_deleting_destr
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,-18028(r10)
 	REX_STORE_U32(ctx.r10.u32 + -18028, ctx.r11.u32);
 	// beq cr6,0x8253fe68
@@ -686,7 +686,7 @@ loc_8253FF94:
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82540098
 	if (ctx.cr6.eq) goto loc_82540098;
 	// li r4,1
@@ -713,7 +713,7 @@ loc_8253FF94:
 	ctx.lr = 0x8253FFE4;
 	lua_type_82920B80(ctx, base);
 	// cmpwi cr6,r3,5
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 5, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 5, ctx.xer);
 	// bne cr6,0x82540060
 	if (!ctx.cr6.eq) goto loc_82540060;
 	// mr r3,r31
@@ -734,7 +734,7 @@ loc_8253FFFC:
 	ctx.lr = 0x82540008;
 	lua_next_82921FA0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82540060
 	if (ctx.cr6.eq) goto loc_82540060;
 	// li r4,-1
@@ -745,7 +745,7 @@ loc_8253FFFC:
 	ctx.lr = 0x8254001C;
 	lua_isstring_82920D18(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8254004c
 	if (ctx.cr6.eq) goto loc_8254004C;
 	// li r4,-1
@@ -762,7 +762,7 @@ loc_8253FFFC:
 	ctx.lr = 0x82540038;
 	EARS__Audio__MixerManager__GetSubmixVoice(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8254004c
 	if (ctx.cr6.eq) goto loc_8254004C;
 	// lwz r11,8(r3)
@@ -782,7 +782,7 @@ loc_8254004C:
 	ctx.lr = 0x82540058;
 	lua_settop_82920928(ctx, base);
 	// cmplwi cr6,r30,10
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 10, ctx.xer);
 	// blt cr6,0x8253fffc
 	if (ctx.cr6.lt) goto loc_8253FFFC;
 loc_82540060:
@@ -859,7 +859,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaMixerControls__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825400e0
 	if (ctx.cr6.eq) goto loc_825400E0;
 	// bl 0x822b6028

@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(eastl__map__int64_Blaze__GameManager__GameBrowserPlayerData__eas
 	// li r9,0
 	ctx.r9.s64 = 0;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x823f6388
 	if (ctx.cr6.eq) goto loc_823F6388;
 	// ld r10,0(r30)
@@ -60,7 +60,7 @@ DEFINE_REX_FUNC(eastl__map__int64_Blaze__GameManager__GameBrowserPlayerData__eas
 	// ld r8,16(r11)
 	ctx.r8.u64 = REX_LOAD_U64(ctx.r11.u32 + 16);
 	// cmpd cr6,r10,r8
-	ctx.cr6.compare<int64_t>(ctx.r10.s64, ctx.r8.s64, ctx.xer);
+	ctx.cr6.Compare<int64_t>(ctx.r10.s64, ctx.r8.s64, ctx.xer);
 	// li r10,1
 	ctx.r10.s64 = 1;
 	// blt cr6,0x823f6380
@@ -70,7 +70,7 @@ DEFINE_REX_FUNC(eastl__map__int64_Blaze__GameManager__GameBrowserPlayerData__eas
 loc_823F6380:
 	// clrlwi. r10,r10,24
 	ctx.r10.u64 = ctx.r10.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x823f63bc
 	if (ctx.cr0.eq) goto loc_823F63BC;
 loc_823F6388:

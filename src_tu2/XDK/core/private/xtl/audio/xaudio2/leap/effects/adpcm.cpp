@@ -251,7 +251,7 @@ loc_82399C8C:
 	ctx.r7.u64 = REX_LOAD_U8(ctx.r10.u32 + 0);
 	// subf. r8,r7,r8
 	ctx.r8.u64 = ctx.r8.u64 - ctx.r7.u64;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bne 0x82399cac
 	if (!ctx.cr0.eq) goto loc_82399CAC;
 	// addi r11,r11,1
@@ -259,16 +259,16 @@ loc_82399C8C:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmpw cr6,r11,r9
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// bne cr6,0x82399c8c
 	if (!ctx.cr6.eq) goto loc_82399C8C;
 loc_82399CAC:
 	// cmpwi r8,0
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bne 0x82399cdc
 	if (!ctx.cr0.eq) goto loc_82399CDC;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,32
 	ctx.r11.s64 = ctx.r3.s64 + 32;
 	// bne cr6,0x82399cc4
@@ -344,7 +344,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__LockForProcess) {
 	CXAPOBase__LockForProcess(ctx, base);
 	// mr. r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
 	// blt 0x82399da0
 	if (ctx.cr0.lt) goto loc_82399DA0;
 	// lwz r11,0(r30)
@@ -394,7 +394,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__LockForProcess) {
 	// stw r3,44(r31)
 	REX_STORE_U32(ctx.r31.u32 + 44, ctx.r3.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82399dac
 	if (ctx.cr0.eq) goto loc_82399DAC;
 	// lhz r4,14(r30)
@@ -441,7 +441,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__CalcInputFrames) {
 	// divwu r11,r10,r11
 	ctx.r11.u64 = uint32_t(ctx.r11.u32 ? ctx.r10.u32 / ctx.r11.u32 : 0);
 	// cmplw cr6,r4,r11
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x82399de4
 	if (!ctx.cr6.gt) goto loc_82399DE4;
 	// subf r5,r11,r4
@@ -551,7 +551,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__Process) {
 	// mr r25,r7
 	ctx.r25.u64 = ctx.r7.u64;
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// bne cr6,0x82399fac
 	if (!ctx.cr6.eq) goto loc_82399FAC;
 	// lwz r5,52(r3)
@@ -575,7 +575,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__Process) {
 	// add r4,r10,r11
 	ctx.r4.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// cmplw cr6,r5,r29
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, ctx.r29.u32, ctx.xer);
 	// blt cr6,0x82399ebc
 	if (ctx.cr6.lt) goto loc_82399EBC;
 	// mr r5,r29
@@ -593,7 +593,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__Process) {
 	goto loc_82399FA8;
 loc_82399EBC:
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82399ed4
 	if (ctx.cr6.eq) goto loc_82399ED4;
 	// mr r3,r30
@@ -638,7 +638,7 @@ loc_82399ED4:
 	// mullw r26,r11,r29
 	ctx.r26.s64 = int64_t(ctx.r11.s32) * int64_t(ctx.r29.s32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82399f3c
 	if (!ctx.cr6.eq) goto loc_82399F3C;
 	// lwz r11,56(r31)
@@ -846,7 +846,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__CAudioADPCM_8239A070) {
 	// stw r11,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,32(r31)
 	REX_STORE_U32(ctx.r31.u32 + 32, ctx.r10.u32);
 	// beq cr6,0x8239a0b4
@@ -906,7 +906,7 @@ DEFINE_REX_FUNC(LEAPFX__CAudioADPCM__scalar_deleting_destructor) {
 	LEAPFX__CAudioADPCM__CAudioADPCM_8239A070(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8239a108
 	if (ctx.cr0.eq) goto loc_8239A108;
 	// mr r3,r31

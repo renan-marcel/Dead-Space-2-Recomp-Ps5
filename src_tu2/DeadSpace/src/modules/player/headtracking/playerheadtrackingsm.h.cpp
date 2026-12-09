@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerHeadTrackingSM__S_PlayerHeadTrackingSM_Fact
 	ctx.lr = 0x825D1E48;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825d1e60
 	if (ctx.cr6.eq) goto loc_825D1E60;
 	// mr r5,r30

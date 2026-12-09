@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortion__ShouldRender) {
 	ctx.lr = 0x8246CF18;
 	EARS__Alchemy__TEffect__GetLODScale(ctx, base);
 	// lfs f0,44(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 44);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32252
@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortion__ShouldRender) {
 	// fmuls f11,f12,f13
 	ctx.f11.f64 = double(float(ctx.f12.f64 * ctx.f13.f64));
 	// fcmpu cr6,f11,f0
-	ctx.cr6.compare(ctx.f11.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f11.f64, ctx.f0.f64);
 	// bgt cr6,0x8246cf40
 	if (ctx.cr6.gt) goto loc_8246CF40;
 	// li r11,0
@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortion__TType__MakeEffect) {
 	// mr r3,r5
 	ctx.r3.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x8246d5c4
 	if (ctx.cr6.eq) goto loc_8246D5C4;
 	// lwz r11,4(r4)
@@ -160,7 +160,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortion__Distort_Render) {
 	// lwz r31,-25416(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + -25416);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82497fb8
 	if (ctx.cr6.eq) goto loc_82497FB8;
 loc_82497FA0:
@@ -174,7 +174,7 @@ loc_82497FA0:
 	// lwz r31,20(r31)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x82497fa0
 	if (!ctx.cr6.eq) goto loc_82497FA0;
 loc_82497FB8:
@@ -228,7 +228,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortion__DistortNoEmboss_Render) {
 	// lwzx r31,r6,r8
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r6.u32 + ctx.r8.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8249801c
 	if (ctx.cr6.eq) goto loc_8249801C;
 loc_82498004:
@@ -242,7 +242,7 @@ loc_82498004:
 	// lwz r31,20(r31)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x82498004
 	if (!ctx.cr6.eq) goto loc_82498004;
 loc_8249801C:

@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(Blaze__FunctorCallJobBase__FunctorCallJobBase) {
 	// addi r11,r11,22384
 	ctx.r11.s64 = ctx.r11.s64 + 22384;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x823eac4c
@@ -294,7 +294,7 @@ DEFINE_REX_FUNC(Blaze__JobScheduler__scheduleFunctor_int_Blaze__GameManager__Gam
 	ctx.lr = 0x823ED0AC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x823ed0d4
 	if (ctx.cr0.eq) goto loc_823ED0D4;
 	// mr r8,r27
@@ -402,7 +402,7 @@ DEFINE_REX_FUNC(Blaze__JobScheduler__scheduleFunctor_int_Blaze__JobId_Blaze__Gam
 	ctx.lr = 0x823ED714;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x823ed748
 	if (ctx.cr0.eq) goto loc_823ED748;
 	// lwz r11,0(r28)
@@ -518,7 +518,7 @@ DEFINE_REX_FUNC(Blaze__FunctorCallJob3_int_Blaze__GameManager__Game__Blaze__Game
 	// lwz r4,48(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 48);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// lwz r3,44(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 44);
 	// beq cr6,0x823eeca4
@@ -540,7 +540,7 @@ loc_823EECA4:
 	// lwz r11,88(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x823eecbc
 	if (ctx.cr6.eq) goto loc_823EECBC;
 	// mr r5,r6
@@ -623,7 +623,7 @@ DEFINE_REX_FUNC(Blaze__JobScheduler__scheduleMethod_Blaze__Dispatcher_Blaze__Log
 	ctx.lr = 0x82441504;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82441554
@@ -747,7 +747,7 @@ DEFINE_REX_FUNC(Blaze__JobScheduler__scheduleMethod_Blaze__Dispatcher_Blaze__Log
 	ctx.lr = 0x824415D4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82441628

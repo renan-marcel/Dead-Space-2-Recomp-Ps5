@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(hkMemoryResourceHandle__ExternalLink__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkMemoryResourceHandle_8296A7E0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x8296f3d8
@@ -141,7 +141,7 @@ DEFINE_REX_FUNC(hkMemoryResourceHandle__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkMemoryResourceContainer_8296A848) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x8296fbd8
