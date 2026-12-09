@@ -474,7 +474,8 @@ if [[ -n "$rex_source" ]]; then
     rex_prefix=$cache/rexglue-install
     cmake -S "$rex_source" -B "$cache/rexglue-build" "${common[@]}" \
         -DREXGLUE_USE_VULKAN=ON -DREXGLUE_USE_D3D12=OFF -DREXGLUE_ENABLE_TRACY=OFF \
-        -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
+        -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF -DREXGLUE_PRESENT_FSR_SHADERS=ON \
+        "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
     cmake --build "$cache/rexglue-build" --parallel "$jobs"
     # O instalador do ReXGlue grava o registro CMake no HOME. O titulo
     # encontra o SDK pelo prefixo explicito, sem precisar do registro do usuario.
