@@ -459,13 +459,12 @@ void SettingsMenu::Draw() {
   Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
   t = settings::Text("footer_tab", lang);
   fs = TextSize(font, small, t);
-  const float tab_x = max.x - pad - fs.x;
-  Text(dl, font, small, ImVec2(tab_x, cy - fs.y * 0.5f), theme::kTextDim, t);
+  const float hint_x = max.x - pad - fs.x;
+  Text(dl, font, small, ImVec2(hint_x, cy - fs.y * 0.5f), theme::kTextDim, t);
   // Restore defaults: the Y button, placed left of the tab hint.
   const std::string_view restore = settings::Text("footer_restore", lang);
   const ImVec2 rs = TextSize(font, small, restore);
-  Text(dl, font, small, ImVec2(tab_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
-  return true;
+  Text(dl, font, small, ImVec2(hint_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
 }
 
 }  // namespace ds2
