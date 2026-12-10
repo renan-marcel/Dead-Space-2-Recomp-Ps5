@@ -467,12 +467,13 @@ flock --exclusive 9
 
 pending=$(mktemp -d "$output/.partial.XXXXXX")
 work=$(mktemp -d "$cache/media.XXXXXX")
-# Discos aceitos (NTSC e PAL) e o default.xexp do TU2 que corresponde a cada Disco 1.
+# Discos aceitos (NTSC, PAL e USA/Asia Rev 1) e o default.xexp do TU2 que corresponde a cada Disco 1.
 declare -A disc1_update=(
     [928597ddb80240b8aefeef0a70a9476ee85d6de733035b326dd155c2094a3408]=8d386d37e8f71937b9d9c4b34bdbf85240101479c8aaece1002d94e7cdc01ec2
     [9bf5d8c65b4500c8b775b4605ae4a0e4f9c3c06a4cd1ed554827b133c21d76ac]=e58d61332bb58121158959ba7835ad236c998db6218fa34656fbb7ce74fd8efd
+    [23049efc7e4aa4d8af6b26135f9235a5b8ff68a45c1b5b6dbd303a425293e529]=04db009193c0bab3772c636307965678f5b936d7762b35f88d1afe0a77a3186f
 )
-disc2_hashes='78d834922b39a68de45b0da319b9d90d28d62d7db1d12e0c8446dbf302c18a6e c84cccccbe768c71c6326d4cd762ee37b3eb78ba2f2de46ca343682619ab1c94'
+disc2_hashes='78d834922b39a68de45b0da319b9d90d28d62d7db1d12e0c8446dbf302c18a6e c84cccccbe768c71c6326d4cd762ee37b3eb78ba2f2de46ca343682619ab1c94 56c5e7e7037af227b704e634d46f2a60b9b04bf2e896dc2a6dcf83fb0ae88e85'
 check_hash() {
     local actual hash
     actual=$(sha256sum < "$1")
@@ -543,7 +544,8 @@ if [[ -n "$rex_source" ]]; then
     rex_prefix=$cache/rexglue-install
     cmake -S "$rex_source" -B "$cache/rexglue-build" "${common[@]}" \
         -DREXGLUE_USE_VULKAN=ON -DREXGLUE_USE_D3D12=OFF -DREXGLUE_ENABLE_TRACY=OFF \
-        -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
+        -DREXGLUE_BUILD_TESTS=OFF -DREXGLUE_BUILD_TOOLS=OFF -DREXGLUE_PRESENT_FSR_SHADERS=ON \
+        "-DCMAKE_INSTALL_PREFIX=$rex_prefix"
     cmake --build "$cache/rexglue-build" --parallel "$jobs"
     # O instalador do ReXGlue grava o registro CMake no HOME. O titulo
     # encontra o SDK pelo prefixo explicito, sem precisar do registro do usuario.
@@ -573,33 +575,58 @@ with open(sys.argv[1], encoding="utf-8") as file:
         sys.exit("titleId final diverge da pasta. Confira ps5/local/param_overrides.json.")
 PYTHON
 
-stage_disc() {
-    local source=$1 name=$2
-    if [[ -d "$source" ]]; then
-        cp -R --reflink=auto -- "$source" "$app/$name"
-        printf '/app0/%s' "$name"
-    else
-        cp --reflink=auto -- "$source" "$app/$name.iso"
-        printf '/app0/%s.iso' "$name"
+# Pasta comum da ROM e do DLC: fica fora das entregas, que so levam os binarios. Cada slot de
+# disco guarda o hash do XEX num marcador; se o disco nao mudou, nada e copiado de novo.
+shared="$repo/build/ps5-shared"
+share_slot() {
+    # $1 origem (pasta extraida ou ISO), $2 nome do slot (disc1|disc2), $3 sha256 do XEX
+    local source=$1 name=$2 key=$3 slot marker
+    if [[ -d "$source" ]]; then slot="$shared/rom/$name"; else slot="$shared/rom/$name.iso"; fi
+    marker="$slot.key"
+    if [[ -e "$slot" && -f "$marker" && $(<"$marker") == "$key" ]]; then
+        return 0
     fi
+    rm -rf -- "$slot" "$marker"
+    if [[ -d "$source" ]]; then
+        cp -R --reflink=auto -- "$source" "$slot.partial"
+        mv -T -- "$slot.partial" "$slot"
+    else
+        cp --reflink=auto -- "$source" "$slot.partial"
+        mv -- "$slot.partial" "$slot"
+    fi
+    printf '%s' "$key" > "$marker"
+}
+# Nome do disco no console (/app0/...): pasta ou ISO, conforme a origem.
+remote_disc_name() {
+    if [[ -d "$1" ]]; then printf '%s' "$2"; else printf '%s.iso' "$2"; fi
 }
 if [[ $build_only == False ]]; then
-    step 'Montando a pasta para transferencia'
-    mkdir -- "$app/game"
-    cp -- "$work/disc1.xex" "$app/game/default.xex"
-    cp -- "$work/default.xexp" "$app/game/default.xexp"
-    disc1_path=$(stage_disc "$disc1" disc1)
-    printf 'ds2_iso = "%s"\n' "$disc1_path" > "$app/ds2.toml"
+    step 'Atualizando a pasta compartilhada da ROM'
+    mkdir -p -- "$shared/rom"
+    share_slot "$disc1" disc1 "$disc1_hash"
     if [[ -n "$disc2" ]]; then
-        disc2_path=$(stage_disc "$disc2" disc2)
-        printf 'ds2_disc2_iso = "%s"\n' "$disc2_path" >> "$app/ds2.toml"
+        share_slot "$disc2" disc2 "$(sha256sum < "$work/disc2.xex")"
+    fi
+    mkdir -p -- "$shared/rom/game"
+    cp -- "$work/disc1.xex" "$shared/rom/game/default.xex"
+    cp -- "$work/default.xexp" "$shared/rom/game/default.xexp"
+    # A entrega leva so o ds2.toml; os discos e o game/ sao enviados de rom/ junto com ela.
+    printf 'ds2_iso = "/app0/%s"\n' "$(remote_disc_name "$disc1" disc1)" > "$app/ds2.toml"
+    if [[ -n "$disc2" ]]; then
+        printf 'ds2_disc2_iso = "/app0/%s"\n' "$(remote_disc_name "$disc2" disc2)" >> "$app/ds2.toml"
     fi
 fi
 if (( ${#dlc_packages[@]} )); then
     # O runtime monta o DLC a partir da pasta do usuario (/data/ds2), nao de /app0.
-    step 'Extraindo o DLC para /data/ds2'
+    step 'Extraindo o DLC para a pasta compartilhada'
+    mkdir -p -- "$shared/data"
     for package in "${dlc_packages[@]}"; do
-        python3 "$repo/tools/extract_dlc.py" "$package" --user-root "$pending/ds2-data"
+        dlc_name=$(basename -- "$package")
+        if [[ -f "$shared/data/.done-$dlc_name" ]]; then
+            continue
+        fi
+        python3 "$repo/tools/extract_dlc.py" "$package" --user-root "$shared/data/ds2-data"
+        touch -- "$shared/data/.done-$dlc_name"
     done
 fi
 
@@ -608,11 +635,14 @@ mv -T -- "$pending" "$delivery"
 pending=
 printf '    etapa concluida em %s\n\nBuild concluido em %s.\n' "$(elapsed $((SECONDS - step_start)))" \
     "$(elapsed $((SECONDS - build_start)))"
-if [[ -d "$delivery/ds2-data" ]]; then
-    printf '\nDLC: envie o conteudo de %s para /data/ds2 no console.\n' "$delivery/ds2-data"
-    if command -v wslpath >/dev/null && windows_path=$(wslpath -w "$delivery/ds2-data"); then
+if [[ -d "$shared/data/ds2-data" ]]; then
+    printf '\nDLC (pasta compartilhada): %s\n' "$shared/data/ds2-data"
+    if command -v wslpath >/dev/null && windows_path=$(wslpath -w "$shared/data/ds2-data"); then
         printf 'DLC no Windows: %s\n' "$windows_path"
     fi
+fi
+if [[ -d "$shared/rom" ]]; then
+    printf 'ROM (pasta compartilhada): %s\n' "$shared/rom"
 fi
 if [[ $build_only == True ]]; then
     printf '\nPasta do titulo para teste de build: %s/%s\n' "$delivery" "$title_id"

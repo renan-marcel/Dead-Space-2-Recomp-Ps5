@@ -8,8 +8,8 @@ Steps (each stops with BUILD_FAIL and exit 1 when its postcondition fails):
   1 sdk  (skipped with --sdk-prefix) fetch rexglue-sdk at the pinned commit (sdk/REXGLUE_BASE.txt)
          with submodules into thirdparty/rexglue-sdk, apply sdk/rexglue_ds2.patch (sha256 checked),
          configure + build + install it (Ninja, Release, clang, Vulkan on, D3D12/Tracy off).
-  2 app  configure + build this folder's CMakeLists.txt -> <build-dir>/bin/ds2.exe and SDK DLLs.
-         Compile the checked-in src_tu2/ tree.
+  2 app  configure + build this folder's CMakeLists.txt -> <build-dir>/bin/ds2.exe (+ rexruntime.dll,
+         rexgpu-xenos.dll). No codegen and no organizer run: src/ is compiled as checked in.
   3 xex  (with --xex/--iso) stage your own default.xex (sha256 pinned) as bin/game/default.xex and,
          with --iso, write bin/ds2.toml naming the ISO.
 Prints BUILD_OK <exe> only when the three binaries exist.
@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import shutil
 import subprocess
@@ -32,7 +31,7 @@ VCVARS = Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\V
 XEX_SHA256 = "928597ddb80240b8aefeef0a70a9476ee85d6de733035b326dd155c2094a3408"
 SDK_OPTIONS = ["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++",
                "-DCMAKE_C_FLAGS=-march=x86-64-v2", "-DCMAKE_CXX_FLAGS=-march=x86-64-v2",
-               "-DCMAKE_CXX_STANDARD=23",
+               "-DCMAKE_CXX_STANDARD=23", "-DREXGLUE_USE_VULKAN=ON", "-DREXGLUE_USE_D3D12=OFF",
                "-DREXGLUE_ENABLE_TRACY=OFF", "-DREXGLUE_BUILD_TESTS=OFF"]
 
 
@@ -165,7 +164,7 @@ def step_sdk_build(sdk: Path, env: dict, jobs: int, logs: Path) -> Path:
 
 
 def check_sdk(inst: Path) -> None:
-    need = [inst / "bin" / "rexapp.dll", inst / "bin" / "rexgpu-xenos-vulkan.dll",
+    need = [inst / "bin" / "rexruntime.dll", inst / "bin" / "rexgpu-xenos.dll",
             inst / "lib" / "cmake" / "rexglue"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
@@ -199,8 +198,7 @@ def step_app(inst: Path, env: dict, jobs: int, bt: Path, mods: bool, target: str
         env=env, log=bt / "logs" / "configure.log")
     run(["cmake", "--build", bt, "-j", str(jobs)], env=env, log=bt / "logs" / "build.log")
     exe = bindir / "ds2.exe"
-    missing = [p.name for p in (exe, bindir / "rexapp.dll", bindir / "rexgpu-xenos-vulkan.dll")
-               if not p.is_file()]
+    missing = [p.name for p in (exe, bindir / "rexruntime.dll", bindir / "rexgpu-xenos.dll") if not p.is_file()]
     if missing:
         fail(f"app build lacks {missing} in {bindir}")
     return exe
@@ -223,8 +221,7 @@ def step_xex(bindir: Path, xex: str | None, iso: str | None) -> None:
     print("xex: staged", dst, got)
     toml = bindir / "ds2.toml"
     if iso and not toml.exists():
-        path_text = json.dumps(str(Path(iso).resolve()), ensure_ascii=False)
-        toml.write_text(f"[ds2]\niso = {path_text}\n", encoding="utf-8")
+        toml.write_text(f"# Written by tools/build.py; edit freely.\nds2_iso = '{Path(iso).resolve()}'\n", encoding="utf-8")
 
 
 def main() -> int:

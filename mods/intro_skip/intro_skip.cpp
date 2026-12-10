@@ -18,7 +18,7 @@
 // pending: docs/evidence/ui-regression-2026-10-07.) Every Play is logged with its file name.
 #include "ds2_modapi.h"
 
-#include <rex/logging/log_category.h>
+#include <rex/logging.h>
 
 #include <atomic>
 #include <chrono>

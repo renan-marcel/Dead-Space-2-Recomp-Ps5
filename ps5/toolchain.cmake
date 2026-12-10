@@ -26,4 +26,4 @@ set(_ds2_ps5_common_flags
 set(CMAKE_C_FLAGS_INIT
     "${_ds2_ps5_common_flags} -isystem ${DS2_PS5_SDK_ROOT}/target/include")
 set(CMAKE_CXX_FLAGS_INIT
-    "${_ds2_ps5_common_flags} -fexceptions -frtti -fexperimental-library -isystem ${DS2_PS5_SDK_ROOT}/target/include/c++/v1 -isystem ${DS2_PS5_SDK_ROOT}/target/include")
+    "${_ds2_ps5_common_flags} -fexceptions -frtti -isystem ${DS2_PS5_SDK_ROOT}/target/include/c++/v1 -isystem ${DS2_PS5_SDK_ROOT}/target/include")
