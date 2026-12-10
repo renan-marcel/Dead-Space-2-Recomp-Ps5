@@ -69,6 +69,11 @@ inline constexpr Choice kTextureMemory[] = {{"256", "ct_mem_256"},
                                             {"1024", "ct_mem_1024"},
                                             {"2048", "ct_mem_2048"}};
 inline constexpr Choice kTextureSizes[] = {{"2048", ""}, {"4096", ""}, {"8192", ""}};
+// The GPU texture cache budgets in MB (restart). Every soft choice is at most the smallest hard
+// choice, so any pair of the two rows is valid.
+inline constexpr Choice kCacheSoft[] = {{"256", ""}, {"384", ""}, {"512", ""}, {"768", ""},
+                                        {"1024", ""}};
+inline constexpr Choice kCacheHard[] = {{"1024", ""}, {"1536", ""}, {"2048", ""}};
 inline constexpr Choice kLogLevels[] = {
     {"info", "log_info"}, {"debug", "log_debug"}, {"trace", "log_trace"}};
 
@@ -85,6 +90,12 @@ inline constexpr Row kRows[] = {
     {Tab::kGraphics, "row_frame_generation", "present_frame_generation", Kind::kBool, {}, 0, 0, 1,
      false},
     {Tab::kGraphics, "row_vsync", "vsync", Kind::kBool, {}, 0, 0, 1, true},
+    // The PS5 has spare memory: a larger texture cache keeps textures resident instead of
+    // reloading them (more RAM, fewer stutters).
+    {Tab::kGraphics, "row_tc_soft", "texture_cache_memory_limit_soft", Kind::kList, kCacheSoft, 0,
+     0, 1, true},
+    {Tab::kGraphics, "row_tc_hard", "texture_cache_memory_limit_hard", Kind::kList, kCacheHard, 0,
+     0, 1, true},
     {Tab::kAudio, "row_volume", "ds2_audio_volume", Kind::kIntRange, {}, 0, 100, 5, false},
     {Tab::kAudio, "row_mute", "ds2_audio_mute", Kind::kBool, {}, 0, 0, 1, false},
     {Tab::kGameplay, "row_game_language", "user_language", Kind::kList, kGameLanguages, 0, 0, 1,

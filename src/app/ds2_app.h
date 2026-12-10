@@ -48,6 +48,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <vector>
@@ -260,7 +261,13 @@ class Ds2App : public rex::ReXApp {
 #if defined(DS2_TARGET_TU2)
       if (std::filesystem::is_directory(status)) return p;
 #endif
-      if (std::filesystem::is_regular_file(status)) return p;
+      if (!ec && std::filesystem::is_regular_file(status)) return p;
+      // On the console, status() can fail for a large image (over 4 GiB) even though the file is
+      // there. Log the error, then accept the image if it can be opened for reading.
+      if (ec) {
+        REXLOG_WARN("ds2_iso: status() failed for {}: {} ({})", flag, ec.message(), ec.value());
+        if (std::ifstream probe(p, std::ios::binary); probe.good()) return p;
+      }
       Fail("--ds2_iso must point to a disc image or extracted disc folder: " + flag);
     }
     for (const auto& dir : {rex::filesystem::GetExecutableFolder(), game_data_root()}) {
