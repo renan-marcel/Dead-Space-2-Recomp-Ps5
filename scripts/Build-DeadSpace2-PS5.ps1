@@ -146,7 +146,7 @@ repo=$(to_linux "${args[0]}")
 need_file "$repo/ps5/toolchain.cmake"
 sdk_revision=27d76d74f3c83b65092b4d2ed3b2374a95af5c3b
 vulkan_revision=3929c4528604cedb6775af4ef2d7ee37239e28ac
-rex_revision=d6a3c635e48ede1b188c4d5084a1b1254a1bea3a
+rex_revision=485e70067f900ed4fe07b72a057fc233aacc8499
 deps="${XDG_CACHE_HOME:-$HOME/.cache}/ds2-ps5/dependencies"
 sdk="$deps/ps5-payload-sdk-${sdk_revision:0:12}"
 if [[ -n ${args[1]} ]]; then sdk=$(to_linux "${args[1]}"); fi
