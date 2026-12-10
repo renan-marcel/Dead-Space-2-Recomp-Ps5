@@ -5,6 +5,8 @@
 
 #include "ds2_settings_cvars.h"
 
+#include "ds2_settings_rows.h"
+
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
@@ -112,6 +114,63 @@ bool SaveMenu() {
     return false;
   }
   return true;
+}
+
+namespace {
+
+// Defaults of the rows this program owns (ds2_app.h) and the texture cache budgets documented in
+// docs/PS5-SETTINGS.md. The SDK rows (resolution, vsync, language, log, custom textures, frame
+// generation) are not listed: their defaults live in the SDK, and RestoreDefaults reports them.
+struct DefaultValue {
+  std::string_view key;
+  std::string_view value;
+};
+constexpr DefaultValue kDefaults[] = {
+    {"ds2_audio_volume", "100"},
+    {"ds2_audio_mute", "false"},
+    {"ds2_frame_rate", "30"},
+    {"resolution_scale", "1"},
+    {"present_effect", "bilinear"},
+    {"present_fsr_sharpness_reduction", "1"},
+    {"present_cas_additional_sharpness", "0.5"},
+    {"texture_cache_memory_limit_soft", "384"},
+    {"texture_cache_memory_limit_hard", "768"},
+    {"ds2_hud_fps", "false"},
+    {"ds2_hud_cpu", "false"},
+    {"ds2_hud_memory", "false"},
+    {"ds2_hud_gpu", "false"},
+    {"ds2_hud_position", "top_right"},
+};
+
+std::string_view DefaultFor(std::string_view key) {
+  for (const DefaultValue& d : kDefaults) {
+    if (d.key == key) return d.value;
+  }
+  return {};
+}
+
+}  // namespace
+
+RestoreReport RestoreDefaults() {
+  RestoreReport report;
+  for (const Row& row : Rows()) {
+    const std::string_view key = row.cvar;
+    if (key.empty() || key == "ds2_menu_language" || !Exists(key)) continue;
+    const std::string_view def = DefaultFor(key);
+    if (def.empty()) {
+      report.unknown.emplace_back(key);
+      continue;
+    }
+    if (Value(key) == def) continue;
+    if (!SetText(key, def)) {
+      report.unknown.emplace_back(key);
+      continue;
+    }
+    report.changed = true;
+    report.restart = report.restart || row.restart;
+    report.audio = report.audio || key.substr(0, 9) == "ds2_audio";
+  }
+  return report;
 }
 
 void ApplyAudioGain() {

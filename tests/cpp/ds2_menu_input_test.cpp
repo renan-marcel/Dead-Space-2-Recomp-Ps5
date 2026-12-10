@@ -40,7 +40,7 @@ TEST_CASE(edge_actions) {
   } cases[] = {
       {kBtnUp, Action::kUp},       {kBtnDown, Action::kDown},       {kBtnLeft, Action::kLeft},
       {kBtnRight, Action::kRight}, {kBtnLb, Action::kTabPrev},      {kBtnRb, Action::kTabNext},
-      {kBtnA, Action::kConfirm},   {kBtnB, Action::kBack},
+      {kBtnA, Action::kConfirm},   {kBtnB, Action::kBack},         {kBtnY, Action::kRestore},
   };
   for (const auto& c : cases) {
     InputModel m;

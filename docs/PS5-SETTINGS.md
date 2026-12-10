@@ -12,6 +12,7 @@ inglês abaixo ajudam a localizar as opções quando o menu está em inglês.
 | Selecionar uma opção | Use **↑** e **↓** no direcional. Segure para repetir. |
 | Alterar o valor | Use **←** e **→** no direcional. **✕** também avança o valor. |
 | Voltar ou fechar | Use **○**. |
+| Restaurar padrões | Use **△** (Y). As opções do menu voltam ao padrão na hora, sem confirmação; o idioma do menu não muda. |
 
 Enquanto o menu está aberto, o jogo não recebe os comandos do controle.
 

@@ -234,6 +234,23 @@ void SettingsMenu::Apply(menu::Action action) {
     case menu::Action::kBack:
       CloseOnUiThread();
       return;
+    case menu::Action::kRestore: {
+      // Changes are saved as they are made, so the defaults are saved the same way.
+      const settings::RestoreReport report = settings::RestoreDefaults();
+      if (report.changed) {
+        if (!settings::SaveMenu()) {
+          REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", settings::MenuFilePath());
+        }
+        if (report.audio) settings::ApplyAudioGain();
+        if (report.restart) restart_pending_ = true;
+        SyncCursor();
+      }
+      for (const std::string& key : report.unknown) {
+        REXLOG_WARN("DS2_SETTINGS_MENU restore skipped {}: no default known", key);
+      }
+      REXLOG_INFO("DS2_SETTINGS_MENU restored defaults (changed={})", report.changed);
+      return;
+    }
     case menu::Action::kLeft:
     case menu::Action::kRight:
     case menu::Action::kConfirm:
@@ -289,17 +306,25 @@ bool SettingsMenu::Draw(ImGuiIO& io) {
   const ImVec2 size(io.DisplaySize.x * 0.60f, io.DisplaySize.y * 0.70f);
   const ImVec2 min((io.DisplaySize.x - size.x) * 0.5f, (io.DisplaySize.y - size.y) * 0.5f);
   const ImVec2 max(min.x + size.x, min.y + size.y);
-  theme::DrawPanel(dl, min, max, 22.0f * s);
+  theme::DrawMenuFrame(dl, min, max, s);
 
   const float pad = 40.0f * s;
-  Text(dl, font, small, ImVec2(min.x + pad, min.y + 16.0f * s), theme::kTextDim,
-       settings::Text("menu_title", lang));
+  // Title: four slashes, then the translated title as its own text element.
+  const std::string_view title = settings::Text("menu_title", lang);
+  const ImVec2 title_size = TextSize(font, small, title);
+  const float slash_h = 10.5f * s;
+  const float title_mid = min.y + 16.0f * s + title_size.y * 0.5f;
+  const float slashes_w = theme::DrawSlashes(dl, ImVec2(min.x + pad, title_mid - slash_h * 0.5f),
+                                             slash_h, s, theme::kSlash);
+  Text(dl, font, small, ImVec2(min.x + pad + slashes_w + 7.0f * s, min.y + 16.0f * s),
+       theme::kTextDim, title);
 
-  // Tab strip. Shrinks as a whole when the tab names do not fit the panel (seven tabs in
-  // Portuguese at 16:9 come close).
-  float tab_x = min.x + pad;
+  // Tab strip, with the L1/R1 shoulder hints on its ends (LB/RB switch tabs). The strip shrinks
+  // as a whole when the tab names do not fit the panel (seven tabs in Portuguese at 16:9).
+  const float shoulder_w = 36.0f * s;
   const float tab_y = min.y + 52.0f * s;
   const float tab_h = 44.0f * s;
+  float tab_x = min.x + pad + shoulder_w;
   const auto available = AvailableTabs();
   float strip_width = 0.0f;
   for (int t = 0; t < settings::kTabCount; ++t) {
@@ -307,28 +332,31 @@ bool SettingsMenu::Draw(ImGuiIO& io) {
     const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
     strip_width += TextSize(font, body, name).x + (36.0f + 12.0f) * s;
   }
-  const float strip_room = (max.x - pad) - tab_x;
+  const float strip_room = (max.x - pad - shoulder_w) - tab_x;
   const float fit = strip_width > strip_room && strip_width > 0.0f ? strip_room / strip_width : 1.0f;
   const float tab_text = body * fit;
+  const ImVec2 l1 = TextSize(font, small, "L1");
+  Text(dl, font, small, ImVec2(min.x + pad, tab_y + (tab_h - l1.y) * 0.5f), theme::kTextDim, "L1");
   for (int t = 0; t < settings::kTabCount; ++t) {
     if (!available[t]) continue;
     const std::string_view name = settings::Text(settings::TabId(static_cast<settings::Tab>(t)), lang);
     const ImVec2 ts = TextSize(font, tab_text, name);
     const ImVec2 a(tab_x, tab_y), b(tab_x + ts.x + 36.0f * s * fit, tab_y + tab_h);
-    if (t == tab_) {
-      dl->AddRectFilled(a, b, theme::kSelectedFill);
-      dl->AddLine(ImVec2(a.x, b.y), ImVec2(b.x, b.y), theme::kSelected, 3.0f * s);
-    }
+    theme::DrawTab(dl, a, b, t == tab_, s);
     Text(dl, font, tab_text, ImVec2(a.x + 18.0f * s * fit, a.y + (tab_h - ts.y) * 0.5f),
          t == tab_ ? theme::kSelected : theme::kTextDim, name);
     tab_x = b.x + 12.0f * s * fit;
   }
+  const ImVec2 r1 = TextSize(font, small, "R1");
+  Text(dl, font, small, ImVec2(max.x - pad - r1.x, tab_y + (tab_h - r1.y) * 0.5f), theme::kTextDim,
+       "R1");
   dl->AddLine(ImVec2(min.x + pad * 0.5f, tab_y + tab_h + 6.0f * s),
               ImVec2(max.x - pad * 0.5f, tab_y + tab_h + 6.0f * s), theme::kLineDim, 1.0f);
 
   // Rows.
   const auto refs = VisibleRows();
-  const float row_h = 56.0f * s;
+  // Bands are 36 px tall with 3 px between them (1080p reference).
+  const float row_h = 39.0f * s;
   float y = tab_y + tab_h + 28.0f * s;
   const auto rows = settings::Rows();
   if (menu::FirstVisibleRow(refs, tab_) < 0) {
@@ -340,17 +368,20 @@ bool SettingsMenu::Draw(ImGuiIO& io) {
     if (refs[i].tab != tab_ || !refs[i].visible) continue;
     const Row& row = rows[i];
     const bool selected = static_cast<int>(i) == row_;
-    const ImVec2 a(min.x + pad + 20.0f * s, y), b(max.x - pad, y + row_h - 8.0f * s);
-    if (selected) theme::DrawSelection(dl, a, b);
+    const ImVec2 a(min.x + pad + 20.0f * s, y), b(max.x - pad, y + 36.0f * s);
+    const std::string value = DisplayValue(row, lang, overlay_visible);
+    const ImVec2 vs = TextSize(font, body, value);
+    const float vx = b.x - 24.0f * s - vs.x;
+    // The focused band's step sits just left of the value column.
+    const float step_x = vx - 40.0f * s;
+    theme::DrawRowBand(dl, a, b, selected, step_x, s);
+    if (selected) theme::DrawFocusPulse(dl, a, b, s, ImGui::GetTime());
     const ImU32 color = selected ? theme::kSelected : theme::kText;
     const std::string_view label = settings::Text(row.label_id, lang);
     const ImVec2 ls = TextSize(font, body, label);
     const float text_y = a.y + (b.y - a.y - ls.y) * 0.5f;
     Text(dl, font, body, ImVec2(a.x + 16.0f * s, text_y), color, label);
 
-    const std::string value = DisplayValue(row, lang, overlay_visible);
-    const ImVec2 vs = TextSize(font, body, value);
-    float vx = b.x - 24.0f * s - vs.x;
     if (selected && row.kind != Kind::kAction) {
       // Arrows around the value hint that left/right change it.
       const float ay = a.y + (b.y - a.y) * 0.5f, ah = 8.0f * s;
@@ -387,7 +418,12 @@ bool SettingsMenu::Draw(ImGuiIO& io) {
   Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
   t = settings::Text("footer_tab", lang);
   fs = TextSize(font, small, t);
-  Text(dl, font, small, ImVec2(max.x - pad - fs.x, cy - fs.y * 0.5f), theme::kTextDim, t);
+  const float tab_x = max.x - pad - fs.x;
+  Text(dl, font, small, ImVec2(tab_x, cy - fs.y * 0.5f), theme::kTextDim, t);
+  // Restore defaults: the Y button, placed left of the tab hint.
+  const std::string_view restore = settings::Text("footer_restore", lang);
+  const ImVec2 rs = TextSize(font, small, restore);
+  Text(dl, font, small, ImVec2(tab_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
   return true;
 }
 
