@@ -45,8 +45,8 @@ internal sealed class BuilderForm : Form
         Text = "Dead Space 2 Recomp • PS5 Builder";
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(960, 720);
-        MinimumSize = new Size(800, 640);
+        ClientSize = new Size(960, 820);
+        MinimumSize = new Size(800, 700);
         repository.Text = FindRepository();
         jobs.Value = Math.Clamp(Environment.ProcessorCount - 2, 1, 6);
 
@@ -67,8 +67,8 @@ internal sealed class BuilderForm : Form
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), ColumnCount = 1 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 52));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 48));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 62));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 38));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.Controls.Add(new Label
         {
@@ -97,12 +97,13 @@ internal sealed class BuilderForm : Form
         AddRow(fields, "Distribuição WSL", distribution);
         AddRow(fields, "Tarefas paralelas", jobs);
         AddRow(fields, "Pasta de saída", outputRoot, FolderButton(outputRoot));
+        // Above the media fields: while it is checked they are disabled, so it must stay in view.
+        AddRow(fields, "Modo de build", buildOnly);
         AddRow(fields, "Disco 1", disc1, FileButton(disc1, "Imagem ISO|*.iso"), FolderButton(disc1));
         AddRow(fields, "Title Update 2", titleUpdate, FileButton(titleUpdate, "Atualização XEXP|*.xexp"));
         AddRow(fields, "Pasta de updates", updateDir, FolderButton(updateDir));
         AddRow(fields, "Disco 2 (opcional)", disc2, FileButton(disc2, "Imagem ISO|*.iso"), FolderButton(disc2));
         AddRow(fields, "Pasta de DLC", dlcDir, FolderButton(dlcDir));
-        AddRow(fields, "Modo de build", buildOnly);
     }
 
     private void AddDependenciesTab()
