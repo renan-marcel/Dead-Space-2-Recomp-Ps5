@@ -29,6 +29,8 @@ inline constexpr StringEntry kStrings[] = {
     {"row_sharpness_cas", "Nitidez extra (CAS)", "Extra sharpness (CAS)"},
     {"row_frame_rate", "Taxa de quadros", "Frame rate"},
     {"row_vsync", "VSync", "VSync"},
+    {"row_tc_soft", "Cache de texturas (leve, MB)", "Texture cache (soft, MB)"},
+    {"row_tc_hard", "Cache de texturas (máximo, MB)", "Texture cache (hard, MB)"},
     {"row_frame_generation", "Geração de quadros (2x)", "Frame generation (2x)"},
     {"row_volume", "Volume", "Volume"},
     {"row_mute", "Mudo", "Mute"},

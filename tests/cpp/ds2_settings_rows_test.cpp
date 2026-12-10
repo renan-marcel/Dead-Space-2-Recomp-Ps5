@@ -2,6 +2,7 @@
 #include "ds2_settings_strings.h"
 #include "mini_test.h"
 
+#include <algorithm>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -146,6 +147,23 @@ TEST_CASE(performance_tab_has_the_indicators) {
   CHECK(StepValue(pos, "top_right", +1) == "top_left");
   CHECK(StepValue(pos, "bottom_left", +1) == "bottom_left");
   CHECK(std::string_view(TabId(Tab::kPerformance)) == "tab_performance");
+}
+
+TEST_CASE(texture_cache_rows_keep_soft_within_hard) {
+  const Row& soft = RowFor("texture_cache_memory_limit_soft");
+  const Row& hard = RowFor("texture_cache_memory_limit_hard");
+  CHECK(soft.tab == Tab::kGraphics);
+  CHECK(hard.tab == Tab::kGraphics);
+  CHECK(soft.kind == Kind::kList);
+  CHECK(hard.kind == Kind::kList);
+  CHECK(soft.restart);
+  CHECK(hard.restart);
+  // Every soft budget must fit under every hard budget, so any pair of choices is valid.
+  int largest_soft = 0;
+  for (const Choice& c : soft.choices) largest_soft = std::max(largest_soft, detail::ParseInt(c.value, 0));
+  int smallest_hard = 1 << 30;
+  for (const Choice& c : hard.choices) smallest_hard = std::min(smallest_hard, detail::ParseInt(c.value, 0));
+  CHECK(largest_soft <= smallest_hard);
 }
 
 TEST_CASE(achievements_tab_is_a_placeholder) {
