@@ -17,7 +17,7 @@
 DEFINE_REX_FUNC(XapiFormatTimeOut_8237E858) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r4,-1
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
 	// bne cr6,0x8237e868
 	if (!ctx.cr6.eq) goto loc_8237E868;
 	// li r3,0

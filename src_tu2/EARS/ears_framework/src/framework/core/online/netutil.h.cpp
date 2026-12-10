@@ -25,7 +25,7 @@ DEFINE_REX_FUNC(EARS__Framework__BitVector_Read) {
 	// mr r9,r8
 	ctx.r9.u64 = ctx.r8.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// mtctr r4
@@ -36,7 +36,7 @@ loc_82594B60:
 	// lwz r7,44(r5)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r5.u32 + 44);
 	// cmplw cr6,r11,r7
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
 	// ble cr6,0x82594b7c
 	if (!ctx.cr6.gt) goto loc_82594B7C;
 	// li r11,0
@@ -73,7 +73,7 @@ loc_82594BA4:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// rlwinm r11,r10,29,3,29
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 29) & 0x1FFFFFFC;
 	// lwzx r7,r11,r3

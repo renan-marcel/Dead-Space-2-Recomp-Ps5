@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Framework__UnitTest__ReflectionUnitTest__Factory) {
 	ctx.lr = 0x8229BC7C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229bca0
 	if (ctx.cr6.eq) goto loc_8229BCA0;
 	// mr r4,r31

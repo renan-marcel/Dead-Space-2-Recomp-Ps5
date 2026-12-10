@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(FreeLibrary_8237E290) {
 	ctx.lr = 0x8237E2A0;
 	__imp__XexUnloadImage(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237e2b4
 	if (!ctx.cr0.lt) goto loc_8237E2B4;
 	// bl 0x8237e7f0
@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(GetProcAddress_8237E2C8) {
 	ctx.lr = 0x8237E2E4;
 	__imp__XexGetProcedureAddress(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237e314
 	if (ctx.cr0.lt) goto loc_8237E314;
 	// lwz r10,24(r31)
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(GetProcAddress_8237E2C8) {
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8237e30c
 	if (!ctx.cr6.eq) goto loc_8237E30C;
 	// li r11,0
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(GetProcAddress_8237E2C8) {
 	ctx.r3.u64 = ctx.r3.u64 | 611;
 loc_8237E30C:
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge cr6,0x8237e320
 	if (!ctx.cr6.lt) goto loc_8237E320;
 loc_8237E314:
@@ -159,7 +159,7 @@ DEFINE_REX_FUNC(LoadLibraryA_8237E338) {
 	ctx.lr = 0x8237E354;
 	__imp__XexLoadImage(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237e368
 	if (!ctx.cr0.lt) goto loc_8237E368;
 	// bl 0x8237e7f0

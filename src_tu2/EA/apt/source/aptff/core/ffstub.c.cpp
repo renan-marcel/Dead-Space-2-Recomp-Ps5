@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(malloc_stub_82A8EBD0) {
 	// lwz r10,-12596(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + -12596);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82a8ebec
 	if (ctx.cr6.eq) goto loc_82A8EBEC;
 	// rotlwi r11,r10,0
@@ -75,7 +75,7 @@ DEFINE_REX_FUNC(free_stub_82A8EBF8) {
 	// addi r10,r11,-5128
 	ctx.r10.s64 = ctx.r11.s64 + -5128;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32025

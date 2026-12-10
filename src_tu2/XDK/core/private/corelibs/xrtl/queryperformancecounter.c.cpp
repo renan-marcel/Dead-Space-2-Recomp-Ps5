@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(QueryPerformanceCounter_8237C6C0) {
 	ctx.r11.u64 = REX_QUERY_TIMEBASE();
 	// rotlwi. r10,r11,0
 	ctx.r10.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne 0x8237c6d0
 	if (!ctx.cr0.eq) goto loc_8237C6D0;
 	// mftb r11

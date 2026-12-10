@@ -189,7 +189,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_NonDerived__GameAttributes__Ga
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_NonDerived__GameAttributes__vi
 	// addi r7,r3,12
 	ctx.r7.s64 = ctx.r3.s64 + 12;
 	// lfs f1,12(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 12);
 	ctx.f1.f64 = double(temp.f32);
 	// mr r5,r3
@@ -560,7 +560,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Common__GameAttributes__GameAt
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)
@@ -636,7 +636,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Common__GameAttributes__visit)
 	// addi r7,r3,12
 	ctx.r7.s64 = ctx.r3.s64 + 12;
 	// lfs f1,12(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 12);
 	ctx.f1.f64 = double(temp.f32);
 	// mr r5,r3
@@ -820,7 +820,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_NonDerived__PlayerReport__clon
 	ctx.lr = 0x82430F8C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82430fc8
@@ -938,7 +938,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_NonDerived__GameAttributes__cl
 	ctx.lr = 0x82431058;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82431070
 	if (ctx.cr0.eq) goto loc_82431070;
 	// mr r4,r31
@@ -1041,7 +1041,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Common__PlayerReport__clone) {
 	ctx.lr = 0x82431124;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x8243117c
@@ -1173,7 +1173,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Common__GameAttributes__clone)
 	ctx.lr = 0x82431210;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82431228
 	if (ctx.cr0.eq) goto loc_82431228;
 	// mr r4,r31
@@ -1274,7 +1274,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Derived__PlayerReport__clone) 
 	ctx.lr = 0x824312BC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x824312ec
 	if (ctx.cr0.eq) goto loc_824312EC;
 	// li r11,1
@@ -1456,7 +1456,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_NonDerived__Report__clone) {
 	ctx.lr = 0x82438DF8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82438e10
 	if (ctx.cr0.eq) goto loc_82438E10;
 	// mr r4,r31
@@ -1627,7 +1627,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonCTF_KS_Common__Report__clone) {
 	ctx.lr = 0x82438F98;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82438fb0
 	if (ctx.cr0.eq) goto loc_82438FB0;
 	// mr r4,r31

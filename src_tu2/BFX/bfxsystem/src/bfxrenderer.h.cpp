@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(bfx__DrawBox_82341290) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// lfs f0,0(r4)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32074
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(bfx__DrawLine) {
 	// mr r11,r5
 	ctx.r11.u64 = ctx.r5.u64;
 	// lfs f0,0(r4)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,4(r4)

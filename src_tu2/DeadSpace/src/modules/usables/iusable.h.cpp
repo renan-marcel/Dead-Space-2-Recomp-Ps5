@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(EARS__Modules__IUsable__GetProgress) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,12772(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12772);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

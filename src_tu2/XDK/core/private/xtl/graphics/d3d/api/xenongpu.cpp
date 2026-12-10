@@ -156,7 +156,7 @@ loc_82231424:
 	// lwz r11,56(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 56);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x822314e4
 	if (!ctx.cr6.gt) goto loc_822314E4;
 	// mr r3,r31
@@ -257,7 +257,7 @@ loc_822314E4:
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 24200);
 	// rlwinm. r10,r10,0,30,30
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0x2;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// li r10,3205
 	ctx.r10.s64 = 3205;
 	// stwu r10,4(r11)

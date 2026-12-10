@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(rw__audio__core__Rechannel__GetPlugInDescRunTime) {
 DEFINE_REX_FUNC(rw__audio__core__Rechannel__CreateInstance) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821f2ca4
 	if (ctx.cr6.eq) goto loc_821F2CA4;
 	// lis r11,-32232

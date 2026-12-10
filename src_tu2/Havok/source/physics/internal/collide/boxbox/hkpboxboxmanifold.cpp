@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(hkpBoxBoxManifold__addPoint) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r30,8
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 8, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 8, ctx.xer);
 	// bgt cr6,0x829eb81c
 	if (ctx.cr6.gt) goto loc_829EB81C;
 	// mr r4,r3
@@ -132,11 +132,11 @@ DEFINE_REX_FUNC(hkpBoxBoxManifold__addPoint) {
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x829eb81c
 	if (!ctx.cr6.eq) goto loc_829EB81C;
 	// cmpwi cr6,r30,8
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 8, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 8, ctx.xer);
 	// bge cr6,0x829eb81c
 	if (!ctx.cr6.lt) goto loc_829EB81C;
 	// rlwinm r11,r30,2,0,29

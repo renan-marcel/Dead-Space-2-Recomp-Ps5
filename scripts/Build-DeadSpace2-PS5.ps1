@@ -46,6 +46,8 @@ param(
     [Parameter(ParameterSetName = 'Package')] [string] $Disc2,
     [Parameter(Mandatory, ParameterSetName = 'BuildOnly')] [switch] $BuildOnly,
     [string] $DlcDir,
+    # Pasta do projeto ReXGlue gerado para o titulo (ex.: a saida do codegen de um XEX). Vazio usa src_tu2.
+    [string] $GeneratedDir,
     [string] $OutputRoot,
     [string] $RadvArchive,
     [string] $HostClang,
@@ -83,6 +85,7 @@ $config = @{
     log = $LogPath
     update_dir = $UpdateDir
     dlc = $DlcDir
+    gen_dir = $GeneratedDir
     deps_cache = $DepsCache
 } | ConvertTo-Json -Compress
 $configArg = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($config))
@@ -92,6 +95,13 @@ set -Eeuo pipefail
 shopt -s inherit_errexit
 export LC_ALL=C.UTF-8
 umask 022
+# O PS5_PayloadSDK usa clang-18 e lld-18. O RADV (meson) precisa do llvm-config do mesmo major:
+# sem isso o meson pega o LLVM 20 do sistema e falha nos modulos do LLVM.
+if [[ -x /usr/lib/llvm-18/bin/llvm-config ]]; then
+    export PATH="/usr/lib/llvm-18/bin:$PATH"
+    # O meson le LLVM_CONFIG antes de procurar llvm-config no PATH.
+    export LLVM_CONFIG=/usr/lib/llvm-18/bin/llvm-config
+fi
 
 fail() { printf 'Erro: %s\n' "$*" >&2; exit 1; }
 need_file() { [[ -s "$1" && -f "$1" ]] || fail "Arquivo ausente ou vazio: $1"; }
@@ -123,7 +133,7 @@ import base64, json, sys
 cfg = json.loads(base64.b64decode(sys.argv[1]))
 for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "update",
             "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt", "log",
-            "update_dir", "dlc", "deps_cache"):
+            "update_dir", "dlc", "deps_cache", "gen_dir"):
     value = cfg.get(key, False if key == "skip_apt" else None)
     raw = "" if value is None else str(value)
     if any(ord(char) < 32 for char in raw):
@@ -132,7 +142,7 @@ for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "updat
 ' "$1")
 mapfile -t args <<< "$settings"
 # $(...) removes trailing newlines, so an empty last value (the cache folder) disappears.
-while (( ${#args[@]} < 18 )); do args+=(""); done
+while (( ${#args[@]} < 19 )); do args+=(""); done
 to_linux() {
     local path=$1
     if [[ "$path" =~ ^[a-zA-Z]:[\\/] ]]; then
@@ -530,7 +540,9 @@ if [[ $build_only == False ]]; then
     fi
 fi
 dlc_packages=()
-if [[ -n ${args[16]} ]]; then
+# The last setting is empty when -DlcDir is omitted, and the command substitution above drops it,
+# so the array can end at index 15.
+if [[ -n ${args[16]:-} ]]; then
     step 'Procurando os pacotes de DLC'
     dlc_dir=$(to_linux "${args[16]}")
     mapfile -d '' dlc_packages < <(python3 "$repo/tools/find_stfs.py" packages "$dlc_dir" --type 2)
@@ -552,7 +564,7 @@ if [[ -n "$rex_source" ]]; then
     mkdir -p -- "$cache/rexglue-home"
     HOME="$cache/rexglue-home" cmake --install "$cache/rexglue-build"
 fi
-for lib in librexruntime.a librexgpu-xenos.a; do
+for lib in librexkernel.a librexppc.a librexgpu-xenos-vulkan.a; do
     [[ -n $(find "$rex_prefix" -name "$lib" -type f -print -quit) ]] ||
         fail "O prefixo ReXGlue precisa conter $lib: $rex_prefix"
 done
@@ -560,8 +572,10 @@ done
 step 'Compilando e gerando o titulo PS5'
 # O dist temporario muda o comando de link do Ninja. Isso recria os arquivos
 # do titulo a cada entrega e permite reaproveitar os objetos ja compilados.
+gen_args=()
+if [[ -n ${args[18]:-} ]]; then gen_args=("-DDS2_GEN_DIR=$(to_linux "${args[18]}")"); fi
 cmake -S "$repo" -B "$cache/app-build" "${common[@]}" "-DCMAKE_PREFIX_PATH=$rex_prefix" \
-    -DDS2_TARGET=tu2 -DDS2_MODS=OFF -DDS2_CRASHDUMP=OFF "-DDS2_PS5_DIST=$pending"
+    -DDS2_TARGET=tu2 -DDS2_MODS=OFF -DDS2_CRASHDUMP=OFF "-DDS2_PS5_DIST=$pending" "${gen_args[@]}"
 cmake --build "$cache/app-build" --target ds2_rex_diagnostic --parallel "$jobs"
 
 app="$pending/$title_id"

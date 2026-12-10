@@ -180,7 +180,7 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__AnimChannelManager_82825C98) 
 	// lwz r3,24(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 24);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82825cf4
 	if (ctx.cr6.eq) goto loc_82825CF4;
 	// bl 0x822b6028
@@ -261,7 +261,7 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__FindAnimChannelContainer) {
 	ctx.lr = 0x82825D68;
 	ManagedRegArr_EARS__Framework__MetaModelInstance__Part__cdecl__EARS__Framework__MM_Object_const__EARS__Framework__MetaModelInstance__EARS__Common__typeid_t__Fin(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x82825d90
 	if (ctx.cr6.lt) goto loc_82825D90;
 	// lwz r11,0(r31)
@@ -273,7 +273,7 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__FindAnimChannelContainer) {
 	// addi r11,r11,4
 	ctx.r11.s64 = ctx.r11.s64 + 4;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82825d90
 	if (ctx.cr6.eq) goto loc_82825D90;
 	// lwz r3,0(r11)
@@ -358,7 +358,7 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__UnloadResource) {
 	ctx.lr = 0x82825E0C;
 	ManagedRegArr_EARS__Framework__MetaModelInstance__Part__cdecl__EARS__Framework__MM_Object_const__EARS__Framework__MetaModelInstance__EARS__Common__typeid_t__Fin(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x82825e50
 	if (ctx.cr6.lt) goto loc_82825E50;
 	// lwz r10,0(r31)
@@ -370,13 +370,13 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__UnloadResource) {
 	// addi r11,r11,4
 	ctx.r11.s64 = ctx.r11.s64 + 4;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82825e50
 	if (ctx.cr6.eq) goto loc_82825E50;
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82825e50
 	if (ctx.cr6.eq) goto loc_82825E50;
 	// addi r4,r1,80
@@ -389,7 +389,7 @@ DEFINE_REX_FUNC(EARS__Modules__AnimChannelManager__UnloadResource) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82825e70
 	if (!ctx.cr6.eq) goto loc_82825E70;
 loc_82825E50:
@@ -403,7 +403,7 @@ loc_82825E50:
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x82825e70
 	if (ctx.cr6.lt) goto loc_82825E70;
 	// mr r3,r31

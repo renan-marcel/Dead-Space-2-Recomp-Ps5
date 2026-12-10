@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(XUserWriteAchievements_8237B700) {
 	ctx.lr = 0x8237B734;
 	__imp__XMsgStartIORequest(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237b744
 	if (!ctx.cr0.lt) goto loc_8237B744;
 	// li r3,1627
@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(XUserWriteAchievements_8237B700) {
 	goto loc_8237B764;
 loc_8237B744:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x8237b760
 	if (!ctx.cr6.eq) goto loc_8237B760;
 	// bl 0x8237e1f8
@@ -152,7 +152,7 @@ DEFINE_REX_FUNC(XUserSetContextEx_8237B778) {
 	ctx.lr = 0x8237B7BC;
 	__imp__XMsgStartIORequest(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237b7cc
 	if (!ctx.cr0.lt) goto loc_8237B7CC;
 	// li r3,1627
@@ -161,7 +161,7 @@ DEFINE_REX_FUNC(XUserSetContextEx_8237B778) {
 	goto loc_8237B7F0;
 loc_8237B7CC:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x8237b7ec
 	if (!ctx.cr6.eq) goto loc_8237B7EC;
 	// bl 0x8237e1f8
@@ -247,7 +247,7 @@ DEFINE_REX_FUNC(XUserSetPropertyEx_8237B810) {
 	// stw r6,104(r1)
 	REX_STORE_U32(ctx.r1.u32 + 104, ctx.r6.u32);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// std r9,88(r1)
 	REX_STORE_U64(ctx.r1.u32 + 88, ctx.r9.u64);
 	// bne cr6,0x8237b864
@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(XUserSetPropertyEx_8237B810) {
 	ctx.lr = 0x8237B854;
 	__imp__XexCheckExecutablePrivilege(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8237b864
 	if (!ctx.cr0.eq) goto loc_8237B864;
 	// li r3,5
@@ -282,7 +282,7 @@ loc_8237B864:
 	ctx.lr = 0x8237B880;
 	__imp__XMsgStartIORequest(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237b890
 	if (!ctx.cr0.lt) goto loc_8237B890;
 	// li r3,1627
@@ -291,7 +291,7 @@ loc_8237B864:
 	goto loc_8237B8B4;
 loc_8237B890:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x8237b8b0
 	if (!ctx.cr6.eq) goto loc_8237B8B0;
 	// bl 0x8237e1f8
@@ -384,11 +384,11 @@ DEFINE_REX_FUNC(XUserCheckPrivilege_8237B8D8) {
 	// ori r11,r11,27392
 	ctx.r11.u64 = ctx.r11.u64 | 27392;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x8237b950
 	if (!ctx.cr6.lt) goto loc_8237B950;
 	// cmplwi cr6,r30,255
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 255, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 255, ctx.xer);
 	// bne cr6,0x8237b940
 	if (!ctx.cr6.eq) goto loc_8237B940;
 	// li r31,0
@@ -400,13 +400,13 @@ loc_8237B910:
 	ctx.lr = 0x8237B918;
 	__imp__XamUserGetSigninState(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// beq cr6,0x8237b930
 	if (ctx.cr6.eq) goto loc_8237B930;
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmplwi cr6,r31,4
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 4, ctx.xer);
 	// blt cr6,0x8237b910
 	if (ctx.cr6.lt) goto loc_8237B910;
 	// b 0x8237b950
@@ -427,7 +427,7 @@ loc_8237B940:
 	ctx.lr = 0x8237B948;
 	__imp__XamUserGetSigninState(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// beq cr6,0x8237b930
 	if (ctx.cr6.eq) goto loc_8237B930;
 loc_8237B950:
@@ -488,7 +488,7 @@ DEFINE_REX_FUNC(XUserReadTileToTexture_8237B968) {
 	ctx.lr = 0x8237B99C;
 	XVerifySameFamily_8237E218(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8237b9c8
 	if (!ctx.cr0.eq) goto loc_8237B9C8;
 	// mr r10,r24
@@ -583,7 +583,7 @@ DEFINE_REX_FUNC(XUserCreateAchievementEnumerator_8237B9F0) {
 	ctx.lr = 0x8237BA20;
 	XVerifySameFamily_8237E218(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8237ba6c
 	if (!ctx.cr0.eq) goto loc_8237BA6C;
 	// rldicl r11,r30,16,48
@@ -591,12 +591,12 @@ DEFINE_REX_FUNC(XUserCreateAchievementEnumerator_8237B9F0) {
 	// clrlwi r10,r11,28
 	ctx.r10.u64 = ctx.r11.u32 & 0xF;
 	// cmplwi cr6,r10,9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 9, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 9, ctx.xer);
 	// bne cr6,0x8237ba48
 	if (!ctx.cr6.eq) goto loc_8237BA48;
 	// rlwinm. r11,r11,0,24,25
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0xC0;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8237ba48
 	if (ctx.cr0.eq) goto loc_8237BA48;
 	// li r3,87
@@ -656,7 +656,7 @@ DEFINE_REX_FUNC(XUserGetXUID_8237BA78) {
 	ctx.lr = 0x8237BA90;
 	__imp__XamUserGetXUID(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237baa0
 	if (ctx.cr0.lt) goto loc_8237BAA0;
 	// li r3,0
@@ -671,7 +671,7 @@ loc_8237BAA0:
 	// clrlwi r3,r3,16
 	ctx.r3.u64 = ctx.r3.u32 & 0xFFFF;
 	// cmpw cr6,r11,r10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// beq cr6,0x8237bab8
 	if (ctx.cr6.eq) goto loc_8237BAB8;
 	// li r3,1627

@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(cleanupNullPointers_822F1F58) {
 	// addic. r8,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r8.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bltlr 
 	if (ctx.cr0.lt) return;
 	// lis r11,0
@@ -39,7 +39,7 @@ loc_822F1F70:
 	// lwzx r10,r7,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r7.u32 + ctx.r11.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x822f1fc4
 	if (!ctx.cr6.eq) goto loc_822F1FC4;
 	// lhz r10,4(r3)
@@ -53,7 +53,7 @@ loc_822F1F70:
 	// sth r5,4(r3)
 	REX_STORE_U16(ctx.r3.u32 + 4, ctx.r5.u16);
 	// cmpw cr6,r8,r5
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, ctx.r5.s32, ctx.xer);
 	// bge cr6,0x822f1fc4
 	if (!ctx.cr6.lt) goto loc_822F1FC4;
 	// mr r10,r7
@@ -74,14 +74,14 @@ loc_822F1FA0:
 	// lhz r4,4(r3)
 	ctx.r4.u64 = REX_LOAD_U16(ctx.r3.u32 + 4);
 	// cmpw cr6,r11,r4
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r4.s32, ctx.xer);
 	// blt cr6,0x822f1fa0
 	if (ctx.cr6.lt) goto loc_822F1FA0;
 loc_822F1FC4:
 	// addic. r8,r8,-1
 	ctx.xer.ca = ctx.r8.u32 > 0;
 	ctx.r8.s64 = ctx.r8.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// addi r7,r7,-4
 	ctx.r7.s64 = ctx.r7.s64 + -4;
 	// bge 0x822f1f70
@@ -118,7 +118,7 @@ DEFINE_REX_FUNC(hkpConstraintCallbackUtil__fireConstraintAdded) {
 	// addic. r26,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r26.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// blt 0x822f209c
 	if (ctx.cr0.lt) goto loc_822F209C;
 	// lis r11,-32256
@@ -137,7 +137,7 @@ loc_822F200C:
 	// lwzx r10,r29,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r11.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x822f2090
 	if (ctx.cr6.eq) goto loc_822F2090;
 	// lwz r30,0(r13)
@@ -151,7 +151,7 @@ loc_822F200C:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822f204c
 	if (!ctx.cr6.lt) goto loc_822F204C;
 	// stw r24,0(r11)
@@ -187,7 +187,7 @@ loc_822F204C:
 	// lwz r8,12(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 12);
 	// cmplw cr6,r11,r8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x822f2090
 	if (!ctx.cr6.lt) goto loc_822F2090;
 	// stw r25,0(r11)
@@ -204,7 +204,7 @@ loc_822F2090:
 	// addic. r26,r26,-1
 	ctx.xer.ca = ctx.r26.u32 > 0;
 	ctx.r26.s64 = ctx.r26.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// addi r29,r29,-4
 	ctx.r29.s64 = ctx.r29.s64 + -4;
 	// bge 0x822f200c
@@ -250,7 +250,7 @@ DEFINE_REX_FUNC(hkpConstraintCallbackUtil__fireConstraintRemoved) {
 	// addic. r26,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r26.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// blt 0x822f2174
 	if (ctx.cr0.lt) goto loc_822F2174;
 	// lis r11,-32256
@@ -269,7 +269,7 @@ loc_822F20E4:
 	// lwzx r10,r29,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r11.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x822f2168
 	if (ctx.cr6.eq) goto loc_822F2168;
 	// lwz r30,0(r13)
@@ -283,7 +283,7 @@ loc_822F20E4:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822f2124
 	if (!ctx.cr6.lt) goto loc_822F2124;
 	// stw r24,0(r11)
@@ -319,7 +319,7 @@ loc_822F2124:
 	// lwz r8,12(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 12);
 	// cmplw cr6,r11,r8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x822f2168
 	if (!ctx.cr6.lt) goto loc_822F2168;
 	// stw r25,0(r11)
@@ -336,7 +336,7 @@ loc_822F2168:
 	// addic. r26,r26,-1
 	ctx.xer.ca = ctx.r26.u32 > 0;
 	ctx.r26.s64 = ctx.r26.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// addi r29,r29,-4
 	ctx.r29.s64 = ctx.r29.s64 + -4;
 	// bge 0x822f20e4
@@ -382,7 +382,7 @@ DEFINE_REX_FUNC(hkpConstraintCallbackUtil__fireConstraintDeleted) {
 	// addic. r26,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r26.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// blt 0x822f224c
 	if (ctx.cr0.lt) goto loc_822F224C;
 	// lis r11,-32256
@@ -401,7 +401,7 @@ loc_822F21BC:
 	// lwzx r10,r29,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r11.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x822f2240
 	if (ctx.cr6.eq) goto loc_822F2240;
 	// lwz r30,0(r13)
@@ -415,7 +415,7 @@ loc_822F21BC:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822f21fc
 	if (!ctx.cr6.lt) goto loc_822F21FC;
 	// stw r24,0(r11)
@@ -451,7 +451,7 @@ loc_822F21FC:
 	// lwz r8,12(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 12);
 	// cmplw cr6,r11,r8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x822f2240
 	if (!ctx.cr6.lt) goto loc_822F2240;
 	// stw r25,0(r11)
@@ -468,7 +468,7 @@ loc_822F2240:
 	// addic. r26,r26,-1
 	ctx.xer.ca = ctx.r26.u32 > 0;
 	ctx.r26.s64 = ctx.r26.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// addi r29,r29,-4
 	ctx.r29.s64 = ctx.r29.s64 + -4;
 	// bge 0x822f21bc
@@ -516,7 +516,7 @@ DEFINE_REX_FUNC(hkpConstraintCallbackUtil__fireConstraintBroken) {
 	// addic. r26,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r26.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// blt 0x822f2328
 	if (ctx.cr0.lt) goto loc_822F2328;
 	// lis r11,-32256
@@ -535,7 +535,7 @@ loc_822F2298:
 	// lwzx r10,r29,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r11.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x822f231c
 	if (ctx.cr6.eq) goto loc_822F231C;
 	// lwz r30,0(r13)
@@ -549,7 +549,7 @@ loc_822F2298:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822f22d8
 	if (!ctx.cr6.lt) goto loc_822F22D8;
 	// stw r24,0(r11)
@@ -585,7 +585,7 @@ loc_822F22D8:
 	// lwz r8,12(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 12);
 	// cmplw cr6,r11,r8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x822f231c
 	if (!ctx.cr6.lt) goto loc_822F231C;
 	// stw r25,0(r11)
@@ -602,7 +602,7 @@ loc_822F231C:
 	// addic. r26,r26,-1
 	ctx.xer.ca = ctx.r26.u32 > 0;
 	ctx.r26.s64 = ctx.r26.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// addi r29,r29,-4
 	ctx.r29.s64 = ctx.r29.s64 + -4;
 	// bge 0x822f2298

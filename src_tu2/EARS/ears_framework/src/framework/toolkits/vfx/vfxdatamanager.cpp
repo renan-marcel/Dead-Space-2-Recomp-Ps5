@@ -248,13 +248,13 @@ DEFINE_REX_FUNC(EARS__Framework__VFX__VFXDataManager__LoadResource) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8257846c
 	if (ctx.cr6.eq) goto loc_8257846C;
 	// lwz r11,16(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 16);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82578458
 	if (!ctx.cr6.eq) goto loc_82578458;
 	// lwz r11,84(r1)
@@ -389,7 +389,7 @@ DEFINE_REX_FUNC(EARS__Framework__VFX__VFXDataManager__scalar_deleting_destructor
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82578528
 	if (ctx.cr6.eq) goto loc_82578528;
 	// bl 0x822b6028

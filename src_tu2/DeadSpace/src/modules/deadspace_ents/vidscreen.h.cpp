@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__VidScreen__Factory) {
 	ctx.lr = 0x822A3BEC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3c10
 	if (ctx.cr6.eq) goto loc_822A3C10;
 	// mr r4,r31
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EARS__Modules__MultiScreenVidMarker__Factory) {
 	ctx.lr = 0x822A3C44;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3c68
 	if (ctx.cr6.eq) goto loc_822A3C68;
 	// mr r4,r31

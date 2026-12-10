@@ -29,13 +29,13 @@ DEFINE_REX_FUNC(EARS__Modules__DismemberState__SetVariable) {
 	// ori r10,r11,20969
 	ctx.r10.u64 = ctx.r11.u64 | 20969;
 	// cmplw cr6,r4,r10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplw cr6,r11,r5
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r5.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r5.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// stw r5,12(r3)
@@ -122,7 +122,7 @@ DEFINE_REX_FUNC(EARS__Modules__DismemberState__GetAttributes) {
 	ctx.lr = 0x826BEDB4;
 	EARS__Framework__MM_Object__GetAttributeByName(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826bedc4
 	if (ctx.cr6.eq) goto loc_826BEDC4;
 	// lwz r11,0(r30)
@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(EARS__Modules__DismemberState__GetAttributes) {
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
 loc_826BEDC4:
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826bedd4
 	if (ctx.cr6.eq) goto loc_826BEDD4;
 	// lwz r11,0(r3)
@@ -211,7 +211,7 @@ DEFINE_REX_FUNC(EARS__Modules__DismemberState__DismemberState) {
 	ctx.lr = 0x826C4808;
 	EARS__Framework__MM_Object__GetAttributeByName(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826c4818
 	if (ctx.cr6.eq) goto loc_826C4818;
 	// lwz r11,0(r30)
@@ -220,7 +220,7 @@ DEFINE_REX_FUNC(EARS__Modules__DismemberState__DismemberState) {
 	REX_STORE_U32(ctx.r31.u32 + 16, ctx.r11.u32);
 loc_826C4818:
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826c4828
 	if (ctx.cr6.eq) goto loc_826C4828;
 	// lwz r11,0(r3)

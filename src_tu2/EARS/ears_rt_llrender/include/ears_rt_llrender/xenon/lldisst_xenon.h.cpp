@@ -52,13 +52,13 @@ DEFINE_REX_FUNC(DS_vSetAlphaTestMode_822B8F90) {
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// cmplwi cr6,r4,7
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 7, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 7, ctx.xer);
 	// bgt cr6,0x822b9010
 	if (ctx.cr6.gt) goto loc_822B9010;
 	// mtctr r4
 	ctx.ctr.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x822b8fd8
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_822B8FD8;
@@ -174,13 +174,13 @@ DEFINE_REX_FUNC(DS_vSetStencilTest_8245A8C8) {
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// cmplwi cr6,r3,7
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 7, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 7, ctx.xer);
 	// bgt cr6,0x8245a948
 	if (ctx.cr6.gt) goto loc_8245A948;
 	// mtctr r3
 	ctx.ctr.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8245a910
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8245A910;
@@ -371,13 +371,13 @@ DEFINE_REX_FUNC(DS_vSetAlphaBlendingFunctionSeparate_8245A978) {
 DEFINE_REX_FUNC(DS_vSetZBufferMode_8245AA50) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,7
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 7, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 7, ctx.xer);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// mtctr r3
 	ctx.ctr.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8245aa8c
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8245AA8C;
@@ -515,7 +515,7 @@ DEFINE_REX_FUNC(DS_vSetZBias_8246D5D0) {
 	// lis r31,-32034
 	ctx.r31.s64 = -2099380224;
 	// stfs f1,116(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r1.u32 + 116, temp.u32);
 	// lwz r4,116(r1)

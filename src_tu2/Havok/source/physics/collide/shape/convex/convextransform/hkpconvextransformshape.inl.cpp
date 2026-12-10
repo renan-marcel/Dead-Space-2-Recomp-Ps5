@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(hkpConvexTransformShape__calcSizeForSpu) {
 	ctx.lr = 0x829ADDC4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge cr6,0x829addd4
 	if (!ctx.cr6.lt) goto loc_829ADDD4;
 loc_829ADDCC:
@@ -58,7 +58,7 @@ loc_829ADDCC:
 	goto loc_829ADE04;
 loc_829ADDD4:
 	// cmpw cr6,r3,r30
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r30.s32, ctx.xer);
 	// bgt cr6,0x829addcc
 	if (ctx.cr6.gt) goto loc_829ADDCC;
 	// lwz r11,24(r31)
@@ -66,7 +66,7 @@ loc_829ADDD4:
 	// addi r10,r31,96
 	ctx.r10.s64 = ctx.r31.s64 + 96;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x829addfc
 	if (!ctx.cr6.eq) goto loc_829ADDFC;
 	// li r11,0

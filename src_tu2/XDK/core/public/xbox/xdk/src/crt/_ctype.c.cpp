@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(isalpha_8295C2F8) {
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r10.u32 + ctx.r11.u32);
 	// andi. r3,r11,259
 	ctx.r3.u64 = ctx.r11.u64 & 259;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blr 
 	return;
 }
@@ -194,7 +194,7 @@ DEFINE_REX_FUNC(isalnum_8295C3D8) {
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r10.u32 + ctx.r11.u32);
 	// andi. r3,r11,263
 	ctx.r3.u64 = ctx.r11.u64 & 263;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blr 
 	return;
 }
@@ -219,7 +219,7 @@ DEFINE_REX_FUNC(isprint_8295C3F8) {
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r10.u32 + ctx.r11.u32);
 	// andi. r3,r11,343
 	ctx.r3.u64 = ctx.r11.u64 & 343;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blr 
 	return;
 }

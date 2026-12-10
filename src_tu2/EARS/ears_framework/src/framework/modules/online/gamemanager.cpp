@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnGameJoined) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82ab3d1c
 	if (ctx.cr6.eq) goto loc_82AB3D1C;
 	// lwz r11,528(r11)
@@ -120,7 +120,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnGameJoined) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82ab3d1c
 	if (ctx.cr6.eq) goto loc_82AB3D1C;
 loc_82AB3CB8:
@@ -162,7 +162,7 @@ loc_82AB3CB8:
 	ctx.lr = 0x82AB3CFC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpd cr6,r27,r3
-	ctx.cr6.compare<int64_t>(ctx.r27.s64, ctx.r3.s64, ctx.xer);
+	ctx.cr6.Compare<int64_t>(ctx.r27.s64, ctx.r3.s64, ctx.xer);
 	// beq cr6,0x82ab3d10
 	if (ctx.cr6.eq) goto loc_82AB3D10;
 	// addi r4,r1,84
@@ -176,7 +176,7 @@ loc_82AB3D10:
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmplw cr6,r31,r29
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// blt cr6,0x82ab3cb8
 	if (ctx.cr6.lt) goto loc_82AB3CB8;
 loc_82AB3D1C:
@@ -253,11 +253,11 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnDedicatedServerR
 	// lwz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82ab3da4
 	if (ctx.cr6.eq) goto loc_82AB3DA4;
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bne cr6,0x82ab3da4
 	if (!ctx.cr6.eq) goto loc_82AB3DA4;
 	// lwz r11,528(r11)
@@ -320,7 +320,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Framework__OnlineServices__GameManager__scalar_d
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23684(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23684, ctx.r11.u32);
 	// beq cr6,0x82ab3df8
@@ -588,7 +588,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__GameManager_82AB3F
 	// lwz r11,36(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 36);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab3fb8
 	if (ctx.cr6.eq) goto loc_82AB3FB8;
 	// lwz r10,0(r11)
@@ -729,7 +729,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnHostMigrationFin
 	// lwz r31,36(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + 36);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82ab40d0
 	if (ctx.cr6.eq) goto loc_82AB40D0;
 	// lwz r11,0(r31)
@@ -746,7 +746,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnHostMigrationFin
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82ab40d0
 	if (ctx.cr6.eq) goto loc_82AB40D0;
 	// lwz r3,8(r30)
@@ -768,7 +768,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnHostMigrationFin
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82ab40c4
 	if (ctx.cr6.eq) goto loc_82AB40C4;
 	// lwz r3,8(r30)
@@ -860,13 +860,13 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnPlayerJoin) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82ab41d4
 	if (ctx.cr6.eq) goto loc_82AB41D4;
 	// lwz r10,8(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82ab41d4
 	if (ctx.cr6.eq) goto loc_82AB41D4;
 	// lwz r10,80(r11)
@@ -917,7 +917,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnPlayerJoin) {
 	ctx.lr = 0x82AB41AC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpd cr6,r28,r3
-	ctx.cr6.compare<int64_t>(ctx.r28.s64, ctx.r3.s64, ctx.xer);
+	ctx.cr6.Compare<int64_t>(ctx.r28.s64, ctx.r3.s64, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x82ab41bc
@@ -928,7 +928,7 @@ loc_82AB41BC:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab41d4
 	if (ctx.cr6.eq) goto loc_82AB41D4;
 	// mr r4,r31
@@ -1077,7 +1077,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__CreateNetSession) 
 	ctx.lr = 0x82AB428C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab42a0
 	if (ctx.cr6.eq) goto loc_82AB42A0;
 	// bl 0x82ab7050
@@ -1108,7 +1108,7 @@ loc_82AB42A4:
 	ctx.lr = 0x82AB42C0;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab42e0
 	if (ctx.cr6.eq) goto loc_82AB42E0;
 	// lis r11,-32047
@@ -1131,7 +1131,7 @@ loc_82AB42E4:
 	// stw r3,8(r29)
 	REX_STORE_U32(ctx.r29.u32 + 8, ctx.r3.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// addi r4,r30,4
 	ctx.r4.s64 = ctx.r30.s64 + 4;
 	// bne cr6,0x82ab42f8
@@ -1174,7 +1174,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__DestroyNetSession)
 	// lwz r3,8(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab435c
 	if (ctx.cr6.eq) goto loc_82AB435C;
 	// li r4,0
@@ -1192,7 +1192,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__DestroyNetSession)
 	// lwz r3,24396(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 24396);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab435c
 	if (ctx.cr6.eq) goto loc_82AB435C;
 	// lwz r11,0(r3)
@@ -1216,7 +1216,7 @@ loc_82AB435C:
 	// lwz r3,-10120(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + -10120);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab4388
 	if (ctx.cr6.eq) goto loc_82AB4388;
 	// lwz r11,0(r3)
@@ -1275,7 +1275,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__scalar_deleting_de
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab43d8
 	if (ctx.cr6.eq) goto loc_82AB43D8;
 	// bl 0x822b6028
@@ -1326,7 +1326,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnPlayerLeave) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// lwz r11,23656(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 23656);
 	// lwz r3,36(r11)
@@ -1334,7 +1334,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnPlayerLeave) {
 	// beq cr6,0x82ab4458
 	if (ctx.cr6.eq) goto loc_82AB4458;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab444c
 	if (ctx.cr6.eq) goto loc_82AB444C;
 	// lwz r11,0(r3)
@@ -1349,7 +1349,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__GameManager__OnPlayerLeave) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82ab444c
 	if (ctx.cr6.eq) goto loc_82AB444C;
 	// mr r4,r31

@@ -1168,13 +1168,13 @@ DEFINE_REX_FUNC(sub_829CF398) {
 	// clrlwi r10,r11,2
 	ctx.r10.u64 = ctx.r11.u32 & 0x3FFFFFFF;
 	// cmpw cr6,r10,r8
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r8.s32, ctx.xer);
 	// bge cr6,0x829cf44c
 	if (!ctx.cr6.lt) goto loc_829CF44C;
 	// rlwinm r11,r11,0,0,0
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x829cf418
 	if (!ctx.cr6.eq) goto loc_829CF418;
 	// lwz r11,0(r13)
@@ -1228,7 +1228,7 @@ loc_829CF44C:
 	// lwz r7,0(r31)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmpwi cr6,r8,4
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, 4, ctx.xer);
 	// stw r8,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r8.u32);
 	// lwz r4,0(r30)
@@ -1245,7 +1245,7 @@ loc_829CF44C:
 	ctx.r5.u64 = ctx.r4.u64 - ctx.r7.u64;
 loc_829CF478:
 	// lfs f0,4(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r9,r9,4
@@ -1257,7 +1257,7 @@ loc_829CF478:
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + ctx.r11.u32);
 	ctx.f13.f64 = double(temp.f32);
 	// cmpw cr6,r9,r6
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r6.s32, ctx.xer);
 	// stfs f13,0(r11)
 	temp.f32 = float(ctx.f13.f64);
 	REX_STORE_U32(ctx.r11.u32 + 0, temp.u32);
@@ -1281,7 +1281,7 @@ loc_829CF478:
 	if (ctx.cr6.lt) goto loc_829CF478;
 loc_829CF4A8:
 	// cmpw cr6,r9,r8
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
 	// bge cr6,0x829cf4d4
 	if (!ctx.cr6.lt) goto loc_829CF4D4;
 	// subf r8,r9,r8
@@ -1296,7 +1296,7 @@ loc_829CF4A8:
 	ctx.ctr.u64 = ctx.r8.u64;
 loc_829CF4C4:
 	// lfsx f0,r11,r10
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + ctx.r10.u32);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r11)

@@ -21,7 +21,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,14352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14352);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,5776(r10)
@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -76,7 +76,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,14376(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14376);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,5804(r10)
@@ -159,7 +159,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14376(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14376);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -189,7 +189,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14376(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14376);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -219,7 +219,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14376(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14376);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -247,7 +247,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,14444(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14444);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,5932(r10)
@@ -272,7 +272,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14444(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14444);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -302,7 +302,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14444(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14444);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -332,7 +332,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14444(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14444);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -360,7 +360,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,14996(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14996);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,5996(r10)
@@ -385,7 +385,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14996(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14996);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -415,7 +415,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14996(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14996);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -445,7 +445,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,14996(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14996);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -473,7 +473,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15092(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15092);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,23916(r10)
@@ -498,7 +498,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15092(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15092);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -528,7 +528,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15092(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15092);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -558,7 +558,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15092(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15092);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -586,7 +586,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15384(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15384);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,24076(r10)
@@ -611,7 +611,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15384(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15384);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -641,7 +641,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15384(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15384);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -671,7 +671,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15384(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15384);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -699,7 +699,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15472);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,24268(r10)
@@ -724,7 +724,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -754,7 +754,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -784,7 +784,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -812,7 +812,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15500);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,24340(r10)
@@ -837,7 +837,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -867,7 +867,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -897,7 +897,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -925,7 +925,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15628);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,24696(r10)
@@ -950,7 +950,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -980,7 +980,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1010,7 +1010,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1038,7 +1038,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15684(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15684);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,25488(r10)
@@ -1063,7 +1063,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15684(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15684);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1093,7 +1093,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15684(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15684);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1123,7 +1123,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15684(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15684);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1151,7 +1151,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15740(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15740);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,25816(r10)
@@ -1176,7 +1176,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15740(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15740);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1206,7 +1206,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15740(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15740);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1236,7 +1236,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15740(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15740);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1264,7 +1264,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15844);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27320(r10)
@@ -1289,7 +1289,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1319,7 +1319,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1349,7 +1349,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1377,7 +1377,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15864(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15864);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27336(r10)
@@ -1402,7 +1402,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15864(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15864);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1432,7 +1432,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15864(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15864);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1462,7 +1462,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15864(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15864);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1490,7 +1490,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15884(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15884);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27364(r10)
@@ -1515,7 +1515,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15884(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15884);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1545,7 +1545,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15884(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15884);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1575,7 +1575,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15884(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15884);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1603,7 +1603,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15908(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15908);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27852(r10)
@@ -1628,7 +1628,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15908(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15908);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1658,7 +1658,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15908(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15908);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1688,7 +1688,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15908(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15908);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1716,7 +1716,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,15932(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15932);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27868(r10)
@@ -1741,7 +1741,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15932(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15932);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1771,7 +1771,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15932(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15932);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1801,7 +1801,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,15932(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 15932);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1829,7 +1829,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,16324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16324);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27888(r10)
@@ -1854,7 +1854,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1884,7 +1884,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -1914,7 +1914,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -1942,7 +1942,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,16352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16352);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,27920(r10)
@@ -1967,7 +1967,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -1997,7 +1997,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2027,7 +2027,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16352(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16352);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2055,7 +2055,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32047
 	ctx.r10.s64 = -2100232192;
 	// lfs f0,16440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16440);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,30604(r10)
@@ -2080,7 +2080,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2110,7 +2110,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2140,7 +2140,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,16440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2168,7 +2168,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32046
 	ctx.r10.s64 = -2100166656;
 	// lfs f0,16668(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16668);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25308(r10)
@@ -2193,7 +2193,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16668(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16668);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2223,7 +2223,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16668(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16668);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2253,7 +2253,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16668(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16668);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2281,7 +2281,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32046
 	ctx.r10.s64 = -2100166656;
 	// lfs f0,16816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16816);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-23048(r10)
@@ -2306,7 +2306,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2336,7 +2336,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2366,7 +2366,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2394,7 +2394,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32046
 	ctx.r10.s64 = -2100166656;
 	// lfs f0,16868(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16868);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-22216(r10)
@@ -2419,7 +2419,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16868(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16868);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2449,7 +2449,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16868(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16868);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2479,7 +2479,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,16868(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16868);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2507,7 +2507,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-14164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14164);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-29544(r10)
@@ -2532,7 +2532,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2562,7 +2562,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2592,7 +2592,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2620,7 +2620,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-14140(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14140);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-29012(r10)
@@ -2645,7 +2645,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14140(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14140);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2675,7 +2675,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14140(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14140);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2705,7 +2705,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14140(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14140);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2733,7 +2733,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-14104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14104);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-27172(r10)
@@ -2758,7 +2758,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2788,7 +2788,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2818,7 +2818,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2846,7 +2846,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-14076(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14076);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-26384(r10)
@@ -2871,7 +2871,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14076(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14076);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -2901,7 +2901,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14076(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14076);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -2931,7 +2931,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14076(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14076);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -2959,7 +2959,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-14028(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14028);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-26364(r10)
@@ -2984,7 +2984,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14028(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14028);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3014,7 +3014,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14028(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14028);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3044,7 +3044,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-14028(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -14028);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3072,7 +3072,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29828(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29828);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-26332(r10)
@@ -3097,7 +3097,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29828(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29828);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3127,7 +3127,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29828(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29828);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3157,7 +3157,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29828(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29828);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3185,7 +3185,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29804(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29804);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25612(r10)
@@ -3210,7 +3210,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29804(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29804);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3240,7 +3240,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29804(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29804);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3270,7 +3270,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29804(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29804);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3298,7 +3298,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29736);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25592(r10)
@@ -3323,7 +3323,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3353,7 +3353,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3383,7 +3383,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3411,7 +3411,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29664(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29664);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25572(r10)
@@ -3436,7 +3436,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29664(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29664);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3466,7 +3466,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29664(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29664);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3496,7 +3496,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29664(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29664);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3524,7 +3524,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29596(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29596);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25552(r10)
@@ -3549,7 +3549,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29596(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29596);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3579,7 +3579,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29596(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29596);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3609,7 +3609,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29596(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29596);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3637,7 +3637,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29524);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25524(r10)
@@ -3662,7 +3662,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3692,7 +3692,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3722,7 +3722,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3750,7 +3750,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29460(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29460);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25496(r10)
@@ -3775,7 +3775,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29460(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29460);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3805,7 +3805,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29460(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29460);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3835,7 +3835,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29460(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29460);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3863,7 +3863,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29392(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29392);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25476(r10)
@@ -3888,7 +3888,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29392(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29392);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -3918,7 +3918,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29392(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29392);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -3948,7 +3948,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29392(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29392);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -3976,7 +3976,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29324);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25460(r10)
@@ -4001,7 +4001,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4031,7 +4031,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4061,7 +4061,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29324(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4089,7 +4089,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29256(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29256);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25444(r10)
@@ -4114,7 +4114,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29256(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29256);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4144,7 +4144,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29256(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29256);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4174,7 +4174,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29256(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29256);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4202,7 +4202,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29188(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29188);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25428(r10)
@@ -4227,7 +4227,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29188(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29188);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4257,7 +4257,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29188(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29188);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4287,7 +4287,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29188(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29188);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4315,7 +4315,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29120(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29120);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25388(r10)
@@ -4340,7 +4340,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29120(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29120);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4370,7 +4370,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29120(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29120);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4400,7 +4400,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29120(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29120);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4428,7 +4428,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-29052(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29052);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25064(r10)
@@ -4453,7 +4453,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29052(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29052);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4483,7 +4483,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29052(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29052);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4513,7 +4513,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-29052(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29052);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4541,7 +4541,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28984(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28984);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25044(r10)
@@ -4566,7 +4566,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28984(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28984);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4596,7 +4596,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28984(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28984);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4626,7 +4626,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28984(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28984);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4654,7 +4654,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28916(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28916);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25028(r10)
@@ -4679,7 +4679,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28916(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28916);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4709,7 +4709,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28916(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28916);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4739,7 +4739,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28916(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28916);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4767,7 +4767,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28848);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-25012(r10)
@@ -4792,7 +4792,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4822,7 +4822,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4852,7 +4852,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4880,7 +4880,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28780);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24992(r10)
@@ -4905,7 +4905,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -4935,7 +4935,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -4965,7 +4965,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -4993,7 +4993,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28712(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28712);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24976(r10)
@@ -5018,7 +5018,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28712(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28712);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5048,7 +5048,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28712(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28712);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5078,7 +5078,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28712(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28712);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5106,7 +5106,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28644(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28644);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24956(r10)
@@ -5131,7 +5131,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28644(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28644);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5161,7 +5161,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28644(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28644);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5191,7 +5191,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28644(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28644);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5219,7 +5219,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28576(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28576);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24936(r10)
@@ -5244,7 +5244,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28576(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28576);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5274,7 +5274,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28576(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28576);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5304,7 +5304,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28576(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28576);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5332,7 +5332,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28508);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24904(r10)
@@ -5357,7 +5357,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5387,7 +5387,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5417,7 +5417,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5445,7 +5445,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28440);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24888(r10)
@@ -5470,7 +5470,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5500,7 +5500,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5530,7 +5530,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28440(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28440);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5558,7 +5558,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28372);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24872(r10)
@@ -5583,7 +5583,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5613,7 +5613,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5643,7 +5643,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5671,7 +5671,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28304(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28304);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24848(r10)
@@ -5696,7 +5696,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28304(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28304);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5726,7 +5726,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28304(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28304);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5756,7 +5756,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28304(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28304);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5784,7 +5784,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28236(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28236);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24828(r10)
@@ -5809,7 +5809,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28236(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28236);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5839,7 +5839,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28236(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28236);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5869,7 +5869,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28236(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28236);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -5897,7 +5897,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28164);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24812(r10)
@@ -5922,7 +5922,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -5952,7 +5952,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -5982,7 +5982,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28164(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28164);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6010,7 +6010,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28100(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28100);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24664(r10)
@@ -6035,7 +6035,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28100(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28100);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6065,7 +6065,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28100(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28100);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6095,7 +6095,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28100(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28100);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6123,7 +6123,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-28068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28068);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24628(r10)
@@ -6148,7 +6148,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6178,7 +6178,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6208,7 +6208,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-28068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -28068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6236,7 +6236,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27992(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27992);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24548(r10)
@@ -6261,7 +6261,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27992(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27992);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6291,7 +6291,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27992(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27992);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6321,7 +6321,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27992(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27992);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6349,7 +6349,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27968(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27968);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-24472(r10)
@@ -6374,7 +6374,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27968(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27968);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6404,7 +6404,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27968(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27968);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6434,7 +6434,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27968(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27968);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6462,7 +6462,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27836(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27836);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-19808(r10)
@@ -6487,7 +6487,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27836(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27836);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6517,7 +6517,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27836(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27836);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6547,7 +6547,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27836(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27836);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6575,7 +6575,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27816);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-19376(r10)
@@ -6600,7 +6600,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6630,7 +6630,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6660,7 +6660,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27816(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27816);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6688,7 +6688,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27792(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27792);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-19224(r10)
@@ -6713,7 +6713,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27792(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27792);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6743,7 +6743,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27792(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27792);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6773,7 +6773,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27792(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27792);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6801,7 +6801,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27764);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-18524(r10)
@@ -6826,7 +6826,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6856,7 +6856,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6886,7 +6886,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -6914,7 +6914,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27736);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-18500(r10)
@@ -6939,7 +6939,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -6969,7 +6969,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -6999,7 +6999,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7027,7 +7027,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27708(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27708);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-18344(r10)
@@ -7052,7 +7052,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27708(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27708);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7082,7 +7082,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27708(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27708);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7112,7 +7112,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27708(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27708);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7140,7 +7140,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27680);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-17496(r10)
@@ -7165,7 +7165,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7195,7 +7195,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7225,7 +7225,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7253,7 +7253,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27656);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-17480(r10)
@@ -7278,7 +7278,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7308,7 +7308,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7338,7 +7338,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7366,7 +7366,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27628);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4476(r10)
@@ -7391,7 +7391,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7421,7 +7421,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7451,7 +7451,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27628(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27628);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7479,7 +7479,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27604(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27604);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4412(r10)
@@ -7504,7 +7504,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27604(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27604);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7534,7 +7534,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27604(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27604);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7564,7 +7564,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27604(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27604);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7592,7 +7592,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27568(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27568);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4392(r10)
@@ -7617,7 +7617,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27568(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27568);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7647,7 +7647,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27568(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27568);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7677,7 +7677,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27568(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27568);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7705,7 +7705,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27472);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4376(r10)
@@ -7730,7 +7730,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7760,7 +7760,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7790,7 +7790,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27472(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27472);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7818,7 +7818,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27372);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4356(r10)
@@ -7843,7 +7843,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7873,7 +7873,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -7903,7 +7903,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27372(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -7931,7 +7931,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27344(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27344);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4336(r10)
@@ -7956,7 +7956,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27344(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27344);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -7986,7 +7986,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27344(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27344);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8016,7 +8016,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27344(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27344);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8044,7 +8044,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27200(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27200);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4188(r10)
@@ -8069,7 +8069,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27200(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27200);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8099,7 +8099,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27200(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27200);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8129,7 +8129,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27200(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27200);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8157,7 +8157,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27176(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27176);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-4172(r10)
@@ -8182,7 +8182,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27176(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27176);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8212,7 +8212,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27176(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27176);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8242,7 +8242,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27176(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27176);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8270,7 +8270,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27144(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27144);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3784(r10)
@@ -8295,7 +8295,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27144(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27144);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8325,7 +8325,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27144(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27144);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8355,7 +8355,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27144(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27144);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8383,7 +8383,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-27068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27068);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3768(r10)
@@ -8408,7 +8408,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8438,7 +8438,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8468,7 +8468,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-27068(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -27068);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8496,7 +8496,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26848);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3752(r10)
@@ -8521,7 +8521,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8551,7 +8551,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8581,7 +8581,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26848(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26848);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8609,7 +8609,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26784(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26784);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3612(r10)
@@ -8634,7 +8634,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26784(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26784);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8664,7 +8664,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26784(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26784);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8694,7 +8694,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26784(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26784);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8722,7 +8722,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26764);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3596(r10)
@@ -8747,7 +8747,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8777,7 +8777,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8807,7 +8807,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26764(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26764);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8835,7 +8835,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26736);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3560(r10)
@@ -8860,7 +8860,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -8890,7 +8890,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -8920,7 +8920,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26736(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26736);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -8948,7 +8948,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26672(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26672);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3444(r10)
@@ -8973,7 +8973,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26672(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26672);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9003,7 +9003,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26672(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26672);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9033,7 +9033,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26672(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26672);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9061,7 +9061,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26648(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26648);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3420(r10)
@@ -9086,7 +9086,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26648(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26648);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9116,7 +9116,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26648(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26648);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9146,7 +9146,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26648(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26648);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9174,7 +9174,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26624);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3260(r10)
@@ -9199,7 +9199,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9229,7 +9229,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9259,7 +9259,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9287,7 +9287,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26592(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26592);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3244(r10)
@@ -9312,7 +9312,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26592(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26592);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9342,7 +9342,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26592(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26592);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9372,7 +9372,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26592(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26592);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9400,7 +9400,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26524);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3228(r10)
@@ -9425,7 +9425,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9455,7 +9455,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9485,7 +9485,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26524(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26524);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9513,7 +9513,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-26500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26500);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-3212(r10)
@@ -9538,7 +9538,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9568,7 +9568,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9598,7 +9598,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-26500(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26500);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9626,7 +9626,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-25960(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25960);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-2828(r10)
@@ -9651,7 +9651,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25960(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25960);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9681,7 +9681,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25960(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25960);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9711,7 +9711,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25960(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25960);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9739,7 +9739,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-25920(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25920);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,2148(r10)
@@ -9764,7 +9764,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25920(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25920);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9794,7 +9794,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25920(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25920);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9824,7 +9824,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-25920(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -25920);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9852,7 +9852,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-13040(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -13040);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,2168(r10)
@@ -9877,7 +9877,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-13040(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -13040);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -9907,7 +9907,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-13040(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -13040);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -9937,7 +9937,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-13040(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -13040);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -9965,7 +9965,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-12480(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12480);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,2188(r10)
@@ -9990,7 +9990,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12480(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12480);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10020,7 +10020,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12480(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12480);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10050,7 +10050,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12480(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12480);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10078,7 +10078,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-12456(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12456);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13364(r10)
@@ -10103,7 +10103,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12456(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12456);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10133,7 +10133,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12456(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12456);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10163,7 +10163,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12456(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12456);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10191,7 +10191,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-12432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12432);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13380(r10)
@@ -10216,7 +10216,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10246,7 +10246,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10276,7 +10276,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10304,7 +10304,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-12204(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12204);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,15156(r10)
@@ -10329,7 +10329,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12204(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12204);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10359,7 +10359,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12204(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12204);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10389,7 +10389,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12204(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12204);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10417,7 +10417,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-12132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12132);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,16772(r10)
@@ -10442,7 +10442,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10472,7 +10472,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10502,7 +10502,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-12132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -12132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10530,7 +10530,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-11768(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11768);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,17164(r10)
@@ -10555,7 +10555,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11768(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11768);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10585,7 +10585,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11768(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11768);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10615,7 +10615,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11768(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11768);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10643,7 +10643,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32045
 	ctx.r10.s64 = -2100101120;
 	// lfs f0,-11744(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11744);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,20400(r10)
@@ -10668,7 +10668,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11744(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11744);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10698,7 +10698,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11744(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11744);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10728,7 +10728,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,-11744(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11744);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10756,7 +10756,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11720(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11720);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-32332(r10)
@@ -10781,7 +10781,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11720(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11720);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10811,7 +10811,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11720(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11720);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10841,7 +10841,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11720(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11720);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10869,7 +10869,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11680);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-30268(r10)
@@ -10894,7 +10894,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -10924,7 +10924,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -10954,7 +10954,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -10982,7 +10982,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11656);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-30168(r10)
@@ -11007,7 +11007,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11037,7 +11037,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11067,7 +11067,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11095,7 +11095,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11632(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11632);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-30152(r10)
@@ -11120,7 +11120,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11632(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11632);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11150,7 +11150,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11632(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11632);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11180,7 +11180,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11632(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11632);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11208,7 +11208,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11432);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-29824(r10)
@@ -11233,7 +11233,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11263,7 +11263,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11293,7 +11293,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11432(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11432);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11321,7 +11321,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11400(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11400);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-29768(r10)
@@ -11346,7 +11346,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11400(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11400);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11376,7 +11376,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11400(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11400);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11406,7 +11406,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11400(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11400);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11434,7 +11434,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11336(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11336);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-27096(r10)
@@ -11459,7 +11459,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11336(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11336);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11489,7 +11489,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11336(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11336);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11519,7 +11519,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11336(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11336);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11547,7 +11547,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-11312(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11312);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-27080(r10)
@@ -11572,7 +11572,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11312(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11312);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11602,7 +11602,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11312(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11312);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11632,7 +11632,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-11312(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -11312);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11660,7 +11660,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-10756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10756);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-26636(r10)
@@ -11685,7 +11685,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11715,7 +11715,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11745,7 +11745,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11773,7 +11773,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-10716(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10716);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-26620(r10)
@@ -11798,7 +11798,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10716(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10716);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11828,7 +11828,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10716(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10716);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11858,7 +11858,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10716(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10716);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11886,7 +11886,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-10680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10680);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-22468(r10)
@@ -11911,7 +11911,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -11941,7 +11941,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -11971,7 +11971,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-10680(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10680);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -11999,7 +11999,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-8584(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8584);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-21404(r10)
@@ -12024,7 +12024,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8584(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8584);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12054,7 +12054,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8584(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8584);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12084,7 +12084,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8584(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8584);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12112,7 +12112,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-8556(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8556);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-21320(r10)
@@ -12137,7 +12137,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8556(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8556);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12167,7 +12167,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8556(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8556);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12197,7 +12197,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8556(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8556);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12225,7 +12225,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-8508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8508);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-21300(r10)
@@ -12250,7 +12250,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12280,7 +12280,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12310,7 +12310,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8508(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8508);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12338,7 +12338,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-8452(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8452);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-21284(r10)
@@ -12363,7 +12363,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8452(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8452);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12393,7 +12393,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8452(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8452);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12423,7 +12423,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8452(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8452);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12451,7 +12451,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-8428(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8428);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-21268(r10)
@@ -12476,7 +12476,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8428(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8428);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12506,7 +12506,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8428(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8428);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12536,7 +12536,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-8428(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -8428);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12564,7 +12564,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-7860(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7860);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-12032(r10)
@@ -12589,7 +12589,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7860(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7860);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12619,7 +12619,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7860(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7860);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12649,7 +12649,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7860(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7860);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12677,7 +12677,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-7656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7656);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-11996(r10)
@@ -12702,7 +12702,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12732,7 +12732,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12762,7 +12762,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7656(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7656);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12790,7 +12790,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-7624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7624);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-11692(r10)
@@ -12815,7 +12815,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12845,7 +12845,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12875,7 +12875,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7624(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7624);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -12903,7 +12903,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-7148(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7148);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-10260(r10)
@@ -12928,7 +12928,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7148(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7148);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -12958,7 +12958,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7148(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7148);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -12988,7 +12988,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7148(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7148);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13016,7 +13016,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,-7108(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7108);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-10244(r10)
@@ -13041,7 +13041,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7108(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7108);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13071,7 +13071,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7108(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7108);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13101,7 +13101,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,-7108(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -7108);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13129,7 +13129,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,8756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8756);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-9984(r10)
@@ -13154,7 +13154,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13184,7 +13184,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13214,7 +13214,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8756(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8756);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13242,7 +13242,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,8780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8780);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-5808(r10)
@@ -13267,7 +13267,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13297,7 +13297,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13327,7 +13327,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8780(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8780);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13355,7 +13355,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,8844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8844);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,11012(r10)
@@ -13380,7 +13380,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13410,7 +13410,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13440,7 +13440,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,8844(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8844);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13468,7 +13468,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9048(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9048);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,11852(r10)
@@ -13493,7 +13493,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9048(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9048);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13523,7 +13523,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9048(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9048);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13553,7 +13553,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9048(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9048);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13581,7 +13581,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9072(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9072);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13216(r10)
@@ -13606,7 +13606,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9072(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9072);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13636,7 +13636,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9072(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9072);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13666,7 +13666,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9072(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9072);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13694,7 +13694,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9104);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13508(r10)
@@ -13719,7 +13719,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13749,7 +13749,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13779,7 +13779,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9104(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9104);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13807,7 +13807,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9132);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13648(r10)
@@ -13832,7 +13832,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13862,7 +13862,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -13892,7 +13892,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9132(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -13920,7 +13920,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9212(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9212);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13728(r10)
@@ -13945,7 +13945,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9212(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9212);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -13975,7 +13975,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9212(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9212);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -14005,7 +14005,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9212(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9212);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)
@@ -14033,7 +14033,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r10,-32044
 	ctx.r10.s64 = -2100035584;
 	// lfs f0,9328(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9328);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,13880(r10)
@@ -14058,7 +14058,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9328(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9328);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2484(r10)
@@ -14088,7 +14088,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9328(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9328);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)
@@ -14118,7 +14118,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_CONVERSION_FACTOR_
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,9328(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9328);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2492(r10)

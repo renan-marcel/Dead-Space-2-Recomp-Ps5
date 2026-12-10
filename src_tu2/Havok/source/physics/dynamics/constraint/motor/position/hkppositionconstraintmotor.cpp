@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(hkpPositionConstraintMotor__hkpPositionConstraintMotor) {
 	// lis r7,-32256
 	ctx.r7.s64 = -2113929216;
 	// lfs f13,9796(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9796);
 	ctx.f13.f64 = double(temp.f32);
 	// lis r6,-32242
@@ -148,7 +148,7 @@ DEFINE_REX_FUNC(hkpPositionConstraintMotor__clone) {
 	// stb r10,8(r3)
 	REX_STORE_U8(ctx.r3.u32 + 8, ctx.r10.u8);
 	// lfs f0,12(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)

@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(lua_rand_824E0020) {
 	// and r5,r11,r10
 	ctx.r5.u64 = ctx.r11.u64 & ctx.r10.u64;
 	// lfs f0,-26148(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + -26148);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r11,r11,1

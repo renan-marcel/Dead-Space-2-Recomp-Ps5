@@ -523,7 +523,7 @@ DEFINE_REX_FUNC(sub_82586B18) {
 	// addi r10,r31,24
 	ctx.r10.s64 = ctx.r31.s64 + 24;
 	// cmplwi cr6,r11,8
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
 	// bge cr6,0x82586b64
 	if (!ctx.cr6.lt) goto loc_82586B64;
 	// addi r8,r11,1

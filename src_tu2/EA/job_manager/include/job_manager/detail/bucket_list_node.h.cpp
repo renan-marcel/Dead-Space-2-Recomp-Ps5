@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Job__Dependency_10__B
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x821d423c
 	if (ctx.cr6.eq) goto loc_821D423C;
 	// mr r3,r31
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Job__Dependency_10__L
 	// lwz r3,320(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 320);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821d4288
 	if (ctx.cr6.eq) goto loc_821D4288;
 	// bl 0x821d4260
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Job__Dependency_10__A
 	// mr r29,r4
 	ctx.r29.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
 	// blt cr6,0x821d435c
 	if (ctx.cr6.lt) goto loc_821D435C;
 	// lis r11,-32232
@@ -182,7 +182,7 @@ loc_821D42D8:
 	// lwz r11,320(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 320);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821d434c
 	if (!ctx.cr6.eq) goto loc_821D434C;
 	// lwz r3,13824(r27)
@@ -207,7 +207,7 @@ loc_821D42D8:
 	ctx.lr = 0x821D430C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821d4344
 	if (ctx.cr0.eq) goto loc_821D4344;
 	// li r10,10
@@ -250,7 +250,7 @@ loc_821D434C:
 	// lwz r11,324(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 324);
 	// cmplwi cr6,r11,10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
 	// bge cr6,0x821d42d8
 	if (!ctx.cr6.lt) goto loc_821D42D8;
 loc_821D435C:
@@ -316,7 +316,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Job__6__BucketListNod
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x821d43ec
 	if (ctx.cr6.eq) goto loc_821D43EC;
 	// mr r3,r31
@@ -388,7 +388,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Job__6__Add) {
 	// mr r27,r4
 	ctx.r27.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,6
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
 	// blt cr6,0x821d44a4
 	if (ctx.cr6.lt) goto loc_821D44A4;
 	// lis r11,-32232
@@ -403,7 +403,7 @@ loc_821D4440:
 	// lwz r11,24(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821d4494
 	if (!ctx.cr6.eq) goto loc_821D4494;
 	// lwz r3,13824(r29)
@@ -428,7 +428,7 @@ loc_821D4440:
 	ctx.lr = 0x821D4474;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821d448c
 	if (ctx.cr0.eq) goto loc_821D448C;
 	// stw r28,24(r3)
@@ -451,7 +451,7 @@ loc_821D4494:
 	// lwz r11,28(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r11,6
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
 	// bge cr6,0x821d4440
 	if (!ctx.cr6.lt) goto loc_821D4440;
 loc_821D44A4:
@@ -503,7 +503,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Event_10__BucketListN
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x821d4514
 	if (ctx.cr6.eq) goto loc_821D4514;
 	// mr r3,r31
@@ -573,7 +573,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Event_16__Clear) {
 	// lwz r3,256(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 256);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821d4560
 	if (ctx.cr6.eq) goto loc_821D4560;
 	// li r4,1
@@ -626,7 +626,7 @@ DEFINE_REX_FUNC(EA__Jobs__Detail__BucketListNode_EA__Jobs__Event_16__Add) {
 	// mr r27,r4
 	ctx.r27.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,16
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// blt cr6,0x821d4628
 	if (ctx.cr6.lt) goto loc_821D4628;
 	// lis r11,-32232
@@ -641,7 +641,7 @@ loc_821D45B0:
 	// lwz r11,256(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 256);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821d4618
 	if (!ctx.cr6.eq) goto loc_821D4618;
 	// lwz r3,13824(r28)
@@ -666,7 +666,7 @@ loc_821D45B0:
 	ctx.lr = 0x821D45E4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821d4610
 	if (ctx.cr0.eq) goto loc_821D4610;
 	// li r10,16
@@ -703,7 +703,7 @@ loc_821D4618:
 	// lwz r11,260(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 260);
 	// cmplwi cr6,r11,16
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// bge cr6,0x821d45b0
 	if (!ctx.cr6.lt) goto loc_821D45B0;
 loc_821D4628:

@@ -272,7 +272,7 @@ DEFINE_REX_FUNC(hkAgent3Bridge__create) {
 	// lwz r11,16(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 16);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// lwz r10,12(r8)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r8.u32 + 12);
 	// addi r8,r9,1440

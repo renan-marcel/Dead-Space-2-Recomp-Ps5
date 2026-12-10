@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(hkpCollidable__checkPerformance) {
 	// mr r29,r4
 	ctx.r29.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8230afc4
 	if (!ctx.cr6.eq) goto loc_8230AFC4;
 	// stb r11,0(r3)
@@ -222,7 +222,7 @@ loc_8230AFC4:
 	// li r30,100
 	ctx.r30.s64 = 100;
 	// cmpwi cr6,r10,9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 9, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 9, ctx.xer);
 	// bne cr6,0x8230b000
 	if (!ctx.cr6.eq) goto loc_8230B000;
 	// lwz r10,16(r11)
@@ -255,7 +255,7 @@ loc_8230B000:
 	// lwz r10,12(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmpwi cr6,r10,23
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 23, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 23, ctx.xer);
 	// bne cr6,0x8230b038
 	if (!ctx.cr6.eq) goto loc_8230B038;
 	// lwz r10,16(r11)
@@ -288,7 +288,7 @@ loc_8230B038:
 	// lwz r10,12(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmpwi cr6,r10,7
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 7, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 7, ctx.xer);
 	// bne cr6,0x8230b070
 	if (!ctx.cr6.eq) goto loc_8230B070;
 	// lwz r10,16(r11)

@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(rw__audio__core__Resample__CreateInstance) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821f2e10
 	if (ctx.cr6.eq) goto loc_821F2E10;
 	// lis r11,-32232
@@ -125,7 +125,7 @@ loc_821F2E10:
 	// stb r9,81(r31)
 	REX_STORE_U8(ctx.r31.u32 + 81, ctx.r9.u8);
 	// lfs f13,520(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 520);
 	ctx.f13.f64 = double(temp.f32);
 	// stfs f13,64(r31)

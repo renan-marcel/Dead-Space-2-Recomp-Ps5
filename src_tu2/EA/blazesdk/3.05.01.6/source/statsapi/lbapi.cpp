@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__findLeaderboard) {
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x82a9e86c
 	if (ctx.cr6.eq) goto loc_82A9E86C;
 	// lwz r3,4(r11)
@@ -179,7 +179,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__getLeaderboardGroupCb) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bne cr6,0x82aa00c0
 	if (!ctx.cr6.eq) goto loc_82AA00C0;
 	// lwz r11,36(r4)
@@ -208,7 +208,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__getLeaderboardGroupCb) {
 	// lwz r11,96(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 96);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x82aa00bc
 	if (!ctx.cr6.eq) goto loc_82AA00BC;
 	// lbz r11,644(r30)
@@ -239,7 +239,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__getLeaderboardGroupCb) {
 	ctx.lr = 0x82AA0068;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82aa0088
 	if (ctx.cr0.eq) goto loc_82AA0088;
 	// mr r5,r29
@@ -354,7 +354,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__getLeaderboardTreeAsyncCb) {
 	// stw r31,8(r11)
 	REX_STORE_U32(ctx.r11.u32 + 8, ctx.r31.u32);
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// stw r31,12(r11)
 	REX_STORE_U32(ctx.r11.u32 + 12, ctx.r31.u32);
 	// beq cr6,0x82aa01e0
@@ -385,7 +385,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__getLeaderboardTreeAsyncCb) {
 	// lwz r28,88(r1)
 	ctx.r28.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplw cr6,r28,r11
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x82aa01a0
 	if (ctx.cr6.eq) goto loc_82AA01A0;
 	// lbz r11,644(r30)
@@ -434,7 +434,7 @@ loc_82AA01A0:
 	Blaze__JobScheduler__getFunctorFromDirectory(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82aa0234
 	if (ctx.cr0.eq) goto loc_82AA0234;
 	// lwz r11,0(r25)
@@ -458,7 +458,7 @@ loc_82AA01E0:
 	// lbz r11,88(r29)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r29.u32 + 88);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x82aa022c
 	if (ctx.cr0.eq) goto loc_82AA022C;
 	// lwz r11,376(r30)
@@ -476,7 +476,7 @@ loc_82AA01E0:
 	Blaze__JobScheduler__getFunctorFromDirectory(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82aa0228
 	if (ctx.cr0.eq) goto loc_82AA0228;
 	// lwz r11,76(r29)
@@ -555,7 +555,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__removeLeaderboardTree) {
 	// lwz r29,80(r1)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r29,r11
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x82aa02c4
 	if (ctx.cr6.eq) goto loc_82AA02C4;
 	// lbz r11,644(r30)
@@ -656,7 +656,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__retrieveLeaderboard) {
 	// stw r26,132(r1)
 	REX_STORE_U32(ctx.r1.u32 + 132, ctx.r26.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82aa16f0
 	if (ctx.cr6.eq) goto loc_82AA16F0;
 	// li r5,0
@@ -865,7 +865,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__requestLeaderboardTree) {
 	// lwz r24,112(r1)
 	ctx.r24.u64 = REX_LOAD_U32(ctx.r1.u32 + 112);
 	// cmplw cr6,r24,r11
-	ctx.cr6.compare<uint32_t>(ctx.r24.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r24.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x82aa1984
 	if (!ctx.cr6.eq) goto loc_82AA1984;
 	// lbz r11,644(r31)
@@ -898,7 +898,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__requestLeaderboardTree) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82aa18a4
 	if (ctx.cr0.eq) goto loc_82AA18A4;
 	// mr r5,r31
@@ -1061,7 +1061,7 @@ loc_82AA1984:
 	// mr r3,r27
 	ctx.r3.u64 = ctx.r27.u64;
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// lwz r11,104(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 104);
 	// stw r11,108(r1)
@@ -1165,7 +1165,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__requestLeaderboard) {
 	Blaze__Stats__LeaderboardAPI__findLeaderboard(ctx, base);
 	// mr. r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r28.s32, 0, ctx.xer);
 	// beq 0x82aa1fa0
 	if (ctx.cr0.eq) goto loc_82AA1FA0;
 	// lwz r11,376(r31)
@@ -1303,7 +1303,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__releaseLeaderboardHierarchy) {
 	// lwz r29,80(r1)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r29,r28
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r28.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r28.u32, ctx.xer);
 	// beq cr6,0x82aa20a0
 	if (ctx.cr6.eq) goto loc_82AA20A0;
 	// lwz r27,84(r1)
@@ -1312,7 +1312,7 @@ loc_82AA203C:
 	// lwz r3,4(r29)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r29.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82aa2080
 	if (ctx.cr6.eq) goto loc_82AA2080;
 	// lwz r11,0(r3)
@@ -1357,11 +1357,11 @@ loc_82AA2088:
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r27.u32 + 0);
 loc_82AA2090:
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82aa2088
 	if (ctx.cr6.eq) goto loc_82AA2088;
 	// cmplw cr6,r29,r28
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r28.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r28.u32, ctx.xer);
 	// bne cr6,0x82aa203c
 	if (!ctx.cr6.eq) goto loc_82AA203C;
 loc_82AA20A0:
@@ -1396,7 +1396,7 @@ loc_82AA20A0:
 	// lwz r30,80(r1)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r30,r28
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r28.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r28.u32, ctx.xer);
 	// beq cr6,0x82aa2148
 	if (ctx.cr6.eq) goto loc_82AA2148;
 	// lwz r27,84(r1)
@@ -1405,7 +1405,7 @@ loc_82AA20E4:
 	// lwz r3,4(r30)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r30.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82aa2128
 	if (ctx.cr6.eq) goto loc_82AA2128;
 	// lwz r11,0(r3)
@@ -1450,11 +1450,11 @@ loc_82AA2130:
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r27.u32 + 0);
 loc_82AA2138:
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82aa2130
 	if (ctx.cr6.eq) goto loc_82AA2130;
 	// cmplw cr6,r30,r28
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r28.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r28.u32, ctx.xer);
 	// bne cr6,0x82aa20e4
 	if (!ctx.cr6.eq) goto loc_82AA20E4;
 loc_82AA2148:
@@ -1472,7 +1472,7 @@ loc_82AA2148:
 	// lwz r11,500(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 500);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82aa21dc
 	if (ctx.cr6.eq) goto loc_82AA21DC;
 	// addi r28,r31,524
@@ -1535,7 +1535,7 @@ loc_82AA2170:
 	// lwz r11,500(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 500);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82aa2170
 	if (!ctx.cr6.eq) goto loc_82AA2170;
 loc_82AA21DC:
@@ -1602,7 +1602,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__LeaderboardAPI_82AA2850) {
 	// lwz r30,80(r1)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplw cr6,r30,r27
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r27.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r27.u32, ctx.xer);
 	// beq cr6,0x82aa28e8
 	if (ctx.cr6.eq) goto loc_82AA28E8;
 	// lis r11,-32046
@@ -1634,11 +1634,11 @@ loc_82AA28D0:
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r26.u32 + 0);
 loc_82AA28D8:
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82aa28d0
 	if (ctx.cr6.eq) goto loc_82AA28D0;
 	// cmplw cr6,r30,r27
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r27.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r27.u32, ctx.xer);
 	// bne cr6,0x82aa28b4
 	if (!ctx.cr6.eq) goto loc_82AA28B4;
 loc_82AA28E8:
@@ -1719,11 +1719,11 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__onBlazeStateChange) {
 	ctx.lr = 0x82AA295C;
 	Blaze__API__onBlazeStateChange(ctx, base);
 	// cmpwi cr6,r29,11
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 11, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 11, ctx.xer);
 	// blt cr6,0x82aa2974
 	if (ctx.cr6.lt) goto loc_82AA2974;
 	// cmpwi cr6,r31,11
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 11, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 11, ctx.xer);
 	// bge cr6,0x82aa2974
 	if (!ctx.cr6.lt) goto loc_82AA2974;
 	// addi r3,r30,-368
@@ -1843,7 +1843,7 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__onGetLeaderboardTreeNotification) 
 	// lwz r11,88(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x82aa2a2c
 	if (ctx.cr6.eq) goto loc_82AA2A2C;
 	// mr r4,r30
@@ -2051,13 +2051,13 @@ DEFINE_REX_FUNC(Blaze__Stats__LeaderboardAPI__createAPI) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82aa2e34
 	if (!ctx.cr6.eq) goto loc_82AA2E34;
 	// lis r11,-32046
 	ctx.r11.s64 = -2100166656;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// addi r31,r11,27208
 	ctx.r31.s64 = ctx.r11.s64 + 27208;
 	// bne cr6,0x82aa2dd8
@@ -2093,7 +2093,7 @@ loc_82AA2DD8:
 	ctx.lr = 0x82AA2E08;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82aa2e24
 	if (ctx.cr0.eq) goto loc_82AA2E24;
 	// li r5,5

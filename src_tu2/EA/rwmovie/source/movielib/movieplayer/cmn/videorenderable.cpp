@@ -18,17 +18,17 @@
 DEFINE_REX_FUNC(rw__movie__VideoRenderable__GetDataBufSizes) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r5,1
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 1, ctx.xer);
 	// blt cr6,0x82272084
 	if (ctx.cr6.lt) goto loc_82272084;
 	// beq cr6,0x82272070
 	if (ctx.cr6.eq) goto loc_82272070;
 	// cmplwi cr6,r5,3
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 3, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 3, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// cmplwi cr6,r6,1
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// mullw r10,r3,r4
@@ -44,7 +44,7 @@ loc_82272064:
 	goto loc_822720A0;
 loc_82272070:
 	// cmplwi cr6,r6,1
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// mullw r10,r3,r4
@@ -56,7 +56,7 @@ loc_8227207C:
 	goto loc_82272064;
 loc_82272084:
 	// cmplwi cr6,r6,1
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
 	// mullw r11,r3,r4
 	ctx.r11.s64 = int64_t(ctx.r3.s32) * int64_t(ctx.r4.s32);
 	// bne cr6,0x82272098

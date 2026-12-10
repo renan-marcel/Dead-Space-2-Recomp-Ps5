@@ -38,11 +38,11 @@ DEFINE_REX_FUNC(DS_vSetStencilCull_8291AA80) {
 	// mr r26,r3
 	ctx.r26.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// beq cr6,0x8291aaa4
 	if (ctx.cr6.eq) goto loc_8291AAA4;
 	// cmpwi cr6,r3,3
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 3, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// bne cr6,0x8291aaa8
@@ -54,11 +54,11 @@ loc_8291AAA8:
 	// clrlwi r9,r11,24
 	ctx.r9.u64 = ctx.r11.u32 & 0xFF;
 	// cmpwi cr6,r26,2
-	ctx.cr6.compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
 	// beq cr6,0x8291aac0
 	if (ctx.cr6.eq) goto loc_8291AAC0;
 	// cmpwi cr6,r26,3
-	ctx.cr6.compare<int32_t>(ctx.r26.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r26.s32, 3, ctx.xer);
 	// li r10,0
 	ctx.r10.s64 = 0;
 	// bne cr6,0x8291aac4
@@ -80,13 +80,13 @@ loc_8291AAC4:
 	// lwz r29,20(r27)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r27.u32 + 20);
 	// cmplwi cr6,r11,7
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 7, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 7, ctx.xer);
 	// bgt cr6,0x8291ab34
 	if (ctx.cr6.gt) goto loc_8291AB34;
 	// mtctr r11
 	ctx.ctr.u64 = ctx.r11.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8291ab14
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8291AB14;
@@ -140,11 +140,11 @@ loc_8291AB34:
 	ctx.r9.s64 = 0;
 loc_8291AB3C:
 	// cmpwi cr6,r26,2
-	ctx.cr6.compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
 	// bne cr6,0x8291ab54
 	if (!ctx.cr6.eq) goto loc_8291AB54;
 	// cmpwi cr6,r29,-1
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, -1, ctx.xer);
 	// beq cr6,0x8291ab54
 	if (ctx.cr6.eq) goto loc_8291AB54;
 	// li r29,0
@@ -183,17 +183,17 @@ loc_8291AB54:
 	ctx.lr = 0x8291AB88;
 	D3DDevice_SetRenderState_HiStencilRef_8221B088(ctx, base);
 	// cmpwi cr6,r26,2
-	ctx.cr6.compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r26.s32, 2, ctx.xer);
 	// bne cr6,0x8291abb0
 	if (!ctx.cr6.eq) goto loc_8291ABB0;
 	// lwz r11,0(r27)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r27.u32 + 0);
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// beq cr6,0x8291aba4
 	if (ctx.cr6.eq) goto loc_8291ABA4;
 	// cmpwi cr6,r11,3
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
 	// bne cr6,0x8291abb0
 	if (!ctx.cr6.eq) goto loc_8291ABB0;
 loc_8291ABA4:

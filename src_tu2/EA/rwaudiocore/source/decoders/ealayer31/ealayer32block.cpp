@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(rw__audio__core__EaLayer32Block__Read) {
 	ctx.r9.s64 = ctx.r9.s32 >> 14;
 	// rlwinm. r8,r10,0,0,16
 	ctx.r8.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFF8000;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// clrlwi r3,r10,20
 	ctx.r3.u64 = ctx.r10.u32 & 0xFFF;
 	// clrlwi r10,r9,31
@@ -80,7 +80,7 @@ DEFINE_REX_FUNC(rw__audio__core__EaLayer32Block__Read) {
 	ctx.r7.s64 = ctx.r10.s32 >> 10;
 	// clrlwi. r10,r10,22
 	ctx.r10.u64 = ctx.r10.u32 & 0x3FF;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// clrlwi r9,r9,30
 	ctx.r9.u64 = ctx.r9.u32 & 0x3;
 	// stw r10,8(r11)

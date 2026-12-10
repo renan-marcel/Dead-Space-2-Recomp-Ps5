@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__RelinkTask__Execute) {
 	// lwz r9,1348(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 1348);
 	// cmplw cr6,r9,r10
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// ble cr6,0x82717e88
 	if (!ctx.cr6.gt) goto loc_82717E88;
 	// lis r11,-32044
@@ -81,7 +81,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__RelinkTask__Execute) {
 	// clrlwi r8,r3,24
 	ctx.r8.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x82717e88
 	if (ctx.cr6.eq) goto loc_82717E88;
 	// li r11,1
@@ -217,7 +217,7 @@ loc_8272C684:
 	// lwz r3,28(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8272c6d0
 	if (ctx.cr6.eq) goto loc_8272C6D0;
 	// bl 0x822b6028
@@ -257,7 +257,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__HandleEvents) {
 	// lwz r11,-668(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -668);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8272c71c
 	if (!ctx.cr6.eq) goto loc_8272C71C;
 	// lis r11,-32044
@@ -419,7 +419,7 @@ loc_82740ED8:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82740f74
 	if (ctx.cr6.eq) goto loc_82740F74;
 	// mr r4,r31
@@ -447,7 +447,7 @@ loc_82740F78:
 	// addic. r31,r31,-1
 	ctx.xer.ca = ctx.r31.u32 > 0;
 	ctx.r31.s64 = ctx.r31.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// addi r28,r28,20
 	ctx.r28.s64 = ctx.r28.s64 + 20;
 	// bne 0x82740f78
@@ -493,7 +493,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__RemoveTask) {
 	ctx.lr = 0x82741014;
 	EARS__Modules__LevelingScheduler__RemoveTask_8272C900(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8274102c
 	if (ctx.cr6.eq) goto loc_8274102C;
 	// stw r3,80(r1)
@@ -555,7 +555,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__AddTask) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827568a8
 	if (ctx.cr6.eq) goto loc_827568A8;
 	// lwz r4,80(r1)

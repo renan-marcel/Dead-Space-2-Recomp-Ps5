@@ -27,7 +27,7 @@ DEFINE_REX_FUNC(Blaze__FireFrame__FireFrame) {
 	// stw r4,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r4.u32);
 	// cmplwi cr6,r5,65535
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 65535, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 65535, ctx.xer);
 	// ble cr6,0x823fd0e8
 	if (!ctx.cr6.gt) goto loc_823FD0E8;
 	// lwz r11,84(r1)
@@ -43,7 +43,7 @@ loc_823FD0EC:
 	// lwz r30,100(r1)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r1.u32 + 100);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x823fd0fc
 	if (ctx.cr6.eq) goto loc_823FD0FC;
 	// ori r31,r31,2
@@ -103,7 +103,7 @@ loc_823FD0FC:
 	REX_STORE_U8(ctx.r7.u32 + 7, ctx.r8.u8);
 	// clrlwi. r7,r31,31
 	ctx.r7.u64 = ctx.r31.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// lwz r8,0(r3)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// stb r10,8(r8)
@@ -139,7 +139,7 @@ loc_823FD0FC:
 loc_823FD1A8:
 	// rlwinm. r10,r31,0,30,30
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 0) & 0x2;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x823fd1cc
 	if (ctx.cr0.eq) goto loc_823FD1CC;
 	// rlwinm r10,r30,8,24,31
@@ -176,7 +176,7 @@ DEFINE_REX_FUNC(Blaze__FireFrame__setSize) {
 	// rlwinm r10,r4,24,24,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 24) & 0xFF;
 	// cmplwi cr6,r4,65535
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 65535, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 65535, ctx.xer);
 	// stb r10,0(r11)
 	REX_STORE_U8(ctx.r11.u32 + 0, ctx.r10.u8);
 	// lwz r11,0(r3)
@@ -191,7 +191,7 @@ DEFINE_REX_FUNC(Blaze__FireFrame__setSize) {
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r11.u32 + 9);
 	// rlwinm. r11,r11,0,27,27
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x10;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 loc_823FDFEC:

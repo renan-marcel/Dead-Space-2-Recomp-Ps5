@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__SetAudioMix__Factory) {
 	ctx.lr = 0x8229F08C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229f0b0
 	if (ctx.cr6.eq) goto loc_8229F0B0;
 	// mr r4,r31
@@ -85,7 +85,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__SetAudioMix__QueryInterface) {
 	// ori r9,r11,37288
 	ctx.r9.u64 = ctx.r11.u64 | 37288;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8255ed20
 	if (!ctx.cr6.eq) goto loc_8255ED20;
 	// stw r3,0(r5)

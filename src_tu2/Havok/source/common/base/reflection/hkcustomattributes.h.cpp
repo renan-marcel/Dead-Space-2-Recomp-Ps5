@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(hkCustomAttributes__getAttribute) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x823326c4
 	if (!ctx.cr6.gt) goto loc_823326C4;
 	// li r29,0
@@ -55,7 +55,7 @@ loc_82332698:
 	ctx.lr = 0x823326A8;
 	hkString__strCmp(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x823326d0
 	if (ctx.cr6.eq) goto loc_823326D0;
 	// lwz r11,4(r30)
@@ -65,7 +65,7 @@ loc_82332698:
 	// addi r29,r29,12
 	ctx.r29.s64 = ctx.r29.s64 + 12;
 	// cmpw cr6,r31,r11
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x82332698
 	if (ctx.cr6.lt) goto loc_82332698;
 loc_823326C4:

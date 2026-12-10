@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(terminate_82964AD0) {
 	// lwz r11,108(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 108);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82964b10
 	if (ctx.cr6.eq) goto loc_82964B10;
 	// mr r8,r8

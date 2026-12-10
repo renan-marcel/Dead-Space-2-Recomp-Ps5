@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(xWMA__prvGetFnTable) {
 	// srw r11,r5,r8
 	ctx.r11.u64 = ctx.r8.u8 & 0x20 ? 0 : (ctx.r5.u32 >> (ctx.r8.u8 & 0x3F));
 	// cmpwi cr6,r6,0
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beq cr6,0x823bef54
 	if (ctx.cr6.eq) goto loc_823BEF54;
 	// lwz r10,8(r3)

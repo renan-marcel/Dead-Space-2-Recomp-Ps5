@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__StoreTextVFX__StoreTextVFX) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827136e8
 	if (ctx.cr6.eq) goto loc_827136E8;
 	// lwz r11,4(r3)
@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(EARS__Modules__StoreTextVFX__StoreTextVFX) {
 	// addic. r11,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r11.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r11,4(r3)
 	REX_STORE_U32(ctx.r3.u32 + 4, ctx.r11.u32);
 	// bne 0x827136e4
@@ -72,7 +72,7 @@ loc_827136E8:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827136fc
 	if (ctx.cr6.eq) goto loc_827136FC;
 	// stw r30,8(r11)
@@ -155,7 +155,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerStoreSM__S_PlayerStoreSM_FactoryFn) {
 	ctx.lr = 0x8275BF88;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8275bfa0
 	if (ctx.cr6.eq) goto loc_8275BFA0;
 	// mr r5,r30

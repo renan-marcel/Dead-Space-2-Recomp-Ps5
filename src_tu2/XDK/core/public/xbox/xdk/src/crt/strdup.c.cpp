@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(strdup_82AB8AE0) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab8b64
 	if (ctx.cr6.eq) goto loc_82AB8B64;
 	// mr r11,r3
@@ -45,7 +45,7 @@ loc_82AB8AFC:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82ab8afc
 	if (!ctx.cr6.eq) goto loc_82AB8AFC;
 	// subf r11,r29,r11
@@ -63,7 +63,7 @@ loc_82AB8AFC:
 	malloc_8295E510(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq 0x82ab8b64
 	if (ctx.cr0.eq) goto loc_82AB8B64;
 	// mr r5,r29
@@ -76,7 +76,7 @@ loc_82AB8AFC:
 	ctx.lr = 0x82AB8B3C;
 	strcpy_s_8295C240(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne 0x82ab8b4c
 	if (!ctx.cr0.eq) goto loc_82AB8B4C;
 	// mr r3,r31

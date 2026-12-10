@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(hkClassMemberAccessor__connect_82336FB8) {
 	// stw r3,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82337000
 	if (ctx.cr6.eq) goto loc_82337000;
 	// lhz r11,18(r3)
@@ -158,7 +158,7 @@ DEFINE_REX_FUNC(hkClassMemberAccessor__hkClassMemberAccessor_82337030) {
 	// stw r3,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82337078
 	if (ctx.cr6.eq) goto loc_82337078;
 	// lhz r11,18(r3)
@@ -224,7 +224,7 @@ DEFINE_REX_FUNC(hkClassMemberAccessor__hkClassMemberAccessor_82337098) {
 	// stw r3,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823370e0
 	if (ctx.cr6.eq) goto loc_823370E0;
 	// lhz r11,18(r3)
@@ -750,7 +750,7 @@ DEFINE_REX_FUNC(hkClassMemberAccessor__member) {
 	// stw r3,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x823372d4
 	if (ctx.cr6.eq) goto loc_823372D4;
 	// lhz r11,18(r3)

@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Modules__Leaper__Factory) {
 	ctx.lr = 0x822A2304;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2328
 	if (ctx.cr6.eq) goto loc_822A2328;
 	// mr r4,r31
@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(EARS__Modules__LeaperGrappleAttacherComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a2378
 	if (ctx.cr6.eq) goto loc_822A2378;
 loc_822A2368:
@@ -136,7 +136,7 @@ loc_822A2378:
 	ctx.lr = 0x822A2398;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a2368
 	if (!ctx.cr6.eq) goto loc_822A2368;
 loc_822A23A0:
@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(EARS__Modules__LeaperVentComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a23f0
 	if (ctx.cr6.eq) goto loc_822A23F0;
 loc_822A23E0:
@@ -215,7 +215,7 @@ loc_822A23F0:
 	ctx.lr = 0x822A2410;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a23e0
 	if (!ctx.cr6.eq) goto loc_822A23E0;
 loc_822A2418:
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(EARS__Modules__Leaper__HasTail) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827c6838
 	if (ctx.cr6.eq) goto loc_827C6838;
 	// lis r11,-32038
@@ -269,7 +269,7 @@ DEFINE_REX_FUNC(EARS__Modules__Leaper__HasTail) {
 	ctx.lr = 0x827C682C;
 	EARS__Framework__Base__GetComponent(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827c6838
 	if (ctx.cr6.eq) goto loc_827C6838;
 	// lwz r31,576(r3)
@@ -330,7 +330,7 @@ DEFINE_REX_FUNC(EARS__Modules__Leaper__HasArm) {
 	ctx.r9.u64 = ~ctx.r10.u64 + ctx.r10.u64 + ctx.xer.ca;
 	ctx.xer.ca = temp.u8;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// and r11,r9,r12
 	ctx.r11.u64 = ctx.r9.u64 & ctx.r12.u64;
 	// addi r30,r11,5152
@@ -347,7 +347,7 @@ DEFINE_REX_FUNC(EARS__Modules__Leaper__HasArm) {
 	ctx.lr = 0x827C68A0;
 	EARS__Framework__Base__GetComponent(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827c68ac
 	if (ctx.cr6.eq) goto loc_827C68AC;
 	// lwz r31,576(r3)

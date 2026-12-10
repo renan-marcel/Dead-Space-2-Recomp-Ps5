@@ -41,19 +41,19 @@ DEFINE_REX_FUNC(rw__audio__core__SubMix__Process) {
 	// lwzx r11,r28,r30
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r28.u32 + ctx.r30.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821fa024
 	if (!ctx.cr6.eq) goto loc_821FA024;
 	// lbz r11,98(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 98);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x821fa024
 	if (!ctx.cr0.eq) goto loc_821FA024;
 	// lbz r11,165(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 165);
 	// cmplwi cr6,r11,255
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 255, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 255, ctx.xer);
 	// bge cr6,0x821fa024
 	if (!ctx.cr6.lt) goto loc_821FA024;
 	// li r3,0
@@ -72,7 +72,7 @@ loc_821FA024:
 	// lwzx r11,r28,r30
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r28.u32 + ctx.r30.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// lbz r11,42(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 42);
 	// beq cr6,0x821fa060
@@ -96,7 +96,7 @@ loc_821FA060:
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821fa09c
 	if (ctx.cr0.eq) goto loc_821FA09C;
 loc_821FA06C:
@@ -122,14 +122,14 @@ loc_821FA06C:
 	// addi r30,r30,1
 	ctx.r30.s64 = ctx.r30.s64 + 1;
 	// cmplw cr6,r30,r11
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x821fa06c
 	if (ctx.cr6.lt) goto loc_821FA06C;
 loc_821FA09C:
 	// lbz r11,98(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 98);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821fa0c0
 	if (ctx.cr0.eq) goto loc_821FA0C0;
 	// addi r4,r31,64

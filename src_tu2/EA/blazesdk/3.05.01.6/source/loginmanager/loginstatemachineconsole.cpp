@@ -217,7 +217,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__ageCheckC
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r6,0
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// bne cr6,0x824449b4
 	if (!ctx.cr6.eq) goto loc_824449B4;
 	// lwz r11,0(r3)
@@ -337,11 +337,11 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__createAcc
 	ctx.lr = 0x82444A08;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,9
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 9, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 9, ctx.xer);
 	// blt cr6,0x82444aec
 	if (ctx.cr6.lt) goto loc_82444AEC;
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// bne cr6,0x82444aa4
 	if (!ctx.cr6.eq) goto loc_82444AA4;
 	// lwz r11,28(r31)
@@ -379,13 +379,13 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__createAcc
 	// lbz r10,1893(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 1893);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq 0x82444a9c
 	if (ctx.cr0.eq) goto loc_82444A9C;
 	// lbz r10,1894(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 1894);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq 0x82444a9c
 	if (ctx.cr0.eq) goto loc_82444A9C;
 	// lwz r3,4(r31)
@@ -426,7 +426,7 @@ loc_82444AA4:
 	// lwz r11,28(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmpw cr6,r29,r4
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, ctx.r4.s32, ctx.xer);
 	// bne cr6,0x82444ad4
 	if (!ctx.cr6.eq) goto loc_82444AD4;
 	// lwz r11,0(r11)
@@ -503,13 +503,13 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__associate
 	ctx.lr = 0x82444B24;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,9
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 9, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 9, ctx.xer);
 	// blt cr6,0x82444bc4
 	if (ctx.cr6.lt) goto loc_82444BC4;
 	// lwz r11,28(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmpwi cr6,r30,0
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bne cr6,0x82444bb0
 	if (!ctx.cr6.eq) goto loc_82444BB0;
 	// mr r3,r29
@@ -535,13 +535,13 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__associate
 	// lbz r10,1893(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 1893);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq 0x82444ba4
 	if (ctx.cr0.eq) goto loc_82444BA4;
 	// lbz r10,1894(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 1894);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq 0x82444ba4
 	if (ctx.cr0.eq) goto loc_82444BA4;
 	// lwz r3,4(r31)
@@ -945,13 +945,13 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__onForgotP
 	// lwz r11,256(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 256);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82445d90
 	if (!ctx.cr6.eq) goto loc_82445D90;
 	// lwz r11,264(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 264);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82445d94
 	if (ctx.cr6.eq) goto loc_82445D94;
 loc_82445D90:
@@ -960,7 +960,7 @@ loc_82445D90:
 loc_82445D94:
 	// clrlwi. r11,r31,24
 	ctx.r11.u64 = ctx.r31.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82445dbc
 	if (ctx.cr0.eq) goto loc_82445DBC;
 	// lwz r11,0(r29)
@@ -1063,7 +1063,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginStateAccountCreationConsole__onCreateA
 	// stw r10,2448(r31)
 	REX_STORE_U32(ctx.r31.u32 + 2448, ctx.r10.u32);
 	// cmplwi r7,0
-	ctx.cr0.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// stw r9,2444(r31)
 	REX_STORE_U32(ctx.r31.u32 + 2444, ctx.r9.u32);
 	// stw r8,2452(r31)

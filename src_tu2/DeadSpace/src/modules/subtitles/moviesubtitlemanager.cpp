@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__QueryInterface) {
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmplw cr6,r9,r8
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x8267400c
 	if (!ctx.cr6.eq) goto loc_8267400C;
 	// stw r11,0(r5)
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__DetermineTextOverlayName) {
 	// lwz r31,0(r30)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x82674058
 	if (!ctx.cr6.eq) goto loc_82674058;
 	// lis r11,-32044
@@ -156,7 +156,7 @@ loc_82674058:
 	ctx.lr = 0x82674060;
 	String__get_local_filename(ctx, base);
 	// cmplw cr6,r3,r31
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r31.u32, ctx.xer);
 	// ble cr6,0x82674078
 	if (!ctx.cr6.gt) goto loc_82674078;
 	// subf r5,r31,r3
@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__MovieSubtitleManager_826833
 	// stw r4,92(r31)
 	REX_STORE_U32(ctx.r31.u32 + 92, ctx.r4.u32);
 	// lfs f0,21368(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,112(r31)
@@ -444,7 +444,7 @@ DEFINE_REX_FUNC(EARS__Modules__LinkToRender_remote) {
 	// lwz r11,13684(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13684);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32040
@@ -499,7 +499,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__OverlayRender) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8269ef58
 	if (!ctx.cr6.eq) goto loc_8269EF58;
 	// bl 0x825f1430
@@ -508,13 +508,13 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__OverlayRender) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8269ef58
 	if (ctx.cr6.eq) goto loc_8269EF58;
 	// lwz r3,128(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 128);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8269ef44
 	if (ctx.cr6.eq) goto loc_8269EF44;
 	// mr r4,r30
@@ -526,7 +526,7 @@ loc_8269EF44:
 	// lwz r3,132(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 132);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8269ef58
 	if (ctx.cr6.eq) goto loc_8269EF58;
 	// mr r4,r30
@@ -578,13 +578,13 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayRender) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8269f00c
 	if (ctx.cr6.eq) goto loc_8269F00C;
 	// lwz r31,216(r30)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r30.u32 + 216);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8269efd0
 	if (ctx.cr6.eq) goto loc_8269EFD0;
 	// addi r6,r1,80
@@ -601,7 +601,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayRender) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8269efd0
 	if (ctx.cr6.eq) goto loc_8269EFD0;
 	// mr r3,r31
@@ -617,7 +617,7 @@ loc_8269EFD0:
 	// lwz r31,220(r30)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r30.u32 + 220);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8269f00c
 	if (ctx.cr6.eq) goto loc_8269F00C;
 	// addi r6,r1,84
@@ -634,7 +634,7 @@ loc_8269EFD0:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8269f00c
 	if (ctx.cr6.eq) goto loc_8269F00C;
 	// mr r3,r31
@@ -678,7 +678,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__CleanUpTextOverlays) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826ae7fc
 	if (ctx.cr6.eq) goto loc_826AE7FC;
 	// addi r3,r30,16
@@ -699,7 +699,7 @@ loc_826AE7FC:
 	// stw r29,216(r31)
 	REX_STORE_U32(ctx.r31.u32 + 216, ctx.r29.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826ae820
 	if (ctx.cr6.eq) goto loc_826AE820;
 	// addi r3,r30,16
@@ -778,7 +778,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__MovieSubtitleManager_826AFD
 	// mr r10,r29
 	ctx.r10.u64 = ctx.r29.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stw r29,4072(r6)
 	REX_STORE_U32(ctx.r6.u32 + 4072, ctx.r29.u32);
 	// beq cr6,0x826afd7c
@@ -789,7 +789,7 @@ loc_826AFD7C:
 	// lwz r30,216(r31)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r31.u32 + 216);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afd98
 	if (ctx.cr6.eq) goto loc_826AFD98;
 	// addi r3,r30,16
@@ -808,7 +808,7 @@ loc_826AFD98:
 	// stw r29,216(r31)
 	REX_STORE_U32(ctx.r31.u32 + 216, ctx.r29.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afdb8
 	if (ctx.cr6.eq) goto loc_826AFDB8;
 	// addi r3,r30,16
@@ -838,7 +838,7 @@ loc_826AFDB8:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826afe00
 	if (ctx.cr6.eq) goto loc_826AFE00;
 loc_826AFDDC:
@@ -859,7 +859,7 @@ loc_826AFDDC:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826afddc
 	if (!ctx.cr6.eq) goto loc_826AFDDC;
 loc_826AFE00:
@@ -909,7 +909,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__OverlayDeInit) {
 	// lbz r11,152(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 152);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826afe88
 	if (!ctx.cr6.eq) goto loc_826AFE88;
 	// lwz r30,128(r3)
@@ -917,7 +917,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__OverlayDeInit) {
 	// addi r31,r3,-88
 	ctx.r31.s64 = ctx.r3.s64 + -88;
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afe60
 	if (ctx.cr6.eq) goto loc_826AFE60;
 	// addi r3,r30,16
@@ -938,7 +938,7 @@ loc_826AFE60:
 	// stw r29,216(r31)
 	REX_STORE_U32(ctx.r31.u32 + 216, ctx.r29.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afe84
 	if (ctx.cr6.eq) goto loc_826AFE84;
 	// addi r3,r30,16
@@ -988,13 +988,13 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayDeInitPres) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826afef0
 	if (ctx.cr6.eq) goto loc_826AFEF0;
 	// lwz r30,216(r3)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r3.u32 + 216);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afecc
 	if (ctx.cr6.eq) goto loc_826AFECC;
 	// addi r3,r30,16
@@ -1013,7 +1013,7 @@ loc_826AFECC:
 	// stw r29,216(r31)
 	REX_STORE_U32(ctx.r31.u32 + 216, ctx.r29.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x826afeec
 	if (ctx.cr6.eq) goto loc_826AFEEC;
 	// addi r3,r30,16
@@ -1099,7 +1099,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayInitPres) {
 	// lwz r11,88(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826b0e30
 	if (!ctx.cr6.eq) goto loc_826B0E30;
 	// mr r11,r28
@@ -1130,7 +1130,7 @@ loc_826B0E30:
 	// lwz r23,80(r1)
 	ctx.r23.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x826b0ea8
 	if (ctx.cr6.eq) goto loc_826B0EA8;
 	// lis r11,-32248
@@ -1156,11 +1156,11 @@ loc_826B0E30:
 	// mr r22,r3
 	ctx.r22.u64 = ctx.r3.u64;
 	// cmpwi cr6,r24,0
-	ctx.cr6.compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
 	// bge cr6,0x826b0e9c
 	if (!ctx.cr6.lt) goto loc_826B0E9C;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x826b0f08
 	if (ctx.cr6.lt) goto loc_826B0F08;
 loc_826B0E9C:
@@ -1172,13 +1172,13 @@ loc_826B0E9C:
 	goto loc_826B0F08;
 loc_826B0EA8:
 	// cmplwi cr6,r26,0
-	ctx.cr6.compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
 	// bne cr6,0x826b0f08
 	if (!ctx.cr6.eq) goto loc_826B0F08;
 	// lwz r3,88(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x826b0ec0
 	if (!ctx.cr6.eq) goto loc_826B0EC0;
 	// mr r3,r28
@@ -1193,7 +1193,7 @@ loc_826B0EC0:
 	ctx.lr = 0x826B0ECC;
 	EARS__Locale__LocaleManager__GetLocalizedTextStatic(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b0f04
 	if (ctx.cr6.eq) goto loc_826B0F04;
 	// mr r11,r3
@@ -1204,7 +1204,7 @@ loc_826B0ED8:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x826b0ed8
 	if (!ctx.cr6.eq) goto loc_826B0ED8;
 	// subf r11,r3,r11
@@ -1214,7 +1214,7 @@ loc_826B0ED8:
 	// rotlwi r10,r11,0
 	ctx.r10.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x826b0f04
 	if (ctx.cr6.eq) goto loc_826B0F04;
 	// li r27,1
@@ -1228,7 +1228,7 @@ loc_826B0F08:
 	// clrlwi r11,r27,24
 	ctx.r11.u64 = ctx.r27.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b10ec
 	if (ctx.cr6.eq) goto loc_826B10EC;
 	// lwz r11,216(r30)
@@ -1236,20 +1236,20 @@ loc_826B0F08:
 	// li r29,1
 	ctx.r29.s64 = 1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826b0f30
 	if (!ctx.cr6.eq) goto loc_826B0F30;
 	// lwz r11,220(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 220);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b0f60
 	if (ctx.cr6.eq) goto loc_826B0F60;
 loc_826B0F30:
 	// lbz r11,240(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 240);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b0f4c
 	if (ctx.cr6.eq) goto loc_826B0F4C;
 	// mr r3,r30
@@ -1277,11 +1277,11 @@ loc_826B0F60:
 	// clrlwi r11,r25,24
 	ctx.r11.u64 = ctx.r25.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b1044
 	if (ctx.cr6.eq) goto loc_826B1044;
 	// cmpwi cr6,r24,0
-	ctx.cr6.compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r24.s32, 0, ctx.xer);
 	// blt cr6,0x826b0fe0
 	if (ctx.cr6.lt) goto loc_826B0FE0;
 	// li r3,28
@@ -1290,7 +1290,7 @@ loc_826B0F60:
 	ctx.lr = 0x826B0F7C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b0fac
 	if (ctx.cr6.eq) goto loc_826B0FAC;
 	// addi r11,r30,96
@@ -1346,7 +1346,7 @@ loc_826B0FB0:
 	EARS__Modules__TextOverlay__SplitIntoPages(ctx, base);
 loc_826B0FE0:
 	// cmpwi cr6,r22,0
-	ctx.cr6.compare<int32_t>(ctx.r22.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r22.s32, 0, ctx.xer);
 	// blt cr6,0x826b10c4
 	if (ctx.cr6.lt) goto loc_826B10C4;
 	// li r3,28
@@ -1355,7 +1355,7 @@ loc_826B0FE0:
 	ctx.lr = 0x826B0FF0;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b101c
 	if (ctx.cr6.eq) goto loc_826B101C;
 	// addi r11,r30,156
@@ -1408,7 +1408,7 @@ loc_826B1044:
 	ctx.lr = 0x826B1050;
 	EARS__Audio__StreamManager__GetStreamDuration(ctx, base);
 	// cmplwi cr6,r26,0
-	ctx.cr6.compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r26.u32, 0, ctx.xer);
 	// beq cr6,0x826b10c4
 	if (ctx.cr6.eq) goto loc_826B10C4;
 	// li r3,28
@@ -1417,7 +1417,7 @@ loc_826B1044:
 	ctx.lr = 0x826B1060;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b108c
 	if (ctx.cr6.eq) goto loc_826B108C;
 	// addi r11,r30,156
@@ -1486,7 +1486,7 @@ loc_826B10C4:
 	// stw r31,228(r30)
 	REX_STORE_U32(ctx.r30.u32 + 228, ctx.r31.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r31,236(r30)
 	REX_STORE_U32(ctx.r30.u32 + 236, ctx.r31.u32);
 	// beq cr6,0x826b10ec
@@ -1498,7 +1498,7 @@ loc_826B10EC:
 	// lwz r3,88(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b10fc
 	if (ctx.cr6.eq) goto loc_826B10FC;
 	// bl 0x822b6028
@@ -1541,7 +1541,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayUpdate) {
 	// li r30,1
 	ctx.r30.s64 = 1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b1160
 	if (ctx.cr6.eq) goto loc_826B1160;
 	// addi r4,r1,80
@@ -1554,13 +1554,13 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayUpdate) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b1160
 	if (ctx.cr6.eq) goto loc_826B1160;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// blt cr6,0x826b115c
 	if (ctx.cr6.lt) goto loc_826B115C;
 	// mr r3,r31
@@ -1575,7 +1575,7 @@ loc_826B1160:
 	// clrlwi r11,r30,24
 	ctx.r11.u64 = ctx.r30.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b118c
 	if (ctx.cr6.eq) goto loc_826B118C;
 	// lwz r11,236(r31)
@@ -1585,7 +1585,7 @@ loc_826B1160:
 	// stw r11,236(r31)
 	REX_STORE_U32(ctx.r31.u32 + 236, ctx.r11.u32);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// ble cr6,0x826b1194
 	if (!ctx.cr6.gt) goto loc_826B1194;
 	// mr r3,r31
@@ -1650,7 +1650,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__RenderCallback) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b1410
 	if (ctx.cr6.eq) goto loc_826B1410;
 	// bl 0x826b1108
@@ -1720,14 +1720,14 @@ DEFINE_REX_FUNC(EARS__Modules__SetDisplayListCallback_remote) {
 	// lwz r31,12244(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + 12244);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x826b1494
 	if (ctx.cr6.eq) goto loc_826B1494;
 	// bl 0x8250e2d0
 	ctx.lr = 0x826B146C;
 	RenderContext__RC_GetSelectedContext(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b1494
 	if (ctx.cr6.eq) goto loc_826B1494;
 	// bl 0x8250e228
@@ -1808,7 +1808,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__OverlayInit) {
 	// li r26,-1
 	ctx.r26.s64 = -1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826b14f8
 	if (!ctx.cr6.eq) goto loc_826B14F8;
 	// lis r11,-32044
@@ -1841,7 +1841,7 @@ loc_826B14F8:
 	// lwz r29,80(r1)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x826b1568
 	if (ctx.cr6.eq) goto loc_826B1568;
 	// lis r11,-32248
@@ -1867,11 +1867,11 @@ loc_826B14F8:
 	// mr r26,r3
 	ctx.r26.u64 = ctx.r3.u64;
 	// cmpwi cr6,r27,0
-	ctx.cr6.compare<int32_t>(ctx.r27.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r27.s32, 0, ctx.xer);
 	// bge cr6,0x826b1564
 	if (!ctx.cr6.lt) goto loc_826B1564;
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x826b1568
 	if (ctx.cr6.lt) goto loc_826B1568;
 loc_826B1564:
@@ -1881,26 +1881,26 @@ loc_826B1568:
 	// clrlwi r11,r28,24
 	ctx.r11.u64 = ctx.r28.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b16a8
 	if (ctx.cr6.eq) goto loc_826B16A8;
 	// lwz r11,128(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 128);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826b158c
 	if (!ctx.cr6.eq) goto loc_826B158C;
 	// lwz r11,132(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 132);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b15b4
 	if (ctx.cr6.eq) goto loc_826B15B4;
 loc_826B158C:
 	// lbz r11,152(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 152);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b15a0
 	if (ctx.cr6.eq) goto loc_826B15A0;
 	// bl 0x826b11b0
@@ -1922,7 +1922,7 @@ loc_826B15A0:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_826B15B4:
 	// cmpwi cr6,r27,0
-	ctx.cr6.compare<int32_t>(ctx.r27.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r27.s32, 0, ctx.xer);
 	// blt cr6,0x826b1628
 	if (ctx.cr6.lt) goto loc_826B1628;
 	// li r3,28
@@ -1931,7 +1931,7 @@ loc_826B15B4:
 	ctx.lr = 0x826B15C4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b15f4
 	if (ctx.cr6.eq) goto loc_826B15F4;
 	// addi r11,r30,8
@@ -1987,7 +1987,7 @@ loc_826B15F8:
 	EARS__Modules__TextOverlay__SplitIntoPages(ctx, base);
 loc_826B1628:
 	// cmpwi cr6,r26,0
-	ctx.cr6.compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r26.s32, 0, ctx.xer);
 	// blt cr6,0x826b1698
 	if (ctx.cr6.lt) goto loc_826B1698;
 	// li r3,28
@@ -1996,7 +1996,7 @@ loc_826B1628:
 	ctx.lr = 0x826B1638;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b1664
 	if (ctx.cr6.eq) goto loc_826B1664;
 	// addi r11,r30,68
@@ -2061,7 +2061,7 @@ loc_826B16A8:
 	// lwz r3,88(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b16b8
 	if (ctx.cr6.eq) goto loc_826B16B8;
 	// bl 0x822b6028
@@ -2101,7 +2101,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__AudioOverlayInit) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x826b16ec
 	if (ctx.cr6.eq) goto loc_826B16EC;
 	// addi r3,r3,241
@@ -2115,7 +2115,7 @@ loc_826B16EC:
 	// addic. r10,r31,241
 	ctx.xer.ca = ctx.r31.u32 > 4294967054;
 	ctx.r10.s64 = ctx.r31.s64 + 241;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x826b171c
 	if (ctx.cr0.eq) goto loc_826B171C;
 	// mr r11,r10
@@ -2126,7 +2126,7 @@ loc_826B16F8:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x826b16f8
 	if (!ctx.cr6.eq) goto loc_826B16F8;
 	// subf r11,r10,r11
@@ -2196,7 +2196,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__StartSubtitles) {
 	// lwz r31,12244(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + 12244);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x826b17a4
 	if (ctx.cr6.eq) goto loc_826B17A4;
 	// lis r11,-32047
@@ -2213,7 +2213,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__StartSubtitles) {
 	ctx.lr = 0x826B1788;
 	EARS__Framework__AudioDataManager__FindStreamById(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826b17a4
 	if (ctx.cr6.eq) goto loc_826B17A4;
 	// lwz r4,64(r3)
@@ -2258,7 +2258,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__LuaToEarsAudioGlue_Subtitle
 	// lwz r11,12244(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 12244);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// mr r4,r3
@@ -2310,7 +2310,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__SpawnInit) {
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// lfs f0,0(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,96(r3)
@@ -2412,11 +2412,11 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__SpawnInit) {
 	// clrlwi r6,r3,24
 	ctx.r6.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x826b18e4
 	if (ctx.cr6.eq) goto loc_826B18E4;
 	// lfs f0,64(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 64);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,156(r31)
@@ -2447,7 +2447,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__SpawnInit) {
 	goto loc_826B1908;
 loc_826B18E4:
 	// lfs f0,84(r30)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 84);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,156(r31)
@@ -2476,7 +2476,7 @@ loc_826B18E4:
 	ctx.f10.f64 = double(temp.f32);
 loc_826B1908:
 	// stfs f10,180(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f10.f64);
 	REX_STORE_U32(ctx.r31.u32 + 180, temp.u32);
 	// lis r9,-32047
@@ -2492,7 +2492,7 @@ loc_826B1908:
 	// lwz r11,23484(r9)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r9.u32 + 23484);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b1938
 	if (ctx.cr6.eq) goto loc_826B1938;
 	// lis r10,-32149
@@ -2530,7 +2530,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__HandleEvents) {
 	// lwz r11,13684(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13684);
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// b 0x826b1448
@@ -2565,7 +2565,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	ctx.lr = 0x826B4CF8;
 	__savegprlr_21(ctx, base);
 	// stfd f29,-120(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -120, ctx.f29.u64);
 	// stfd f30,-112(r1)
 	REX_STORE_U64(ctx.r1.u32 + -112, ctx.f30.u64);
@@ -2614,7 +2614,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826b51f4
 	if (ctx.cr6.eq) goto loc_826B51F4;
 	// lis r11,-32232
@@ -2630,7 +2630,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// addi r4,r8,-28052
 	ctx.r4.s64 = ctx.r8.s64 + -28052;
 	// lfs f31,2956(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f31.f64 = double(temp.f32);
 	// mr r7,r30
@@ -2653,7 +2653,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r6,-32248
 	ctx.r6.s64 = -2113404928;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r5,-27360
 	ctx.r4.s64 = ctx.r5.s64 + -27360;
@@ -2681,7 +2681,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r10,-32039
 	ctx.r10.s64 = -2099707904;
 	// lfs f30,21368(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 21368);
 	ctx.f30.f64 = double(temp.f32);
 	// mr r7,r29
@@ -2706,7 +2706,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r9,-32248
 	ctx.r9.s64 = -2113404928;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// addi r4,r8,-26028
 	ctx.r4.s64 = ctx.r8.s64 + -26028;
@@ -2875,7 +2875,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// addi r7,r10,-6704
 	ctx.r7.s64 = ctx.r10.s64 + -6704;
 	// lfs f1,-6664(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -6664);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,-6696
@@ -2900,7 +2900,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// addi r7,r5,16444
 	ctx.r7.s64 = ctx.r5.s64 + 16444;
 	// lfs f1,16452(r6)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 16452);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r4,-6344
@@ -2929,7 +2929,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// addi r7,r10,16356
 	ctx.r7.s64 = ctx.r10.s64 + 16356;
 	// lfs f1,5544(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5544);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,-5976
@@ -3032,7 +3032,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r6,-32248
 	ctx.r6.s64 = -2113404928;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r5,-20068
 	ctx.r4.s64 = ctx.r5.s64 + -20068;
@@ -3054,7 +3054,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r3,-32039
 	ctx.r3.s64 = -2099707904;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r4,-3652
 	ctx.r6.s64 = ctx.r4.s64 + -3652;
@@ -3076,7 +3076,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r10,-32039
 	ctx.r10.s64 = -2099707904;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// mr r7,r29
 	ctx.r7.u64 = ctx.r29.u64;
@@ -3098,7 +3098,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r9,-32248
 	ctx.r9.s64 = -2113404928;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// addi r4,r8,-19400
 	ctx.r4.s64 = ctx.r8.s64 + -19400;
@@ -3126,7 +3126,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r4,-32039
 	ctx.r4.s64 = -2099707904;
 	// lfs f29,-24392(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + -24392);
 	ctx.f29.f64 = double(temp.f32);
 	// addi r6,r5,-2704
@@ -3151,7 +3151,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r11,-32039
 	ctx.r11.s64 = -2099707904;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r3,-1980
 	ctx.r6.s64 = ctx.r3.s64 + -1980;
@@ -3173,7 +3173,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r9,-32039
 	ctx.r9.s64 = -2099707904;
 	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r30
 	ctx.r7.u64 = ctx.r30.u64;
@@ -3195,7 +3195,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r5,-32039
 	ctx.r5.s64 = -2099707904;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// addi r6,r8,-1408
 	ctx.r6.s64 = ctx.r8.s64 + -1408;
@@ -3217,7 +3217,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r3,-32039
 	ctx.r3.s64 = -2099707904;
 	// fmr f1,f30
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// addi r6,r4,-1216
 	ctx.r6.s64 = ctx.r4.s64 + -1216;
@@ -3239,7 +3239,7 @@ DEFINE_REX_FUNC(EARS__Modules__MovieSubtitleManager__Attributes__Attributes) {
 	// lis r10,-32039
 	ctx.r10.s64 = -2099707904;
 	// fmr f1,f29
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f29.f64;
 	// mr r7,r28
 	ctx.r7.u64 = ctx.r28.u64;
@@ -3262,7 +3262,7 @@ loc_826B51F4:
 	// addi r1,r1,208
 	ctx.r1.s64 = ctx.r1.s64 + 208;
 	// lfd f29,-120(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f29.u64 = REX_LOAD_U64(ctx.r1.u32 + -120);
 	// lfd f30,-112(r1)
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -112);

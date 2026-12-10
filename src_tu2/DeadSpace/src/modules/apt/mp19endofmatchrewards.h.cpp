@@ -35,7 +35,7 @@ DECLARE_REX_FUNC(operator_delete_822B6028);
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__GrowXPBar_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825f2388
@@ -85,7 +85,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__MP19EndOfMatchRewards_82600888
 	// lwz r3,704(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 704);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826008c4
 	if (ctx.cr6.eq) goto loc_826008C4;
 	// bl 0x822b6028
@@ -192,7 +192,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__NotifyAnimationComplete_func) 
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600978
@@ -241,7 +241,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashCombatScore_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826009bc
@@ -307,7 +307,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashMatchBonus_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600a1c
@@ -373,7 +373,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashTotal_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600a7c
@@ -430,7 +430,7 @@ loc_82600A7C:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__WaitForButtonPress_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600ad0
@@ -453,7 +453,7 @@ loc_82600AD0:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashHumanScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619258
@@ -476,7 +476,7 @@ loc_82619258:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashNecroScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619270
@@ -499,7 +499,7 @@ loc_82619270:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__RollCombatScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619288
@@ -528,7 +528,7 @@ loc_82619288:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashRound1WinScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826192a8
@@ -551,7 +551,7 @@ loc_826192A8:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashRound2WinScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826192c0
@@ -574,7 +574,7 @@ loc_826192C0:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__FlashMatchWinScore_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826192d8
@@ -597,7 +597,7 @@ loc_826192D8:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__RollMatchBonus_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826192f0
@@ -626,7 +626,7 @@ loc_826192F0:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__RollTotal_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619310
@@ -655,7 +655,7 @@ loc_82619310:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__RevealNextUnlock_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619330
@@ -678,7 +678,7 @@ loc_82619330:
 DEFINE_REX_FUNC(EARS__Apt__MP19EndOfMatchRewards__SetUnlockIndex_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82649b40

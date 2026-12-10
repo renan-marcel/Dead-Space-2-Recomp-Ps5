@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavResourceHeader__Fixup) {
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828b9ca4
 	if (ctx.cr6.eq) goto loc_828B9CA4;
 	// add r11,r11,r3
@@ -32,7 +32,7 @@ loc_828B9CA4:
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// li r9,0
@@ -45,7 +45,7 @@ loc_828B9CB8:
 	// lwz r10,16(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 16);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x828b9cd4
 	if (ctx.cr6.eq) goto loc_828B9CD4;
 	// add r10,r10,r11
@@ -60,7 +60,7 @@ loc_828B9CD4:
 	// addi r9,r9,28
 	ctx.r9.s64 = ctx.r9.s64 + 28;
 	// cmplw cr6,r8,r11
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x828b9cb8
 	if (ctx.cr6.lt) goto loc_828B9CB8;
 	// blr 
@@ -79,7 +79,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavResourceHeader__LoadNavResource)
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,2
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x828b9d00
 	if (!ctx.cr6.eq) goto loc_828B9D00;
 	// b 0x828b9c90

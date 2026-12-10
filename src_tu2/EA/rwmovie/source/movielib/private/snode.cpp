@@ -46,15 +46,15 @@ DEFINE_REX_FUNC(rw__SNode__SetData) {
 	ctx.lr = 0x82278AA8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82278ae8
 	if (ctx.cr6.eq) goto loc_82278AE8;
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82278ae8
 	if (ctx.cr6.eq) goto loc_82278AE8;
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82278af4
 	if (ctx.cr6.eq) goto loc_82278AF4;
 	// lwz r11,0(r30)
@@ -75,7 +75,7 @@ DEFINE_REX_FUNC(rw__SNode__SetData) {
 	ctx.lr = 0x82278AE0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82278b00
 	if (!ctx.cr6.eq) goto loc_82278B00;
 loc_82278AE8:
@@ -139,15 +139,15 @@ DEFINE_REX_FUNC(rw__SNode__GetData) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82278b74
 	if (ctx.cr6.eq) goto loc_82278B74;
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82278b74
 	if (ctx.cr6.eq) goto loc_82278B74;
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82278b80
 	if (ctx.cr6.eq) goto loc_82278B80;
 	// lwz r11,0(r30)
@@ -168,7 +168,7 @@ DEFINE_REX_FUNC(rw__SNode__GetData) {
 	ctx.lr = 0x82278B6C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82278b8c
 	if (!ctx.cr6.eq) goto loc_82278B8C;
 loc_82278B74:

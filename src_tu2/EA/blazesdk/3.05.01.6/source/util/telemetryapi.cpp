@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__create) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a9b94c
 	if (!ctx.cr6.eq) goto loc_82A9B94C;
 	// lis r11,-32046
@@ -96,13 +96,13 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__create) {
 	// lwz r3,380(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 380);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x82a9b940
 	if (ctx.cr0.eq) goto loc_82A9B940;
 	// lwz r5,392(r31)
 	ctx.r5.u64 = REX_LOAD_U32(ctx.r31.u32 + 392);
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82a9b938
 	if (ctx.cr6.eq) goto loc_82A9B938;
 loc_82A9B930:
@@ -162,7 +162,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__connect) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82a9b984
 	if (!ctx.cr6.eq) goto loc_82A9B984;
 loc_82A9B97C:
@@ -177,7 +177,7 @@ loc_82A9B984:
 	ctx.lr = 0x82A9B98C;
 	TelemetryApiConnect_82253720(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82a9b97c
 	if (ctx.cr0.eq) goto loc_82A9B97C;
 	// lis r4,26721
@@ -230,7 +230,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__disconnect) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a9ba00
 	if (ctx.cr6.eq) goto loc_82A9BA00;
 	// lis r4,26721
@@ -294,13 +294,13 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__initAPI) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bne cr6,0x82a9bb54
 	if (!ctx.cr6.eq) goto loc_82A9BB54;
 	// lwz r10,24(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 24);
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x82a9bb54
 	if (ctx.cr6.eq) goto loc_82A9BB54;
 	// mr r11,r10
@@ -311,7 +311,7 @@ loc_82A9BA54:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x82a9ba54
 	if (!ctx.cr6.eq) goto loc_82A9BA54;
 	// subf r11,r10,r11
@@ -320,13 +320,13 @@ loc_82A9BA54:
 	ctx.r11.s64 = ctx.r11.s64 + -1;
 	// rotlwi. r11,r11,0
 	ctx.r11.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a9bb54
 	if (ctx.cr0.eq) goto loc_82A9BB54;
 	// lwz r11,80(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 80);
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x82a9ba88
 	if (ctx.cr6.eq) goto loc_82A9BA88;
 	// lwz r11,0(r6)
@@ -514,7 +514,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__TelemetryAPI_82A9BCE0) {
 	// stw r11,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,368(r31)
 	REX_STORE_U32(ctx.r31.u32 + 368, ctx.r10.u32);
 	// beq cr6,0x82a9bd24
@@ -591,7 +591,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__onGetTelemetryServer) {
 	// srawi. r10,r10,2
 	ctx.xer.ca = (ctx.r10.s32 < 0) & ((ctx.r10.u32 & 0x3) != 0);
 	ctx.r10.s64 = ctx.r10.s32 >> 2;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x82a9bd80
 	if (ctx.cr0.eq) goto loc_82A9BD80;
 	// rotlwi r11,r9,0
@@ -611,13 +611,13 @@ loc_82A9BD84:
 	Blaze__Telemetry__TelemetryAPI__initAPI(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82a9bdac
 	if (!ctx.cr0.eq) goto loc_82A9BDAC;
 	// lwz r3,396(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 396);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a9bdac
 	if (ctx.cr6.eq) goto loc_82A9BDAC;
 	// bl 0x82253180
@@ -669,7 +669,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilAPI__scalar_deleting_destructor) {
 	Blaze__Util__UtilAPI__UtilAPI_82A9BB70(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a9bdf0
 	if (ctx.cr0.eq) goto loc_82A9BDF0;
 	// mr r3,r31
@@ -723,7 +723,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__scalar_deleting_destructor) {
 	Blaze__Telemetry__TelemetryAPI__TelemetryAPI_82A9BCE0(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a9bf68
 	if (ctx.cr0.eq) goto loc_82A9BF68;
 	// mr r3,r31
@@ -773,7 +773,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__configure) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a9c0c8
 	if (ctx.cr6.eq) goto loc_82A9C0C8;
 	// li r4,0
@@ -797,7 +797,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__configure) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a9c014
 	if (ctx.cr6.eq) goto loc_82A9C014;
 	// mr r10,r11
@@ -808,7 +808,7 @@ loc_82A9BFD8:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x82a9bfd8
 	if (!ctx.cr6.eq) goto loc_82A9BFD8;
 	// subf r11,r11,r10
@@ -817,7 +817,7 @@ loc_82A9BFD8:
 	ctx.r11.s64 = ctx.r11.s64 + -1;
 	// rotlwi. r11,r11,0
 	ctx.r11.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a9c014
 	if (ctx.cr0.eq) goto loc_82A9C014;
 	// li r11,0
@@ -976,7 +976,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__onBlazeStateChange) {
 	ctx.lr = 0x82A9C0FC;
 	Blaze__API__onBlazeStateChange(ctx, base);
 	// cmpwi cr6,r29,11
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 11, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 11, ctx.xer);
 	// bne cr6,0x82a9c10c
 	if (!ctx.cr6.eq) goto loc_82A9C10C;
 	// addi r3,r31,-368
@@ -986,7 +986,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__onBlazeStateChange) {
 	Blaze__Telemetry__TelemetryAPI__configure(ctx, base);
 loc_82A9C10C:
 	// cmpwi cr6,r30,11
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 11, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 11, ctx.xer);
 	// bne cr6,0x82a9c11c
 	if (!ctx.cr6.eq) goto loc_82A9C11C;
 	// lwz r3,28(r31)
@@ -1123,7 +1123,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__createAPI) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a9c330
 	if (!ctx.cr6.eq) goto loc_82A9C330;
 	// lis r11,-32046
@@ -1146,7 +1146,7 @@ DEFINE_REX_FUNC(Blaze__Telemetry__TelemetryAPI__createAPI) {
 	ctx.lr = 0x82A9C304;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82a9c320
 	if (ctx.cr0.eq) goto loc_82A9C320;
 	// mr r5,r30

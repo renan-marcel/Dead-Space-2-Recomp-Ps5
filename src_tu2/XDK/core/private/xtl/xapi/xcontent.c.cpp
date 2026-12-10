@@ -37,31 +37,31 @@ DEFINE_REX_FUNC(XContentCreateEx_82A35A48) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82a35ab4
 	if (ctx.cr6.eq) goto loc_82A35AB4;
 	// lwz r11,0(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a35ab4
 	if (ctx.cr6.eq) goto loc_82A35AB4;
 	// andi. r11,r6,144
 	ctx.r11.u64 = ctx.r6.u64 & 144;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// cmplwi cr6,r11,144
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 144, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 144, ctx.xer);
 	// beq cr6,0x82a35ab4
 	if (ctx.cr6.eq) goto loc_82A35AB4;
 	// lwz r11,4(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 4);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x82a35a90
 	if (!ctx.cr6.eq) goto loc_82A35A90;
 	// rlwinm. r31,r6,0,24,24
 	ctx.r31.u64 = __builtin_rotateleft64(ctx.r6.u32 | (ctx.r6.u64 << 32), 0) & 0x80;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x82a35a90
 	if (!ctx.cr0.eq) goto loc_82A35A90;
 	// ori r6,r6,16
@@ -69,13 +69,13 @@ DEFINE_REX_FUNC(XContentCreateEx_82A35A48) {
 loc_82A35A90:
 	// rlwinm. r11,r11,0,0,23
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0xFFFFFF00;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a35aa4
 	if (ctx.cr0.eq) goto loc_82A35AA4;
 	// clrlwi r11,r6,28
 	ctx.r11.u64 = ctx.r6.u32 & 0xF;
 	// cmplwi cr6,r11,3
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// bne cr6,0x82a35ab4
 	if (!ctx.cr6.eq) goto loc_82A35AB4;
 loc_82A35AA4:

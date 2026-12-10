@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetTextureDual) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8247ced0
 	if (ctx.cr6.eq) goto loc_8247CED0;
 	// mr r3,r4
@@ -130,7 +130,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowCascadedParams) {
 	// lwz r4,40(r11)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r11.u32 + 40);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8247cf74
 	if (ctx.cr6.eq) goto loc_8247CF74;
 	// lis r11,-32044
@@ -140,7 +140,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowCascadedParams) {
 	// lbz r11,524(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 524);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8247cf34
 	if (ctx.cr6.eq) goto loc_8247CF34;
 	// addi r5,r31,448
@@ -161,7 +161,7 @@ loc_8247CF3C:
 	// lbz r11,524(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 524);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8247cf58
 	if (ctx.cr6.eq) goto loc_8247CF58;
 	// addi r5,r31,384
@@ -232,7 +232,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowTexture) {
 	// lwz r10,36(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 36);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8247d018
 	if (ctx.cr6.eq) goto loc_8247D018;
 	// mr r3,r4
@@ -249,7 +249,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowTexture) {
 	// std r10,88(r1)
 	REX_STORE_U64(ctx.r1.u32 + 88, ctx.r10.u64);
 	// lfd f0,88(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 88);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -274,7 +274,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowTexture) {
 	// std r7,88(r1)
 	REX_STORE_U64(ctx.r1.u32 + 88, ctx.r7.u64);
 	// lfd f11,88(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f11.u64 = REX_LOAD_U64(ctx.r1.u32 + 88);
 	// fcfid f10,f11
 	ctx.f10.f64 = double(ctx.f11.s64);
@@ -397,13 +397,13 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetV2WMatrix) {
 	// mr r5,r4
 	ctx.r5.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8247d0dc
 	if (ctx.cr6.eq) goto loc_8247D0DC;
 	// lwz r11,24(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,16(r3)
@@ -421,7 +421,7 @@ loc_8247D0DC:
 	// lwz r11,32(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,16(r3)
@@ -489,7 +489,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetShadowMatrix) {
 	// clrlwi r10,r30,24
 	ctx.r10.u64 = ctx.r30.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8247d14c
 	if (ctx.cr6.eq) goto loc_8247D14C;
 	// lis r11,-32055
@@ -558,7 +558,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetBillboardShadowMatrix) {
 	// lwz r11,28(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 28);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8247d1f0
 	if (ctx.cr6.eq) goto loc_8247D1F0;
 	// mr r5,r4
@@ -575,7 +575,7 @@ DEFINE_REX_FUNC(AlchemyParticlesShader__SetBillboardShadowMatrix) {
 	// clrlwi r11,r30,24
 	ctx.r11.u64 = ctx.r30.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8247d1d8
 	if (ctx.cr6.eq) goto loc_8247D1D8;
 	// lis r11,-32055

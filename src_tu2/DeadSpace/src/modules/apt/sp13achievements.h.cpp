@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Apt__SP13MenuItemSrc__Init) {
 	// mr r28,r8
 	ctx.r28.u64 = ctx.r8.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r29,r10,-10096
 	ctx.r29.s64 = ctx.r10.s64 + -10096;
 	// bne cr6,0x82604670
@@ -67,7 +67,7 @@ loc_82604670:
 	// lwz r11,0(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82604694
 	if (!ctx.cr6.eq) goto loc_82604694;
 	// mr r11,r29
@@ -87,7 +87,7 @@ loc_82604694:
 	// lwz r11,0(r28)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r28.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826046b8
 	if (!ctx.cr6.eq) goto loc_826046B8;
 	// mr r11,r29

@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(XapiCallThreadNotifyRoutines_8237E580) {
 	// lwz r11,-27284(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -27284);
 	// cmplw cr6,r11,r31
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
 	// mr r30,r11
 	ctx.r30.u64 = ctx.r11.u64;
 	// beq cr6,0x8237e5d8
@@ -70,7 +70,7 @@ loc_8237E5B8:
 	ctx.lr = 0x8237E5D0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplw cr6,r30,r31
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x8237e5b8
 	if (!ctx.cr6.eq) goto loc_8237E5B8;
 loc_8237E5D8:
@@ -118,7 +118,7 @@ DEFINE_REX_FUNC(XRegisterThreadNotifyRoutine_8237E5E8) {
 	ctx.lr = 0x8237E60C;
 	__imp__RtlEnterCriticalSection(ctx, base);
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// beq cr6,0x8237e634
 	if (ctx.cr6.eq) goto loc_8237E634;
 	// lis r11,-32074

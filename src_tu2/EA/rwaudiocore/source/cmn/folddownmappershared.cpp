@@ -66,7 +66,7 @@ loc_821DD4D4:
 	// lbz r11,1(r26)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r26.u32 + 1);
 	// cmplw cr6,r31,r11
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// bgt cr6,0x821dd55c
 	if (ctx.cr6.gt) goto loc_821DD55C;
 	// lis r11,-32232
@@ -87,13 +87,13 @@ loc_821DD4F4:
 	// lbzx r10,r9,r10
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r9.u32 + ctx.r10.u32);
 	// lfsx f1,r11,r25
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + ctx.r25.u32);
 	ctx.f1.f64 = double(temp.f32);
 	// lbzx r11,r31,r30
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + ctx.r30.u32);
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// rlwinm r10,r11,31,27,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 31) & 0x1C;
 	// rlwinm r11,r11,2,27,29
@@ -129,14 +129,14 @@ loc_821DD54C:
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmplw cr6,r31,r11
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x821dd4f4
 	if (!ctx.cr6.gt) goto loc_821DD4F4;
 loc_821DD55C:
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r24,0
-	ctx.cr6.compare<uint32_t>(ctx.r24.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r24.u32, 0, ctx.xer);
 	// beq cr6,0x821dd59c
 	if (ctx.cr6.eq) goto loc_821DD59C;
 	// mr r30,r28
@@ -147,7 +147,7 @@ loc_821DD56C:
 	// lbzx r11,r31,r11
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + ctx.r11.u32);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x821dd58c
 	if (!ctx.cr0.eq) goto loc_821DD58C;
 	// rlwinm r5,r27,2,0,29
@@ -165,7 +165,7 @@ loc_821DD58C:
 	// addi r30,r30,4
 	ctx.r30.s64 = ctx.r30.s64 + 4;
 	// cmplw cr6,r31,r24
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r24.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r24.u32, ctx.xer);
 	// blt cr6,0x821dd56c
 	if (ctx.cr6.lt) goto loc_821DD56C;
 loc_821DD59C:

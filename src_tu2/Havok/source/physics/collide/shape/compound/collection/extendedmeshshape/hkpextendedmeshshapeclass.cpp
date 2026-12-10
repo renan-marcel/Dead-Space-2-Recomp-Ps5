@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(hkpExtendedMeshShape__ShapesSubpart__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpExtendedMeshShape_829ACB00) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829caa10
@@ -254,11 +254,11 @@ DEFINE_REX_FUNC(hkpExtendedMeshShape__ShapesSubpart__scalar_deleting_destructor)
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829acc0c
 	if (ctx.cr6.eq) goto loc_829ACC0C;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x829acc0c
 	if (ctx.cr6.eq) goto loc_829ACC0C;
 	// lwz r11,0(r13)
@@ -272,7 +272,7 @@ DEFINE_REX_FUNC(hkpExtendedMeshShape__ShapesSubpart__scalar_deleting_destructor)
 	// lwz r8,52(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 52);
 	// cmpw cr6,r9,r8
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x829acbf0
 	if (ctx.cr6.lt) goto loc_829ACBF0;
 	// li r6,2

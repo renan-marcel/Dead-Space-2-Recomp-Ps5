@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(CryptArc4Init_8225BB28) {
 	// std r31,-8(r1)
 	REX_STORE_U64(ctx.r1.u32 + -8, ctx.r31.u64);
 	// cmpwi cr6,r6,1
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
 	// bge cr6,0x8225bb38
 	if (!ctx.cr6.lt) goto loc_8225BB38;
 	// li r6,1
@@ -46,11 +46,11 @@ loc_8225BB50:
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0) goto loc_8225BB50;
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x8225bbc0
 	if (!ctx.cr6.gt) goto loc_8225BBC0;
 	// cmpwi cr6,r6,0
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// ble cr6,0x8225bbc0
 	if (!ctx.cr6.gt) goto loc_8225BBC0;
 	// mr r8,r7
@@ -97,7 +97,7 @@ loc_8225BB7C:
 	// addic. r6,r6,-1
 	ctx.xer.ca = ctx.r6.u32 > 0;
 	ctx.r6.s64 = ctx.r6.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// bgt 0x8225bb70
 	if (ctx.cr0.gt) goto loc_8225BB70;
 loc_8225BBC0:
@@ -119,7 +119,7 @@ DEFINE_REX_FUNC(CryptArc4Apply_8225BBC8) {
 	// lbz r11,256(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 256);
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// lbz r10,257(r3)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r3.u32 + 257);
 	// ble cr6,0x8225bc20

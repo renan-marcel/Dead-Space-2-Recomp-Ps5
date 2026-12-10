@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(EARS__Apt__UIBase__WaitForLoadSequence) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82604fa8
 	if (ctx.cr6.eq) goto loc_82604FA8;
 	// lis r11,-32253

@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiKeyscopes__Weapon__create) {
 	ctx.lr = 0x8242F7E4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f814
 	if (ctx.cr0.eq) goto loc_8242F814;
 	// li r10,1
@@ -216,7 +216,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiKeyscopes__GameAttributes__creat
 	ctx.lr = 0x8242F874;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f8a0
 	if (ctx.cr0.eq) goto loc_8242F8A0;
 	// li r11,1
@@ -361,7 +361,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiKeyscopes__PlayerReport__create)
 	ctx.lr = 0x8243AEB8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243aecc
 	if (ctx.cr0.eq) goto loc_8243AECC;
 	// mr r4,r31
@@ -435,7 +435,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiKeyscopes__Report__create) {
 	ctx.lr = 0x8243AF30;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243af44
 	if (ctx.cr0.eq) goto loc_8243AF44;
 	// mr r4,r31

@@ -73,7 +73,7 @@ loc_8238A078:
 	// bne 0x8238a078
 	if (!ctx.cr0.eq) goto loc_8238A078;
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x8238a0d4
 	if (!ctx.cr6.eq) goto loc_8238A0D4;
 	// addi r3,r31,84
@@ -89,7 +89,7 @@ loc_8238A078:
 	ctx.lr = 0x8238A0B0;
 	CMemoryPool__Begin(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8238a0d4
 	if (!ctx.cr0.lt) goto loc_8238A0D4;
 loc_8238A0B8:
@@ -188,7 +188,7 @@ loc_8238A10C:
 	// mr r11,r10
 	ctx.r11.u64 = ctx.r10.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x8238a158
 	if (!ctx.cr6.eq) goto loc_8238A158;
 	// lis r11,-32046
@@ -279,13 +279,13 @@ DEFINE_REX_FUNC(CMemoryHelper__New) {
 	// li r27,0
 	ctx.r27.s64 = 0;
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238a210
 	if (ctx.cr0.eq) goto loc_8238A210;
 	// addi r11,r3,8
 	ctx.r11.s64 = ctx.r3.s64 + 8;
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x8238a1dc
 	if (ctx.cr6.eq) goto loc_8238A1DC;
 	// divwu r11,r11,r29
@@ -380,7 +380,7 @@ loc_823A5848:
 	ctx.reserved.u32 = *(uint32_t*)REX_RAW_ADDR(ea);
 	ctx.r10.u64 = __builtin_bswap32(ctx.reserved.u32);
 	// cmpw cr6,r10,r11
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// bne cr6,0x823a586c
 	if (!ctx.cr6.eq) goto loc_823A586C;
 	// stwcx. r11,0,r8
@@ -419,7 +419,7 @@ loc_823A5874:
 	ctx.lr = 0x823A5884;
 	__imp__RtlEnterCriticalSection(ctx, base);
 	// cmpwi cr6,r30,-1
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
 	// bne cr6,0x823a5894
 	if (!ctx.cr6.eq) goto loc_823A5894;
 	// lwz r11,16(r31)

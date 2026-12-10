@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(Blaze__UserSessions__updateHardwareFlags) {
 	ctx.lr = 0x8241CF90;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8241cfc0
 	if (ctx.cr0.eq) goto loc_8241CFC0;
 	// mr r9,r28
@@ -186,7 +186,7 @@ DEFINE_REX_FUNC(Blaze__UserSessions__lookupUser_Blaze__Functor3_int_Blaze__JobId
 	ctx.lr = 0x8241D344;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8241d388
 	if (ctx.cr0.eq) goto loc_8241D388;
 	// mr r9,r29
@@ -311,7 +311,7 @@ DEFINE_REX_FUNC(Blaze__UserSessions__lookupUsers_Blaze__Functor3_int_Blaze__JobI
 	ctx.lr = 0x8241D414;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8241d45c
 	if (ctx.cr0.eq) goto loc_8241D45C;
 	// mr r9,r29
@@ -453,7 +453,7 @@ DEFINE_REX_FUNC(Blaze__UserSessions__updateNetworkInfo) {
 	ctx.lr = 0x8244F350;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8244f380
 	if (ctx.cr0.eq) goto loc_8244F380;
 	// mr r9,r28

@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(hkStdioStreamReader__read) {
 	ctx.lr = 0x82339B74;
 	fread_82959028(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bgt cr6,0x82339b84
 	if (ctx.cr6.gt) goto loc_82339B84;
 	// li r11,0
@@ -274,7 +274,7 @@ DEFINE_REX_FUNC(hkStdioStreamReader__hkStdioStreamReader_82339C70) {
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r10,r11,-4176
 	ctx.r10.s64 = ctx.r11.s64 + -4176;
 	// stw r10,0(r31)
@@ -335,7 +335,7 @@ DEFINE_REX_FUNC(hkStdioStreamReader__scalar_deleting_destructor) {
 	// addi r10,r11,-4176
 	ctx.r10.s64 = ctx.r11.s64 + -4176;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x82339d58
@@ -351,7 +351,7 @@ loc_82339D58:
 	// addi r9,r11,31128
 	ctx.r9.s64 = ctx.r11.s64 + 31128;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x82339d8c

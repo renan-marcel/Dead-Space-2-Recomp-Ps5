@@ -495,7 +495,7 @@ DEFINE_REX_FUNC(sub_8252F1A0) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8252f1d8
 	if (ctx.cr6.eq) goto loc_8252F1D8;
 	// bl 0x822b6028
@@ -599,7 +599,7 @@ DEFINE_REX_FUNC(sub_82567940) {
 	// lwz r9,0(r4)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// lfs f1,0(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	ctx.f1.f64 = double(temp.f32);
 	// mtctr r9

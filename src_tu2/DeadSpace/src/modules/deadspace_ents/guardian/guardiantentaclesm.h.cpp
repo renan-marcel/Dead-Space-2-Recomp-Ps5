@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EA__GuardianTentacleSM__S_GuardianTentacleSM_FactoryFn) {
 	ctx.lr = 0x82882F70;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82882f88
 	if (ctx.cr6.eq) goto loc_82882F88;
 	// mr r5,r30

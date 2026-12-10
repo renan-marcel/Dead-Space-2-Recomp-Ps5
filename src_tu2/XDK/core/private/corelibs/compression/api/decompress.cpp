@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(XMemDecompress_82A34FB0) {
 	// lis r3,-32768
 	ctx.r3.s64 = -2147483648;
 	// cmpwi cr6,r10,1
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
 	// ori r3,r3,16389
 	ctx.r3.u64 = ctx.r3.u64 | 16389;
 	// bnelr cr6
@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(XMemCreateDecompressionContext_82A34FD8) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r3,2
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
 	// bge cr6,0x82a35010
 	if (!ctx.cr6.lt) goto loc_82A35010;
 	// mr r4,r5
@@ -104,7 +104,7 @@ loc_82A35010:
 	XMemAlloc_822B7088(ctx, base);
 	// mr. r5,r3
 	ctx.r5.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bne 0x82a35030
 	if (!ctx.cr0.eq) goto loc_82A35030;
 	// lis r3,-32761
@@ -117,7 +117,7 @@ loc_82A35030:
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r31,2
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 2, ctx.xer);
 	// bge cr6,0x82a35050
 	if (!ctx.cr6.lt) goto loc_82A35050;
 	// mr r6,r30

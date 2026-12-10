@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EA__DSNPCImpaledComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a1438
 	if (ctx.cr6.eq) goto loc_822A1438;
 loc_822A1428:
@@ -73,7 +73,7 @@ loc_822A1438:
 	ctx.lr = 0x822A1458;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a1428
 	if (!ctx.cr6.eq) goto loc_822A1428;
 loc_822A1460:
@@ -120,13 +120,13 @@ DEFINE_REX_FUNC(EA__DSNPCImpaledComponent__SetImpalingProjectile) {
 	// addi r31,r3,28
 	ctx.r31.s64 = ctx.r3.s64 + 28;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826d2ce0
 	if (ctx.cr6.eq) goto loc_826D2CE0;
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x826d2ce0
 	if (ctx.cr6.eq) goto loc_826D2CE0;
 	// bl 0x826e35d8

@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(exp_8295B298) {
 	// addi r11,r11,-11392
 	ctx.r11.s64 = ctx.r11.s64 + -11392;
 	// lfd f0,32(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r11.u32 + 32);
 	// fmul f5,f0,f1
 	ctx.f5.f64 = ctx.f0.f64 * ctx.f1.f64;
@@ -60,7 +60,7 @@ DEFINE_REX_FUNC(exp_8295B298) {
 	// addic. r10,r10,1
 	ctx.xer.ca = ctx.r10.u32 > 4294967294;
 	ctx.r10.s64 = ctx.r10.s64 + 1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// fnmsub f13,f12,f5,f13
 	ctx.f13.f64 = -std::fma(ctx.f12.f64, ctx.f5.f64, -ctx.f13.f64);
 	// fmul f12,f13,f13
@@ -93,7 +93,7 @@ DEFINE_REX_FUNC(exp_8295B298) {
 	ctx.r9.u64 = REX_LOAD_U16(ctx.r1.u32 + -16);
 	// andi. r8,r8,32783
 	ctx.r8.u64 = ctx.r8.u64 & 32783;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// stfd f0,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.f0.u64);
 	// rlwinm r9,r9,28,21,31
@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(exp_8295B298) {
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);
 loc_8295B350:
 	// lfd f13,0(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f13.u64 = REX_LOAD_U64(ctx.r11.u32 + 0);
 	// fsub f11,f1,f13
 	ctx.f11.f64 = ctx.f1.f64 - ctx.f13.f64;

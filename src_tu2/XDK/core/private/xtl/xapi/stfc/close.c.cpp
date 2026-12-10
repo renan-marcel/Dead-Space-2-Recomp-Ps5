@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(StfcFsdClose_82382618) {
 	// lwz r3,12(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82382644
 	if (ctx.cr6.eq) goto loc_82382644;
 	// bl 0x82b07e8c
@@ -59,7 +59,7 @@ loc_82382644:
 	// lwz r3,8(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238265c
 	if (ctx.cr6.eq) goto loc_8238265C;
 	// bl 0x82380758

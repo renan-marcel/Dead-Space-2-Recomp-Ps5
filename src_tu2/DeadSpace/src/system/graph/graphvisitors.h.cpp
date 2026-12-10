@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__EuclideanNodeVisitor__EuclideanNode
 	// stw r30,20(r29)
 	REX_STORE_U32(ctx.r29.u32 + 20, ctx.r30.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r30,24(r29)
 	REX_STORE_U32(ctx.r29.u32 + 24, ctx.r30.u32);
 	// stw r30,28(r29)
@@ -138,7 +138,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__RandomNodeNotLastVisitor__RandomNod
 	// lwz r3,20(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8286d57c
 	if (ctx.cr6.eq) goto loc_8286D57C;
 	// mr r4,r29

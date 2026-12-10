@@ -25,14 +25,14 @@ DEFINE_REX_FUNC(Utf8DecodeToUCS2_82265D40) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x82265d9c
 	if (ctx.cr0.eq) goto loc_82265D9C;
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 loc_82265D5C:
 	// cmpwi cr6,r6,255
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 255, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 255, ctx.xer);
 	// bge cr6,0x82265d9c
 	if (!ctx.cr6.lt) goto loc_82265D9C;
 	// lbzx r10,r7,r4
@@ -41,7 +41,7 @@ loc_82265D5C:
 	ctx.r11.u64 = ctx.r7.u64 + ctx.r4.u64;
 	// rlwinm. r3,r10,0,0,24
 	ctx.r3.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFFFF80;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// mr r9,r10
 	ctx.r9.u64 = ctx.r10.u64;
 	// bne 0x82265db0
@@ -63,7 +63,7 @@ loc_82265D8C:
 	// lbzx r11,r7,r4
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r7.u32 + ctx.r4.u32);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x82265d5c
 	if (!ctx.cr0.eq) goto loc_82265D5C;
 loc_82265D9C:
@@ -81,7 +81,7 @@ loc_82265DB0:
 	// rlwinm r10,r9,0,24,26
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 0) & 0xE0;
 	// cmplwi cr6,r10,192
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 192, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 192, ctx.xer);
 	// bne cr6,0x82265dd8
 	if (!ctx.cr6.eq) goto loc_82265DD8;
 	// rlwinm r9,r9,6,10,25
@@ -95,7 +95,7 @@ loc_82265DB0:
 loc_82265DCC:
 	// andi. r10,r10,65343
 	ctx.r10.u64 = ctx.r10.u64 & 65343;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// or r10,r10,r9
 	ctx.r10.u64 = ctx.r10.u64 | ctx.r9.u64;
 	// b 0x82265d80
@@ -104,7 +104,7 @@ loc_82265DD8:
 	// rlwinm r10,r9,0,24,27
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 0) & 0xF0;
 	// cmplwi cr6,r10,224
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 224, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 224, ctx.xer);
 	// bne cr6,0x82265e00
 	if (!ctx.cr6.eq) goto loc_82265E00;
 	// lbz r10,2(r11)

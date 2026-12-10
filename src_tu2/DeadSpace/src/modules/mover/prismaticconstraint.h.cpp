@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(EARS__Modules__PrismaticConstraint__Factory) {
 	ctx.lr = 0x822A0844;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0868
 	if (ctx.cr6.eq) goto loc_822A0868;
 	// mr r4,r31
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Modules__BallAndSocketConstraint__Factory) {
 	ctx.lr = 0x822A089C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a08c0
 	if (ctx.cr6.eq) goto loc_822A08C0;
 	// mr r4,r31
@@ -166,7 +166,7 @@ DEFINE_REX_FUNC(EARS__Modules__RagdollConstraint__Factory) {
 	ctx.lr = 0x822A08F4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0918
 	if (ctx.cr6.eq) goto loc_822A0918;
 	// mr r4,r31
@@ -227,7 +227,7 @@ DEFINE_REX_FUNC(EARS__Modules__HingeConstraint__Factory) {
 	ctx.lr = 0x822A094C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0970
 	if (ctx.cr6.eq) goto loc_822A0970;
 	// mr r4,r31
@@ -288,7 +288,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlanarConstraint__Factory) {
 	ctx.lr = 0x822A09A4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a09c8
 	if (ctx.cr6.eq) goto loc_822A09C8;
 	// mr r4,r31
@@ -349,7 +349,7 @@ DEFINE_REX_FUNC(EARS__Modules__LinearConstraint__Factory) {
 	ctx.lr = 0x822A09FC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0a20
 	if (ctx.cr6.eq) goto loc_822A0A20;
 	// mr r4,r31

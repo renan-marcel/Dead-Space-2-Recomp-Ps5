@@ -17,7 +17,7 @@
 DEFINE_REX_FUNC(ceil_8295AD90) {
 	REX_FUNC_PROLOGUE();
 	// fctidz f12,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f12.s64 = std::isnan(ctx.f1.f64) ? int64_t(0x8000000000000000ULL) : (ctx.f1.f64 > double(LLONG_MAX)) ? LLONG_MAX : simde_mm_cvttsd_si64(simde_mm_load_sd(&ctx.f1.f64));
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;

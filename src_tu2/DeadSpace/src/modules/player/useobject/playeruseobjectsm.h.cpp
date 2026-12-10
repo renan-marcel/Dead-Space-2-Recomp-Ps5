@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerUseObjectSM__S_PlayerUseObjectSM_FactoryFn)
 	ctx.lr = 0x825B0A30;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825b0a48
 	if (ctx.cr6.eq) goto loc_825B0A48;
 	// mr r5,r30

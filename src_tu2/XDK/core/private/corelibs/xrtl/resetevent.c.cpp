@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(ResetEvent_82A34DB8) {
 	ctx.lr = 0x82A34DC8;
 	__imp__NtClearEvent(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a34dd8
 	if (ctx.cr0.lt) goto loc_82A34DD8;
 	// li r3,1

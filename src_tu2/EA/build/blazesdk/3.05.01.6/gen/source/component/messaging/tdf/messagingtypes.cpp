@@ -226,7 +226,7 @@ DEFINE_REX_FUNC(sub_82AA6768) {
 	ctx.r11.s64 = ctx.r11.s64 + -22156;
 	// clrlwi. r10,r4,31
 	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x82aa6794
@@ -468,7 +468,7 @@ DEFINE_REX_FUNC(Blaze__TdfPrimitiveMap_unsigned_int_Blaze__TdfString_0_1_0_0_eas
 	eastl__vector_eastl__pair_DirtyLSPQueryRecT__Blaze__TdfString__Blaze__blaze_eastl_allocator__vector_eastl__pair_DirtyLSPQueryRecT__Blaze__TdfString__Blaze__blaz(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82aa6e78
 	if (ctx.cr0.eq) goto loc_82AA6E78;
 	// mr r3,r31
@@ -605,7 +605,7 @@ DEFINE_REX_FUNC(Blaze__Messaging__ClientMessage__scalar_deleting_destructor) {
 	Blaze__Messaging__ClientMessage__ClientMessage_828CD070(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82aa6f58
 	if (ctx.cr0.eq) goto loc_82AA6F58;
 	// mr r3,r31
@@ -682,7 +682,7 @@ DEFINE_REX_FUNC(Blaze__Messaging__ClientMessage__clone) {
 	ctx.lr = 0x82AA6FC8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82aa6fe0
 	if (ctx.cr0.eq) goto loc_82AA6FE0;
 	// mr r4,r31
@@ -867,7 +867,7 @@ DEFINE_REX_FUNC(Blaze__Messaging__ServerMessage__clone) {
 	ctx.lr = 0x82AA7118;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82aa7130
 	if (ctx.cr0.eq) goto loc_82AA7130;
 	// mr r4,r31
@@ -1002,7 +1002,7 @@ DEFINE_REX_FUNC(Blaze__Messaging__ServerMessage__scalar_deleting_destructor) {
 	Blaze__Messaging__ServerMessage__ServerMessage_82AA7218(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82aa7298
 	if (ctx.cr0.eq) goto loc_82AA7298;
 	// mr r3,r31

@@ -641,7 +641,7 @@ DEFINE_REX_FUNC(Blaze__UserSessionDisconnectReason__clone) {
 	ctx.lr = 0x82421974;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x824219a4
 	if (ctx.cr0.eq) goto loc_824219A4;
 	// li r11,1
@@ -755,7 +755,7 @@ DEFINE_REX_FUNC(Blaze__UserIdentification__clone) {
 	ctx.lr = 0x82421A38;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82421a50
 	if (ctx.cr0.eq) goto loc_82421A50;
 	// mr r4,r31
@@ -858,7 +858,7 @@ DEFINE_REX_FUNC(Blaze__UserStatus__clone) {
 	ctx.lr = 0x82421AE4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82421b24

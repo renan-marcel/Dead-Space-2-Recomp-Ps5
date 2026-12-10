@@ -18,7 +18,7 @@
 DEFINE_REX_FUNC(hkMath__min2_int) {
 	REX_FUNC_PROLOGUE();
 	// cmpw cr6,r3,r4
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r4.s32, ctx.xer);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 	// mr r3,r4

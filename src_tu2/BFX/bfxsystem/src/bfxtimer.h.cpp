@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(bfx__FTimerOb__FTimerOb) {
 	// lbz r9,-15352(r11)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r11.u32 + -15352);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x823413bc
 	if (ctx.cr6.eq) goto loc_823413BC;
 	// lis r11,-32046
@@ -132,7 +132,7 @@ DEFINE_REX_FUNC(bfx__FTimer__Stop) {
 	// stw r9,32(r31)
 	REX_STORE_U32(ctx.r31.u32 + 32, ctx.r9.u32);
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// stw r8,36(r31)
 	REX_STORE_U32(ctx.r31.u32 + 36, ctx.r8.u32);
 	// ble cr6,0x82342510

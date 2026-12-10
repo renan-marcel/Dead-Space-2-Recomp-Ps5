@@ -40,20 +40,20 @@ DEFINE_REX_FUNC(calloc_8295F270) {
 	calloc_impl_82966F08(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x8295f2bc
 	if (!ctx.cr0.eq) goto loc_8295F2BC;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8295f2bc
 	if (ctx.cr6.eq) goto loc_8295F2BC;
 	// bl 0x8295e1b0
 	ctx.lr = 0x8295F2A8;
 	errno_8295E1B0(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8295f2bc
 	if (ctx.cr0.eq) goto loc_8295F2BC;
 	// bl 0x8295e1b0

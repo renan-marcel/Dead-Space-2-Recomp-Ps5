@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(EA__PackStandbySM__S_PackStandbySM_FactoryFn) {
 	ctx.lr = 0x8288AB38;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8288ab50
 	if (ctx.cr6.eq) goto loc_8288AB50;
 	// mr r5,r30

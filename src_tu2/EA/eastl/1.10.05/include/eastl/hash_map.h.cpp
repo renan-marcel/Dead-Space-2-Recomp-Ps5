@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(eastl__hash_map_Blaze__Mesh_const__Blaze__BlazeNetworkAdapter__N
 	// lwz r11,88(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x82aa4ff0
 	if (!ctx.cr6.eq) goto loc_82AA4FF0;
 	// addi r10,r1,80

@@ -40,9 +40,9 @@ DEFINE_REX_FUNC(rw__audio__core__HwPan2D__CreateInstance) {
 	// li r6,0
 	ctx.r6.s64 = 0;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// lfs f3,156(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f3.f64 = double(temp.f32);
 	// beq cr6,0x821ed370
@@ -75,13 +75,13 @@ loc_821ED370:
 	ctx.lr = 0x821ED380;
 	rw__audio__core__PlugIn__DefaultAttributes(ctx, base);
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// stw r6,700(r8)
 	REX_STORE_U32(ctx.r8.u32 + 700, ctx.r6.u32);
 	// beq cr6,0x821ed39c
 	if (ctx.cr6.eq) goto loc_821ED39C;
 	// lfs f1,4(r7)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	ctx.f1.f64 = double(temp.f32);
 	// lfs f2,12(r7)
@@ -100,7 +100,7 @@ loc_821ED39C:
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f1,-20884(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -20884);
 	ctx.f1.f64 = double(temp.f32);
 	// lfs f2,-20880(r10)
@@ -113,7 +113,7 @@ loc_821ED3B4:
 	// lis r11,32759
 	ctx.r11.s64 = 2146893824;
 	// stfs f0,696(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r8.u32 + 696, temp.u32);
 	// lfs f0,52(r8)

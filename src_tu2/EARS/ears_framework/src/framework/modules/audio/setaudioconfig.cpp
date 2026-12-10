@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Framework__Modules__SetAudioConfig__scalar_delet
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23544(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23544, ctx.r11.u32);
 	// beq cr6,0x825049d8
@@ -224,11 +224,11 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__SetAudioConfig__HandleObject) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq cr6,0x82504ac0
 	if (ctx.cr6.eq) goto loc_82504AC0;
 	// cmpwi cr6,r4,2
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 2, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 loc_82504AC0:
@@ -326,7 +326,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__SetAudioConfig__scalar_deleting_destru
 	// clrlwi r3,r30,31
 	ctx.r3.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x82504b70
@@ -419,7 +419,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__SetAudioConfig__Attributes__Attributes
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82504c54
 	if (ctx.cr6.eq) goto loc_82504C54;
 	// lis r11,-32232

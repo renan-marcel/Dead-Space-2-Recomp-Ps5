@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(CloseHandle_8237C4A0) {
 	ctx.lr = 0x8237C4C0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237c4d0
 	if (ctx.cr0.lt) goto loc_8237C4D0;
 	// li r3,1

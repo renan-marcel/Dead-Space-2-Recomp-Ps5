@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(yarrow_start_8294D738) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8294d76c
 	if (!ctx.cr6.eq) goto loc_8294D76C;
 	// lis r11,-32243
@@ -72,7 +72,7 @@ loc_8294D76C:
 	ctx.lr = 0x8294D780;
 	cipher_is_valid_8294BB98(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d7b4
 	if (!ctx.cr6.eq) goto loc_8294D7B4;
 	// lis r11,-32243
@@ -88,7 +88,7 @@ loc_8294D76C:
 	ctx.lr = 0x8294D79C;
 	hash_is_valid_8294BBD0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d7b4
 	if (!ctx.cr6.eq) goto loc_8294D7B4;
 	// li r4,128
@@ -140,7 +140,7 @@ DEFINE_REX_FUNC(yarrow_add_entropy_8294D7C8) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r30,r11,21560
 	ctx.r30.s64 = ctx.r11.s64 + 21560;
 	// bne cr6,0x8294d804
@@ -158,7 +158,7 @@ DEFINE_REX_FUNC(yarrow_add_entropy_8294D7C8) {
 	crypt_argchk_8294B838(ctx, base);
 loc_8294D804:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x8294d820
 	if (!ctx.cr6.eq) goto loc_8294D820;
 	// lis r11,-32243
@@ -179,7 +179,7 @@ loc_8294D820:
 	ctx.lr = 0x8294D828;
 	hash_is_valid_8294BBD0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d8c8
 	if (!ctx.cr6.eq) goto loc_8294D8C8;
 	// lis r11,-32026
@@ -292,7 +292,7 @@ DEFINE_REX_FUNC(yarrow_ready_8294D8D0) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8294d904
 	if (!ctx.cr6.eq) goto loc_8294D904;
 	// lis r11,-32243
@@ -315,7 +315,7 @@ loc_8294D904:
 	ctx.lr = 0x8294D90C;
 	hash_is_valid_8294BBD0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d988
 	if (!ctx.cr6.eq) goto loc_8294D988;
 	// lwz r3,0(r31)
@@ -324,7 +324,7 @@ loc_8294D904:
 	ctx.lr = 0x8294D91C;
 	cipher_is_valid_8294BB98(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d988
 	if (!ctx.cr6.eq) goto loc_8294D988;
 	// lis r11,-32026
@@ -361,7 +361,7 @@ loc_8294D904:
 	ctx.lr = 0x8294D964;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8294d988
 	if (!ctx.cr6.eq) goto loc_8294D988;
 	// addi r5,r31,8
@@ -420,7 +420,7 @@ DEFINE_REX_FUNC(yarrow_read_8294D9A0) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r28,r11,21560
 	ctx.r28.s64 = ctx.r11.s64 + 21560;
 	// bne cr6,0x8294d9dc
@@ -438,7 +438,7 @@ DEFINE_REX_FUNC(yarrow_read_8294D9A0) {
 	crypt_argchk_8294B838(ctx, base);
 loc_8294D9DC:
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8294d9f8
 	if (!ctx.cr6.eq) goto loc_8294D9F8;
 	// lis r11,-32243

@@ -51,7 +51,7 @@ loc_821FD518:
 	// lwz r10,244(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 244);
 	// cmplw cr6,r10,r4
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
 	// blt cr6,0x821fd4e8
 	if (ctx.cr6.lt) goto loc_821FD4E8;
 	// lwz r10,240(r11)

@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__Factory) {
 	ctx.lr = 0x822A0B5C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0b80
 	if (ctx.cr6.eq) goto loc_822A0B80;
 	// mr r4,r31
@@ -160,7 +160,7 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetHealth) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,628(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 628);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -176,7 +176,7 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetMaxHealth) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,624(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 624);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -201,7 +201,7 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetHealthPercent) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -221,11 +221,11 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetHealthPercent) {
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,2956(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f1,f0
-	ctx.cr6.compare(ctx.f1.f64, ctx.f0.f64);
+	ctx.cr6.Compare(ctx.f1.f64, ctx.f0.f64);
 	// beq cr6,0x826cec8c
 	if (ctx.cr6.eq) goto loc_826CEC8C;
 	// lwz r11,0(r31)
@@ -248,7 +248,7 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetHealthPercent) {
 	// lwz r7,192(r9)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r9.u32 + 192);
 	// lfs f0,-30528(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + -30528);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f31,f1,f0
@@ -259,13 +259,13 @@ DEFINE_REX_FUNC(EARS__Modules__Destructible__GetHealthPercent) {
 	ctx.lr = 0x826CEC84;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fdivs f1,f31,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = double(float(ctx.f31.f64 / ctx.f1.f64));
 	// b 0x826cec90
 	goto loc_826CEC90;
 loc_826CEC8C:
 	// fmr f1,f0
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f1.f64 = ctx.f0.f64;
 loc_826CEC90:
 	// addi r1,r1,112
@@ -275,7 +275,7 @@ loc_826CEC90:
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-24(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
 	// ld r31,-16(r1)
 	ctx.r31.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);

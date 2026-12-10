@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(ioinit_82962C08) {
 	calloc_8295F270(ctx, base);
 	// mr. r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne 0x82962c30
 	if (!ctx.cr0.eq) goto loc_82962C30;
 	// li r3,-1
@@ -57,7 +57,7 @@ loc_82962C30:
 	// stw r10,20672(r7)
 	REX_STORE_U32(ctx.r7.u32 + 20672, ctx.r10.u32);
 	// cmplw cr6,r10,r6
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
 	// stw r11,20644(r8)
 	REX_STORE_U32(ctx.r8.u32 + 20644, ctx.r11.u32);
 	// bge cr6,0x82962c9c
@@ -96,7 +96,7 @@ loc_82962C5C:
 	// addi r5,r11,-5
 	ctx.r5.s64 = ctx.r11.s64 + -5;
 	// cmplw cr6,r5,r6
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, ctx.r6.u32, ctx.xer);
 	// blt cr6,0x82962c5c
 	if (ctx.cr6.lt) goto loc_82962C5C;
 loc_82962C9C:
@@ -169,7 +169,7 @@ loc_82962D00:
 	// lwz r3,0(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82962d3c
 	if (ctx.cr6.eq) goto loc_82962D3C;
 	// addi r11,r3,2304
@@ -177,7 +177,7 @@ loc_82962D00:
 	// mr r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82962d30
 	if (!ctx.cr6.lt) goto loc_82962D30;
 	// rotlwi r11,r3,0
@@ -188,7 +188,7 @@ loc_82962D24:
 	// addi r10,r10,72
 	ctx.r10.s64 = ctx.r10.s64 + 72;
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82962d24
 	if (ctx.cr6.lt) goto loc_82962D24;
 loc_82962D30:
@@ -205,7 +205,7 @@ loc_82962D3C:
 	// addi r11,r30,256
 	ctx.r11.s64 = ctx.r30.s64 + 256;
 	// cmpw cr6,r31,r11
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x82962d00
 	if (ctx.cr6.lt) goto loc_82962D00;
 	// addi r1,r1,112

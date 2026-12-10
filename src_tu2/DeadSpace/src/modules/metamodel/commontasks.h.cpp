@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Modules__FindModelPartsBasedOnShader__Process) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825a9a58
 	if (ctx.cr6.eq) goto loc_825A9A58;
 	// lwz r11,40(r31)

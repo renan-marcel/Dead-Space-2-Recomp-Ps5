@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(CreateFrameInfoInstance_822833E0) {
 	// lwz r3,14212(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 14212);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8228342c
 	if (ctx.cr6.eq) goto loc_8228342C;
 	// lwz r11,0(r3)
@@ -72,7 +72,7 @@ loc_82283434:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822834f4
 	if (ctx.cr6.eq) goto loc_822834F4;
 	// li r5,32
@@ -206,7 +206,7 @@ DEFINE_REX_FUNC(DeleteFrameInfoInstance_82283510) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8228356c
 	if (ctx.cr6.eq) goto loc_8228356C;
 	// lis r11,-32024
@@ -214,7 +214,7 @@ DEFINE_REX_FUNC(DeleteFrameInfoInstance_82283510) {
 	// lwz r11,14212(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 14212);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8228355c
 	if (ctx.cr6.eq) goto loc_8228355C;
 	// lwz r10,0(r11)

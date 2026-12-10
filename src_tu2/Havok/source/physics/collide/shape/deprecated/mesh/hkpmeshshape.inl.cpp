@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(hkpMeshShape__getMeshMaterial) {
 	// lwz r9,32(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 32);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x829c997c
 	if (ctx.cr6.eq) goto loc_829C997C;
 	// li r8,-1
@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(hkpMeshShape__getMeshMaterial) {
 	// and r4,r5,r4
 	ctx.r4.u64 = ctx.r5.u64 & ctx.r4.u64;
 	// cmplwi cr6,r6,1
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
 	// mullw r10,r4,r7
 	ctx.r10.s64 = int64_t(ctx.r4.s32) * int64_t(ctx.r7.s32);
 	// bne cr6,0x829c995c
@@ -61,7 +61,7 @@ loc_829C995C:
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r10.u32 + ctx.r9.u32);
 loc_829C9960:
 	// cmpwi cr6,r10,-1
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, -1, ctx.xer);
 	// beq cr6,0x829c997c
 	if (ctx.cr6.eq) goto loc_829C997C;
 	// lwz r8,44(r11)

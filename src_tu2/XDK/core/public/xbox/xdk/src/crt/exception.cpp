@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(std__exception__Copy_str) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x829563c0
 	if (ctx.cr6.eq) goto loc_829563C0;
 	// mr r11,r4
@@ -53,7 +53,7 @@ loc_82956378:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82956378
 	if (!ctx.cr6.eq) goto loc_82956378;
 	// subf r11,r30,r11
@@ -72,7 +72,7 @@ loc_82956378:
 	// stw r3,4(r29)
 	REX_STORE_U32(ctx.r29.u32 + 4, ctx.r3.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x829563c0
 	if (ctx.cr0.eq) goto loc_829563C0;
 	// mr r5,r30
@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(std__exception__what) {
 	// lwz r3,4(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lis r11,-32243
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(std__exception__exception_829563E0) {
 	// addi r11,r11,25664
 	ctx.r11.s64 = ctx.r11.s64 + 25664;
 	// cmplwi r10,0
-	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x82956414
@@ -212,13 +212,13 @@ DEFINE_REX_FUNC(std__exception__operator) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplw cr6,r3,r4
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x82956500
 	if (ctx.cr6.eq) goto loc_82956500;
 	// lbz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 8);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x829564d0
 	if (ctx.cr0.eq) goto loc_829564D0;
 	// lwz r3,4(r3)
@@ -236,7 +236,7 @@ loc_829564D0:
 	// lbz r11,8(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 8);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x829564f8
 	if (ctx.cr0.eq) goto loc_829564F8;
 	// mr r3,r31
@@ -350,7 +350,7 @@ DEFINE_REX_FUNC(std__exception__scalar_deleting_destructor) {
 	std__exception__exception_829563E0(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82956608
 	if (ctx.cr0.eq) goto loc_82956608;
 	// mr r3,r31

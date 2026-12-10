@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__PairedAttackCoordinatorSM__S_PairedAttackCoordina
 	ctx.lr = 0x8283A2B8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8283a2d0
 	if (ctx.cr6.eq) goto loc_8283A2D0;
 	// mr r5,r30

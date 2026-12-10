@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(ReleaseMutex_82A36050) {
 	ctx.lr = 0x82A36064;
 	__imp__NtReleaseMutant(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a36074
 	if (ctx.cr0.lt) goto loc_82A36074;
 	// li r3,1

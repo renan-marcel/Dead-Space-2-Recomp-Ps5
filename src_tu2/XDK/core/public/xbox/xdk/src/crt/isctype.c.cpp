@@ -17,11 +17,11 @@
 DEFINE_REX_FUNC(isctype_l_82960490) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// blt cr6,0x829604bc
 	if (ctx.cr6.lt) goto loc_829604BC;
 	// cmpwi cr6,r3,255
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 255, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 255, ctx.xer);
 	// bgt cr6,0x829604bc
 	if (ctx.cr6.gt) goto loc_829604BC;
 	// lis r11,-32050

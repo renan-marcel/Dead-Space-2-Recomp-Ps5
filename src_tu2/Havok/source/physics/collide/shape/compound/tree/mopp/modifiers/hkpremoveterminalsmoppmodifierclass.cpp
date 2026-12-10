@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(hkpMoppModifier__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x829ad4a4
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(hkpRemoveTerminalsMoppModifier__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpRemoveTerminalsMoppModifier_829AD4E0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32241
@@ -176,7 +176,7 @@ DEFINE_REX_FUNC(hkpRemoveTerminalsMoppModifier__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ad568
 	if (ctx.cr6.eq) goto loc_829AD568;
 	// lwz r11,0(r13)

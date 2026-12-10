@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(rw__audio__core__Unpack0__UnpackInt32) {
 	// li r9,0
 	ctx.r9.s64 = 0;
 	// cmpwi cr6,r10,192
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 192, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 192, ctx.xer);
 	// bge cr6,0x821e13f4
 	if (!ctx.cr6.lt) goto loc_821E13F4;
 	// rlwinm r11,r10,31,1,31
@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(rw__audio__core__Unpack0__UnpackInt32) {
 	goto loc_821E14CC;
 loc_821E13F4:
 	// cmpwi cr6,r10,240
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 240, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 240, ctx.xer);
 	// bge cr6,0x821e1420
 	if (!ctx.cr6.lt) goto loc_821E1420;
 	// lbz r11,1(r11)
@@ -61,7 +61,7 @@ loc_821E13F4:
 	goto loc_821E14CC;
 loc_821E1420:
 	// cmpwi cr6,r10,252
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 252, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 252, ctx.xer);
 	// bge cr6,0x821e1458
 	if (!ctx.cr6.lt) goto loc_821E1458;
 	// lbz r9,1(r11)
@@ -93,7 +93,7 @@ loc_821E1458:
 	// lbz r8,2(r11)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r11.u32 + 2);
 	// cmpwi cr6,r10,255
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 255, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 255, ctx.xer);
 	// bge cr6,0x821e14a4
 	if (!ctx.cr6.lt) goto loc_821E14A4;
 	// lbz r9,1(r11)
@@ -153,7 +153,7 @@ loc_821E14A4:
 	ctx.r11.u64 = ctx.r10.u64 | ctx.r11.u64;
 loc_821E14CC:
 	// cmpwi cr6,r9,0
-	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beq cr6,0x821e14d8
 	if (ctx.cr6.eq) goto loc_821E14D8;
 	// subfic r11,r11,-1

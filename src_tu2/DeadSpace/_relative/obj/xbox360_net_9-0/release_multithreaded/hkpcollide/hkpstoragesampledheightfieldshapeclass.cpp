@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(hkpSampledHeightFieldShape__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ad0e8
 	if (ctx.cr6.eq) goto loc_829AD0E8;
 	// lwz r11,0(r13)
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(hkpStorageSampledHeightFieldShape__getHeightAtImpl) {
 	// rlwinm r8,r9,2,0,29
 	ctx.r8.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
 	// lfsx f1,r8,r10
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + ctx.r10.u32);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -128,7 +128,7 @@ DEFINE_REX_FUNC(hkpStorageSampledHeightFieldShape__scalar_deleting_destructor) {
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x829ad170
 	if (!ctx.cr6.eq) goto loc_829AD170;
 	// lwz r10,0(r13)
@@ -155,7 +155,7 @@ loc_829AD170:
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ad1a0
 	if (ctx.cr6.eq) goto loc_829AD1A0;
 	// lwz r11,0(r13)

@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__VFXRCPtr_EARS__Alchemy__VFXContext__Assign_824579
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x824579ac
 	if (ctx.cr6.eq) goto loc_824579AC;
 	// lwz r10,4(r11)
@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__VFXRCPtr_EARS__Alchemy__VFXContext__Assign_824579
 	// addic. r10,r10,-1
 	ctx.xer.ca = ctx.r10.u32 > 0;
 	ctx.r10.s64 = ctx.r10.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r10,4(r11)
 	REX_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
 	// bne 0x824579a4
@@ -70,7 +70,7 @@ loc_824579AC:
 	// stw r30,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r30.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x824579c4
 	if (ctx.cr6.eq) goto loc_824579C4;
 	// lwz r11,4(r30)
@@ -123,7 +123,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__VFXRCPtr_EARS__Alchemy__VFXContext__Assign_824641
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8246420c
 	if (ctx.cr6.eq) goto loc_8246420C;
 	// lwz r10,4(r11)
@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__VFXRCPtr_EARS__Alchemy__VFXContext__Assign_824641
 	// addic. r10,r10,-1
 	ctx.xer.ca = ctx.r10.u32 > 0;
 	ctx.r10.s64 = ctx.r10.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r10,4(r11)
 	REX_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
 	// bne 0x82464204
@@ -156,7 +156,7 @@ loc_8246420C:
 	// lwz r11,0(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stw r11,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x82464228

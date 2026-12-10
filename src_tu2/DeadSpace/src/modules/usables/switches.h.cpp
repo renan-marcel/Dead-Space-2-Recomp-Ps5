@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__Switch__Factory) {
 	ctx.lr = 0x822A0BB4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0bd8
 	if (ctx.cr6.eq) goto loc_822A0BD8;
 	// mr r4,r31
@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(EARS__Modules__ProximitySwitch__Factory) {
 	ctx.lr = 0x822A0CBC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0ce0
 	if (ctx.cr6.eq) goto loc_822A0CE0;
 	// mr r4,r31

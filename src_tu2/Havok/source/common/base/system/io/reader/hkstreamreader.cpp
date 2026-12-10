@@ -36,12 +36,12 @@ DEFINE_REX_FUNC(hkStreamReader__skip) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq cr6,0x8233b148
 	if (ctx.cr6.eq) goto loc_8233B148;
 loc_8233B110:
 	// cmpwi cr6,r31,512
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 512, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 512, ctx.xer);
 	// li r5,512
 	ctx.r5.s64 = 512;
 	// bgt cr6,0x8233b120
@@ -63,12 +63,12 @@ loc_8233B120:
 	ctx.lr = 0x8233B138;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8233b148
 	if (ctx.cr6.eq) goto loc_8233B148;
 	// subf. r31,r3,r31
 	ctx.r31.u64 = ctx.r31.u64 - ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x8233b110
 	if (!ctx.cr0.eq) goto loc_8233B110;
 loc_8233B148:
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(hkStreamReader__readChar) {
 	ctx.lr = 0x8233B17C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8233b19c
 	if (ctx.cr6.eq) goto loc_8233B19C;
 	// lbz r11,80(r1)

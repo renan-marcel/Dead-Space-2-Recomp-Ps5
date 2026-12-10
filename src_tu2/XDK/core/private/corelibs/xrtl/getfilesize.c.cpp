@@ -37,11 +37,11 @@ DEFINE_REX_FUNC(GetFileSize_82A34F48) {
 	ctx.lr = 0x82A34F64;
 	GetFileSizeEx_8237DA10(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82a34f98
 	if (ctx.cr0.eq) goto loc_82A34F98;
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82a34f7c
 	if (ctx.cr6.eq) goto loc_82A34F7C;
 	// lwz r11,80(r1)
@@ -52,7 +52,7 @@ loc_82A34F7C:
 	// lwz r3,84(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82a34f9c
 	if (!ctx.cr6.eq) goto loc_82A34F9C;
 	// li r3,0

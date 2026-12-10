@@ -27,7 +27,7 @@ DEFINE_REX_FUNC(hkpRayHitCollector__shapeKeysFromCdBody) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x829b3134
 	if (ctx.cr6.eq) goto loc_829B3134;
 	// addi r9,r1,-52
@@ -44,14 +44,14 @@ loc_829B311C:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x829b311c
 	if (!ctx.cr6.eq) goto loc_829B311C;
 loc_829B3134:
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x829b3174
 	if (!ctx.cr6.gt) goto loc_829B3174;
 	// rlwinm r10,r11,2,0,29
@@ -66,7 +66,7 @@ loc_829B3134:
 	ctx.r10.u64 = ctx.r10.u64 + ctx.r7.u64;
 loc_829B3154:
 	// cmpw cr6,r8,r6
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, ctx.r6.s32, ctx.xer);
 	// bge cr6,0x829b3174
 	if (!ctx.cr6.lt) goto loc_829B3174;
 	// lwzu r7,-4(r10)
@@ -76,7 +76,7 @@ loc_829B3154:
 	// addic. r11,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r11.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// addi r8,r8,1
 	ctx.r8.s64 = ctx.r8.s64 + 1;
 	// lwz r7,4(r7)

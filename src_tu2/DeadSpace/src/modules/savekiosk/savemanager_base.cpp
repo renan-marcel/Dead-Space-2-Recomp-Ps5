@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__Modules__SaveManagerBase__SaveManagerBase) {
 	// lwz r11,13572(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 13572);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8267e2e0
 	if (ctx.cr6.eq) goto loc_8267E2E0;
 	// li r5,-32768
@@ -126,7 +126,7 @@ loc_8267E2E0:
 	// lwz r11,13556(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13556);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8267e304
 	if (ctx.cr6.eq) goto loc_8267E304;
 	// li r5,-32768
@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(EARS__Modules__SaveManagerBase__HandleEvents) {
 	// lwz r10,13572(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + 13572);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8267e3f0
 	if (ctx.cr6.eq) goto loc_8267E3F0;
 	// lis r10,-32044
@@ -212,7 +212,7 @@ DEFINE_REX_FUNC(EARS__Modules__SaveManagerBase__HandleEvents) {
 	// lwz r10,13556(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + 13556);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8267e420
 	if (!ctx.cr6.eq) goto loc_8267E420;
 loc_8267E3F0:
@@ -223,7 +223,7 @@ loc_8267E3F0:
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,30148(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 30148);
 	ctx.f0.f64 = double(temp.f32);
 	// lwz r8,72(r10)
@@ -284,14 +284,14 @@ DEFINE_REX_FUNC(EARS__Modules__SaveManagerBase__SafeGetLocalizedTextStatic) {
 	// lwz r11,23640(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 23640);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8267e464
 	if (ctx.cr6.eq) goto loc_8267E464;
 	// bl 0x828bb3e0
 	ctx.lr = 0x8267E45C;
 	EARS__Locale__LocaleManager__GetLocalizedTextStatic(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8267e468
 	if (!ctx.cr6.eq) goto loc_8267E468;
 loc_8267E464:

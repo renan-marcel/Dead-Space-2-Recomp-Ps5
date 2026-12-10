@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(EARS__Framework__StackAllocator__Allocate) {
 	// and r9,r9,r10
 	ctx.r9.u64 = ctx.r9.u64 & ctx.r10.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82593b3c
 	if (ctx.cr6.eq) goto loc_82593B3C;
 	// subf r10,r9,r10

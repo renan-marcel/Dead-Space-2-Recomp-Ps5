@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(EARS__TVSYSTEM__TestForPAL) {
 	// lis r11,-32055
 	ctx.r11.s64 = -2100756480;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82502bdc
 	if (ctx.cr6.eq) goto loc_82502BDC;
 	// li r3,0
@@ -56,14 +56,14 @@ loc_82502BE0:
 	// lis r11,-32055
 	ctx.r11.s64 = -2100756480;
 	// lfs f0,-12272(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + -12272);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,8560(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 8560);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
 	// bgt cr6,0x82502c04
 	if (ctx.cr6.gt) goto loc_82502C04;
 	// stfs f0,9476(r11)
@@ -73,7 +73,7 @@ loc_82502BE0:
 	goto loc_82502C08;
 loc_82502C04:
 	// lfs f0,9476(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9476);
 	ctx.f0.f64 = double(temp.f32);
 loc_82502C08:
@@ -88,7 +88,7 @@ loc_82502C08:
 	// lis r7,-32044
 	ctx.r7.s64 = -2100035584;
 	// lfs f13,8420(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 8420);
 	ctx.f13.f64 = double(temp.f32);
 	// lis r6,-32256
@@ -165,7 +165,7 @@ DEFINE_REX_FUNC(EARS__TVSYSTEM__dynamic_initializer_for__FIELD_DURATION_IN_MS) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,2484(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2484);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)

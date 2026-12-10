@@ -36,7 +36,7 @@ loc_821ED430:
 	ctx.xer.ca = ctx.r8.u32 <= 8;
 	ctx.r11.u64 = static_cast<uint64_t>(8) - ctx.r8.u64;
 	// cmplw cr6,r11,r4
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// ble cr6,0x821ed44c
 	if (!ctx.cr6.gt) goto loc_821ED44C;
 	// mr r11,r4
@@ -67,7 +67,7 @@ loc_821ED44C:
 	ctx.r10.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// subf. r4,r11,r4
 	ctx.r4.u64 = ctx.r4.u64 - ctx.r11.u64;
-	ctx.cr0.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// or r3,r8,r7
 	ctx.r3.u64 = ctx.r8.u64 | ctx.r7.u64;
 	// stw r10,4(r9)

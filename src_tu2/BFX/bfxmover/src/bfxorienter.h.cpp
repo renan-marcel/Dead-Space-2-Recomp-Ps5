@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(bfx__Orienter__Orienter) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-32(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -75,7 +75,7 @@ DEFINE_REX_FUNC(bfx__Orienter__Orienter) {
 	// lis r9,-32074
 	ctx.r9.s64 = -2102001664;
 	// stfs f31,92(r31)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 92, temp.u32);
 	// lis r8,-32255

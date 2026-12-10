@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2SubmixVoice__Initialize) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// bne cr6,0x82394d38
 	if (!ctx.cr6.eq) goto loc_82394D38;
 	// lwz r11,52(r3)
@@ -68,7 +68,7 @@ loc_82394D38:
 	XAUDIO2__CX2Voice__Initialize(ctx, base);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// blt 0x82394e10
 	if (ctx.cr0.lt) goto loc_82394E10;
 	// lis r11,4919
@@ -84,7 +84,7 @@ loc_82394D38:
 	XAUDIO2__CX2Voice__StartBaseVoice(ctx, base);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// blt 0x82394e10
 	if (ctx.cr0.lt) goto loc_82394E10;
 	// lwz r11,0(r30)
@@ -103,7 +103,7 @@ loc_82394D38:
 	// lwz r3,136(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 136);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82394da4
 	if (ctx.cr6.eq) goto loc_82394DA4;
 	// lwz r11,0(r3)
@@ -121,7 +121,7 @@ loc_82394D38:
 	ctx.r29.u64 = ctx.r3.u64;
 loc_82394DA4:
 	// cmpwi cr6,r29,0
-	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// blt cr6,0x82394e10
 	if (ctx.cr6.lt) goto loc_82394E10;
 	// lwz r11,52(r31)
@@ -141,7 +141,7 @@ loc_82394DA4:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// blt 0x82394e10
 	if (ctx.cr0.lt) goto loc_82394E10;
 	// lwz r11,52(r31)
@@ -445,7 +445,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2SubmixVoice__scalar_deleting_destructor) {
 	XAUDIO2__CX2SubmixVoice__CX2SubmixVoice_82394EE8(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82394f68
 	if (ctx.cr0.eq) goto loc_82394F68;
 	// mr r3,r31

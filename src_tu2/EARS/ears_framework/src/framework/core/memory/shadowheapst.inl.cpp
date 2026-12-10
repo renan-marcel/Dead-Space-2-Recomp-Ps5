@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(EARS__Framework__ShadowHeap__ArrayNew_EARS__Alchemy__TFastPartic
 	// ori r10,r11,21845
 	ctx.r10.u64 = ctx.r11.u64 | 21845;
 	// cmplw cr6,r4,r10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// bgt cr6,0x8247d99c
 	if (ctx.cr6.gt) goto loc_8247D99C;
 	// rlwinm r11,r4,1,0,30
@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(EARS__Framework__ShadowHeap__New_EARS__Alchemy__ShapeInstance) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// beq cr6,0x8248d128
@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(EARS__Framework__ShadowHeap__New_EARS__Alchemy__ShapeInstance) {
 	// stw r31,8(r11)
 	REX_STORE_U32(ctx.r11.u32 + 8, ctx.r31.u32);
 	// lfs f0,21368(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r31,16(r11)

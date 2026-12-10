@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__ObserverPlayer) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82599704
 	if (ctx.cr6.eq) goto loc_82599704;
 	// subf r11,r11,r29
@@ -239,7 +239,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__PlayerSettings) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825997dc
 	if (ctx.cr6.eq) goto loc_825997DC;
 	// subf r11,r11,r29
@@ -373,7 +373,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__RE4ChaseCameraInfo
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825998b4
 	if (ctx.cr6.eq) goto loc_825998B4;
 	// subf r11,r11,r29
@@ -507,7 +507,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__FixedCameraInfo) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8259998c
 	if (ctx.cr6.eq) goto loc_8259998C;
 	// subf r11,r11,r29
@@ -641,7 +641,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__PoleCameraInfo) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82599a64
 	if (ctx.cr6.eq) goto loc_82599A64;
 	// subf r11,r11,r29
@@ -775,7 +775,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__ManualAimCameraInf
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82599b3c
 	if (ctx.cr6.eq) goto loc_82599B3C;
 	// subf r11,r11,r29
@@ -909,7 +909,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__UseObjectCameraInf
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82599c14
 	if (ctx.cr6.eq) goto loc_82599C14;
 	// subf r11,r11,r29
@@ -1565,7 +1565,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__UICameraInfo) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825f510c
 	if (ctx.cr6.eq) goto loc_825F510C;
 	// subf r11,r11,r29
@@ -1786,7 +1786,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__OrbitCameraInfo) {
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82675364
 	if (ctx.cr6.eq) goto loc_82675364;
 	// subf r11,r11,r29
@@ -1920,7 +1920,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__BoneBoundCameraInf
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8267543c
 	if (ctx.cr6.eq) goto loc_8267543C;
 	// subf r11,r11,r29
@@ -2228,7 +2228,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__ObserverCameraInfo
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82801acc
 	if (ctx.cr6.eq) goto loc_82801ACC;
 	// subf r11,r11,r29
@@ -2362,7 +2362,7 @@ DEFINE_REX_FUNC(EARS__Framework__DefaultPacket_EARS__Modules__PairedAnimCameraIn
 	// clrlwi r11,r29,28
 	ctx.r11.u64 = ctx.r29.u32 & 0xF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82801ba4
 	if (ctx.cr6.eq) goto loc_82801BA4;
 	// subf r11,r11,r29

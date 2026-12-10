@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(EA__CCT__ScalarFrameStack__Initialize) {
 	ctx.lr = 0x828E2404;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828e2424
 	if (ctx.cr6.eq) goto loc_828E2424;
 	// mr r5,r30
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(EA__CCT__DataStack_EA__CCT__BSWeightFrameRef__Release) {
 	// addi r9,r11,-1
 	ctx.r9.s64 = ctx.r11.s64 + -1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// extsb r11,r9
 	ctx.r11.s64 = ctx.r9.s8;
 	// stb r11,9(r4)
@@ -146,7 +146,7 @@ DEFINE_REX_FUNC(EA__CCT__DataStack_EA__CCT__BSWeightFrameRef__Release) {
 	// extsb r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// beq cr6,0x828e32c8
@@ -158,7 +158,7 @@ loc_828E32C8:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r4)
@@ -166,14 +166,14 @@ loc_828E32C8:
 	// lwz r10,4(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828e32e8
 	if (ctx.cr6.eq) goto loc_828E32E8;
 	// stw r10,4(r11)
 	REX_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
 loc_828E32E8:
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x828e32f8
 	if (ctx.cr6.eq) goto loc_828E32F8;
 	// stw r11,0(r10)
@@ -182,7 +182,7 @@ loc_828E32E8:
 	return;
 loc_828E32F8:
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828e3314
 	if (ctx.cr6.eq) goto loc_828E3314;
 	// lhz r10,10(r11)

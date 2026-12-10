@@ -39,17 +39,17 @@ DEFINE_REX_FUNC(CryptStp1DecryptHash_82265E08) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82265ee8
 	if (ctx.cr6.eq) goto loc_82265EE8;
 	// lwz r11,4(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82265ee8
 	if (ctx.cr6.eq) goto loc_82265EE8;
 	// cmpwi cr6,r5,8
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 8, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 8, ctx.xer);
 	// bge cr6,0x82265e4c
 	if (!ctx.cr6.lt) goto loc_82265E4C;
 	// li r3,-1
@@ -118,7 +118,7 @@ loc_82265EB4:
 	ctx.r7.u64 = REX_LOAD_U8(ctx.r10.u32 + 0);
 	// subf. r8,r7,r8
 	ctx.r8.u64 = ctx.r8.u64 - ctx.r7.u64;
-	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bne 0x82265ed4
 	if (!ctx.cr0.eq) goto loc_82265ED4;
 	// addi r11,r11,1
@@ -126,7 +126,7 @@ loc_82265EB4:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmpw cr6,r11,r9
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// bne cr6,0x82265eb4
 	if (!ctx.cr6.eq) goto loc_82265EB4;
 loc_82265ED4:

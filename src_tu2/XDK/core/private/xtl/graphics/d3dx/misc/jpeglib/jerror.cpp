@@ -125,19 +125,19 @@ DEFINE_REX_FUNC(D3DX__emit_message) {
 	// lwz r31,0(r3)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bge cr6,0x82a578a8
 	if (!ctx.cr6.lt) goto loc_82A578A8;
 	// lwz r11,108(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 108);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a5787c
 	if (ctx.cr6.eq) goto loc_82A5787C;
 	// lwz r11,104(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 104);
 	// cmpwi cr6,r11,3
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
 	// blt cr6,0x82a57888
 	if (ctx.cr6.lt) goto loc_82A57888;
 loc_82A5787C:
@@ -169,7 +169,7 @@ loc_82A578A8:
 	// lwz r11,104(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 104);
 	// cmpw cr6,r11,r4
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r4.s32, ctx.xer);
 	// blt cr6,0x82a578c0
 	if (ctx.cr6.lt) goto loc_82A578C0;
 	// lwz r11,8(r31)
@@ -220,13 +220,13 @@ DEFINE_REX_FUNC(D3DX__format_message) {
 	// lwz r10,20(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 20);
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// ble cr6,0x82a5791c
 	if (!ctx.cr6.gt) goto loc_82A5791C;
 	// lwz r9,116(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 116);
 	// cmpw cr6,r10,r9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bgt cr6,0x82a5791c
 	if (ctx.cr6.gt) goto loc_82A5791C;
 	// lwz r9,112(r11)
@@ -241,19 +241,19 @@ loc_82A5791C:
 	// lwz r8,120(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 120);
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x82a57954
 	if (ctx.cr6.eq) goto loc_82A57954;
 	// lwz r9,124(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 124);
 	// cmpw cr6,r10,r9
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// blt cr6,0x82a57954
 	if (ctx.cr6.lt) goto loc_82A57954;
 	// lwz r6,128(r11)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r11.u32 + 128);
 	// cmpw cr6,r10,r6
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r6.s32, ctx.xer);
 	// bgt cr6,0x82a57954
 	if (ctx.cr6.gt) goto loc_82A57954;
 	// subf r9,r9,r10
@@ -264,7 +264,7 @@ loc_82A5791C:
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r6.u32 + ctx.r8.u32);
 loc_82A5794C:
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82a57960
 	if (!ctx.cr6.eq) goto loc_82A57960;
 loc_82A57954:
@@ -282,14 +282,14 @@ loc_82A57960:
 	// extsb r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x82a57990
 	if (ctx.cr6.eq) goto loc_82A57990;
 loc_82A57974:
 	// addi r9,r9,1
 	ctx.r9.s64 = ctx.r9.s64 + 1;
 	// cmpwi cr6,r10,37
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 37, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 37, ctx.xer);
 	// beq cr6,0x82a579d8
 	if (ctx.cr6.eq) goto loc_82A579D8;
 	// lbz r10,0(r9)
@@ -297,7 +297,7 @@ loc_82A57974:
 	// extsb r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x82a57974
 	if (!ctx.cr6.eq) goto loc_82A57974;
 loc_82A57990:
@@ -343,7 +343,7 @@ loc_82A579D8:
 	// lbz r10,0(r9)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r9.u32 + 0);
 	// cmplwi cr6,r10,115
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 115, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 115, ctx.xer);
 	// bne cr6,0x82a57990
 	if (!ctx.cr6.eq) goto loc_82A57990;
 	// addi r5,r11,24

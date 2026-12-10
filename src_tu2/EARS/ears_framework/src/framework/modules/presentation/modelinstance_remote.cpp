@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__anonymous_namespace__SetResetMesh
 	// stw r8,8(r4)
 	REX_STORE_U32(ctx.r4.u32 + 8, ctx.r8.u32);
 	// cmplw cr6,r8,r5
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r5.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r5.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32047
@@ -269,11 +269,11 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__UpdateModelInstanceVisibility_rem
 	ctx.lr = 0x82588EBC;
 	EARS__Framework__ThreadComm__ObjRegistry__FindObj(ctx, base);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82588ed8
 	if (ctx.cr6.eq) goto loc_82588ED8;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82588ed8
 	if (ctx.cr6.eq) goto loc_82588ED8;
 	// mr r5,r30
@@ -511,7 +511,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__SetModelInstanceAlpha_remote) {
 	// lwz r4,160(r3)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r3.u32 + 160);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82589050
 	if (ctx.cr6.eq) goto loc_82589050;
 	// clrlwi r9,r31,24
@@ -521,7 +521,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__SetModelInstanceAlpha_remote) {
 	// std r9,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r9.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -594,7 +594,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__SetModelInstanceShaderParam_remot
 	ctx.lr = 0x825890A8;
 	EARS__Framework__ThreadComm__ObjRegistry__FindObj(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825890c4
 	if (ctx.cr6.eq) goto loc_825890C4;
 	// mr r5,r30
@@ -698,7 +698,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__CreateModelInstance_remote) {
 	ctx.lr = 0x82589154;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82589178
 	if (ctx.cr6.eq) goto loc_82589178;
 	// mr r7,r31
@@ -842,7 +842,7 @@ DEFINE_REX_FUNC(EARS__Framework__Presentation__CreateModelInstanceFromParts_remo
 	ctx.lr = 0x82589248;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8258927c
 	if (ctx.cr6.eq) goto loc_8258927C;
 	// lhz r10,262(r1)

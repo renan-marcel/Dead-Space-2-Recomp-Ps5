@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(RwV2dNormalize_824FE8A0) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,0(r4)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)
@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(RwV2dNormalize_824FE8A0) {
 	ctx.lr = 0x824FE8E0;
 	LLMath_NormalizeReturnLength_82907670(ctx, base);
 	// lfs f12,80(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	ctx.f12.f64 = double(temp.f32);
 	// lfs f11,84(r1)

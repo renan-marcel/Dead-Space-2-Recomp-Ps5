@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(hkThread__stopThread) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82335f5c
 	if (ctx.cr6.eq) goto loc_82335F5C;
 	// bl 0x8237c4a0
@@ -165,7 +165,7 @@ DEFINE_REX_FUNC(SetThreadName_0x6C_82335FE4) {
 	// lwz r8,0(r9)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r9.u32 + 0);
 	// cmplw cr6,r8,r10
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r10.u32, ctx.xer);
 	// li r3,-1
 	ctx.r3.s64 = -1;
 	// beq cr6,0x82336004
@@ -225,7 +225,7 @@ DEFINE_REX_FUNC(hkThread__startThread) {
 	// stw r3,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82336060
 	if (!ctx.cr6.eq) goto loc_82336060;
 	// li r3,1
@@ -282,7 +282,7 @@ DEFINE_REX_FUNC(hkThread__getStatus) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x823360bc
 	if (!ctx.cr6.eq) goto loc_823360BC;
 	// li r3,2
@@ -407,7 +407,7 @@ DEFINE_REX_FUNC(hkThread__hkThread_82336120) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8233614c
 	if (ctx.cr6.eq) goto loc_8233614C;
 	// bl 0x8237c4a0

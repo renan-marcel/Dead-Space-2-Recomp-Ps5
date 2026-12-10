@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Framework__ShadowHeap__scalar_deleting_destructo
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,24384(r10)
 	REX_STORE_U32(ctx.r10.u32 + 24384, ctx.r11.u32);
 	// beq cr6,0x825637b0
@@ -129,7 +129,7 @@ DEFINE_REX_FUNC(EARS__Framework__ShadowHeap__scalar_deleting_destructor) {
 	// lwz r3,4(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82563828
 	if (ctx.cr6.eq) goto loc_82563828;
 	// bl 0x822b6028
@@ -149,7 +149,7 @@ loc_82563828:
 	// stw r9,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r9.u32);
 	// cmplwi cr6,r8,0
-	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,24384(r10)
 	REX_STORE_U32(ctx.r10.u32 + 24384, ctx.r11.u32);
 	// mr r3,r31

@@ -80,7 +80,7 @@ DEFINE_REX_FUNC(hkpVehicleInstance__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpVehicleInstance_829945B0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242
@@ -138,7 +138,7 @@ DEFINE_REX_FUNC(hkpVehicleInstance__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82994620
 	if (ctx.cr6.eq) goto loc_82994620;
 	// lwz r11,0(r13)

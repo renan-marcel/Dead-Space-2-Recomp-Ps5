@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(EARS__Modules__DynamicDistortionComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a33b8
 	if (ctx.cr6.eq) goto loc_822A33B8;
 loc_822A33A8:
@@ -78,7 +78,7 @@ loc_822A33B8:
 	ctx.lr = 0x822A33D8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a33a8
 	if (!ctx.cr6.eq) goto loc_822A33A8;
 loc_822A33E0:
@@ -124,7 +124,7 @@ DEFINE_REX_FUNC(EARS__Modules__NicoleBoss__Factory) {
 	ctx.lr = 0x822A3414;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3438
 	if (ctx.cr6.eq) goto loc_822A3438;
 	// mr r4,r31
@@ -262,7 +262,7 @@ DEFINE_REX_FUNC(EARS__Modules__NicoleGrappleAttacherComponent__MakeNew) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a6fc8
 	if (ctx.cr6.eq) goto loc_822A6FC8;
 loc_822A6FA0:
@@ -309,7 +309,7 @@ loc_822A6FC8:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a6fa0
 	if (!ctx.cr6.eq) goto loc_822A6FA0;
 	// addi r1,r1,128
@@ -347,7 +347,7 @@ DEFINE_REX_FUNC(EARS__Modules__DistortedDamageableProp__Factory) {
 	ctx.lr = 0x822A706C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a7090
 	if (ctx.cr6.eq) goto loc_822A7090;
 	// mr r4,r31

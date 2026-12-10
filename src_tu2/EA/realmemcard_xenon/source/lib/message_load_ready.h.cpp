@@ -112,11 +112,11 @@ loc_8223AD88:
 	// subf r5,r4,r11
 	ctx.r5.u64 = ctx.r11.u64 - ctx.r4.u64;
 	// cmpwi cr6,r5,1
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
 	// ble cr6,0x8223ae0c
 	if (!ctx.cr6.gt) goto loc_8223AE0C;
 	// cmplwi r4,0
-	ctx.cr0.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq 0x8223ae0c
 	if (ctx.cr0.eq) goto loc_8223AE0C;
 	// lis r11,-32024

@@ -30,7 +30,7 @@ loc_8295E150:
 	// lwz r8,0(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 0);
 	// cmplw cr6,r3,r8
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r8.u32, ctx.xer);
 	// beq cr6,0x8295e184
 	if (ctx.cr6.eq) goto loc_8295E184;
 	// addi r11,r11,1
@@ -38,15 +38,15 @@ loc_8295E150:
 	// addi r10,r10,8
 	ctx.r10.s64 = ctx.r10.s64 + 8;
 	// cmplwi cr6,r11,45
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 45, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 45, ctx.xer);
 	// blt cr6,0x8295e150
 	if (ctx.cr6.lt) goto loc_8295E150;
 	// cmplwi cr6,r3,19
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 19, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 19, ctx.xer);
 	// blt cr6,0x8295e194
 	if (ctx.cr6.lt) goto loc_8295E194;
 	// cmplwi cr6,r3,36
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 36, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 36, ctx.xer);
 	// bgt cr6,0x8295e194
 	if (ctx.cr6.gt) goto loc_8295E194;
 	// li r3,13
@@ -64,11 +64,11 @@ loc_8295E184:
 	return;
 loc_8295E194:
 	// cmplwi cr6,r3,188
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 188, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 188, ctx.xer);
 	// blt cr6,0x8295e1a8
 	if (ctx.cr6.lt) goto loc_8295E1A8;
 	// cmplwi cr6,r3,202
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 202, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 202, ctx.xer);
 	// li r3,8
 	ctx.r3.s64 = 8;
 	// blelr cr6
@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(errno_8295E1B0) {
 	ctx.lr = 0x8295E1C0;
 	getptd_noexit_8295BDE8(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8295e1d4
 	if (!ctx.cr0.eq) goto loc_8295E1D4;
 	// lis r11,-32050
@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(doserrno_8295E1E8) {
 	ctx.lr = 0x8295E1F8;
 	getptd_noexit_8295BDE8(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8295e20c
 	if (!ctx.cr0.eq) goto loc_8295E20C;
 	// lis r11,-32050
@@ -197,7 +197,7 @@ DEFINE_REX_FUNC(dosmaperr_8295E220) {
 	// lis r11,-32050
 	ctx.r11.s64 = -2100428800;
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r11,-10888
 	ctx.r31.s64 = ctx.r11.s64 + -10888;
 	// addi r11,r31,4
@@ -213,7 +213,7 @@ loc_8295E254:
 	ctx.lr = 0x8295E25C;
 	getptd_noexit_8295BDE8(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// mr r7,r31
 	ctx.r7.u64 = ctx.r31.u64;
 	// beq 0x8295e26c

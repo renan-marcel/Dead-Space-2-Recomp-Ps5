@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__MX9InventorySettings__Factory) {
 	ctx.lr = 0x822A40A4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a40c8
 	if (ctx.cr6.eq) goto loc_822A40C8;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__MX9InventorySettings__QueryInterface) {
 	// ori r9,r10,48721
 	ctx.r9.u64 = ctx.r10.u64 | 48721;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x825c7850
 	if (!ctx.cr6.eq) goto loc_825C7850;
 loc_825C7844:
@@ -118,7 +118,7 @@ loc_825C7850:
 	// ori r9,r10,54555
 	ctx.r9.u64 = ctx.r10.u64 | 54555;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x825c7844
 	if (ctx.cr6.eq) goto loc_825C7844;
 	// li r3,0
@@ -175,7 +175,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerMX9InventorySM__S_PlayerMX9InventorySM_Fact
 	ctx.lr = 0x825D9758;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825d9770
 	if (ctx.cr6.eq) goto loc_825D9770;
 	// mr r5,r30

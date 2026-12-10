@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MessageRelay__QueryInterface) {
 	// ori r9,r10,9642
 	ctx.r9.u64 = ctx.r10.u64 | 9642;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x825600d0
 	if (!ctx.cr6.eq) goto loc_825600D0;
 	// stw r3,0(r5)
@@ -213,7 +213,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MessageRelay__scalar_deleting_destruct
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x8256015c
 	if (ctx.cr6.eq) goto loc_8256015C;
 	// li r4,100
@@ -303,7 +303,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MessageRelay__Attributes__Attributes) 
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82560210
 	if (ctx.cr6.eq) goto loc_82560210;
 	// lis r9,-32043
@@ -421,7 +421,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MessageRelay__BuildDataMessage) {
 	ctx.lr = 0x82560288;
 	EARS__Framework__SimManager__FindBase(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825602d0
 	if (ctx.cr6.eq) goto loc_825602D0;
 	// lis r11,14418
@@ -465,7 +465,7 @@ loc_825602D0:
 	ctx.r31.u64 = ctx.r30.u64;
 loc_825602D4:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x825602f8
 	if (ctx.cr6.eq) goto loc_825602F8;
 	// li r3,12
@@ -474,7 +474,7 @@ loc_825602D4:
 	ctx.lr = 0x825602E4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825602f8
 	if (ctx.cr6.eq) goto loc_825602F8;
 	// mr r4,r31

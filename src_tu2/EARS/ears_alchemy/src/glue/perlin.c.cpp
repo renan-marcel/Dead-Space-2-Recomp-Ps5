@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(PerlinNoise1D_824A1788) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// fmr f0,f1
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = ctx.f1.f64;
 	// lis r10,-32251
 	ctx.r10.s64 = -2113601536;
@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(PerlinNoise1D_824A1788) {
 	// lwz r8,2160(r5)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r5.u32 + 2160);
 	// cmpwi cr6,r6,2
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 2, ctx.xer);
 	// addi r11,r11,-25912
 	ctx.r11.s64 = ctx.r11.s64 + -25912;
 	// fmr f13,f12
@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(PerlinNoise1D_824A1788) {
 	ctx.r7.u64 = ctx.r8.u64 + ctx.r11.u64;
 loc_824A17F4:
 	// fadds f5,f0,f9
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f5.f64 = double(float(ctx.f0.f64 + ctx.f9.f64));
 	// addi r3,r11,10800
 	ctx.r3.s64 = ctx.r11.s64 + 10800;
@@ -103,7 +103,7 @@ loc_824A17F4:
 	// addi r10,r10,2
 	ctx.r10.s64 = ctx.r10.s64 + 2;
 	// cmpw cr6,r10,r4
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r4.s32, ctx.xer);
 	// fctiwz f0,f5
 	ctx.f0.s64 = std::isnan(ctx.f5.f64) ? int64_t(0x80000000U) : (ctx.f5.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f5.f64));
 	// stfd f0,-144(r1)
@@ -230,11 +230,11 @@ loc_824A17F4:
 	if (ctx.cr6.lt) goto loc_824A17F4;
 loc_824A1908:
 	// cmpw cr6,r10,r6
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r6.s32, ctx.xer);
 	// bge cr6,0x824a19a0
 	if (!ctx.cr6.lt) goto loc_824A19A0;
 	// fadds f0,f0,f9
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f0.f64 + ctx.f9.f64));
 	// addi r9,r11,10800
 	ctx.r9.s64 = ctx.r11.s64 + 10800;
@@ -312,7 +312,7 @@ loc_824A1908:
 	return;
 loc_824A19A0:
 	// fadds f0,f10,f11
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f10.f64 + ctx.f11.f64));
 	// fadds f1,f0,f6
 	ctx.f1.f64 = double(float(ctx.f0.f64 + ctx.f6.f64));

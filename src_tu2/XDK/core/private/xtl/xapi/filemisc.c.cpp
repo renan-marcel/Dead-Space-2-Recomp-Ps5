@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(MoveFileA_8237DAD8) {
 	ctx.lr = 0x8237DB30;
 	__imp__NtOpenFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237db88
 	if (ctx.cr0.lt) goto loc_8237DB88;
 	// li r11,0
@@ -108,7 +108,7 @@ DEFINE_REX_FUNC(MoveFileA_8237DAD8) {
 	ctx.lr = 0x8237DB74;
 	__imp__NtClose(ctx, base);
 	// cmpwi cr6,r31,0
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt cr6,0x8237db84
 	if (ctx.cr6.lt) goto loc_8237DB84;
 	// li r3,1

@@ -78,7 +78,7 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__TriggerFilter) {
 	// stw r5,88(r31)
 	REX_STORE_U32(ctx.r31.u32 + 88, ctx.r5.u32);
 	// cmpwi cr6,r4,-1
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
 	// stw r3,92(r31)
 	REX_STORE_U32(ctx.r31.u32 + 92, ctx.r3.u32);
 	// beq cr6,0x8271c6d4
@@ -140,13 +140,13 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__SpawnInit) {
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8271c74c
 	if (ctx.cr6.eq) goto loc_8271C74C;
 	// add r4,r10,r11
 	ctx.r4.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8271c74c
 	if (ctx.cr6.eq) goto loc_8271C74C;
 	// lis r11,-32044
@@ -211,13 +211,13 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__TouchOk) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82731770
 	if (ctx.cr6.eq) goto loc_82731770;
 	// lwz r5,512(r3)
 	ctx.r5.u64 = REX_LOAD_U32(ctx.r3.u32 + 512);
 	// cmpwi cr6,r5,-1
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, -1, ctx.xer);
 	// beq cr6,0x827316a4
 	if (ctx.cr6.eq) goto loc_827316A4;
 	// lis r11,-32044
@@ -230,7 +230,7 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__TouchOk) {
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82731770
 	if (ctx.cr6.eq) goto loc_82731770;
 loc_827316A4:
@@ -241,7 +241,7 @@ loc_827316A4:
 	// rlwinm r10,r11,0,30,30
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x2;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x827316dc
 	if (ctx.cr6.eq) goto loc_827316DC;
 	// lis r11,14386
@@ -258,7 +258,7 @@ loc_827316A4:
 	ctx.lr = 0x827316D0;
 	EARS__Framework__QueryInterface_EARS__DirectionalShadowParams(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827316dc
 	if (ctx.cr6.eq) goto loc_827316DC;
 	// li r30,1
@@ -269,7 +269,7 @@ loc_827316DC:
 	// rlwinm r10,r11,0,29,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x4;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82731710
 	if (ctx.cr6.eq) goto loc_82731710;
 	// lis r11,29116
@@ -286,7 +286,7 @@ loc_827316DC:
 	ctx.lr = 0x82731704;
 	EARS__Framework__QueryInterface_EARS__DirectionalShadowParams(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82731710
 	if (ctx.cr6.eq) goto loc_82731710;
 	// li r30,1
@@ -297,7 +297,7 @@ loc_82731710:
 	// clrlwi r10,r11,31
 	ctx.r10.u64 = ctx.r11.u32 & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82731724
 	if (ctx.cr6.eq) goto loc_82731724;
 	// li r30,1
@@ -306,7 +306,7 @@ loc_82731724:
 	// clrlwi r11,r30,24
 	ctx.r11.u64 = ctx.r30.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82731770
 	if (ctx.cr6.eq) goto loc_82731770;
 	// lis r11,-32038
@@ -321,7 +321,7 @@ loc_82731724:
 	ctx.lr = 0x82731744;
 	EARS__Framework__Base__GetComponent(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82731760
 	if (ctx.cr6.eq) goto loc_82731760;
 	// bl 0x82770640
@@ -330,7 +330,7 @@ loc_82731724:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// bne cr6,0x82731764
@@ -391,7 +391,7 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__Touch) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827317cc
 	if (ctx.cr6.eq) goto loc_827317CC;
 	// mr r6,r28
@@ -467,7 +467,7 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerFilter__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8275e51c
 	if (ctx.cr6.eq) goto loc_8275E51C;
 	// lis r9,-32039

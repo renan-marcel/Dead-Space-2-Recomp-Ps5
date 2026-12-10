@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(hkpMountedBallGun__hkpMountedBallGun_8298D028) {
 	// lis r11,-32242
 	ctx.r11.s64 = -2113011712;
 	// cmpwi cr6,r30,0
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// addi r10,r11,-236
 	ctx.r10.s64 = ctx.r11.s64 + -236;
 	// mr r3,r31
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(hkpMountedBallGun__hkpMountedBallGun_8298D080) {
 	ctx.r4.s64 = 4;
 	// lvx128 v0,r0,r9
 	ea = (ctx.r9.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
 	// stw r6,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r6.u32);
 	// mr r3,r31
@@ -122,7 +122,7 @@ DEFINE_REX_FUNC(hkpMountedBallGun__hkpMountedBallGun_8298D080) {
 	REX_STORE_U8(ctx.r31.u32 + 8, ctx.r4.u8);
 	// stvx128 v0,r31,r7
 	ea = (ctx.r31.u32 + ctx.r7.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
 	// stw r5,12(r31)
 	REX_STORE_U32(ctx.r31.u32 + 12, ctx.r5.u32);
 	// addi r1,r1,96

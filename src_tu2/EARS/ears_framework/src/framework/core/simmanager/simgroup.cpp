@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(EARS__Framework__SimGroupTOC__New) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82580cd0
 	if (!ctx.cr6.eq) goto loc_82580CD0;
 	// lis r11,1
@@ -111,7 +111,7 @@ DEFINE_REX_FUNC(EARS__Framework__SimGroupTOC__New) {
 	// ori r9,r11,3
 	ctx.r9.u64 = ctx.r11.u64 | 3;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82580cd0
 	if (!ctx.cr6.eq) goto loc_82580CD0;
 	// lwz r11,4(r3)

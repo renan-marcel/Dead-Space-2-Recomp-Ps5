@@ -169,7 +169,7 @@ DEFINE_REX_FUNC(LEAPCORE__COutputSkin__Create) {
 	ctx.lr = 0x823A8C08;
 	LEAPCORE__CSWOutput__CreateOutput(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x823a8c40
 	if (ctx.cr0.lt) goto loc_823A8C40;
 	// addi r9,r1,84
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(LEAPCORE__COutputSkin__Create) {
 	ctx.lr = 0x823A8C30;
 	LEAPCORE__CBaseSkin__CreateSkin_LEAPCORE__COutputSkin_LEAPCORE__CSWOutput(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x823a8c40
 	if (ctx.cr0.lt) goto loc_823A8C40;
 	// lwz r11,84(r1)

@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(EARS__Modules__TestKeyboardOverlapped__TestKeyboardOverlapped) {
 	// lwz r11,7056(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 7056);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825fc74c
 	if (ctx.cr6.eq) goto loc_825FC74C;
 	// li r5,-32768
@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(EARS__Modules__TestKeyboardOverlapped__HandleEvents) {
 	// lwz r11,7056(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 7056);
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x825fc814
 	if (!ctx.cr6.eq) goto loc_825FC814;
 	// lwz r11,12(r3)
@@ -191,7 +191,7 @@ DEFINE_REX_FUNC(EARS__Modules__TestKeyboardOverlapped__HandleEvents) {
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,997
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 997, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 997, ctx.xer);
 	// beq cr6,0x825fc814
 	if (ctx.cr6.eq) goto loc_825FC814;
 	// bl 0x825f1ac0
@@ -242,7 +242,7 @@ DEFINE_REX_FUNC(EARS__Modules__VirtualKeyboard__InternalShow) {
 	// lwz r11,-356(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + -356);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825fc8fc
 	if (ctx.cr6.eq) goto loc_825FC8FC;
 	// lis r9,-32040
@@ -269,11 +269,11 @@ DEFINE_REX_FUNC(EARS__Modules__VirtualKeyboard__InternalShow) {
 	ctx.lr = 0x825FC878;
 	XShowKeyboardUI_8237B668(ctx, base);
 	// cmplwi cr6,r3,997
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 997, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 997, ctx.xer);
 	// beq cr6,0x825fc8d8
 	if (ctx.cr6.eq) goto loc_825FC8D8;
 	// cmplwi cr6,r3,5
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 5, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 5, ctx.xer);
 	// bne cr6,0x825fc8a8
 	if (!ctx.cr6.eq) goto loc_825FC8A8;
 	// bl 0x82564458
@@ -327,7 +327,7 @@ loc_825FC8D8:
 	ctx.lr = 0x825FC8E0;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825fc8f4
 	if (ctx.cr6.eq) goto loc_825FC8F4;
 	// lwz r11,-356(r30)

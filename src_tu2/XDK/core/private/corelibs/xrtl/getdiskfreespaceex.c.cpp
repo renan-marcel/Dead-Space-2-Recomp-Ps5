@@ -80,7 +80,7 @@ DEFINE_REX_FUNC(GetDiskFreeSpaceExA_82A34C68) {
 	ctx.lr = 0x82A34CC8;
 	__imp__NtOpenFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82a34cf0
 	if (!ctx.cr0.lt) goto loc_82A34CF0;
 	// bl 0x8237e1c0
@@ -90,7 +90,7 @@ DEFINE_REX_FUNC(GetDiskFreeSpaceExA_82A34C68) {
 	ctx.lr = 0x82A34CD8;
 	GetLastError_82386228(ctx, base);
 	// cmplwi cr6,r3,2
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 2, ctx.xer);
 	// bne cr6,0x82a34ce8
 	if (!ctx.cr6.eq) goto loc_82A34CE8;
 	// li r3,3
@@ -125,7 +125,7 @@ loc_82A34CF0:
 	ctx.lr = 0x82A34D14;
 	__imp__NtClose(ctx, base);
 	// cmpwi cr6,r30,0
-	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bge cr6,0x82a34d28
 	if (!ctx.cr6.lt) goto loc_82A34D28;
 	// mr r3,r30
@@ -139,7 +139,7 @@ loc_82A34D28:
 	// lwz r10,144(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 144);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// lwz r11,148(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 148);
 	// ld r9,136(r1)
@@ -160,14 +160,14 @@ loc_82A34D28:
 	REX_STORE_U64(ctx.r31.u32 + 0, ctx.r11.u64);
 loc_82A34D54:
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82a34d60
 	if (ctx.cr6.eq) goto loc_82A34D60;
 	// std r10,0(r29)
 	REX_STORE_U64(ctx.r29.u32 + 0, ctx.r10.u64);
 loc_82A34D60:
 	// cmplwi cr6,r28,0
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
 	// beq cr6,0x82a34d6c
 	if (ctx.cr6.eq) goto loc_82A34D6C;
 	// std r11,0(r28)

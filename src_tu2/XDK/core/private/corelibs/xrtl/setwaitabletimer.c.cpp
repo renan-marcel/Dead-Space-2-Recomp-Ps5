@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(SetWaitableTimer_82AB9010) {
 	ctx.lr = 0x82AB9038;
 	__imp__NtSetTimerEx(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82ab904c
 	if (!ctx.cr0.lt) goto loc_82AB904C;
 	// bl 0x8237e1c0
@@ -60,7 +60,7 @@ loc_82AB904C:
 	// ori r11,r11,37
 	ctx.r11.u64 = ctx.r11.u64 | 37;
 	// cmpw cr6,r3,r11
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r11.s32, ctx.xer);
 	// li r3,50
 	ctx.r3.s64 = 50;
 	// beq cr6,0x82ab9064

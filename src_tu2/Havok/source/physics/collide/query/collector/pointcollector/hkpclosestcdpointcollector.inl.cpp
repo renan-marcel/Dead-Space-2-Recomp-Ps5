@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(hkpClosestCdPointCollector__reset) {
 	// stw r10,48(r3)
 	REX_STORE_U32(ctx.r3.u32 + 48, ctx.r10.u32);
 	// lfs f0,32744(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 32744);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,44(r3)

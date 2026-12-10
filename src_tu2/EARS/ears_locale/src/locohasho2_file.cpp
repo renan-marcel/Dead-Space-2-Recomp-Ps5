@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__FindHashID) {
 	// addic. r9,r10,-1
 	ctx.xer.ca = ctx.r10.u32 > 0;
 	ctx.r9.s64 = ctx.r10.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bltlr 
 	if (ctx.cr0.lt) return;
 	// lwz r7,24(r11)
@@ -57,7 +57,7 @@ loc_828BD254:
 	// lwzx r10,r6,r7
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r6.u32 + ctx.r7.u32);
 	// cmplw cr6,r4,r10
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x828bd28c
 	if (ctx.cr6.eq) goto loc_828BD28C;
 	// bge cr6,0x828bd27c
@@ -71,7 +71,7 @@ loc_828BD27C:
 	ctx.r8.s64 = ctx.r11.s64 + 1;
 loc_828BD280:
 	// cmpw cr6,r8,r9
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, ctx.r9.s32, ctx.xer);
 	// ble cr6,0x828bd254
 	if (!ctx.cr6.gt) goto loc_828BD254;
 	// blr 
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__IndexMatchesLanguageCode) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplw cr6,r5,r9
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x828bd308
 	if (!ctx.cr6.lt) goto loc_828BD308;
 	// lwz r10,12(r10)
@@ -121,13 +121,13 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__IndexMatchesLanguageCode) {
 	// rlwinm r9,r5,3,0,28
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 3) & 0xFFFFFFF8;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// add r4,r9,r10
 	ctx.r4.u64 = ctx.r9.u64 + ctx.r10.u64;
 	// beq cr6,0x828bd2e4
 	if (ctx.cr6.eq) goto loc_828BD2E4;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x828bd2e4
 	if (ctx.cr6.eq) goto loc_828BD2E4;
 	// mr r3,r11
@@ -139,7 +139,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__IndexMatchesLanguageCode) {
 	goto loc_828BD300;
 loc_828BD2E4:
 	// cmplw cr6,r11,r4
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// ble cr6,0x828bd2f4
 	if (!ctx.cr6.gt) goto loc_828BD2F4;
 	// li r3,-1
@@ -203,7 +203,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__UpdateLanguageIndex) {
 	// li r28,0
 	ctx.r28.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// ble cr6,0x828bd3a4
 	if (!ctx.cr6.gt) goto loc_828BD3A4;
 	// li r30,0
@@ -212,13 +212,13 @@ loc_828BD344:
 	// lwz r11,12(r29)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r29.u32 + 12);
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// add r4,r11,r30
 	ctx.r4.u64 = ctx.r11.u64 + ctx.r30.u64;
 	// beq cr6,0x828bd368
 	if (ctx.cr6.eq) goto loc_828BD368;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x828bd368
 	if (ctx.cr6.eq) goto loc_828BD368;
 	// mr r3,r31
@@ -230,7 +230,7 @@ loc_828BD344:
 	goto loc_828BD37C;
 loc_828BD368:
 	// cmplw cr6,r31,r4
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r4.u32, ctx.xer);
 	// bgt cr6,0x828bd384
 	if (ctx.cr6.gt) goto loc_828BD384;
 	// subfc r11,r4,r31
@@ -244,7 +244,7 @@ loc_828BD368:
 	ctx.r3.u64 = ctx.r9.u32 & 0x1;
 loc_828BD37C:
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828bd3a0
 	if (ctx.cr6.eq) goto loc_828BD3A0;
 loc_828BD384:
@@ -255,7 +255,7 @@ loc_828BD384:
 	// addi r30,r30,8
 	ctx.r30.s64 = ctx.r30.s64 + 8;
 	// cmplw cr6,r28,r11
-	ctx.cr6.compare<uint32_t>(ctx.r28.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x828bd344
 	if (ctx.cr6.lt) goto loc_828BD344;
 	// addi r1,r1,128
@@ -302,13 +302,13 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__SetLanguage) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x828bd40c
 	if (ctx.cr6.eq) goto loc_828BD40C;
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828bd40c
 	if (ctx.cr6.eq) goto loc_828BD40C;
 	// mr r5,r4
@@ -321,7 +321,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__SetLanguage) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x828bd40c
 	if (!ctx.cr6.eq) goto loc_828BD40C;
 	// addi r5,r1,140
@@ -339,7 +339,7 @@ loc_828BD40C:
 	// lwz r11,20(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplw cr6,r30,r11
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x828bd434
 	if (!ctx.cr6.lt) goto loc_828BD434;
 	// lwz r11,16(r31)
@@ -402,7 +402,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__GetTextByHashID) {
 	// clrlwi r10,r3,24
 	ctx.r10.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x828bd48c
 	if (ctx.cr6.eq) goto loc_828BD48C;
 	// lwz r11,80(r1)
@@ -449,7 +449,7 @@ DEFINE_REX_FUNC(EARS__Locale__LocoHasho2_File__Init) {
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828bd4c8
 	if (ctx.cr6.eq) goto loc_828BD4C8;
 	// add r11,r11,r3
@@ -464,7 +464,7 @@ loc_828BD4C8:
 	// stw r11,24(r3)
 	REX_STORE_U32(ctx.r3.u32 + 24, ctx.r11.u32);
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828bd4ec
 	if (ctx.cr6.eq) goto loc_828BD4EC;
 	// lwz r10,16(r3)
@@ -482,7 +482,7 @@ loc_828BD4EC:
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// mullw. r11,r11,r9
 	ctx.r11.s64 = int64_t(ctx.r11.s32) * int64_t(ctx.r9.s32);
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// mtctr r11

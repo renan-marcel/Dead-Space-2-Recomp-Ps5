@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(EA__Allocator__ICoreAllocator__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x824e04e4
@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__DefaultICoreAllocator_824E0
 	// lis r11,-32251
 	ctx.r11.s64 = -2113601536;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r10,r11,628
 	ctx.r10.s64 = ctx.r11.s64 + 628;
 	// stw r10,0(r31)
@@ -147,7 +147,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__Alloc_824E0558) {
 	// mr r3,r10
 	ctx.r3.u64 = ctx.r10.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x824e05a0
 	if (ctx.cr6.eq) goto loc_824E05A0;
 	// stw r10,80(r1)
@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__Alloc_824E05B0) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x824e05f8
 	if (ctx.cr6.eq) goto loc_824E05F8;
 	// li r10,2
@@ -249,7 +249,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__Free) {
 	// lwz r11,4(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rotlwi r3,r11,0
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__DefaultICoreAllocator_824E0
 	// addi r10,r11,628
 	ctx.r10.s64 = ctx.r11.s64 + 628;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r10,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x824e0670
@@ -359,7 +359,7 @@ DEFINE_REX_FUNC(EARS__Common__DefaultICoreAllocator__scalar_deleting_destructor)
 	// addi r10,r11,628
 	ctx.r10.s64 = ctx.r11.s64 + 628;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x824e06cc
@@ -381,7 +381,7 @@ loc_824E06CC:
 	// addi r9,r11,604
 	ctx.r9.s64 = ctx.r11.s64 + 604;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r9.u32);
 	// mr r3,r31

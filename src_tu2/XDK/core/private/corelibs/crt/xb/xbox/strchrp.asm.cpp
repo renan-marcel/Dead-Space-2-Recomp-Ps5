@@ -20,14 +20,14 @@ DEFINE_REX_FUNC(strchr_82958B20) {
 	// lbz r6,0(r3)
 	ctx.r6.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmpwi r4,0
-	ctx.cr0.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq 0x82958b44
 	if (ctx.cr0.eq) goto loc_82958B44;
 loc_82958B2C:
 	// cmpwi cr1,r6,0
-	ctx.cr1.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr1.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// cmpw r6,r4
-	ctx.cr0.compare<int32_t>(ctx.r6.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r6.s32, ctx.r4.s32, ctx.xer);
 	// beq cr1,0x82958b54
 	if (ctx.cr1.eq) goto loc_82958B54;
 	// beq 0x82958b58
@@ -40,7 +40,7 @@ loc_82958B2C:
 	goto loc_82958B2C;
 loc_82958B44:
 	// cmpwi r6,0
-	ctx.cr0.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beq 0x82958b58
 	if (ctx.cr0.eq) goto loc_82958B58;
 	// lbzu r6,1(r3)

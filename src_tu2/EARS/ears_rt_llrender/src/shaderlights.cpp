@@ -190,7 +190,7 @@ loc_829174F4:
 	// lwz r10,0(r21)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r21.u32 + 0);
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x829175d8
 	if (ctx.cr6.eq) goto loc_829175D8;
 	// lwz r11,8(r27)
@@ -205,7 +205,7 @@ loc_829175D8:
 	// addi r21,r21,20
 	ctx.r21.s64 = ctx.r21.s64 + 20;
 	// cmplwi cr6,r29,4
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 4, ctx.xer);
 	// blt cr6,0x829174f4
 	if (ctx.cr6.lt) goto loc_829174F4;
 	// addi r1,r1,240
@@ -244,7 +244,7 @@ DEFINE_REX_FUNC(ShaderLightParams__SetLights) {
 	// lwz r11,4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82917710
 	if (ctx.cr6.eq) goto loc_82917710;
 	// mr r9,r5
@@ -278,7 +278,7 @@ DEFINE_REX_FUNC(ShaderLightParams__SetLights) {
 	ctx.lr = 0x8291764C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82917710
 	if (ctx.cr6.eq) goto loc_82917710;
 	// lis r11,-32027
@@ -295,19 +295,19 @@ loc_82917668:
 	// lwz r4,4(r30)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r30.u32 + 4);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x829176e4
 	if (ctx.cr6.eq) goto loc_829176E4;
 	// lwz r3,4(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplw cr6,r27,r25
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, ctx.r25.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, ctx.r25.u32, ctx.xer);
 	// bge cr6,0x829176dc
 	if (!ctx.cr6.lt) goto loc_829176DC;
 	// lwz r4,-4(r30)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r30.u32 + -4);
 	// lfs f1,0(r28)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r28.u32 + 0);
 	ctx.f1.f64 = double(temp.f32);
 	// bl 0x82912f88
@@ -384,7 +384,7 @@ loc_829176E4:
 	ctx.lr = 0x82917708;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplw cr6,r27,r3
-	ctx.cr6.compare<uint32_t>(ctx.r27.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, ctx.r3.u32, ctx.xer);
 	// blt cr6,0x82917668
 	if (ctx.cr6.lt) goto loc_82917668;
 loc_82917710:
@@ -419,7 +419,7 @@ DEFINE_REX_FUNC(ShaderLightParams__DisableAllLights) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82917798
 	if (ctx.cr6.eq) goto loc_82917798;
 	// lwz r11,0(r3)
@@ -434,7 +434,7 @@ DEFINE_REX_FUNC(ShaderLightParams__DisableAllLights) {
 	ctx.lr = 0x82917748;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82917798
 	if (ctx.cr6.eq) goto loc_82917798;
 	// lis r11,-32027
@@ -447,7 +447,7 @@ loc_8291775C:
 	// lwz r4,0(r30)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82917774
 	if (ctx.cr6.eq) goto loc_82917774;
 	// mr r5,r28
@@ -474,7 +474,7 @@ loc_82917774:
 	ctx.lr = 0x82917790;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplw cr6,r29,r3
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r3.u32, ctx.xer);
 	// blt cr6,0x8291775c
 	if (ctx.cr6.lt) goto loc_8291775C;
 loc_82917798:

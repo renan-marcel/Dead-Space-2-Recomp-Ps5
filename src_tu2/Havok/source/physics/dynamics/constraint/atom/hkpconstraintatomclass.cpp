@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(hkpBridgeAtoms__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpSimpleContactConstraintAtom_822F52A0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x822f24d8
@@ -861,11 +861,11 @@ DEFINE_REX_FUNC(sub_822F5550) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpBridgeConstraintAtom_822F5558) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r4,8(r3)
@@ -893,11 +893,11 @@ DEFINE_REX_FUNC(sub_822F5570) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpBridgeAtoms_822F5578) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r4,8(r3)
@@ -1530,7 +1530,7 @@ DEFINE_REX_FUNC(anonymous_namespace__dynamic_initializer_for__hkpBallSocketConst
 	// addi r31,r10,29460
 	ctx.r31.s64 = ctx.r10.s64 + 29460;
 	// lfs f0,21368(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r3,r31,12
@@ -1544,7 +1544,7 @@ DEFINE_REX_FUNC(anonymous_namespace__dynamic_initializer_for__hkpBallSocketConst
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,32744(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 32744);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,16(r31)

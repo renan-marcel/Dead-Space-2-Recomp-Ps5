@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(std__Distance2_std__Tree_iterator_std__Tree_val_std__Tmap_traits
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplw cr6,r3,r4
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x82557630
 	if (ctx.cr6.eq) goto loc_82557630;
 loc_82557610:
@@ -56,7 +56,7 @@ loc_82557610:
 	// lwz r10,132(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 132);
 	// cmplw cr6,r10,r30
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
 	// bne cr6,0x82557610
 	if (!ctx.cr6.eq) goto loc_82557610;
 loc_82557630:

@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EARS__Online__JoinedGame__KickPlayer) {
 	// mr r7,r5
 	ctx.r7.u64 = ctx.r5.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq cr6,0x8258dffc
 	if (ctx.cr6.eq) goto loc_8258DFFC;
 	// addi r10,r1,88
@@ -313,7 +313,7 @@ DEFINE_REX_FUNC(EARS__Online__Stats__GetNumRows) {
 	// lwz r9,4(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x825f59d8
 	if (!ctx.cr6.eq) goto loc_825F59D8;
 	// li r3,0
@@ -482,7 +482,7 @@ DEFINE_REX_FUNC(EARS__Online__TSettings_Blaze__TdfPrimitiveMap_Blaze__TdfString_
 	// lwz r10,84(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8264ca4c
 	if (ctx.cr6.eq) goto loc_8264CA4C;
 	// mr r31,r11
@@ -503,7 +503,7 @@ loc_8264CA50:
 	// lwz r10,8(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplw cr6,r31,r10
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8264ca70
 	if (ctx.cr6.eq) goto loc_8264CA70;
 	// lwz r3,12(r31)
@@ -577,7 +577,7 @@ DEFINE_REX_FUNC(EARS__Online__TSettings_Blaze__TdfPrimitiveMap_Blaze__TdfString_
 	// lwz r10,84(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8264cae4
 	if (ctx.cr6.eq) goto loc_8264CAE4;
 	// mr r31,r11
@@ -598,7 +598,7 @@ loc_8264CAE8:
 	// lwz r10,8(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplw cr6,r31,r10
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8264cb08
 	if (ctx.cr6.eq) goto loc_8264CB08;
 	// lwz r3,12(r31)
@@ -701,7 +701,7 @@ DEFINE_REX_FUNC(EARS__Online__Entitlements__GetNumEntitlements) {
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828a9dc0
 	if (ctx.cr6.eq) goto loc_828A9DC0;
 	// lwz r10,16(r11)

@@ -126,7 +126,7 @@ loc_8225BCB8:
 	// clrlwi r9,r11,24
 	ctx.r9.u64 = ctx.r11.u32 & 0xFF;
 	// cmpwi cr6,r8,18
-	ctx.cr6.compare<int32_t>(ctx.r8.s32, 18, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r8.s32, 18, ctx.xer);
 	// blt cr6,0x8225bcac
 	if (ctx.cr6.lt) goto loc_8225BCAC;
 	// addi r4,r1,80
@@ -200,7 +200,7 @@ DEFINE_REX_FUNC(CryptMD2Update_8225BD40) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bge cr6,0x8225bd7c
 	if (!ctx.cr6.lt) goto loc_8225BD7C;
 	// lbz r11,0(r4)
@@ -216,7 +216,7 @@ loc_8225BD6C:
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r27.u32 + ctx.r31.u32);
 loc_8225BD74:
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x8225bd6c
 	if (!ctx.cr0.eq) goto loc_8225BD6C;
 loc_8225BD7C:
@@ -230,7 +230,7 @@ loc_8225BD7C:
 	// clrlwi r10,r10,28
 	ctx.r10.u64 = ctx.r10.u32 & 0xF;
 	// cmpw cr6,r31,r29
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r29.s32, ctx.xer);
 	// stw r10,0(r30)
 	REX_STORE_U32(ctx.r30.u32 + 0, ctx.r10.u32);
 	// blt cr6,0x8225bdec
@@ -256,7 +256,7 @@ loc_8225BD7C:
 	// addi r28,r29,15
 	ctx.r28.s64 = ctx.r29.s64 + 15;
 	// cmpw cr6,r28,r31
-	ctx.cr6.compare<int32_t>(ctx.r28.s32, ctx.r31.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r28.s32, ctx.r31.s32, ctx.xer);
 	// bge cr6,0x8225bde4
 	if (!ctx.cr6.lt) goto loc_8225BDE4;
 	// addi r26,r27,-15
@@ -274,7 +274,7 @@ loc_8225BDC8:
 	// addi r29,r29,16
 	ctx.r29.s64 = ctx.r29.s64 + 16;
 	// cmpw cr6,r28,r31
-	ctx.cr6.compare<int32_t>(ctx.r28.s32, ctx.r31.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r28.s32, ctx.r31.s32, ctx.xer);
 	// blt cr6,0x8225bdc8
 	if (ctx.cr6.lt) goto loc_8225BDC8;
 loc_8225BDE4:

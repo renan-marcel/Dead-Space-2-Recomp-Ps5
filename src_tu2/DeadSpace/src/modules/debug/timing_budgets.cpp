@@ -76,7 +76,7 @@ DEFINE_REX_FUNC(EARS__Modules__TimingBudgetManager__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826ebad8
 	if (ctx.cr6.eq) goto loc_826EBAD8;
 	// lis r11,-32248

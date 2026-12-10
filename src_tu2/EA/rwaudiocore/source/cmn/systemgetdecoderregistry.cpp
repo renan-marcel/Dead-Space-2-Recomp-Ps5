@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(rw__audio__core__System__GetDecoderRegistry) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821e2fe4
 	if (!ctx.cr6.eq) goto loc_821E2FE4;
 	// lis r11,-32025
@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(rw__audio__core__System__GetDecoderRegistry) {
 	ctx.lr = 0x821E2FC4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821e2fe0
 	if (ctx.cr0.eq) goto loc_821E2FE0;
 	// li r11,0

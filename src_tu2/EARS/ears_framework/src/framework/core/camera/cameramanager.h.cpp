@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(EARS__Framework__ActiveCameraIterator__operator) {
 	ctx.lr = 0x825F690C;
 	EARS__Framework__CameraManager__ViewportIDFromPlayerID(ctx, base);
 	// cmplwi cr6,r3,4
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 4, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 4, ctx.xer);
 	// beq cr6,0x825f6978
 	if (ctx.cr6.eq) goto loc_825F6978;
 	// lbz r11,0(r31)
@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(EARS__Framework__ActiveCameraIterator__operator) {
 	// lwz r4,4(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x825f6954
 	if (!ctx.cr6.eq) goto loc_825F6954;
 	// li r6,0

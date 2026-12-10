@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__StaticEnemy__Factory) {
 	ctx.lr = 0x822A2D3C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2d60
 	if (ctx.cr6.eq) goto loc_822A2D60;
 	// mr r4,r31
@@ -93,7 +93,7 @@ DEFINE_REX_FUNC(EARS__Modules__StaticEnemy__ShouldRespawn) {
 	// lwz r3,16(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827b8114
 	if (ctx.cr6.eq) goto loc_827B8114;
 	// bl 0x82770640
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__StaticEnemy__ShouldRespawn) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x827b8118

@@ -41,14 +41,14 @@ DEFINE_REX_FUNC(D3DXGetShaderConstantTableByTarget_82A3BA38) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82a3ba5c
 	if (ctx.cr6.eq) goto loc_82A3BA5C;
 	// stw r31,0(r4)
 	REX_STORE_U32(ctx.r4.u32 + 0, ctx.r31.u32);
 loc_82A3BA5C:
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x82a3ba70
 	if (!ctx.cr6.eq) goto loc_82A3BA70;
 loc_82A3BA64:
@@ -60,7 +60,7 @@ loc_82A3BA64:
 	goto loc_82A3BB18;
 loc_82A3BA70:
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82a3ba64
 	if (ctx.cr6.eq) goto loc_82A3BA64;
 	// lwz r11,0(r30)
@@ -72,7 +72,7 @@ loc_82A3BA70:
 	// rlwinm r9,r11,0,0,23
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0xFFFFFF00;
 	// cmplw cr6,r9,r10
-	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x82a3baac
 	if (ctx.cr6.eq) goto loc_82A3BAAC;
 	// rlwinm r11,r11,0,0,15
@@ -80,13 +80,13 @@ loc_82A3BA70:
 	// lis r10,-2
 	ctx.r10.s64 = -131072;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x82a3baac
 	if (ctx.cr6.eq) goto loc_82A3BAAC;
 	// lis r10,-1
 	ctx.r10.s64 = -65536;
 	// cmplw cr6,r11,r10
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x82a3bb10
 	if (!ctx.cr6.eq) goto loc_82A3BB10;
 loc_82A3BAAC:
@@ -98,7 +98,7 @@ loc_82A3BAAC:
 	ctx.lr = 0x82A3BAB8;
 	XMemAlloc_822B7088(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82a3bac8
 	if (ctx.cr0.eq) goto loc_82A3BAC8;
 	// bl 0x82a54048
@@ -108,7 +108,7 @@ loc_82A3BAAC:
 	ctx.r31.u64 = ctx.r3.u64;
 loc_82A3BAC8:
 	// cmplwi cr6,r31,0
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x82a3badc
 	if (!ctx.cr6.eq) goto loc_82A3BADC;
 	// lis r3,-32761
@@ -129,7 +129,7 @@ loc_82A3BADC:
 	D3DXShader__CConstantTable__Initialize_82A54568(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bge 0x82a3bb10
 	if (!ctx.cr0.lt) goto loc_82A3BB10;
 	// mr r3,r31

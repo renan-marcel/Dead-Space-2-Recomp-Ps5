@@ -59,7 +59,7 @@ loc_823EE1C0:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_823EE1E0:
 	// cmplw cr6,r31,r30
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r30.u32, ctx.xer);
 	// bne cr6,0x823ee1c0
 	if (!ctx.cr6.eq) goto loc_823EE1C0;
 	// stw r30,0(r28)
@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(eastl__slist_Blaze__GameManager__GameBrowserPlayer__Blaze__blaze
 	// addic. r11,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r11.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x823ef948
 	if (ctx.cr0.eq) goto loc_823EF948;
 	// lwz r10,0(r31)

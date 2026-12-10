@@ -135,7 +135,7 @@ DEFINE_REX_FUNC(EA__Jobs__LocalBackend__JobThread__JobThread_821D40F0) {
 	// lwz r3,12(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821d4150
 	if (ctx.cr6.eq) goto loc_821D4150;
 	// addi r9,r3,32
@@ -167,7 +167,7 @@ loc_821D4128:
 	// bne 0x821d4128
 	if (!ctx.cr0.eq) goto loc_821D4128;
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x821d4150
 	if (!ctx.cr6.eq) goto loc_821D4150;
 	// bl 0x821d10c0
@@ -232,7 +232,7 @@ loc_821D4188:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x821d41c8
 	if (!ctx.cr0.eq) goto loc_821D41C8;
 	// lwz r3,4(r31)
@@ -257,7 +257,7 @@ loc_821D41C8:
 	// lbz r11,9(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 9);
 	// cmplwi r11,0
-	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821d4188
 	if (ctx.cr0.eq) goto loc_821D4188;
 	// li r3,0

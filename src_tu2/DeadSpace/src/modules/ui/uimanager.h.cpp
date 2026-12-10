@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(EARS__Modules__UICameraInfo__QueryInterface) {
 	// ori r9,r10,60903
 	ctx.r9.u64 = ctx.r10.u64 | 60903;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x822a5258
 	if (!ctx.cr6.eq) goto loc_822A5258;
 loc_822A524C:
@@ -40,7 +40,7 @@ loc_822A5258:
 	// ori r9,r10,37555
 	ctx.r9.u64 = ctx.r10.u64 | 37555;
 	// cmplw cr6,r11,r9
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x822a524c
 	if (ctx.cr6.eq) goto loc_822A524C;
 	// li r3,0
@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(EARS__Modules__UICameraInfo__Factory) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a72dc
 	if (ctx.cr6.eq) goto loc_822A72DC;
 	// mr r4,r30

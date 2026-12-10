@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AS_GetStateI) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r11
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82a70954
 	if (ctx.cr6.lt) goto loc_82A70954;
 	// lis r11,-32239
@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AS_GetArrayStateI) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplw cr6,r4,r9
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r9.u32, ctx.xer);
 	// addi r28,r11,21184
 	ctx.r28.s64 = ctx.r11.s64 + 21184;
 	// addi r27,r10,21288
@@ -149,7 +149,7 @@ loc_82A709C8:
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplw cr6,r29,r11
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82a709fc
 	if (ctx.cr6.lt) goto loc_82A709FC;
 	// lis r11,-32239
@@ -222,7 +222,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AS_GetStateF) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r11
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82a70f5c
 	if (ctx.cr6.lt) goto loc_82A70F5C;
 	// lis r11,-32239
@@ -250,7 +250,7 @@ loc_82A70F5C:
 	// rlwinm r10,r30,2,0,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 2) & 0xFFFFFFFC;
 	// lfsx f1,r11,r10
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + ctx.r10.u32);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r1,r1,112
@@ -299,7 +299,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AS_GetArrayStateF) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplw cr6,r4,r9
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r9.u32, ctx.xer);
 	// addi r28,r11,21184
 	ctx.r28.s64 = ctx.r11.s64 + 21184;
 	// addi r27,r10,21288
@@ -331,7 +331,7 @@ loc_82A70FD0:
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplw cr6,r29,r11
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82a71004
 	if (ctx.cr6.lt) goto loc_82A71004;
 	// lis r11,-32239

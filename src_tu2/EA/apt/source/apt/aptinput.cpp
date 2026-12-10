@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(AptAnimationPoolData__processInputs) {
 	// mr r11,r9
 	ctx.r11.u64 = ctx.r9.u64;
 	// cmpwi cr6,r10,0
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// ble cr6,0x823db7ec
 	if (!ctx.cr6.gt) goto loc_823DB7EC;
 	// rotlwi r10,r10,0
@@ -33,7 +33,7 @@ loc_823DB7E0:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmpw cr6,r11,r10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// blt cr6,0x823db7e0
 	if (ctx.cr6.lt) goto loc_823DB7E0;
 loc_823DB7EC:

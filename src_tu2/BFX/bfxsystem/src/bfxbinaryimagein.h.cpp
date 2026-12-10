@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(bfx__BinaryImageIn__BinaryImageIn_823744D0) {
 	// stw r30,20(r3)
 	REX_STORE_U32(ctx.r3.u32 + 20, ctx.r30.u32);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82374510
 	if (ctx.cr6.eq) goto loc_82374510;
 	// lis r11,-32046

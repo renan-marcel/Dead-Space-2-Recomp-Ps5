@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(EARS__Framework__CameraPostBlendModifierInfo__QueryInterface) {
 	// ori r9,r11,20433
 	ctx.r9.u64 = ctx.r11.u64 | 20433;
 	// cmplw cr6,r10,r9
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82550364
 	if (!ctx.cr6.eq) goto loc_82550364;
 	// li r11,1
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(EARS__Framework__CameraPostBlendModifierInfo__scalar_deleting_de
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x828121f4
 	if (ctx.cr6.eq) goto loc_828121F4;
 	// li r4,88

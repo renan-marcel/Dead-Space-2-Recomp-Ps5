@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(hkFreeListMemoryServer__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x82a02764
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(hkDefaultFreeListMemoryServercreate_82A02798) {
 	ctx.lr = 0x82A027BC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a02808
 	if (ctx.cr6.eq) goto loc_82A02808;
 	// lis r11,-32241
@@ -220,7 +220,7 @@ DEFINE_REX_FUNC(hkDefaultFreeListMemoryServer__scalar_deleting_destructor) {
 	// stw r8,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r8.u32);
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82a02894
 	if (ctx.cr6.eq) goto loc_82A02894;
 	// lis r11,-32075

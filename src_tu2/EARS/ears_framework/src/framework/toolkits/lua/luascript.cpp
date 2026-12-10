@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaScript__RunScript) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// lwz r28,23480(r11)
 	ctx.r28.u64 = REX_LOAD_U32(ctx.r11.u32 + 23480);
 	// beq cr6,0x8257b790
@@ -98,7 +98,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaScript__RunScript) {
 	ctx.lr = 0x8257B73C;
 	luaL_loadbuffer_82924748(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8257b784
 	if (!ctx.cr6.eq) goto loc_8257B784;
 	// li r7,0
@@ -115,11 +115,11 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaScript__RunScript) {
 	ctx.lr = 0x8257B75C;
 	EARS__Framework__Lua__LuaScriptManager__CallProtected(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8257b784
 	if (!ctx.cr6.eq) goto loc_8257B784;
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x8257b784
 	if (ctx.cr6.eq) goto loc_8257B784;
 	// lwz r11,0(r29)

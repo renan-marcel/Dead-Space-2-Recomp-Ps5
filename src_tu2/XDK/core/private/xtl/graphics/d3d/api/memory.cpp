@@ -21,13 +21,13 @@ DEFINE_REX_FUNC(D3D__FlushCachedMemory) {
 	// lis r11,32528
 	ctx.r11.s64 = 2131755008;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x82227a10
 	if (ctx.cr6.lt) goto loc_82227A10;
 	// lis r11,-30976
 	ctx.r11.s64 = -2030043136;
 	// cmplw cr6,r3,r11
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 loc_82227A10:
@@ -50,7 +50,7 @@ loc_82227A10:
 	ctx.r11.s64 = temp.s64;
 	// rlwinm. r9,r11,29,3,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 29) & 0x1FFFFFFF;
-	ctx.cr0.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// clrlwi r11,r11,29
 	ctx.r11.u64 = ctx.r11.u32 & 0x7;
 	// beq 0x82227a80
@@ -87,7 +87,7 @@ loc_82227A3C:
 	if (ctx.ctr.u32 != 0) goto loc_82227A3C;
 loc_82227A80:
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82227a98
 	if (ctx.cr6.eq) goto loc_82227A98;
 	// mtctr r11

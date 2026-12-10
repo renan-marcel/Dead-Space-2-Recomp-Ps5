@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(setjmp_8295ED20) {
 	// lwz r0,20928(r4)
 	ctx.r0.u64 = REX_LOAD_U32(ctx.r4.u32 + 20928);
 	// cmpwi r0,0
-	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// mtctr r0
 	ctx.ctr.u64 = ctx.r0.u64;
 	// bnectr 
@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(setjmp_8295ED20) {
 	ctx.r4.u64 |= ctx.cr7.eq ? 0x2 : 0;
 	ctx.r4.u64 |= ctx.cr7.so ? 0x1 : 0;
 	// stfd f14,0(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	REX_STORE_U64(ctx.r3.u32 + 0, ctx.f14.u64);
 	// stfd f15,8(r3)
 	REX_STORE_U64(ctx.r3.u32 + 8, ctx.f15.u64);

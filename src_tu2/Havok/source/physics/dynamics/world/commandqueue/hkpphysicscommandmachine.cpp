@@ -88,14 +88,14 @@ DEFINE_REX_FUNC(hkPhysicsCommandMachineProcess_822F2380) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r29
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r29.u32, ctx.xer);
 	// bge cr6,0x822f23f0
 	if (!ctx.cr6.lt) goto loc_822F23F0;
 loc_822F23A0:
 	// lbz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,1
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// blt cr6,0x822f23c0
 	if (ctx.cr6.lt) goto loc_822F23C0;
 	// bne cr6,0x822f23f0
@@ -133,7 +133,7 @@ loc_822F23E4:
 	// addi r31,r31,16
 	ctx.r31.s64 = ctx.r31.s64 + 16;
 	// cmplw cr6,r31,r29
-	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// blt cr6,0x822f23a0
 	if (ctx.cr6.lt) goto loc_822F23A0;
 loc_822F23F0:

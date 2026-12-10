@@ -1212,19 +1212,19 @@ DEFINE_REX_FUNC(sub_828C56C0) {
 	// lwz r11,136(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 136);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,1432(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 1432);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addic. r11,r10,-32
 	ctx.xer.ca = ctx.r10.u32 > 31;
 	ctx.r11.s64 = ctx.r10.s64 + -32;
-	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// addi r4,r10,-28
 	ctx.r4.s64 = ctx.r10.s64 + -28;
 	// bne 0x828c56f4

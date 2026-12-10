@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeClass__Activate) {
 	// lwz r4,168(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 168);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822bdcdc
 	if (ctx.cr6.eq) goto loc_822BDCDC;
 	// lis r11,-32043
@@ -198,7 +198,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeClass__ActivateMesh) {
 	ctx.lr = 0x822BDD1C;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r5,r31,156
 	ctx.r5.s64 = ctx.r31.s64 + 156;
 	// bne cr6,0x822bdd44
@@ -208,7 +208,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeClass__ActivateMesh) {
 	// lis r10,-32027
 	ctx.r10.s64 = -2098921472;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,160(r31)
@@ -223,7 +223,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeClass__ActivateMesh) {
 	goto loc_822BDD5C;
 loc_822BDD44:
 	// lfs f0,4(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32027
@@ -241,7 +241,7 @@ loc_822BDD44:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 loc_822BDD5C:
 	// cmplw cr6,r11,r31
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x822bdd70
 	if (!ctx.cr6.eq) goto loc_822BDD70;
 	// lwz r4,164(r31)
@@ -418,7 +418,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeDepthPassClass__ActivateMesh) {
 	ctx.lr = 0x822BDE54;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r5,r31,164
 	ctx.r5.s64 = ctx.r31.s64 + 164;
 	// bne cr6,0x822bde7c
@@ -428,7 +428,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeDepthPassClass__ActivateMesh) {
 	// lis r10,-32027
 	ctx.r10.s64 = -2098921472;
 	// lfs f0,2956(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,168(r31)
@@ -443,7 +443,7 @@ DEFINE_REX_FUNC(SM_deadspace_eyeDepthPassClass__ActivateMesh) {
 	goto loc_822BDE94;
 loc_822BDE7C:
 	// lfs f0,4(r3)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32027
@@ -461,7 +461,7 @@ loc_822BDE7C:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 loc_822BDE94:
 	// cmplw cr6,r11,r31
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x822bdea8
 	if (!ctx.cr6.eq) goto loc_822BDEA8;
 	// lwz r4,172(r31)
@@ -528,7 +528,7 @@ DEFINE_REX_FUNC(dynamic_initializer_for__SM_deadspace_eye_82ACB1B8) {
 	// lis r8,-32080
 	ctx.r8.s64 = -2102394880;
 	// lfs f0,2956(r9)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r10,-30360(r31)
@@ -600,7 +600,7 @@ DEFINE_REX_FUNC(dynamic_initializer_for__SM_deadspace_eyeDepthPass_82ACB228) {
 	// addi r3,r9,-1592
 	ctx.r3.s64 = ctx.r9.s64 + -1592;
 	// lfs f0,2956(r10)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,-30188(r31)

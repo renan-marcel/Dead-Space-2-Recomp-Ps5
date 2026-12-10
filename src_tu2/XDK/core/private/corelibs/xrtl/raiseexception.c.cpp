@@ -44,13 +44,13 @@ DEFINE_REX_FUNC(RaiseException_8237C3D8) {
 	// stw r8,84(r1)
 	REX_STORE_U32(ctx.r1.u32 + 84, ctx.r8.u32);
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// stw r9,92(r1)
 	REX_STORE_U32(ctx.r1.u32 + 92, ctx.r9.u32);
 	// beq cr6,0x8237c43c
 	if (ctx.cr6.eq) goto loc_8237C43C;
 	// cmplwi cr6,r5,15
-	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 15, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 15, ctx.xer);
 	// ble cr6,0x8237c41c
 	if (!ctx.cr6.gt) goto loc_8237C41C;
 	// li r11,15
@@ -59,7 +59,7 @@ loc_8237C41C:
 	// stw r11,96(r1)
 	REX_STORE_U32(ctx.r1.u32 + 96, ctx.r11.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8237c440
 	if (ctx.cr6.eq) goto loc_8237C440;
 	// mr r4,r6

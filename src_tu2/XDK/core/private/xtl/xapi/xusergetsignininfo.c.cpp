@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(XUserGetSigninInfo_82A35120) {
 	ctx.lr = 0x82A35130;
 	__imp__XamUserGetSigninInfo(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a35140
 	if (ctx.cr0.lt) goto loc_82A35140;
 	// li r3,0
@@ -45,7 +45,7 @@ loc_82A35140:
 	// clrlwi r3,r3,16
 	ctx.r3.u64 = ctx.r3.u32 & 0xFFFF;
 	// cmpw cr6,r11,r10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// beq cr6,0x82a35158
 	if (ctx.cr6.eq) goto loc_82A35158;
 	// li r3,1627

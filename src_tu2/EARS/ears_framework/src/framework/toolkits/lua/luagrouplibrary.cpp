@@ -255,13 +255,13 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupManagerRemoveFrom
 	// clrlwi r6,r3,24
 	ctx.r6.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x82541830
 	if (ctx.cr6.eq) goto loc_82541830;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82541830
 	if (ctx.cr6.eq) goto loc_82541830;
 	// lis r11,-32044
@@ -333,7 +333,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupAddMember) {
 	ctx.lr = 0x82541884;
 	luaL_checkudata_82923AE0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541894
 	if (ctx.cr6.eq) goto loc_82541894;
 	// lwz r29,0(r3)
@@ -384,13 +384,13 @@ loc_825418A8:
 	// clrlwi r7,r3,24
 	ctx.r7.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82541910
 	if (ctx.cr6.eq) goto loc_82541910;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82541910
 	if (ctx.cr6.eq) goto loc_82541910;
 	// lis r11,-32044
@@ -463,7 +463,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupRemoveMember) {
 	ctx.lr = 0x8254195C;
 	luaL_checkudata_82923AE0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8254196c
 	if (ctx.cr6.eq) goto loc_8254196C;
 	// lwz r29,0(r3)
@@ -514,13 +514,13 @@ loc_82541980:
 	// clrlwi r7,r3,24
 	ctx.r7.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x825419e8
 	if (ctx.cr6.eq) goto loc_825419E8;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x825419e8
 	if (ctx.cr6.eq) goto loc_825419E8;
 	// lis r11,-32044
@@ -593,7 +593,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupIsMember) {
 	ctx.lr = 0x82541A34;
 	luaL_checkudata_82923AE0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541a44
 	if (ctx.cr6.eq) goto loc_82541A44;
 	// lwz r29,0(r3)
@@ -644,13 +644,13 @@ loc_82541A58:
 	// clrlwi r7,r3,24
 	ctx.r7.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82541ac0
 	if (ctx.cr6.eq) goto loc_82541AC0;
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,0
-	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82541ac0
 	if (ctx.cr6.eq) goto loc_82541AC0;
 	// lis r11,-32044
@@ -723,7 +723,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupGetMemberCount) {
 	ctx.lr = 0x82541B08;
 	luaL_checkudata_82923AE0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541b18
 	if (ctx.cr6.eq) goto loc_82541B18;
 	// lwz r29,0(r3)
@@ -814,7 +814,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__scalar_deleting_destructo
 	// addi r6,r8,4288
 	ctx.r6.s64 = ctx.r8.s64 + 4288;
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// stw r6,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r6.u32);
 	// mr r3,r31
@@ -876,7 +876,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupForEachMember) {
 	ctx.lr = 0x82541BF8;
 	luaL_checkudata_82923AE0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541c08
 	if (ctx.cr6.eq) goto loc_82541C08;
 	// lwz r29,0(r3)
@@ -908,14 +908,14 @@ loc_82541C1C:
 	// lwz r30,0(r3)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82541c78
 	if (ctx.cr6.eq) goto loc_82541C78;
 loc_82541C38:
 	// lwz r29,0(r30)
 	ctx.r29.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r29,0
-	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82541c6c
 	if (ctx.cr6.eq) goto loc_82541C6C;
 	// li r4,-1
@@ -945,7 +945,7 @@ loc_82541C6C:
 	// lwz r30,4(r30)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r30.u32 + 4);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x82541c38
 	if (!ctx.cr6.eq) goto loc_82541C38;
 loc_82541C78:
@@ -990,7 +990,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__PushGroup) {
 	ctx.lr = 0x82541CAC;
 	lua_newuserdata_829220E0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541cf0
 	if (ctx.cr6.eq) goto loc_82541CF0;
 	// stw r30,0(r3)
@@ -1005,7 +1005,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__PushGroup) {
 	ctx.lr = 0x82541CC8;
 	luaL_newmetatable_829239E8(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82541ce0
 	if (ctx.cr6.eq) goto loc_82541CE0;
 	// lis r11,-32251
@@ -1083,7 +1083,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupManagerRegisterGr
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541d8c
 	if (ctx.cr6.eq) goto loc_82541D8C;
 	// lis r11,-32044
@@ -1098,7 +1098,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupManagerRegisterGr
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// beq cr6,0x82541d70
@@ -1183,7 +1183,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupManagerFindGroup)
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82541e08
 	if (ctx.cr6.eq) goto loc_82541E08;
 	// lis r11,-32044
@@ -1198,7 +1198,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaGroupLibrary__LuaGroupManagerFindGroup)
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// mr r3,r30
 	ctx.r3.u64 = ctx.r30.u64;
 	// beq cr6,0x82541e00

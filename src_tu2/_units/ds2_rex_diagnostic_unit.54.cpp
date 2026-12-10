@@ -589,7 +589,7 @@ DEFINE_REX_FUNC(sub_82531088) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825310c0
 	if (ctx.cr6.eq) goto loc_825310C0;
 	// bl 0x822b6028

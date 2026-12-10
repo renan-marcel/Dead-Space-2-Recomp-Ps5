@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__SeekerRifle__Factory) {
 	ctx.lr = 0x8229FBA4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229fbc8
 	if (ctx.cr6.eq) goto loc_8229FBC8;
 	// mr r4,r31
@@ -82,13 +82,13 @@ DEFINE_REX_FUNC(EARS__Modules__SeekerRifle__GetAimModifier) {
 	// lbz r11,1024(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 1024);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827fee18
 	if (ctx.cr6.eq) goto loc_827FEE18;
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// lfs f1,1512(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 1512);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -97,7 +97,7 @@ loc_827FEE18:
 	// lis r11,-32251
 	ctx.r11.s64 = -2113601536;
 	// lfs f1,21368(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

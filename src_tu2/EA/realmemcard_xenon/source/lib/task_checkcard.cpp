@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(RealmcIface__MessageCheckCardDone__scalar_deleting_destructor) {
 	ctx.r11.s64 = ctx.r11.s64 + 12844;
 	// clrlwi. r10,r4,31
 	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x82241958
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(RealmcIface__CheckCardTask__scalar_deleting_destructor) {
 	ctx.r11.s64 = ctx.r11.s64 + 12844;
 	// clrlwi. r10,r4,31
 	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x822419b8
@@ -172,14 +172,14 @@ DEFINE_REX_FUNC(RealmcIface__CheckCardTask__Execute) {
 	ctx.lr = 0x822419EC;
 	RealmcIface__XenonRunnableTask__SelectDevice(ctx, base);
 	// cmpwi cr6,r3,7
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 7, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 7, ctx.xer);
 	// bne cr6,0x822419f8
 	if (!ctx.cr6.eq) goto loc_822419F8;
 	// li r31,2
 	ctx.r31.s64 = 2;
 loc_822419F8:
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82241a10
 	if (!ctx.cr6.eq) goto loc_82241A10;
 	// lwz r11,16(r29)
@@ -205,7 +205,7 @@ loc_82241A10:
 	// addi r7,r11,32
 	ctx.r7.s64 = ctx.r11.s64 + 32;
 	// cmpwi cr6,r31,2
-	ctx.cr6.compare<int32_t>(ctx.r31.s32, 2, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 2, ctx.xer);
 	// ld r10,16(r11)
 	ctx.r10.u64 = REX_LOAD_U64(ctx.r11.u32 + 16);
 	// ld r9,24(r11)
@@ -213,7 +213,7 @@ loc_82241A10:
 	// addi r6,r10,4095
 	ctx.r6.s64 = ctx.r10.s64 + 4095;
 	// lfd f0,664(r8)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r8.u32 + 664);
 	// addi r9,r9,4095
 	ctx.r9.s64 = ctx.r9.s64 + 4095;
@@ -300,7 +300,7 @@ loc_82241AA8:
 	ctx.lr = 0x82241AD4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82241b3c
 	if (ctx.cr0.eq) goto loc_82241B3C;
 	// lis r11,-32232

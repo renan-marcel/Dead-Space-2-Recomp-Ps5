@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(hkpDeferredConstraintOwner__addCallbackRequest) {
 	// lwz r11,48(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 48);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822e4430
 	if (ctx.cr6.eq) goto loc_822E4430;
 	// rotlwi r11,r11,0

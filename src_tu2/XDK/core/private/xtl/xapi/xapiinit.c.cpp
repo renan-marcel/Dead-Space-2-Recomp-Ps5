@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(XapiInitHeap_8237E658) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8237e6b0
 	if (ctx.cr6.eq) goto loc_8237E6B0;
 	// lis r4,2
@@ -57,13 +57,13 @@ DEFINE_REX_FUNC(XapiInitHeap_8237E658) {
 	ctx.lr = 0x8237E694;
 	__imp__RtlImageXexHeaderField(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8237e6b0
 	if (ctx.cr0.eq) goto loc_8237E6B0;
 	// lwz r30,0(r3)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r30,0
-	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x8237e6b0
 	if (!ctx.cr6.eq) goto loc_8237E6B0;
 	// li r3,1
@@ -96,7 +96,7 @@ loc_8237E6C0:
 	// lwz r11,19340(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 19340);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8237e700
 	if (!ctx.cr6.eq) goto loc_8237E700;
 	// addi r8,r1,80
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(XapiInitProcess_8237E730) {
 	ctx.lr = 0x8237E740;
 	XapiInitHeap_8237E658(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne 0x8237e778
 	if (!ctx.cr0.eq) goto loc_8237E778;
 	// lis r11,-32256
@@ -177,7 +177,7 @@ DEFINE_REX_FUNC(XapiInitProcess_8237E730) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8237e770
 	if (ctx.cr6.eq) goto loc_8237E770;
 	// lwz r11,24(r11)

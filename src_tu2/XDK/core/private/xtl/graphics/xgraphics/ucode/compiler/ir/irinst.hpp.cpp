@@ -66,11 +66,11 @@ DEFINE_REX_FUNC(XGRAPHICS__IRInst__SetMask) {
 DEFINE_REX_FUNC(XGRAPHICS__IRAlu__SetMask) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r6,4
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
 	// blt cr6,0x82a777d4
 	if (ctx.cr6.lt) goto loc_82A777D4;
 	// cmpwi cr6,r6,5
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
 	// bgt cr6,0x82a777d4
 	if (ctx.cr6.gt) goto loc_82A777D4;
 	// lis r11,-32238
@@ -113,11 +113,11 @@ loc_82A777D4:
 DEFINE_REX_FUNC(XGRAPHICS__IRAlu__SetSwizzle) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r6,4
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
 	// blt cr6,0x82a7781c
 	if (ctx.cr6.lt) goto loc_82A7781C;
 	// cmpwi cr6,r6,5
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
 	// bgt cr6,0x82a7781c
 	if (ctx.cr6.gt) goto loc_82A7781C;
 	// lis r11,-32238
@@ -389,11 +389,11 @@ DEFINE_REX_FUNC(XGRAPHICS__IRFetch__InstType) {
 DEFINE_REX_FUNC(XGRAPHICS__IRFetch__SetSwizzle) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r6,4
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 4, ctx.xer);
 	// blt cr6,0x82a79fa4
 	if (ctx.cr6.lt) goto loc_82A79FA4;
 	// cmpwi cr6,r6,5
-	ctx.cr6.compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 5, ctx.xer);
 	// bgt cr6,0x82a79fa4
 	if (ctx.cr6.gt) goto loc_82A79FA4;
 	// lis r11,-32238

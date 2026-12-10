@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(PIXAddCounter_82A34AB0) {
 	// stw r11,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r11.u32);
 	// stfs f1,140(r1)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r1.u32 + 140, temp.u32);
 	// lwz r9,140(r1)
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(PIXAddCounter_82A34AB0) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a34b08
 	if (ctx.cr6.eq) goto loc_82A34B08;
 	// lwz r11,24(r11)
@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(PIXSubmitDrPixCounters_82A34B18) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a34b9c
 	if (ctx.cr6.eq) goto loc_82A34B9C;
 	// lwz r11,24(r11)
@@ -166,7 +166,7 @@ loc_82A34B9C:
 	ctx.r3.s64 = 0;
 loc_82A34BA0:
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x82a34bb0
 	if (!ctx.cr6.gt) goto loc_82A34BB0;
 	// li r3,1
@@ -223,7 +223,7 @@ loc_82A34BB0:
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a34c28
 	if (ctx.cr6.eq) goto loc_82A34C28;
 	// lwz r11,24(r11)
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(PIXGetCaptureState_82A34C38) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a34c60
 	if (ctx.cr6.eq) goto loc_82A34C60;
 	// lwz r11,24(r11)

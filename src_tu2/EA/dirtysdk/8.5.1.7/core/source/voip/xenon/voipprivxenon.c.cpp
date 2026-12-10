@@ -38,11 +38,11 @@ loc_82267B7C:
 	// extsb r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
 	// cmpwi cr6,r10,48
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 48, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 48, ctx.xer);
 	// blt cr6,0x82267ba4
 	if (ctx.cr6.lt) goto loc_82267BA4;
 	// cmpwi cr6,r10,58
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 58, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 58, ctx.xer);
 	// li r8,48
 	ctx.r8.s64 = 48;
 	// blt cr6,0x82267ba8

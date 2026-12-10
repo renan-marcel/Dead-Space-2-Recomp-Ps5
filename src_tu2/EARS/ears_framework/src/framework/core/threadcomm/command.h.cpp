@@ -505,7 +505,7 @@ DEFINE_REX_FUNC(EARS__Framework__ThreadComm__CommandDecl_void__cdecl__float_floa
 	// addi r10,r10,4
 	ctx.r10.s64 = ctx.r10.s64 + 4;
 	// lfs f1,0(r11)
-	ctx.fpscr.disableFlushMode();
+	ctx.fpscr.DisableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r10,r10,4

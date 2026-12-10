@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(XMPSetPlaybackController_82389608) {
 	// stw r3,88(r1)
 	REX_STORE_U32(ctx.r1.u32 + 88, ctx.r3.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r4,92(r1)
 	REX_STORE_U32(ctx.r1.u32 + 92, ctx.r4.u32);
 	// stw r5,96(r1)
@@ -85,7 +85,7 @@ loc_8238964C:
 	ctx.lr = 0x82389668;
 	__imp__XMsgStartIORequestEx(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82389688
 	if (ctx.cr0.lt) goto loc_82389688;
 	// li r3,0
@@ -94,7 +94,7 @@ loc_8238964C:
 	ctx.lr = 0x82389678;
 	XGetOverlappedExtendedError_82A34A50(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82389688
 	if (ctx.cr0.lt) goto loc_82389688;
 	// li r3,0
@@ -109,7 +109,7 @@ loc_82389688:
 	// clrlwi r3,r3,16
 	ctx.r3.u64 = ctx.r3.u32 & 0xFFFF;
 	// cmpw cr6,r11,r10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// beq cr6,0x823896a0
 	if (ctx.cr6.eq) goto loc_823896A0;
 	// li r3,1627
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(XMPGetPlaybackController_823896B0) {
 	ctx.lr = 0x823896E0;
 	__imp__XMsgInProcessCall(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x823896f0
 	if (ctx.cr0.lt) goto loc_823896F0;
 	// li r3,0
@@ -178,7 +178,7 @@ loc_823896F0:
 	// clrlwi r3,r3,16
 	ctx.r3.u64 = ctx.r3.u32 & 0xFFFF;
 	// cmpw cr6,r11,r10
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// beq cr6,0x82389708
 	if (ctx.cr6.eq) goto loc_82389708;
 	// li r3,1627
@@ -219,7 +219,7 @@ DEFINE_REX_FUNC(sub_82389718) {
 	ctx.r11.s64 = ctx.r11.s64 + 8044;
 	// clrlwi. r10,r4,31
 	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x82389744
@@ -273,19 +273,19 @@ DEFINE_REX_FUNC(XMPTitleHasPlaybackControl_82389760) {
 	ctx.lr = 0x82389784;
 	XMPGetPlaybackController_823896B0(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x823897b0
 	if (!ctx.cr0.eq) goto loc_823897B0;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x823897a8
 	if (!ctx.cr6.eq) goto loc_823897A8;
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// beq cr6,0x823897ac
@@ -337,7 +337,7 @@ DEFINE_REX_FUNC(XMPOverrideBackgroundMusic_823897C8) {
 	// ori r11,r11,41216
 	ctx.r11.u64 = ctx.r11.u64 | 41216;
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82389880
 	if (!ctx.cr6.lt) goto loc_82389880;
 	// lis r11,-32074
@@ -354,7 +354,7 @@ DEFINE_REX_FUNC(XMPOverrideBackgroundMusic_823897C8) {
 	// lwz r11,-14288(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + -14288);
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// bne cr6,0x82389814
 	if (!ctx.cr6.eq) goto loc_82389814;
 	// li r29,1627
@@ -373,7 +373,7 @@ loc_82389814:
 	XMPGetPlaybackController_823896B0(ctx, base);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// lis r31,-32046
 	ctx.r31.s64 = -2100166656;
 	// bne 0x82389864
@@ -399,7 +399,7 @@ loc_82389814:
 	XMPSetPlaybackController_82389608(ctx, base);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// bne 0x82389864
 	if (!ctx.cr0.eq) goto loc_82389864;
 	// li r11,1
@@ -474,7 +474,7 @@ DEFINE_REX_FUNC(XMPRestoreBackgroundMusic_823898A0) {
 	// ori r11,r11,41216
 	ctx.r11.u64 = ctx.r11.u64 | 41216;
 	// cmplw cr6,r10,r11
-	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82389930
 	if (!ctx.cr6.lt) goto loc_82389930;
 	// lis r11,-32074
@@ -491,7 +491,7 @@ DEFINE_REX_FUNC(XMPRestoreBackgroundMusic_823898A0) {
 	// lwz r11,-14288(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + -14288);
 	// cmpwi cr6,r11,0
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x823898ec
 	if (!ctx.cr6.eq) goto loc_823898EC;
 	// li r29,1627
@@ -510,7 +510,7 @@ loc_823898EC:
 	// lwz r11,-14284(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + -14284);
 	// cmpwi cr6,r11,1
-	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// beq cr6,0x8238990c
 	if (ctx.cr6.eq) goto loc_8238990C;
 	// li r4,4

@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(hkpTriSampledHeightFieldBvTreeShape__scalar_deleting_destructor)
 	// addi r10,r11,-13100
 	ctx.r10.s64 = ctx.r11.s64 + -13100;
 	// cmplwi cr6,r3,0
-	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,20(r31)
 	REX_STORE_U32(ctx.r31.u32 + 20, ctx.r10.u32);
 	// beq cr6,0x82310ee0
@@ -64,7 +64,7 @@ loc_82310EE0:
 	// stw r8,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r8.u32);
 	// cmplwi cr6,r7,0
-	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82310f20
 	if (ctx.cr6.eq) goto loc_82310F20;
 	// lwz r11,0(r13)

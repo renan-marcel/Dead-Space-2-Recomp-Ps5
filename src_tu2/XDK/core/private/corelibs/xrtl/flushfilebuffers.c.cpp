@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(FlushFileBuffers_82A35F60) {
 	ctx.lr = 0x82A35F74;
 	__imp__NtFlushBuffersFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a35f84
 	if (ctx.cr0.lt) goto loc_82A35F84;
 	// li r3,1

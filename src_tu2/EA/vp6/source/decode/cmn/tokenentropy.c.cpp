@@ -84,14 +84,14 @@ loc_822893F0:
 	// add r10,r10,r8
 	ctx.r10.u64 = ctx.r10.u64 + ctx.r8.u64;
 	// cmpwi cr6,r10,255
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 255, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 255, ctx.xer);
 	// ble cr6,0x82289418
 	if (!ctx.cr6.gt) goto loc_82289418;
 	// li r10,255
 	ctx.r10.s64 = 255;
 loc_82289418:
 	// cmpwi cr6,r10,1
-	ctx.cr6.compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
+	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
 	// bge cr6,0x82289424
 	if (!ctx.cr6.lt) goto loc_82289424;
 	// li r10,1
@@ -109,7 +109,7 @@ loc_82289424:
 	// addic. r4,r4,-1
 	ctx.xer.ca = ctx.r4.u32 > 0;
 	ctx.r4.s64 = ctx.r4.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r7,r7,5
 	ctx.r7.s64 = ctx.r7.s64 + 5;
 	// addi r6,r6,8
@@ -119,7 +119,7 @@ loc_82289424:
 	// addic. r3,r3,-1
 	ctx.xer.ca = ctx.r3.u32 > 0;
 	ctx.r3.s64 = ctx.r3.s64 + -1;
-	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// addi r5,r5,11
 	ctx.r5.s64 = ctx.r5.s64 + 11;
 	// mr r11,r7
