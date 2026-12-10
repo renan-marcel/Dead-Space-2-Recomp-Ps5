@@ -10,7 +10,7 @@
 
 namespace ds2::menu {
 
-enum class Action { kToggle, kTabPrev, kTabNext, kUp, kDown, kLeft, kRight, kConfirm, kBack };
+enum class Action { kToggle, kTabPrev, kTabNext, kUp, kDown, kLeft, kRight, kConfirm, kBack, kRestore };
 
 // XInput gamepad button bits (the PS5 pad driver maps touchpad to BACK and Options to START).
 inline constexpr uint16_t kBtnUp = 0x0001;
@@ -23,6 +23,7 @@ inline constexpr uint16_t kBtnLb = 0x0100;
 inline constexpr uint16_t kBtnRb = 0x0200;
 inline constexpr uint16_t kBtnA = 0x1000;
 inline constexpr uint16_t kBtnB = 0x2000;
+inline constexpr uint16_t kBtnY = 0x8000;
 
 inline constexpr uint64_t kRepeatDelayMs = 400;
 inline constexpr uint64_t kRepeatIntervalMs = 80;
@@ -59,7 +60,7 @@ class InputModel {
       };
       static constexpr Map kEdges[] = {
           {kBtnLb, Action::kTabPrev}, {kBtnRb, Action::kTabNext}, {kBtnA, Action::kConfirm},
-          {kBtnB, Action::kBack},
+          {kBtnB, Action::kBack}, {kBtnY, Action::kRestore},
       };
       static constexpr Map kRepeating[] = {
           {kBtnUp, Action::kUp},

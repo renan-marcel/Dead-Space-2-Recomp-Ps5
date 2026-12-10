@@ -5,6 +5,7 @@
 
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace ds2::settings {
 
@@ -21,6 +22,17 @@ std::string MenuFilePath();
 void LoadMenu();
 // Writes the file-layer values to the menu file. False on failure.
 bool SaveMenu();
+
+// What RestoreDefaults did. `unknown` lists the menu rows whose default is not known here.
+struct RestoreReport {
+  bool changed = false;
+  bool restart = false;  // A changed row takes effect on the next start.
+  bool audio = false;    // The audio gain must be applied again.
+  std::vector<std::string> unknown;
+};
+// Sets every menu row to its default at the file layer, except the menu language (so the menu
+// does not change language under the player). Does not save: call SaveMenu after.
+RestoreReport RestoreDefaults();
 
 // Applies the volume and mute settings to the audio output gain. Called at startup and after
 // each menu change.
