@@ -24,4 +24,14 @@ inline constexpr const char* kHudCvars[] = {"ds2_hud_fps", "ds2_hud_cpu", "ds2_h
 // Current value of ds2_menu_language ("pt" or "en").
 std::string MenuLanguage();
 
+// What RestoreDefaults changed. `restart` and `audio` tell the caller what to apply again.
+struct RestoreReport {
+  bool changed = false;
+  bool restart = false;
+  bool audio = false;
+};
+// Sets every menu row to its registered default, except the menu language so the menu does not
+// change language under the player. Does not save.
+RestoreReport RestoreDefaults();
+
 }  // namespace ds2::settings

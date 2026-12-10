@@ -5,7 +5,10 @@
 #include "ds2_settings_cvars.h"
 
 #include <algorithm>
+#include <string>
 #include <string_view>
+
+#include "ds2_settings_rows.h"
 
 #include <rex/audio/downmix.h>
 #include <rex/cvar.h>
@@ -45,6 +48,21 @@ void InstallAudioGain() {
                                     [](std::string_view, std::string_view) { ApplyAudioGain(); });
   rex::cvar::RegisterChangeCallback("ds2_audio_mute",
                                     [](std::string_view, std::string_view) { ApplyAudioGain(); });
+}
+
+RestoreReport RestoreDefaults() {
+  RestoreReport report;
+  for (const Row& row : Rows()) {
+    const std::string name(row.cvar);
+    if (name.empty() || name == "ds2_menu_language" || !rex::cvar::GetFlagInfo(name)) continue;
+    const std::string before = rex::cvar::GetFlagByName(name);
+    rex::cvar::ResetToDefault(name);
+    if (rex::cvar::GetFlagByName(name) == before) continue;
+    report.changed = true;
+    report.restart = report.restart || row.restart;
+    report.audio = report.audio || name.rfind("ds2_audio", 0) == 0;
+  }
+  return report;
 }
 
 HudSettings Hud() {

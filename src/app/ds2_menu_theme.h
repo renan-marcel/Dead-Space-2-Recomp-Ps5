@@ -27,6 +27,25 @@ void DrawPanel(ImDrawList* dl, ImVec2 min, ImVec2 max, float cut);
 // Highlighted row bar with a left-pointing marker in front of it.
 void DrawSelection(ImDrawList* dl, ImVec2 min, ImVec2 max);
 
+// Settings-menu frame: navy translucent fill, a light outer line and a darker steel inner line,
+// 45-degree corners, a shallow notch on the top edge (right third) and a short step near the
+// bottom-left corner. `s` scales every measure from the 1080p reference.
+void DrawMenuFrame(ImDrawList* dl, ImVec2 min, ImVec2 max, float s);
+
+// Four parallel "/" slashes whose top-left is `origin`, `height` px tall. Returns the width used.
+float DrawSlashes(ImDrawList* dl, ImVec2 origin, float height, float s, ImU32 color);
+
+// Settings tab with chamfered top corners. The active tab gets a light fill and a bright top line.
+void DrawTab(ImDrawList* dl, ImVec2 min, ImVec2 max, bool active, float s);
+
+// Option row band. Unfocused rows get a dark translucent fill; the focused row gets a stronger
+// outline with a step on its bottom edge at `step_x`.
+void DrawRowBand(ImDrawList* dl, ImVec2 min, ImVec2 max, bool focused, float step_x, float s);
+
+// Halo around the focused row only: a 3.2 s sine, alpha 0.16-0.30, radius 4-8 px at 1080p.
+// `time` is the UI clock in seconds.
+void DrawFocusPulse(ImDrawList* dl, ImVec2 min, ImVec2 max, float s, double time);
+
 // Button glyphs for the footer, drawn as shapes so the font needs no symbol coverage.
 void DrawCrossGlyph(ImDrawList* dl, ImVec2 center, float radius, ImU32 color);
 void DrawCircleGlyph(ImDrawList* dl, ImVec2 center, float radius, ImU32 color);
