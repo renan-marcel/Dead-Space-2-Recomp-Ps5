@@ -8,6 +8,8 @@ Wrapper de Build-DeadSpace2-PS5.ps1. Monta os parametros a partir da pasta de jo
 
   <GamesDir>\Dead Space 2 (PAL)(DVD1)   Disco 1 (pasta extraida com default.xex)
   <GamesDir>\Dead Space 2 (PAL)(DVD2)   Disco 2 (pasta extraida com default.xex)
+  <GamesDir>\*(Disc 1)*.iso             Disco 1 em imagem ISO (usada se a pasta nao existir)
+  <GamesDir>\*(Disc 2)*.iso             Disco 2 em imagem ISO (opcional)
   <GamesDir>\Updates                    Title Update 2 (uma pasta por Media ID)
   <GamesDir>\DLC                        Pacotes de DLC (entregues em ds2-data)
 
@@ -91,11 +93,24 @@ if (Test-Path -LiteralPath $configPath -PathType Leaf) {
 }
 
 # Pastas de midia: as informadas (parametro ou config) ou as derivadas de GamesDir com os nomes padrao.
-if (-not $Disc1Dir) { $Disc1Dir = Join-Path $GamesDir 'Dead Space 2 (PAL)(DVD1)' }
-if (-not $Disc2Dir) {
-    $candidate = Join-Path $GamesDir 'Dead Space 2 (PAL)(DVD2)'
-    if (Test-Path -LiteralPath $candidate -PathType Container) { $Disc2Dir = $candidate }
+# Cada disco: a parametro, a pasta extraida padrao, ou um ISO "(Disc N)" na pasta de jogos.
+function Resolve-Disc {
+    param([string] $Explicit, [string] $FolderName, [int] $Number, [string] $GamesDir)
+    if ($Explicit) { return $Explicit }
+    $folder = Join-Path $GamesDir $FolderName
+    if (Test-Path -LiteralPath $folder -PathType Container) { return $folder }
+    $images = @(Get-ChildItem -LiteralPath $GamesDir -File -Filter '*.iso' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match "\(Disc $Number\)" })
+    if ($images.Count -gt 1) {
+        throw "Mais de um ISO do Disco ${Number} em ${GamesDir}: $($images.Name -join ', ')"
+    }
+    if ($images.Count -eq 1) { return $images[0].FullName }
+    return $null
 }
+
+$Disc1Dir = Resolve-Disc -Explicit $Disc1Dir -FolderName 'Dead Space 2 (PAL)(DVD1)' -Number 1 -GamesDir $GamesDir
+if (-not $Disc1Dir) { throw "Disco 1 nao encontrado em $GamesDir (pasta 'Dead Space 2 (PAL)(DVD1)' ou ISO '(Disc 1)')." }
+$Disc2Dir = Resolve-Disc -Explicit $Disc2Dir -FolderName 'Dead Space 2 (PAL)(DVD2)' -Number 2 -GamesDir $GamesDir
 if (-not $UpdatesDir) { $UpdatesDir = Join-Path $GamesDir 'Updates' }
 if (-not $DlcDir) { $DlcDir = Join-Path $GamesDir 'DLC' }
 
@@ -178,14 +193,46 @@ function Send-Ps5Delivery {
         Send-Ps5File -LocalPath $file.FullName -RemotePath (Get-RelativeRemote $titleDir $Ps5TitleDir $file.FullName)
     }
 
+    if ($UploadGame) {
+        # A entrega so tem os binarios e o ds2.toml. Os discos e o game/ estao na pasta compartilhada
+        # (build\ps5-shared\rom): envia os que o ds2.toml aponta, em /app0 do titulo.
+        $romItems = [System.Collections.Generic.List[object]]::new()
+        foreach ($line in Get-Content -LiteralPath (Join-Path $titleDir 'ds2.toml')) {
+            if ($line -match '^\s*ds2_(disc2_)?iso\s*=\s*"/app0/([^"]+)"') {
+                $name = $Matches[2]
+                $local = Join-Path $Ps5SharedRom $name
+                if (-not (Test-Path -LiteralPath $local)) {
+                    throw "O ds2.toml aponta para '$name', mas ele nao esta em $Ps5SharedRom. Rode o build de novo."
+                }
+                if (Test-Path -LiteralPath $local -PathType Container) {
+                    foreach ($f in @(Get-ChildItem -LiteralPath $local -File -Recurse)) {
+                        $romItems.Add([pscustomobject]@{ Local = $f.FullName; Remote = Get-RelativeRemote $local "$Ps5TitleDir/$name" $f.FullName })
+                    }
+                } else {
+                    $romItems.Add([pscustomobject]@{ Local = $local; Remote = "$Ps5TitleDir/$name" })
+                }
+            }
+        }
+        $gameLocal = Join-Path $Ps5SharedRom 'game'
+        if (-not (Test-Path -LiteralPath $gameLocal -PathType Container)) {
+            throw "Falta a pasta game (default.xex) em $Ps5SharedRom. Rode o build de novo."
+        }
+        foreach ($f in @(Get-ChildItem -LiteralPath $gameLocal -File)) {
+            $romItems.Add([pscustomobject]@{ Local = $f.FullName; Remote = "$Ps5TitleDir/game/$($f.Name)" })
+        }
+        foreach ($item in $romItems) {
+            Send-Ps5File -LocalPath $item.Local -RemotePath $item.Remote
+        }
+    }
+
     if ($UploadDlc) {
-        $dlcLocal = Join-Path $Delivery 'ds2-data'
+        $dlcLocal = Join-Path $Ps5SharedData 'ds2-data'
         if (Test-Path -LiteralPath $dlcLocal -PathType Container) {
             foreach ($file in @(Get-ChildItem -LiteralPath $dlcLocal -File -Recurse)) {
                 Send-Ps5File -LocalPath $file.FullName -RemotePath (Get-RelativeRemote $dlcLocal $Ps5DataDir $file.FullName)
             }
         } else {
-            Write-Warning "Esta entrega nao tem ds2-data (sem DLC). Nada enviado para $Ps5DataDir."
+            Write-Warning "Nao ha DLC em $dlcLocal (sem pacotes de DLC no build). Nada enviado para $Ps5DataDir."
         }
     }
     Write-Host 'Envio concluido.' -ForegroundColor Green
@@ -194,6 +241,9 @@ function Send-Ps5Delivery {
 $doUpload = $Upload -or $UploadGame -or $UploadDlc
 $scriptPath = Join-Path $PSScriptRoot 'Build-DeadSpace2-PS5.ps1'
 $repo = Get-RequiredPath -Path $RepoRoot -Description 'Repositorio' -Container
+# Pastas compartilhadas entre as builds: ROM (discos e game) e DLC. Cada entrega leva so os binarios.
+$Ps5SharedRom = Join-Path $repo 'build\ps5-shared\rom'
+$Ps5SharedData = Join-Path $repo 'build\ps5-shared\data'
 
 if ($DeliveryDir) {
     $delivery = Get-RequiredPath -Path $DeliveryDir -Description 'Pasta de entrega' -Container
@@ -205,15 +255,19 @@ if ($DeliveryDir) {
 }
 
 $builder = Get-RequiredPath -Path $scriptPath -Description 'Build-DeadSpace2-PS5.ps1'
-# Discos: pastas extraidas com default.xex e o marcador discN_info.txt. O Disco 2 e opcional.
-$disc1 = Get-RequiredPath -Path $Disc1Dir -Description 'Disco 1' -Container
-$disc2 = if ($Disc2Dir) { Get-RequiredPath -Path $Disc2Dir -Description 'Disco 2' -Container } else { $null }
+# Discos: pastas extraidas (com default.xex e o marcador discN_info.txt) ou ISOs. O Disco 2 e opcional.
+$disc1 = Get-RequiredPath -Path $Disc1Dir -Description 'Disco 1'
+$disc2 = if ($Disc2Dir) { Get-RequiredPath -Path $Disc2Dir -Description 'Disco 2' } else { $null }
 $discChecks = [System.Collections.Generic.List[object]]::new()
 $discChecks.Add(@($disc1, 1))
 if ($disc2) { $discChecks.Add(@($disc2, 2)) }
 foreach ($disc in $discChecks) {
-    Get-RequiredPath -Path (Join-Path $disc[0] 'default.xex') -Description "default.xex do Disco $($disc[1])" | Out-Null
-    Get-RequiredPath -Path (Join-Path $disc[0] "disc$($disc[1])_info.txt") -Description "Marcador do Disco $($disc[1])" | Out-Null
+    if (Test-Path -LiteralPath $disc[0] -PathType Container) {
+        Get-RequiredPath -Path (Join-Path $disc[0] 'default.xex') -Description "default.xex do Disco $($disc[1])" | Out-Null
+        Get-RequiredPath -Path (Join-Path $disc[0] "disc$($disc[1])_info.txt") -Description "Marcador do Disco $($disc[1])" | Out-Null
+    } elseif ([IO.Path]::GetExtension($disc[0]) -ne '.iso') {
+        throw "Disco $($disc[1]) deve ser uma pasta extraida ou um arquivo .iso: $($disc[0])"
+    }
 }
 
 # Title Update: uma pasta "Title Update 2 - Media ID <ID>" por disco.

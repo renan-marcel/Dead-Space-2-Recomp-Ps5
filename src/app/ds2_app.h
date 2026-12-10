@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <system_error>
@@ -135,10 +136,17 @@ class Ds2App : public rex::app::TitleApp {
     if (!flag.empty()) {
       std::filesystem::path path = flag;
       std::error_code ec;
-      if (std::filesystem::is_regular_file(path, ec) || std::filesystem::is_directory(path, ec)) {
+      const auto status = std::filesystem::status(path, ec);
+      if (!ec && (std::filesystem::is_regular_file(status) || std::filesystem::is_directory(status))) {
         return path;
       }
-      REXLOG_ERROR("ds2: --ds2_iso does not exist: {}", flag);
+      // On the console, status() can fail for a large image (over 4 GiB) even though the file is
+      // there. Log the error, then accept the image if it can be opened for reading.
+      if (ec) {
+        REXLOG_WARN("ds2_iso: status() failed for {}: {} ({})", flag, ec.message(), ec.value());
+        if (std::ifstream probe(path, std::ios::binary); probe.good()) return path;
+      }
+      REXLOG_ERROR("ds2: --ds2_iso does not exist or cannot be opened: {}", flag);
       return {};
     }
     std::error_code ec;
