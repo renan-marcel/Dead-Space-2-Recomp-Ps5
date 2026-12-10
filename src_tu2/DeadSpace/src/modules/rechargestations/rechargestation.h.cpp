@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__RechargeStation__Factory) {
 	ctx.lr = 0x822A05BC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a05e0
 	if (ctx.cr6.eq) goto loc_822A05E0;
 	// mr r4,r31
@@ -123,7 +123,7 @@ DEFINE_REX_FUNC(EARS__Modules__RechargeStationFlags_desc__index__43) {
 DEFINE_REX_FUNC(EARS__Modules__RechargeStation__SetUser) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8268f2d4
 	if (ctx.cr6.eq) goto loc_8268F2D4;
 	// stw r4,16(r3)

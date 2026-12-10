@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__VideoSubscreenSettings__Factory) {
 	ctx.lr = 0x822A4154;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4178
 	if (ctx.cr6.eq) goto loc_822A4178;
 	// mr r4,r31
@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(EARS__Modules__VideoSubscreenSettings__QueryInterface) {
 	// ori r9,r10,53140
 	ctx.r9.u64 = ctx.r10.u64 | 53140;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8270a560
 	if (!ctx.cr6.eq) goto loc_8270A560;
 loc_8270A554:
@@ -103,7 +103,7 @@ loc_8270A560:
 	// ori r9,r10,54555
 	ctx.r9.u64 = ctx.r10.u64 | 54555;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x8270a554
 	if (ctx.cr6.eq) goto loc_8270A554;
 	// li r3,0
@@ -175,7 +175,7 @@ DEFINE_REX_FUNC(EARS__Modules__VideoSubscreenSM__S_VideoSubscreenSM_FactoryFn) {
 	ctx.lr = 0x8274BC60;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8274bc78
 	if (ctx.cr6.eq) goto loc_8274BC78;
 	// mr r5,r30

@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__Factory) {
 	ctx.lr = 0x8229F93C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229f960
 	if (ctx.cr6.eq) goto loc_8229F960;
 	// mr r4,r31
@@ -220,7 +220,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__GenerateGunRecoilValues) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f30,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f30.u64);
 	// stfd f31,-32(r1)
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
@@ -246,7 +246,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__GenerateGunRecoilValues) {
 	// extsw r11,r3
 	ctx.r11.s64 = ctx.r3.s32;
 	// lfs f12,908(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 908);
 	ctx.f12.f64 = double(temp.f32);
 	// lis r10,-32256
@@ -285,7 +285,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__GenerateGunRecoilValues) {
 	// extsw r8,r3
 	ctx.r8.s64 = ctx.r3.s32;
 	// lfs f5,912(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 912);
 	ctx.f5.f64 = double(temp.f32);
 	// std r8,80(r1)
@@ -350,7 +350,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__IsAmmoAtCriticalLevel) {
 	// lwz r9,796(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 796);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bgt cr6,0x826cff7c
 	if (ctx.cr6.gt) goto loc_826CFF7C;
 	// bl 0x826c7f40
@@ -359,7 +359,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__IsAmmoAtCriticalLevel) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x826cff74
 	if (!ctx.cr6.eq) goto loc_826CFF74;
 	// mr r3,r31
@@ -370,7 +370,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__IsAmmoAtCriticalLevel) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826cff7c
 	if (ctx.cr6.eq) goto loc_826CFF7C;
 	// lwz r11,12(r31)
@@ -378,7 +378,7 @@ DEFINE_REX_FUNC(EARS__Modules__Gun__IsAmmoAtCriticalLevel) {
 	// lwz r10,788(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 788);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// ble cr6,0x826cff7c
 	if (!ctx.cr6.gt) goto loc_826CFF7C;
 loc_826CFF74:

@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(XapiInitDebugHeap_823862B8) {
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// rlwinm. r11,r11,0,27,27
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x10;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82386334
 	if (ctx.cr0.eq) goto loc_82386334;
 	// li r10,6
@@ -65,7 +65,7 @@ loc_823862F0:
 	// stw r11,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r11.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82386338
 	if (!ctx.cr6.eq) goto loc_82386338;
 	// lis r3,12

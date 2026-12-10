@@ -154,7 +154,7 @@ loc_824A2DE0:
 	// addic. r30,r30,-1
 	ctx.xer.ca = ctx.r30.u32 > 0;
 	ctx.r30.s64 = ctx.r30.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// stwu r3,12(r31)
 	ea = 12 + ctx.r31.u32;
 	REX_STORE_U32(ea, ctx.r3.u32);
@@ -215,7 +215,7 @@ loc_824A2E80:
 	// lwzx r31,r29,r28
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r28.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x824a2e98
 	if (ctx.cr6.eq) goto loc_824A2E98;
 	// bl 0x82912be0
@@ -310,7 +310,7 @@ loc_824A2E98:
 	REX_STORE_U32(ea, ctx.r3.u32);
 	ctx.r30.u32 = ea;
 	// cmplwi cr6,r29,140
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 140, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 140, ctx.xer);
 	// blt cr6,0x824a2e80
 	if (ctx.cr6.lt) goto loc_824A2E80;
 	// addi r1,r1,208
@@ -347,7 +347,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__ActivateAndFindParams) {
 	// lwz r11,-7536(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 	// cmplw cr6,r11,r3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// bne cr6,0x824a2f74
 	if (!ctx.cr6.eq) goto loc_824A2F74;
 	// lwz r3,20(r3)
@@ -375,7 +375,7 @@ loc_824A2F84:
 	// lwz r7,0(r8)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r8.u32 + 0);
 	// cmplw cr6,r7,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x824a2fa8
 	if (ctx.cr6.eq) goto loc_824A2FA8;
 	// addi r11,r11,1
@@ -383,7 +383,7 @@ loc_824A2F84:
 	// addi r10,r10,4
 	ctx.r10.s64 = ctx.r10.s64 + 4;
 	// cmplwi cr6,r11,35
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 35, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 35, ctx.xer);
 	// blt cr6,0x824a2f84
 	if (ctx.cr6.lt) goto loc_824A2F84;
 	// b 0x824a2fc0
@@ -416,7 +416,7 @@ loc_824A2FD0:
 	// lwz r7,0(r8)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r8.u32 + 0);
 	// cmplw cr6,r7,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x824a3004
 	if (ctx.cr6.eq) goto loc_824A3004;
 	// addi r11,r11,1
@@ -424,7 +424,7 @@ loc_824A2FD0:
 	// addi r10,r10,4
 	ctx.r10.s64 = ctx.r10.s64 + 4;
 	// cmplwi cr6,r11,3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// blt cr6,0x824a2fd0
 	if (ctx.cr6.lt) goto loc_824A2FD0;
 	// addi r1,r1,96
@@ -478,7 +478,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetTexture) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -518,7 +518,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetTextureMask) {
 	// lwz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -558,7 +558,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetDisplacementTexture) {
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -598,7 +598,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetDepthTexture) {
 	// lwz r11,12(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -636,13 +636,13 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetW2V) {
 	// mr r5,r4
 	ctx.r5.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,16(r3)
@@ -680,13 +680,13 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetV2S) {
 	// mr r5,r4
 	ctx.r5.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,16(r3)
@@ -726,7 +726,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetDistortScaling) {
 	// lwz r11,32(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -764,13 +764,13 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetWorldParticlePos3Alpha) {
 	// mr r5,r4
 	ctx.r5.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,16(r3)
@@ -810,7 +810,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetColorMultColorOffsetIsCenterLerpValue) 
 	// lwz r11,16(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 16);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -850,7 +850,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetDeltaUV_CenterUV) {
 	// lwz r11,20(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -905,7 +905,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SetDeltaAddDeltaMul) {
 	// lwz r11,24(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x824a3214
 	if (ctx.cr6.eq) goto loc_824A3214;
 	// mr r5,r4
@@ -923,7 +923,7 @@ loc_824A3214:
 	// lwz r4,28(r11)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r11.u32 + 28);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x824a3230
 	if (ctx.cr6.eq) goto loc_824A3230;
 	// mr r5,r30
@@ -1011,7 +1011,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SelectMode_824A3258) {
 	// and r11,r5,r9
 	ctx.r11.u64 = ctx.r5.u64 & ctx.r9.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// add r11,r10,r11
 	ctx.r11.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// addi r11,r11,11
@@ -1021,7 +1021,7 @@ DEFINE_REX_FUNC(AlchemyDistortShader__SelectMode_824A3258) {
 	// lbz r10,1460(r3)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r3.u32 + 1460);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// li r10,8
 	ctx.r10.s64 = 8;
 	// bne cr6,0x824a32cc
@@ -1065,7 +1065,7 @@ loc_824A32CC:
 DEFINE_REX_FUNC(AlchemyDistortShader__SelectMode_824A32F8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 11, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 11, ctx.xer);
 	// bgt cr6,0x824a3470
 	if (ctx.cr6.gt) goto loc_824A3470;
 	// lis r12,-32182

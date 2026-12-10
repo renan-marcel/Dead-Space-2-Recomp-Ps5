@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(Quat_IsIdentity_824E6668) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32256
@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(Quat_IsIdentity_824E6668) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 14868);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bge cr6,0x824e66c0
 	if (!ctx.cr6.lt) goto loc_824E66C0;
 	// lfs f13,4(r3)
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(Quat_IsIdentity_824E6668) {
 	// fabs f12,f13
 	ctx.f12.u64 = ctx.f13.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// bge cr6,0x824e66c0
 	if (!ctx.cr6.lt) goto loc_824E66C0;
 	// lfs f13,8(r3)
@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(Quat_IsIdentity_824E6668) {
 	// fabs f12,f13
 	ctx.f12.u64 = ctx.f13.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// bge cr6,0x824e66c0
 	if (!ctx.cr6.lt) goto loc_824E66C0;
 	// lis r11,-32251
@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(Quat_IsIdentity_824E6668) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// blt cr6,0x824e66c4
 	if (ctx.cr6.lt) goto loc_824E66C4;
 loc_824E66C0:

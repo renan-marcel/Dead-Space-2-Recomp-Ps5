@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(XCOMPRESS__LzxReplaceDefaultParameters) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// li r5,12
 	ctx.r5.s64 = 12;
 	// beq cr6,0x82a36c10
@@ -53,7 +53,7 @@ loc_82A36C18:
 	// lwz r11,4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a36c2c
 	if (!ctx.cr6.eq) goto loc_82A36C2C;
 	// lis r11,2
@@ -64,7 +64,7 @@ loc_82A36C2C:
 	// lwz r11,8(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a36c40
 	if (!ctx.cr6.eq) goto loc_82A36C40;
 	// lis r11,8

@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(hkpCollisionFilterList__hkpCollisionFilterList_829AE268) {
 	// stw r10,12(r3)
 	REX_STORE_U32(ctx.r3.u32 + 12, ctx.r10.u32);
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// stw r9,16(r3)
 	REX_STORE_U32(ctx.r3.u32 + 16, ctx.r9.u32);
 	// stw r8,20(r3)

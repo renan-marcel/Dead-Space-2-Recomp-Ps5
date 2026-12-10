@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(EARS__Modules__PairedAnimCameraInfo__QueryInterface) {
 	// ori r9,r10,34493
 	ctx.r9.u64 = ctx.r10.u64 | 34493;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x822a78e8
 	if (!ctx.cr6.eq) goto loc_822A78E8;
 loc_822A78DC:
@@ -115,7 +115,7 @@ loc_822A78E8:
 	// ori r9,r10,37555
 	ctx.r9.u64 = ctx.r10.u64 | 37555;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x822a78dc
 	if (ctx.cr6.eq) goto loc_822A78DC;
 	// li r3,0
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__Modules__PairedAnimCameraInfo__PairedAnimCameraInfo_822A79
 	// lwz r3,112(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 112);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a7954
 	if (ctx.cr6.eq) goto loc_822A7954;
 	// bl 0x822b6028
@@ -179,7 +179,7 @@ loc_822A7954:
 	// addi r4,r31,8
 	ctx.r4.s64 = ctx.r31.s64 + 8;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a7968
 	if (ctx.cr6.eq) goto loc_822A7968;
 	// bl 0x824dffd8
@@ -189,7 +189,7 @@ loc_822A7968:
 	// lwz r3,0(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a797c
 	if (ctx.cr6.eq) goto loc_822A797C;
 	// mr r4,r31
@@ -245,7 +245,7 @@ DEFINE_REX_FUNC(EARS__Modules__PairedAnimCameraInfo__Factory) {
 	ctx.lr = 0x822A7C7C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a7ca0
 	if (ctx.cr6.eq) goto loc_822A7CA0;
 	// mr r4,r31
@@ -406,7 +406,7 @@ DEFINE_REX_FUNC(EARS__Modules__PairedAnimCamera__PairedAnimCamera_82775160) {
 	// lwz r3,160(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 160);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827751a4
 	if (ctx.cr6.eq) goto loc_827751A4;
 	// bl 0x822b6028
@@ -418,7 +418,7 @@ loc_827751A4:
 	// addi r4,r31,8
 	ctx.r4.s64 = ctx.r31.s64 + 8;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827751b8
 	if (ctx.cr6.eq) goto loc_827751B8;
 	// bl 0x824dffd8
@@ -428,7 +428,7 @@ loc_827751B8:
 	// lwz r3,0(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827751cc
 	if (ctx.cr6.eq) goto loc_827751CC;
 	// mr r4,r31

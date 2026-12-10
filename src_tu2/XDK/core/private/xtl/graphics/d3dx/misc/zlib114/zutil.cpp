@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(D3DX__zcalloc) {
 	XMemAlloc_822B7088(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq 0x82a69e08
 	if (ctx.cr0.eq) goto loc_82A69E08;
 	// divwu r11,r31,r30
@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(D3DX__zcalloc) {
 	ctx.r11.s64 = int64_t(ctx.r11.s32) * int64_t(ctx.r30.s32);
 	// subf. r11,r11,r31
 	ctx.r11.u64 = ctx.r31.u64 - ctx.r11.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a69df8
 	if (ctx.cr0.eq) goto loc_82A69DF8;
 	// twi 31,r0,22

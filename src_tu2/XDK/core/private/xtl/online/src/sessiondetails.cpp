@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(SetExtendedError_82A7E758) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x82a7e788
 	if (!ctx.cr6.gt) goto loc_82A7E788;
 	// clrlwi r11,r3,16
@@ -52,7 +52,7 @@ loc_82A7E788:
 	ctx.lr = 0x82A7E790;
 	RtlSetLastError_8237E1A8(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x82a7e7a0
 	if (ctx.cr6.eq) goto loc_82A7E7A0;
 	// lwz r11,0(r31)

@@ -25,7 +25,7 @@ DEFINE_REX_FUNC(EARS__Modules__DamagingState__SetVariable) {
 	// ori r10,r11,16101
 	ctx.r10.u64 = ctx.r11.u64 | 16101;
 	// cmplw cr6,r4,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r3,8(r3)
@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(EARS__Modules__DamagingState__Factory) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82297444
 	if (ctx.cr6.eq) goto loc_82297444;
 	// mr r5,r29

@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(hkCriticalSection__enter) {
 	ctx.lr = 0x8232A16C;
 	__imp__RtlTryEnterCriticalSection(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8232a204
 	if (!ctx.cr6.eq) goto loc_8232A204;
 	// lwz r30,0(r13)
@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(hkCriticalSection__enter) {
 	// lwzx r10,r30,r11
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r30.u32 + ctx.r11.u32);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8232a1fc
 	if (ctx.cr6.eq) goto loc_8232A1FC;
 	// li r31,8
@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(hkCriticalSection__enter) {
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8232a1bc
 	if (!ctx.cr6.lt) goto loc_8232A1BC;
 	// lis r9,-32255
@@ -94,7 +94,7 @@ loc_8232A1BC:
 	// lwz r9,12(r10)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r10.u32 + 12);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8232a204
 	if (!ctx.cr6.lt) goto loc_8232A204;
 	// lis r9,-32256
@@ -164,7 +164,7 @@ DEFINE_REX_FUNC(hkCriticalSection__hkCriticalSection) {
 	// stw r11,36(r3)
 	REX_STORE_U32(ctx.r3.u32 + 36, ctx.r11.u32);
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// beq cr6,0x8232a278
 	if (ctx.cr6.eq) goto loc_8232A278;
 	// lis r11,-32046
@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(hkCriticalSection__hkCriticalSection) {
 	// rotlwi r11,r11,0
 	ctx.r11.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8232a268
 	if (ctx.cr6.eq) goto loc_8232A268;
 	// stw r29,32(r11)

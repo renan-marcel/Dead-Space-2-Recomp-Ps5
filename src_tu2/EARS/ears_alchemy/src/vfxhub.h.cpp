@@ -26,11 +26,11 @@ DEFINE_REX_FUNC(EARS__Alchemy__sfx_func_isd) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,12768(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12768);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f4,f0
-	ctx.cr6.Compare(ctx.f4.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f4.f64, ctx.f0.f64);
 	// bge cr6,0x8246cac0
 	if (!ctx.cr6.lt) goto loc_8246CAC0;
 	// fmadds f1,f1,f3,f2
@@ -43,7 +43,7 @@ loc_8246CAC0:
 	// lis r10,-32251
 	ctx.r10.s64 = -2113601536;
 	// lfs f0,-31700(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -31700);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f13,f4,f0
@@ -52,7 +52,7 @@ loc_8246CAC0:
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f1,f13
-	ctx.cr6.Compare(ctx.f1.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f1.f64, ctx.f13.f64);
 	// bge cr6,0x8246cb18
 	if (!ctx.cr6.lt) goto loc_8246CB18;
 	// fdivs f9,f1,f4
@@ -91,7 +91,7 @@ loc_8246CAC0:
 	ctx.f0.f64 = double(float(ctx.f1.f64 * ctx.f10.f64));
 loc_8246CB18:
 	// fmuls f0,f0,f3
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f0.f64 * ctx.f3.f64));
 	// fmadds f1,f0,f4,f2
 	ctx.f1.f64 = double(float(std::fma(ctx.f0.f64, ctx.f4.f64, ctx.f2.f64)));
@@ -138,7 +138,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__SpawnByName) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82471f3c
 	if (ctx.cr6.eq) goto loc_82471F3C;
 	// mr r3,r30
@@ -187,7 +187,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__sfx_func_inout_oneover) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// fmr f0,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.f64 = ctx.f1.f64;
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
@@ -207,7 +207,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__sfx_func_inout_oneover) {
 	// fsel f0,f9,f11,f10
 	ctx.f0.f64 = ctx.f9.f64 >= 0.0 ? ctx.f11.f64 : ctx.f10.f64;
 	// fcmpu cr6,f0,f1
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f1.f64);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 	// lis r11,-32251
@@ -216,7 +216,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__sfx_func_inout_oneover) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f1
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f1.f64);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// fmr f1,f0

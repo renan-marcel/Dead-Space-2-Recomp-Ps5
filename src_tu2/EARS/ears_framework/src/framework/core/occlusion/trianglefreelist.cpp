@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Framework__TriangleFreeList__Pop) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r10,0(r3)
@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(EARS__Framework__TriangleFreeList__TriangleFreeList) {
 	// stw r6,8(r3)
 	REX_STORE_U32(ctx.r3.u32 + 8, ctx.r6.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// stw r8,12(r3)

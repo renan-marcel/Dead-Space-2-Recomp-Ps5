@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__flushBuffer) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335978
 	if (ctx.cr6.eq) goto loc_82335978;
 	// lwz r29,16(r3)
@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__flushBuffer) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmpwi cr6,r29,0
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// ble cr6,0x82335958
 	if (!ctx.cr6.gt) goto loc_82335958;
 loc_82335924:
@@ -75,11 +75,11 @@ loc_82335924:
 	// add r31,r3,r31
 	ctx.r31.u64 = ctx.r3.u64 + ctx.r31.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8233596c
 	if (ctx.cr6.eq) goto loc_8233596C;
 	// cmpw cr6,r31,r29
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r29.s32, ctx.xer);
 	// blt cr6,0x82335924
 	if (ctx.cr6.lt) goto loc_82335924;
 loc_82335958:
@@ -146,7 +146,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__write) {
 	// mr r28,r5
 	ctx.r28.u64 = ctx.r5.u64;
 	// cmpw cr6,r5,r30
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, ctx.r30.s32, ctx.xer);
 	// ble cr6,0x82335a50
 	if (!ctx.cr6.gt) goto loc_82335A50;
 	// li r25,0
@@ -178,11 +178,11 @@ loc_823359BC:
 	// lwz r11,8(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335a34
 	if (ctx.cr6.eq) goto loc_82335A34;
 	// cmpwi cr6,r29,0
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// ble cr6,0x82335a30
 	if (!ctx.cr6.gt) goto loc_82335A30;
 loc_823359FC:
@@ -206,11 +206,11 @@ loc_823359FC:
 	// add r30,r3,r30
 	ctx.r30.u64 = ctx.r3.u64 + ctx.r30.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82335a34
 	if (ctx.cr6.eq) goto loc_82335A34;
 	// cmpw cr6,r30,r29
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
 	// blt cr6,0x823359fc
 	if (ctx.cr6.lt) goto loc_823359FC;
 loc_82335A30:
@@ -218,7 +218,7 @@ loc_82335A30:
 	REX_STORE_U32(ctx.r31.u32 + 16, ctx.r25.u32);
 loc_82335A34:
 	// cmpw cr6,r30,r29
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r29.s32, ctx.xer);
 	// bne cr6,0x82335a80
 	if (!ctx.cr6.eq) goto loc_82335A80;
 	// lwz r11,16(r31)
@@ -228,7 +228,7 @@ loc_82335A34:
 	// subf r30,r11,r10
 	ctx.r30.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmpw cr6,r28,r30
-	ctx.cr6.Compare<int32_t>(ctx.r28.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r28.s32, ctx.r30.s32, ctx.xer);
 	// bgt cr6,0x823359bc
 	if (ctx.cr6.gt) goto loc_823359BC;
 loc_82335A50:
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__flush) {
 	// lwz r11,8(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335ac8
 	if (ctx.cr6.eq) goto loc_82335AC8;
 	// rotlwi r3,r11,0
@@ -351,7 +351,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__isOk) {
 	// addi r3,r1,80
 	ctx.r3.s64 = ctx.r1.s64 + 80;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335b1c
 	if (ctx.cr6.eq) goto loc_82335B1C;
 	// rotlwi r4,r11,0
@@ -429,7 +429,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__seekTellSupported) {
 	// addi r3,r1,80
 	ctx.r3.s64 = ctx.r1.s64 + 80;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335b94
 	if (ctx.cr6.eq) goto loc_82335B94;
 	// rotlwi r4,r11,0
@@ -497,7 +497,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__seek) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335c0c
 	if (ctx.cr6.eq) goto loc_82335C0C;
 	// bl 0x823358f8
@@ -527,13 +527,13 @@ loc_82335C0C:
 	// li r11,-1
 	ctx.r11.s64 = -1;
 	// cmplwi cr6,r29,1
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 1, ctx.xer);
 	// blt cr6,0x82335c3c
 	if (ctx.cr6.lt) goto loc_82335C3C;
 	// beq cr6,0x82335c30
 	if (ctx.cr6.eq) goto loc_82335C30;
 	// cmplwi cr6,r29,3
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 3, ctx.xer);
 	// bge cr6,0x82335c40
 	if (!ctx.cr6.lt) goto loc_82335C40;
 	// lwz r11,16(r30)
@@ -556,7 +556,7 @@ loc_82335C40:
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bge cr6,0x82335c60
 	if (!ctx.cr6.lt) goto loc_82335C60;
 	// li r11,0
@@ -574,7 +574,7 @@ loc_82335C60:
 	// lwz r10,20(r30)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmpw cr6,r11,r10
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// ble cr6,0x82335c74
 	if (!ctx.cr6.gt) goto loc_82335C74;
 	// mr r11,r10
@@ -616,7 +616,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__tell) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335cd8
 	if (ctx.cr6.eq) goto loc_82335CD8;
 	// rotlwi r3,r11,0
@@ -631,7 +631,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__tell) {
 	ctx.lr = 0x82335CB4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x82335ce0
 	if (ctx.cr6.lt) goto loc_82335CE0;
 loc_82335CBC:
@@ -710,7 +710,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__hkBufferedStreamWriter_82335CF8) {
 	// stw r10,8(r31)
 	REX_STORE_U32(ctx.r31.u32 + 8, ctx.r10.u32);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r8,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r8.u32);
 	// addi r9,r5,-1
@@ -725,7 +725,7 @@ loc_82335D48:
 	// stw r9,20(r31)
 	REX_STORE_U32(ctx.r31.u32 + 20, ctx.r9.u32);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stb r10,24(r31)
 	REX_STORE_U8(ctx.r31.u32 + 24, ctx.r10.u8);
 	// beq cr6,0x82335d60
@@ -793,7 +793,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__hkBufferedStreamWriter_82335D78) {
 	// lwz r3,8(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82335dc0
 	if (ctx.cr6.eq) goto loc_82335DC0;
 	// bl 0x82326a08
@@ -879,7 +879,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__hkBufferedStreamWriter_82335E18) {
 	// lwz r3,8(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82335e58
 	if (ctx.cr6.eq) goto loc_82335E58;
 	// lwz r11,0(r3)
@@ -895,7 +895,7 @@ loc_82335E58:
 	// lwz r3,8(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82335e68
 	if (ctx.cr6.eq) goto loc_82335E68;
 	// bl 0x82326ab8
@@ -905,7 +905,7 @@ loc_82335E68:
 	// lbz r11,24(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335e94
 	if (ctx.cr6.eq) goto loc_82335E94;
 	// lwz r11,0(r13)
@@ -974,7 +974,7 @@ DEFINE_REX_FUNC(hkBufferedStreamWriter__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82335f00
 	if (ctx.cr6.eq) goto loc_82335F00;
 	// lwz r11,0(r13)

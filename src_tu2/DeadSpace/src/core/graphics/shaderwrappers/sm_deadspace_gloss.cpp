@@ -278,7 +278,7 @@ DEFINE_REX_FUNC(SM_deadspace_gloss_humanClass__Activate) {
 	// lwz r4,156(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 156);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822be234
 	if (ctx.cr6.eq) goto loc_822BE234;
 	// lis r11,-32043

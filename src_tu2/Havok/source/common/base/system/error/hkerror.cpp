@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(hkErrStream__hkErrStream) {
 	// addic. r3,r10,-32
 	ctx.xer.ca = ctx.r10.u32 > 31;
 	ctx.r3.s64 = ctx.r10.s64 + -32;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r9,0(r29)
 	REX_STORE_U32(ctx.r29.u32 + 0, ctx.r9.u32);
 	// beq 0x8232a2f8
@@ -251,7 +251,7 @@ DEFINE_REX_FUNC(hkReferenceCountError_8232A310) {
 	ctx.lr = 0x8232A3F8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8232a404
 	if (ctx.cr6.eq) goto loc_8232A404;
 	// twi 31,r0,22
@@ -334,7 +334,7 @@ DEFINE_REX_FUNC(hkErrorMessage_8232A418) {
 	ctx.lr = 0x8232A47C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x8232a488
 	if (ctx.cr6.eq) goto loc_8232A488;
 	// twi 31,r0,22
@@ -388,7 +388,7 @@ DEFINE_REX_FUNC(hkErrStream__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8232a4f0
 	if (ctx.cr6.eq) goto loc_8232A4F0;
 	// lwz r11,0(r13)

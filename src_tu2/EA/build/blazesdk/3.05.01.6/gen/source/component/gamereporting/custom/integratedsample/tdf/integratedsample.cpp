@@ -304,7 +304,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__IntegratedSample__PlayerReport__clone) {
 	ctx.lr = 0x8243270C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x8243274c
@@ -422,7 +422,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__IntegratedSample__GameAttributes__clone) {
 	ctx.lr = 0x824327DC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82432810

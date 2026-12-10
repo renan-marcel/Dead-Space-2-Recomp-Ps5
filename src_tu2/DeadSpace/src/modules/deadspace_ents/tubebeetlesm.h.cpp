@@ -74,7 +74,7 @@ DEFINE_REX_FUNC(EARS__Modules__TubeBeetleSM__S_TubeBeetleSM_FactoryFn) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82890ec8
 	if (ctx.cr6.eq) goto loc_82890EC8;
 	// mr r5,r29
@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Modules__TubeBeetleSM__S_TubeBeetleSM_FactoryFn) {
 	// addi r9,r10,-6604
 	ctx.r9.s64 = ctx.r10.s64 + -6604;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r9,0(r31)

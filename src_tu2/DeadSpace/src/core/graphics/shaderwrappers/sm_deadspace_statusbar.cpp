@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(SM_deadspace_statusbarClass__ActivateMesh) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bf128
 	if (!ctx.cr6.eq) goto loc_822BF128;
 	// lis r11,-32256
@@ -150,7 +150,7 @@ DEFINE_REX_FUNC(SM_deadspace_statusbarClass__ActivateMesh) {
 	// addi r5,r1,80
 	ctx.r5.s64 = ctx.r1.s64 + 80;
 	// lfs f13,5544(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5544);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,2956(r10)
@@ -178,7 +178,7 @@ DEFINE_REX_FUNC(SM_deadspace_statusbarClass__ActivateMesh) {
 	// lwz r3,20(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// lfs f1,21368(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// bl 0x82912f88
@@ -199,29 +199,29 @@ loc_822BF128:
 	// lwz r10,-24312(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + -24312);
 	// cmplw cr6,r9,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x822bf154
 	if (ctx.cr6.eq) goto loc_822BF154;
 	// lwz r11,68(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 68);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x822bf154
 	if (ctx.cr6.eq) goto loc_822BF154;
 	// lfs f0,4(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// b 0x822bf158
 	goto loc_822BF158;
 loc_822BF154:
 	// lfs f0,12(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 loc_822BF158:
 	// stfs f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r1.u32 + 80, temp.u32);
 	// addi r5,r1,80
@@ -240,7 +240,7 @@ loc_822BF158:
 	ctx.lr = 0x822BF174;
 	LS_SetParameter2F_82913090(ctx, base);
 	// lfs f1,8(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 8);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r4,160(r31)

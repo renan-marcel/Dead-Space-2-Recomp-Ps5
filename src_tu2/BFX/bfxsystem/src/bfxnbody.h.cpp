@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(bfx__NBody__cursor__operator) {
 	// lwz r9,4(r10)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmpw cr6,r11,r9
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 loc_82A12DDC:
@@ -49,7 +49,7 @@ loc_82A12DDC:
 	// lwz r6,8(r7)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r7.u32 + 8);
 	// cmpwi cr6,r6,0
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,4(r3)
@@ -63,7 +63,7 @@ loc_82A12DDC:
 	// lwz r9,4(r10)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmpw cr6,r11,r9
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// blt cr6,0x82a12ddc
 	if (ctx.cr6.lt) goto loc_82A12DDC;
 	// blr 

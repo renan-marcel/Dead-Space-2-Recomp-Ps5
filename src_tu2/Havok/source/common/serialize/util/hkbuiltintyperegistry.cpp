@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(hkBuiltinTypeRegistry__addType) {
 	ctx.lr = 0x8296A644;
 	hkClass__getNumInterfaces(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x8296a66c
 	if (!ctx.cr6.gt) goto loc_8296A66C;
 	// lis r11,-32026
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(hkCreateBuiltInTypeRegistry_8296A678) {
 	// lwz r11,19832(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 19832);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8296a6e8
 	if (ctx.cr6.eq) goto loc_8296A6E8;
 	// lis r11,-32026
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(hkCreateBuiltInTypeRegistry_8296A678) {
 	// lwz r11,19824(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 19824);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8296a6e8
 	if (ctx.cr6.eq) goto loc_8296A6E8;
 	// lis r11,-32026
@@ -152,7 +152,7 @@ DEFINE_REX_FUNC(hkCreateBuiltInTypeRegistry_8296A678) {
 	// lwz r11,19828(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 19828);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8296a6e8
 	if (ctx.cr6.eq) goto loc_8296A6E8;
 	// lwz r11,0(r13)

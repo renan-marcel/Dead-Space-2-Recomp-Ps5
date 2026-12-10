@@ -19,13 +19,13 @@ DECLARE_REX_FUNC(EARS__Common__HashString_SDBM_824DFCE0);
 DEFINE_REX_FUNC(EA__CCT__Hash_AnimState) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229bc30
 	if (ctx.cr6.eq) goto loc_8229BC30;
 	// lbz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8229bc30
 	if (ctx.cr6.eq) goto loc_8229BC30;
 	// b 0x824dfce0

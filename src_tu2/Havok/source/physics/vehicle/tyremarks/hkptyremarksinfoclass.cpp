@@ -122,7 +122,7 @@ DEFINE_REX_FUNC(hkpTyremarksInfo__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpTyremarksWheel_82994B08) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242
@@ -158,7 +158,7 @@ DEFINE_REX_FUNC(getVtablehkpTyremarksWheel_82994B20) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpTyremarksInfo_82994B30) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242

@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(hkNativeFileSystem__openReader) {
 	// lbz r4,0(r3)
 	ctx.r4.u64 = REX_LOAD_U8(ctx.r3.u32 + 0);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x823357cc
 	if (!ctx.cr6.eq) goto loc_823357CC;
 	// li r5,27
@@ -162,7 +162,7 @@ DEFINE_REX_FUNC(hkNativeFileSystem__openReader) {
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x823357c0
 	if (!ctx.cr6.eq) goto loc_823357C0;
 	// li r6,24
@@ -190,7 +190,7 @@ loc_823357CC:
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x823357f0
 	if (!ctx.cr6.eq) goto loc_823357F0;
 	// li r6,24
@@ -320,7 +320,7 @@ DEFINE_REX_FUNC(hkNativeFileSystem__openWriter) {
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x823358c8
 	if (!ctx.cr6.eq) goto loc_823358C8;
 	// li r6,24

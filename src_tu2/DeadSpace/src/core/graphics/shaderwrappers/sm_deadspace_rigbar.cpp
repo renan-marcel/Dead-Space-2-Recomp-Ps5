@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(SM_deadspace_rigbarClass__ActivateMesh) {
 	ctx.lr = 0x822BEF18;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bef40
 	if (!ctx.cr6.eq) goto loc_822BEF40;
 	// lis r11,-32256
@@ -124,7 +124,7 @@ DEFINE_REX_FUNC(SM_deadspace_rigbarClass__ActivateMesh) {
 	// lis r10,-32251
 	ctx.r10.s64 = -2113601536;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,21368(r10)
@@ -143,7 +143,7 @@ DEFINE_REX_FUNC(SM_deadspace_rigbarClass__ActivateMesh) {
 	goto loc_822BEF8C;
 loc_822BEF40:
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,88(r1)
@@ -165,7 +165,7 @@ loc_822BEF40:
 	// std r11,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r11.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f11,f12
 	ctx.f11.f64 = double(ctx.f12.s64);

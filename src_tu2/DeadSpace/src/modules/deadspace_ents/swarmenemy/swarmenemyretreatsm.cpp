@@ -70,13 +70,13 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__CheckTransition) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// bgt cr6,0x82868b94
 	if (ctx.cr6.gt) goto loc_82868B94;
 	// mtctr r11
 	ctx.ctr.u64 = ctx.r11.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82868b08
 	if (ctx.cr6.eq) goto loc_82868B08;
 	// bdz 0x82868b40
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__CheckTransition) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82868aec
 	if (ctx.cr6.eq) goto loc_82868AEC;
 	// lwz r11,108(r31)
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__CheckTransition) {
 	// rlwinm r9,r10,17,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 17) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82868af0
 	if (ctx.cr6.eq) goto loc_82868AF0;
 loc_82868AEC:
@@ -132,11 +132,11 @@ loc_82868B08:
 	// lwz r11,36(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 36);
 	// cmpwi cr6,r11,4
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 4, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 4, ctx.xer);
 	// beq cr6,0x82868b24
 	if (ctx.cr6.eq) goto loc_82868B24;
 	// cmpwi cr6,r11,3
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// bne cr6,0x82868b28
@@ -163,11 +163,11 @@ loc_82868B40:
 	// lwz r11,36(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 36);
 	// cmpwi cr6,r11,2
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
 	// beq cr6,0x82868b5c
 	if (ctx.cr6.eq) goto loc_82868B5C;
 	// cmpwi cr6,r11,1
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// bne cr6,0x82868b60
@@ -239,7 +239,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__InitializeChild) {
 	ctx.lr = 0x82873430;
 	__savegprlr_28(ctx, base);
 	// stfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
 	// stwu r1,-208(r1)
 	ea = -208 + ctx.r1.u32;
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__InitializeChild) {
 	// ori r8,r9,44953
 	ctx.r8.u64 = ctx.r9.u64 | 44953;
 	// cmplw cr6,r3,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r8.u32, ctx.xer);
 	// beq cr6,0x828734b8
 	if (ctx.cr6.eq) goto loc_828734B8;
 	// lis r11,-3930
@@ -273,7 +273,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__InitializeChild) {
 	// ori r10,r11,14301
 	ctx.r10.u64 = ctx.r11.u64 | 14301;
 	// cmplw cr6,r3,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x82873610
 	if (!ctx.cr6.eq) goto loc_82873610;
 	// addi r4,r1,96
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__InitializeChild) {
 	ctx.lr = 0x82873494;
 	EARS__Modules__DeadSpaceNPC__GetRetreatVentMarker(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82873610
 	if (!ctx.cr6.eq) goto loc_82873610;
 	// lwz r11,80(r30)
@@ -304,7 +304,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__InitializeChild) {
 	// lis r10,-32256
 	ctx.r10.s64 = -2113929216;
 	// lfs f13,1248(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 1248);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,2956(r10)
@@ -377,7 +377,7 @@ loc_828734B8:
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f1,-27072(r5)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + -27072);
 	ctx.f1.f64 = double(temp.f32);
 	// lfs f2,5540(r29)
@@ -415,9 +415,9 @@ loc_828734B8:
 	// lis r9,-32246
 	ctx.r9.s64 = -2113273856;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// lfs f31,-19224(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -19224);
 	ctx.f31.f64 = double(temp.f32);
 	// beq cr6,0x82873580
@@ -434,7 +434,7 @@ loc_82873580:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// fmr f2,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f2.f64 = ctx.f31.f64;
 	// li r4,10
 	ctx.r4.s64 = 10;
@@ -477,9 +477,9 @@ loc_82873598:
 	ctx.lr = 0x828735CC;
 	EARS__Modules__DeadSpaceNPC__GetRetreatVentMarker(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// lfs f2,5540(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 5540);
 	ctx.f2.f64 = double(temp.f32);
 	// li r8,1
@@ -510,7 +510,7 @@ loc_828735FC:
 	// li r9,1
 	ctx.r9.s64 = 1;
 	// fmr f3,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f3.f64 = ctx.f31.f64;
 	// lfs f1,1248(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 1248);
@@ -530,7 +530,7 @@ loc_82873610:
 	// addi r1,r1,208
 	ctx.r1.s64 = ctx.r1.s64 + 208;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -572,7 +572,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__SwarmEnemyRetreatSM) {
 	// lwz r11,72(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 72);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bne cr6,0x82884198
@@ -619,7 +619,7 @@ loc_82884198:
 	// stw r3,108(r31)
 	REX_STORE_U32(ctx.r31.u32 + 108, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828841f8
 	if (ctx.cr6.eq) goto loc_828841F8;
 	// lis r11,-32038
@@ -649,7 +649,7 @@ loc_828841FC:
 	// lwz r3,108(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 108);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8288422c
 	if (ctx.cr6.eq) goto loc_8288422C;
 	// lis r11,-32038
@@ -703,7 +703,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__HandleStateMessage) {
 	ctx.lr = 0x82884268;
 	__savegprlr_29(ctx, base);
 	// stfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f30.u64);
 	// stfd f31,-40(r1)
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
@@ -718,13 +718,13 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__HandleStateMessage) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r11,4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
 	// bgt cr6,0x82884488
 	if (ctx.cr6.gt) goto loc_82884488;
 	// mtctr r11
 	ctx.ctr.u64 = ctx.r11.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x82884378
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_82884378;
@@ -780,7 +780,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__HandleStateMessage) {
 	// lis r7,-32251
 	ctx.r7.s64 = -2113601536;
 	// lfs f0,2956(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f30,21368(r7)
@@ -794,7 +794,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__HandleStateMessage) {
 	// lwz r30,0(r31)
 	ctx.r30.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// fcmpu cr6,f31,f0
-	ctx.cr6.Compare(ctx.f31.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f31.f64, ctx.f0.f64);
 	// bne cr6,0x82884320
 	if (!ctx.cr6.eq) goto loc_82884320;
 	// lwz r10,516(r11)
@@ -805,7 +805,7 @@ DEFINE_REX_FUNC(EA__SwarmEnemyRetreatSM__HandleStateMessage) {
 	ctx.lr = 0x82884318;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fmr f1,f30
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// b 0x82884330
 	goto loc_82884330;
@@ -818,7 +818,7 @@ loc_82884320:
 	ctx.lr = 0x8288432C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 loc_82884330:
 	// lwz r9,52(r30)
@@ -843,7 +843,7 @@ loc_82884330:
 	// lwz r3,84(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 84);
 	// fmr f2,f30
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f2.f64 = ctx.f30.f64;
 	// fmr f1,f30
 	ctx.f1.f64 = ctx.f30.f64;
@@ -855,7 +855,7 @@ loc_82884330:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -891,7 +891,7 @@ loc_82884378:
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// lfs f1,21368(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// mtctr r8
@@ -904,7 +904,7 @@ loc_82884378:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -915,7 +915,7 @@ loc_828843CC:
 	// lwz r3,80(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 80);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828843f4
 	if (ctx.cr6.eq) goto loc_828843F4;
 	// lis r11,-32039
@@ -928,7 +928,7 @@ loc_828843CC:
 	ctx.lr = 0x828843E8;
 	EARS__Framework__Base__GetComponent(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828843f4
 	if (ctx.cr6.eq) goto loc_828843F4;
 	// bl 0x8268a1e0
@@ -947,7 +947,7 @@ loc_828843F4:
 	// addi r4,r1,80
 	ctx.r4.s64 = ctx.r1.s64 + 80;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82884418
 	if (ctx.cr6.eq) goto loc_82884418;
 	// bl 0x8278bc58
@@ -982,7 +982,7 @@ loc_8288442C:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -1000,7 +1000,7 @@ loc_82884450:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -1018,7 +1018,7 @@ loc_8288446C:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -1034,7 +1034,7 @@ loc_82884488:
 	// addi r1,r1,192
 	ctx.r1.s64 = ctx.r1.s64 + 192;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);

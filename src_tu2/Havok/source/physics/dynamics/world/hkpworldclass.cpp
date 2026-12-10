@@ -19,7 +19,7 @@ DECLARE_REX_FUNC(hkpWorld__hkpWorld_822C3CB0);
 DEFINE_REX_FUNC(finishLoadedObjecthkpWorld_8299FE38) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x822c3cb0

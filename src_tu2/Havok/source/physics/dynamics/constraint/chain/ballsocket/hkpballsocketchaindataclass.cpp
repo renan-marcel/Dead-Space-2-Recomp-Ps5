@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(hkpBallSocketChainData__ConstraintInfo__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpBallSocketChainData_8299FCF8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829a10c0

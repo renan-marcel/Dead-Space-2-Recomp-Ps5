@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(rw__audio__core__System__RemoveTimer) {
 	// addi r11,r3,112
 	ctx.r11.s64 = ctx.r3.s64 + 112;
 	// cmplw cr6,r4,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// lbz r10,20(r4)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r4.u32 + 20);
 	// li r8,0
@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(rw__audio__core__System__RemoveTimer) {
 	goto loc_821E3130;
 loc_821E3110:
 	// cmplwi cr6,r10,3
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
 	// beq cr6,0x821e3130
 	if (ctx.cr6.eq) goto loc_821E3130;
 	// lwz r4,0(r9)

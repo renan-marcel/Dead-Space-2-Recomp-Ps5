@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EA__DSNPCGrapplerComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8229d520
 	if (ctx.cr6.eq) goto loc_8229D520;
 loc_8229D510:
@@ -71,7 +71,7 @@ loc_8229D520:
 	ctx.lr = 0x8229D540;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8229d510
 	if (!ctx.cr6.eq) goto loc_8229D510;
 loc_8229D548:
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EA__DSNPCGrapplerComponent__GetSuccessAttachDistSq) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,7968(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 7968);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -118,7 +118,7 @@ DEFINE_REX_FUNC(EA__DSNPCGrapplerComponent__GetAttackDamage) {
 	// lwz r11,768(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 768);
 	// lfs f1,36(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 36);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(EA__DSNPCGrapplerComponent__GetSuccessAnimAttachTime) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,5544(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5544);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdates__GameAttributes__cre
 	ctx.lr = 0x8242F8FC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f928
 	if (ctx.cr0.eq) goto loc_8242F928;
 	// li r11,1
@@ -140,7 +140,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdates__PlayerReport__creat
 	ctx.lr = 0x8242F984;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f9bc
 	if (ctx.cr0.eq) goto loc_8242F9BC;
 	// li r10,1
@@ -229,7 +229,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdates__OffensiveAthlete__c
 	ctx.lr = 0x8242FA1C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fa50
 	if (ctx.cr0.eq) goto loc_8242FA50;
 	// li r10,1
@@ -320,7 +320,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonMultiStatUpdates__Report__create) {
 	ctx.lr = 0x8243B060;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243b074
 	if (ctx.cr0.eq) goto loc_8243B074;
 	// mr r4,r31

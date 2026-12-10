@@ -80,7 +80,7 @@ DEFINE_REX_FUNC(EARS__Modules__MaterialNameManager__GetSortHashFromMatHash) {
 	// lwz r7,12(r3)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x825212bc
 	if (ctx.cr6.eq) goto loc_825212BC;
 	// lhz r6,2(r7)
@@ -90,7 +90,7 @@ DEFINE_REX_FUNC(EARS__Modules__MaterialNameManager__GetSortHashFromMatHash) {
 	// mr r9,r6
 	ctx.r9.u64 = ctx.r6.u64;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x82521288
 	if (ctx.cr6.eq) goto loc_82521288;
 	// lwz r8,4(r7)
@@ -105,7 +105,7 @@ loc_8252125C:
 	// lwzx r3,r3,r8
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + ctx.r8.u32);
 	// cmplw cr6,r4,r3
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r3.u32, ctx.xer);
 	// bgt cr6,0x8252127c
 	if (ctx.cr6.gt) goto loc_8252127C;
 	// mr r9,r11
@@ -117,12 +117,12 @@ loc_8252127C:
 	ctx.r10.s64 = ctx.r11.s64 + 1;
 loc_82521280:
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x8252125c
 	if (ctx.cr6.lt) goto loc_8252125C;
 loc_82521288:
 	// cmplw cr6,r10,r6
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
 	// bge cr6,0x825212bc
 	if (!ctx.cr6.lt) goto loc_825212BC;
 	// lwz r11,4(r7)
@@ -132,7 +132,7 @@ loc_82521288:
 	// lwzx r8,r11,r9
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + ctx.r9.u32);
 	// cmplw cr6,r4,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x825212bc
 	if (!ctx.cr6.eq) goto loc_825212BC;
 	// lwz r11,8(r7)
@@ -189,7 +189,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__MaterialNameManager__scalar_deleting_de
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,30036(r10)
 	REX_STORE_U32(ctx.r10.u32 + 30036, ctx.r11.u32);
 	// beq cr6,0x82521308
@@ -439,7 +439,7 @@ DEFINE_REX_FUNC(EARS__Modules__MaterialNameManager__scalar_deleting_destructor) 
 	// clrlwi r3,r30,31
 	ctx.r3.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x82521490

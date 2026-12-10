@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__LightingContext__GetSceneObj) {
 	// rlwinm r10,r11,0,28,28
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x8;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82535a20
 	if (ctx.cr6.eq) goto loc_82535A20;
 	// lwz r3,144(r3)

@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(hkpConstraintData__getMaxLinearImpulse) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,32744(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 32744);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

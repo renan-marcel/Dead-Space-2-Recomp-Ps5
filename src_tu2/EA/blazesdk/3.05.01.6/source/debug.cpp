@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(Blaze__Debug__DefaultAssertFunction) {
 	REX_FUNC_PROLOGUE();
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bnelr 
 	if (!ctx.cr0.eq) return;
 	// b 0x8237c7c0

@@ -71,19 +71,19 @@ DEFINE_REX_FUNC(XInputSetState_82A360A0) {
 	// lhz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,2
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 2, ctx.xer);
 	// bne cr6,0x82a36134
 	if (!ctx.cr6.eq) goto loc_82A36134;
 	// lhz r10,2(r11)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r11.u32 + 2);
 	// cmplwi r10,0
-	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne 0x82a36134
 	if (!ctx.cr0.eq) goto loc_82A36134;
 	// lhz r11,4(r11)
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r11.u32 + 4);
 	// cmplwi cr6,r11,5611
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 5611, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 5611, ctx.xer);
 	// bge cr6,0x82a36134
 	if (!ctx.cr6.lt) goto loc_82A36134;
 	// addi r5,r1,96
@@ -94,25 +94,25 @@ DEFINE_REX_FUNC(XInputSetState_82A360A0) {
 	ctx.lr = 0x82A360FC;
 	__imp__XamInputGetCapabilities(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x82a36134
 	if (!ctx.cr0.eq) goto loc_82A36134;
 	// lbz r11,97(r1)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r1.u32 + 97);
 	// cmplwi cr6,r11,2
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x82a36134
 	if (!ctx.cr6.eq) goto loc_82A36134;
 	// lhz r11,98(r1)
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r1.u32 + 98);
 	// clrlwi. r10,r11,31
 	ctx.r10.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x82a36134
 	if (ctx.cr0.eq) goto loc_82A36134;
 	// rlwinm. r11,r11,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x2;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a36134
 	if (ctx.cr0.eq) goto loc_82A36134;
 	// lhz r11,2(r31)

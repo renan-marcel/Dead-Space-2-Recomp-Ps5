@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(Blaze__Functor4_Blaze__Util__FetchConfigResponse_const__int_Blaz
 	// mr r9,r6
 	ctx.r9.u64 = ctx.r6.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828ca56c
 	if (ctx.cr6.eq) goto loc_828CA56C;
 	// lwz r9,0(r9)
@@ -63,7 +63,7 @@ loc_828CA56C:
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828ca594
 	if (ctx.cr6.eq) goto loc_828CA594;
 	// lwz r9,0(r9)

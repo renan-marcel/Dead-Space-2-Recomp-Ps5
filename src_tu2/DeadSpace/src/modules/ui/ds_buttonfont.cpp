@@ -76,7 +76,7 @@ loc_82684080:
 	ctx.lr = 0x8268408C;
 	stricmp_82956860(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x826840e8
 	if (ctx.cr6.eq) goto loc_826840E8;
 	// addi r30,r30,1
@@ -84,7 +84,7 @@ loc_82684080:
 	// addi r31,r31,4
 	ctx.r31.s64 = ctx.r31.s64 + 4;
 	// cmplwi cr6,r30,18
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 18, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 18, ctx.xer);
 	// blt cr6,0x82684080
 	if (ctx.cr6.lt) goto loc_82684080;
 	// lis r11,-32248
@@ -97,7 +97,7 @@ loc_82684080:
 	ctx.lr = 0x826840B4;
 	stricmp_82956860(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x826840f8
 	if (!ctx.cr6.eq) goto loc_826840F8;
 	// lis r11,-32047
@@ -108,7 +108,7 @@ loc_82684080:
 	ctx.lr = 0x826840C8;
 	EARS__Framework__InputDeviceManager__GetMenuAdvanceButton(ctx, base);
 	// cmpwi cr6,r3,32
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 32, ctx.xer);
 	// li r11,13
 	ctx.r11.s64 = 13;
 	// beq cr6,0x826840d8
@@ -146,7 +146,7 @@ loc_826840F8:
 	ctx.lr = 0x82684108;
 	stricmp_82956860(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8268413c
 	if (!ctx.cr6.eq) goto loc_8268413C;
 	// lis r11,-32047
@@ -157,7 +157,7 @@ loc_826840F8:
 	ctx.lr = 0x8268411C;
 	EARS__Framework__InputDeviceManager__GetMenuBackButton(ctx, base);
 	// cmpwi cr6,r3,32
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 32, ctx.xer);
 	// li r11,13
 	ctx.r11.s64 = 13;
 	// beq cr6,0x826840d8

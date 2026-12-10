@@ -132,7 +132,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeagueGameKeyscopes__GameAttributes__
 	ctx.lr = 0x8242F5AC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f5dc
 	if (ctx.cr0.eq) goto loc_8242F5DC;
 	// li r10,1
@@ -219,7 +219,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeagueGameKeyscopes__PlayerReport__cr
 	ctx.lr = 0x8242F63C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f670
 	if (ctx.cr0.eq) goto loc_8242F670;
 	// li r10,1
@@ -306,7 +306,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeagueGameKeyscopes__OffensiveAthlete
 	ctx.lr = 0x8242F6CC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f6fc
 	if (ctx.cr0.eq) goto loc_8242F6FC;
 	// li r10,1
@@ -391,7 +391,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeagueGameKeyscopes__DefensiveAthlete
 	ctx.lr = 0x8242F75C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f788
 	if (ctx.cr0.eq) goto loc_8242F788;
 	// li r11,1
@@ -506,7 +506,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeagueGameKeyscopes__Report__create) 
 	ctx.lr = 0x8243ADF0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243ae04
 	if (ctx.cr0.eq) goto loc_8243AE04;
 	// mr r4,r31

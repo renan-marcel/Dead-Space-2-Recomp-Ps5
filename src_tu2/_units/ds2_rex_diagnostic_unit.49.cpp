@@ -506,7 +506,7 @@ DEFINE_REX_FUNC(sub_8252F1F0) {
 	// lwz r4,80(r1)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x8252f23c
 	if (!ctx.cr6.eq) goto loc_8252F23C;
 	// lis r11,-32044
@@ -526,7 +526,7 @@ loc_8252F23C:
 	// lwz r3,80(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8252f25c
 	if (ctx.cr6.eq) goto loc_8252F25C;
 	// bl 0x822b6028

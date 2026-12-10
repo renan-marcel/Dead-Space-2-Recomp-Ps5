@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(FindNextFileA_8237C570) {
 	ctx.lr = 0x8237C590;
 	RtlFindNextFile_8237DEE0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237c5a4
 	if (!ctx.cr0.lt) goto loc_8237C5A4;
 	// bl 0x8237e1c0

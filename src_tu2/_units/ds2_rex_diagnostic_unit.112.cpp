@@ -1309,7 +1309,7 @@ DEFINE_REX_FUNC(sub_826C3C38) {
 DEFINE_REX_FUNC(sub_8299F5A0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242
@@ -1477,7 +1477,7 @@ DEFINE_REX_FUNC(sub_82ADA090) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,12708(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 12708);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r10)

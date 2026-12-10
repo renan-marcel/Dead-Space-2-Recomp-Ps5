@@ -36,13 +36,13 @@ DEFINE_REX_FUNC(XapipGetTimeZoneBias_82A36178) {
 	ctx.lr = 0x82A36194;
 	GetTimeZoneInformation_82A358C0(ctx, base);
 	// cmplwi cr6,r3,1
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
 	// blt cr6,0x82a361c8
 	if (ctx.cr6.lt) goto loc_82A361C8;
 	// beq cr6,0x82a361b8
 	if (ctx.cr6.eq) goto loc_82A361B8;
 	// cmplwi cr6,r3,3
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 3, ctx.xer);
 	// blt cr6,0x82a361b0
 	if (ctx.cr6.lt) goto loc_82A361B0;
 	// li r11,0

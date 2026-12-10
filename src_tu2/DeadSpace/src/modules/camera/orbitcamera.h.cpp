@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__OrbitCameraInfo__Factory) {
 	ctx.lr = 0x8229E58C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229e5b0
 	if (ctx.cr6.eq) goto loc_8229E5B0;
 	// mr r4,r31

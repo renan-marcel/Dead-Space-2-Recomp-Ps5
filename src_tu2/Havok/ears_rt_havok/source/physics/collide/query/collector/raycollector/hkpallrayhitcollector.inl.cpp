@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(hkpAllRayHitCollector__hkpAllRayHitCollector_825DF448) {
 	// stw r4,24(r3)
 	REX_STORE_U32(ctx.r3.u32 + 24, ctx.r4.u32);
 	// lfs f0,21368(r7)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r9,52(r3)
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(hkpAllRayHitCollector__hkpAllRayHitCollector_825DF530) {
 	// rlwinm r9,r11,0,0,0
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bne cr6,0x825df588
 	if (!ctx.cr6.eq) goto loc_825DF588;
 	// clrlwi r10,r11,2

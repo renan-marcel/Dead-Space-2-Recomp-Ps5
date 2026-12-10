@@ -42,7 +42,7 @@ loc_828EAA78:
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 8) & 0xFFFFFF00;
 	// add. r10,r10,r7
 	ctx.r10.u64 = ctx.r10.u64 + ctx.r7.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x828eaab8
 	if (ctx.cr0.eq) goto loc_828EAAB8;
 	// lwzx r9,r10,r3

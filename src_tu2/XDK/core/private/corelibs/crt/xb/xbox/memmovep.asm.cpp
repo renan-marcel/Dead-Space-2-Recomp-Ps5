@@ -18,7 +18,7 @@ DECLARE_REX_FUNC(memcpy_82957460);
 DEFINE_REX_FUNC(memmove_82958BC0) {
 	REX_FUNC_PROLOGUE();
 	// cmpw r3,r4
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, ctx.r4.s32, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, ctx.r4.s32, ctx.xer);
 	// beqlr- 
 	if (ctx.cr0.eq) return;
 	// bge+ 0x82958bd0
@@ -51,20 +51,20 @@ loc_82958BE4:
 loc_82958BF8:
 	// andi. r0,r3,3
 	ctx.r0.u64 = ctx.r3.u64 & 3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// bdnzf eq,0x82958be4
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0 && !ctx.cr0.eq) goto loc_82958BE4;
 	// rlwinm. r0,r5,30,2,31
 	ctx.r0.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 30) & 0x3FFFFFFF;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// beq- 0x82958c28
 	if (ctx.cr0.eq) goto loc_82958C28;
 	// mtctr r0
 	ctx.ctr.u64 = ctx.r0.u64;
 	// andi. r0,r4,3
 	ctx.r0.u64 = ctx.r4.u64 & 3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// bne- 0x82958c4c
 	if (!ctx.cr0.eq) goto loc_82958C4C;
 loc_82958C14:
@@ -82,7 +82,7 @@ loc_82958C14:
 loc_82958C28:
 	// andi. r0,r5,3
 	ctx.r0.u64 = ctx.r5.u64 & 3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// mtctr r0
 	ctx.ctr.u64 = ctx.r0.u64;
 	// beqlr+ 

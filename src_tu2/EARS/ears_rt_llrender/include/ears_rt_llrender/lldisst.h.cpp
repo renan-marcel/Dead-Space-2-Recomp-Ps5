@@ -33,13 +33,13 @@ DEFINE_REX_FUNC(DS_vSetAlphaFunction_824B9648) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,1
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
 	// blt cr6,0x824b96b4
 	if (ctx.cr6.lt) goto loc_824B96B4;
 	// beq cr6,0x824b9684
 	if (ctx.cr6.eq) goto loc_824B9684;
 	// cmplwi cr6,r3,3
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 3, ctx.xer);
 	// bge cr6,0x824b96e8
 	if (!ctx.cr6.lt) goto loc_824B96E8;
 	// lis r31,-32034

@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__HavokMemory) {
 	// stw r31,2588(r30)
 	REX_STORE_U32(ctx.r30.u32 + 2588, ctx.r31.u32);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// stw r10,0(r30)
 	REX_STORE_U32(ctx.r30.u32 + 0, ctx.r10.u32);
 	// stw r31,2592(r30)
@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__HavokMemory) {
 	ctx.lr = 0x82AB68AC;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab68e0
 	if (ctx.cr6.eq) goto loc_82AB68E0;
 	// stw r31,80(r1)
@@ -137,7 +137,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__allocateChunkBatch) {
 	// mr r27,r7
 	ctx.r27.u64 = ctx.r7.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x82ab6948
 	if (!ctx.cr6.gt) goto loc_82AB6948;
 	// addi r30,r4,-4
@@ -163,7 +163,7 @@ loc_82AB6920:
 	// addic. r31,r31,-1
 	ctx.xer.ca = ctx.r31.u32 > 0;
 	ctx.r31.s64 = ctx.r31.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// stwu r3,4(r30)
 	ea = 4 + ctx.r30.u32;
 	REX_STORE_U32(ea, ctx.r3.u32);
@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__deallocateChunkBatch) {
 	// mr r27,r7
 	ctx.r27.u64 = ctx.r7.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x82ab69a0
 	if (!ctx.cr6.gt) goto loc_82AB69A0;
 	// addi r30,r4,-4
@@ -234,7 +234,7 @@ loc_82AB6978:
 	// addic. r31,r31,-1
 	ctx.xer.ca = ctx.r31.u32 > 0;
 	ctx.r31.s64 = ctx.r31.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x82ab6978
 	if (!ctx.cr0.eq) goto loc_82AB6978;
 loc_82AB69A0:
@@ -266,7 +266,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__allocateChunk) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmpwi cr6,r5,24
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 24, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 24, ctx.xer);
 	// bne cr6,0x82ab69c8
 	if (!ctx.cr6.eq) goto loc_82AB69C8;
 	// addi r11,r11,15
@@ -287,7 +287,7 @@ loc_82AB69C8:
 	// stw r8,84(r1)
 	REX_STORE_U32(ctx.r1.u32 + 84, ctx.r8.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r7,88(r1)
 	REX_STORE_U32(ctx.r1.u32 + 88, ctx.r7.u32);
 	// beq cr6,0x82ab6a18
@@ -341,13 +341,13 @@ loc_82AB6A18:
 DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__deallocateChunk) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,2592(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 2592);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab6a60
 	if (ctx.cr6.eq) goto loc_82AB6A60;
 	// rotlwi r3,r11,0
@@ -411,7 +411,7 @@ DEFINE_REX_FUNC(EARS__Allocator__HavokMemory__scalar_deleting_destructor) {
 	// addi r10,r11,24512
 	ctx.r10.s64 = ctx.r11.s64 + 24512;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x82ab6ab4
@@ -434,7 +434,7 @@ loc_82AB6AB4:
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab6ae4
 	if (ctx.cr6.eq) goto loc_82AB6AE4;
 	// bl 0x822b5fc0

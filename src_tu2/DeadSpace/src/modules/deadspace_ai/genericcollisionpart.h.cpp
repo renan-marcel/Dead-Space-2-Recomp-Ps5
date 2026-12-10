@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(EARS__Modules__GenericCollisionPart__Create) {
 	ctx.lr = 0x82296378;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82296394
 	if (ctx.cr6.eq) goto loc_82296394;
 	// li r6,1

@@ -74,7 +74,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__userSettingsSave) {
 	ctx.lr = 0x828CA638;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828ca668
 	if (ctx.cr6.eq) goto loc_828CA668;
 	// mr r9,r28
@@ -189,7 +189,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__fetchClientConfig_char_const) {
 	ctx.lr = 0x828CA7EC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828ca824
 	if (ctx.cr6.eq) goto loc_828CA824;
 	// lwz r11,4(r31)
@@ -304,7 +304,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__userSettingsLoadAll) {
 	ctx.lr = 0x828CA8E4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828ca914
 	if (ctx.cr6.eq) goto loc_828CA914;
 	// mr r9,r29
@@ -417,7 +417,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__localizeStrings) {
 	ctx.lr = 0x828CC398;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cc3c8
 	if (ctx.cr6.eq) goto loc_828CC3C8;
 	// mr r9,r28

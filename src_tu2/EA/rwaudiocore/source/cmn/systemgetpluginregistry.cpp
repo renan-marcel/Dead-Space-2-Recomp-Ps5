@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(rw__audio__core__System__CreatePlugInRegistry) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821e3030
 	if (!ctx.cr6.eq) goto loc_821E3030;
 	// lwz r3,96(r3)
@@ -80,7 +80,7 @@ loc_821E3038:
 	ctx.lr = 0x821E3068;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821e3088
 	if (ctx.cr0.eq) goto loc_821E3088;
 	// li r11,0
@@ -101,7 +101,7 @@ loc_821E3088:
 	// stw r3,56(r30)
 	REX_STORE_U32(ctx.r30.u32 + 56, ctx.r3.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x821e30a4
 	if (!ctx.cr6.eq) goto loc_821E30A4;
 	// lwz r3,96(r30)

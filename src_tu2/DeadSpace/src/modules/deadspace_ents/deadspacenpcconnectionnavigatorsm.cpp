@@ -104,17 +104,17 @@ DEFINE_REX_FUNC(EA__DeadSpaceNPCConnectionNavigatorSM__HandleStateMessage) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r7,22
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
 	// blt cr6,0x827d31d0
 	if (ctx.cr6.lt) goto loc_827D31D0;
 	// cmplwi cr6,r7,23
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 23, ctx.xer);
 	// bgt cr6,0x827d31d0
 	if (ctx.cr6.gt) goto loc_827D31D0;
 	// lwz r11,80(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 80);
 	// cmplwi cr6,r7,22
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
 	// lwz r10,1780(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 1780);
 	// bne cr6,0x827d31c4

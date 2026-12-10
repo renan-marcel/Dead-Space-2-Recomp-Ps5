@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__StandardDoor__Factory) {
 	ctx.lr = 0x822A045C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a0480
 	if (ctx.cr6.eq) goto loc_822A0480;
 	// mr r4,r31
@@ -101,7 +101,7 @@ DEFINE_REX_FUNC(EARS__Modules__SimpleOneTimeDoor__Factory) {
 	ctx.lr = 0x822A04B4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a04d8
 	if (ctx.cr6.eq) goto loc_822A04D8;
 	// mr r4,r31
@@ -349,7 +349,7 @@ DEFINE_REX_FUNC(EARS__Modules__StandardDoorFilter_desc__index__122) {
 DEFINE_REX_FUNC(EARS__Modules__StandardDoor__SetUser) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x826ddc4c
 	if (ctx.cr6.eq) goto loc_826DDC4C;
 	// stw r4,48(r3)
@@ -457,7 +457,7 @@ DEFINE_REX_FUNC(EARS__Modules__StandardDoor__IsOneWayLocked) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x826ddcec
 	if (!ctx.cr6.eq) goto loc_826DDCEC;
 	// lwz r11,0(r31)
@@ -476,7 +476,7 @@ DEFINE_REX_FUNC(EARS__Modules__StandardDoor__IsOneWayLocked) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x826ddcf0
 	if (ctx.cr6.eq) goto loc_826DDCF0;
 loc_826DDCEC:

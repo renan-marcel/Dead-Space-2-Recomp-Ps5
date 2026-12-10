@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(si_arrays_init_82A897A8) {
 	ctx.lr = 0x82A897B0;
 	__savegprlr_29(ctx, base);
 	// stfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f30.u64);
 	// stfd f31,-40(r1)
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
@@ -66,7 +66,7 @@ loc_82A897E8:
 	// std r11,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r11.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f0,f0
 	ctx.f0.f64 = double(ctx.f0.s64);
@@ -80,7 +80,7 @@ loc_82A897E8:
 	ctx.lr = 0x82A89808;
 	sin_82958370(ctx, base);
 	// frsp f0,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f1.f64));
 	// stfs f0,0(r31)
 	temp.f32 = float(ctx.f0.f64);
@@ -92,7 +92,7 @@ loc_82A897E8:
 	// addi r30,r30,1
 	ctx.r30.s64 = ctx.r30.s64 + 1;
 	// cmpw cr6,r31,r11
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x82a897e8
 	if (ctx.cr6.lt) goto loc_82A897E8;
 	// bl 0x82a8d0a8
@@ -104,7 +104,7 @@ loc_82A897E8:
 	// addi r1,r1,144
 	ctx.r1.s64 = ctx.r1.s64 + 144;
 	// lfd f30,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// lfd f31,-40(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(si_encode_init_82A89840) {
 	// lwz r11,24960(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 24960);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// b 0x82a897a8
@@ -172,7 +172,7 @@ DEFINE_REX_FUNC(si_decode_init_82A89858) {
 	// lwz r11,24960(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 24960);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a89880
 	if (!ctx.cr6.eq) goto loc_82A89880;
 	// bl 0x82a897a8

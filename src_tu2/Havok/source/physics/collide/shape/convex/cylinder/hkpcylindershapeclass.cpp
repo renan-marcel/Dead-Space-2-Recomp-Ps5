@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(hkpCylinderShape__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpCylinderShape_829ADB08) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829a8f48

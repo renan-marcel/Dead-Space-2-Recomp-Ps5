@@ -91,13 +91,13 @@ DEFINE_REX_FUNC(SM_AptFontFusionClass__SetTextureRef) {
 	// mr r5,r4
 	ctx.r5.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x824c4634
 	if (!ctx.cr6.eq) goto loc_824C4634;
 	// lwz r11,164(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 164);
 	// cmplw cr6,r11,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 loc_824C4634:

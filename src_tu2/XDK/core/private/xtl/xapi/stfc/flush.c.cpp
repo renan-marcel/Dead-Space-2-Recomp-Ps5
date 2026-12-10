@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(StfcFsdFlushBuffers_82382948) {
 	// lwz r11,136(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 136);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82382974
 	if (ctx.cr6.eq) goto loc_82382974;
 	// mr r30,r11

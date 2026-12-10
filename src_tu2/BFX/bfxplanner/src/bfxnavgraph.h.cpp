@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(bfx__ActiveAreasInSphereCursor__AtEnd) {
 	// lbz r11,1064(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 1064);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82347fb4
 	if (ctx.cr6.eq) goto loc_82347FB4;
 	// lwz r11,1068(r3)
@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(bfx__ActiveAreasInSphereCursor__AtEnd) {
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// cmpw cr6,r10,r9
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x82347fb8
 	if (!ctx.cr6.lt) goto loc_82347FB8;
 loc_82347FB4:

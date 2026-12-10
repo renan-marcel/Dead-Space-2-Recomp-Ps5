@@ -39,13 +39,13 @@ DEFINE_REX_FUNC(SetFilePointerEx_8237D5D0) {
 	// lis r30,-32074
 	ctx.r30.s64 = -2102001664;
 	// cmplwi cr6,r6,1
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 1, ctx.xer);
 	// blt cr6,0x8237d668
 	if (ctx.cr6.lt) goto loc_8237D668;
 	// beq cr6,0x8237d634
 	if (ctx.cr6.eq) goto loc_8237D634;
 	// cmplwi cr6,r6,3
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 3, ctx.xer);
 	// bge cr6,0x8237d634
 	if (!ctx.cr6.lt) goto loc_8237D634;
 	// lwz r11,-27228(r30)
@@ -66,7 +66,7 @@ DEFINE_REX_FUNC(SetFilePointerEx_8237D5D0) {
 	ctx.lr = 0x8237D620;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d6c8
 	if (ctx.cr0.lt) goto loc_8237D6C8;
 	// ld r11,136(r1)
@@ -97,7 +97,7 @@ loc_8237D634:
 	ctx.lr = 0x8237D658;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d6c8
 	if (ctx.cr0.lt) goto loc_8237D6C8;
 	// ld r11,80(r1)
@@ -111,7 +111,7 @@ loc_8237D66C:
 	// std r11,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r11.u64);
 	// cmpdi cr6,r11,0
-	ctx.cr6.Compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
 	// bge cr6,0x8237d684
 	if (!ctx.cr6.lt) goto loc_8237D684;
 	// li r3,131
@@ -142,11 +142,11 @@ loc_8237D684:
 	ctx.lr = 0x8237D6A8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237d6c8
 	if (ctx.cr0.lt) goto loc_8237D6C8;
 	// cmplwi cr6,r28,0
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
 	// beq cr6,0x8237d6c0
 	if (ctx.cr6.eq) goto loc_8237D6C0;
 	// ld r11,80(r1)

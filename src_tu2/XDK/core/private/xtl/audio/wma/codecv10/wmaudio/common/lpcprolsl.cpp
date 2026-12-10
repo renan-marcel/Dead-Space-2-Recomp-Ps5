@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(xWMA__prvNoiseFeedbackFilterDecode) {
 	REX_FUNC_PROLOGUE();
 	uint32_t ea{};
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// extsh r10,r5

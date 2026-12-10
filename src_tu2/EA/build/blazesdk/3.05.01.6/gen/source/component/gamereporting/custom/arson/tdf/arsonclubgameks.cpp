@@ -496,7 +496,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClubGameKeyscopes_NonDerived__ClubRep
 	ctx.lr = 0x82430244;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82430278
@@ -610,7 +610,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClubGameKeyscopes_NonDerived__Offensi
 	ctx.lr = 0x82430304;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82430340
@@ -728,7 +728,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClubGameKeyscopes_NonDerived__PlayerR
 	ctx.lr = 0x824303CC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82430404

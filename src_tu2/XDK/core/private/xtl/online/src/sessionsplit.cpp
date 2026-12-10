@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(XSessionMigrateHost_82A7D578) {
 	// ori r11,r11,59648
 	ctx.r11.u64 = ctx.r11.u64 | 59648;
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82a7d5cc
 	if (!ctx.cr6.lt) goto loc_82A7D5CC;
 	// mr r6,r30
@@ -83,7 +83,7 @@ loc_82A7D5CC:
 	// stw r3,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r3.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x82a7d654
 	if (!ctx.cr0.eq) goto loc_82A7D654;
 	// lwz r11,84(r1)
@@ -118,7 +118,7 @@ loc_82A7D5CC:
 	// stw r3,88(r1)
 	REX_STORE_U32(ctx.r1.u32 + 88, ctx.r3.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x82a7d630
 	if (!ctx.cr0.lt) goto loc_82A7D630;
 	// li r11,1627
@@ -127,7 +127,7 @@ loc_82A7D5CC:
 	goto loc_82A7D650;
 loc_82A7D630:
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x82a7d64c
 	if (!ctx.cr6.eq) goto loc_82A7D64C;
 	// bl 0x8237e1f8
@@ -152,7 +152,7 @@ loc_82A7D654:
 	// lwz r3,84(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a7d664
 	if (ctx.cr6.eq) goto loc_82A7D664;
 	// bl 0x82b07b0c

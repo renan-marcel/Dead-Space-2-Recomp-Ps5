@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(stdext__exception__what) {
 	// lwz r3,4(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lis r11,-32250
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(stdext__exception__Raise) {
 	// lwz r10,3832(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 3832);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82556d60
 	if (ctx.cr6.eq) goto loc_82556D60;
 	// rotlwi r11,r10,0

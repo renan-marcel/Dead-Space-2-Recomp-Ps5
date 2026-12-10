@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(getgmtimebuf_82966D58) {
 	getptd_noexit_8295BDE8(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x82966d8c
 	if (!ctx.cr0.eq) goto loc_82966D8C;
 loc_82966D74:
@@ -56,7 +56,7 @@ loc_82966D8C:
 	// lwz r11,68(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 68);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82966dac
 	if (!ctx.cr6.eq) goto loc_82966DAC;
 	// li r3,36
@@ -67,7 +67,7 @@ loc_82966D8C:
 	// stw r3,68(r31)
 	REX_STORE_U32(ctx.r31.u32 + 68, ctx.r3.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82966d74
 	if (ctx.cr0.eq) goto loc_82966D74;
 loc_82966DAC:

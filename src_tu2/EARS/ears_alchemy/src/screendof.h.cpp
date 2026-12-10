@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,32(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 32);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32256
@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f11,f12
 	ctx.f11.u64 = ctx.f12.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f11,f0
-	ctx.cr6.Compare(ctx.f11.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f11.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,36(r3)
@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,40(r3)
@@ -63,7 +63,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,0(r3)
@@ -77,7 +77,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,4(r3)
@@ -91,7 +91,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,8(r3)
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,12(r3)
@@ -119,7 +119,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,44(r3)
@@ -133,7 +133,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lwz r11,64(r3)
@@ -141,7 +141,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// lwz r10,64(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 64);
 	// cmpw cr6,r11,r10
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// bne cr6,0x824986bc
 	if (!ctx.cr6.eq) goto loc_824986BC;
 	// lwz r11,68(r3)
@@ -149,7 +149,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// lwz r10,68(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 68);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x824986bc
 	if (!ctx.cr6.eq) goto loc_824986BC;
 	// lfs f13,48(r3)
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,52(r3)
@@ -177,7 +177,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,56(r3)
@@ -191,7 +191,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgt cr6,0x824986bc
 	if (ctx.cr6.gt) goto loc_824986BC;
 	// lfs f13,60(r3)
@@ -207,7 +207,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenDof__Params__Equals) {
 	// fabs f10,f11
 	ctx.f10.u64 = ctx.f11.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// ble cr6,0x824986c0
 	if (!ctx.cr6.gt) goto loc_824986C0;
 loc_824986BC:

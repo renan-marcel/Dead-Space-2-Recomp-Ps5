@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaLoadBuffer) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82711cdc
 	if (!ctx.cr6.eq) goto loc_82711CDC;
 	// li r6,0
@@ -132,11 +132,11 @@ DEFINE_REX_FUNC(EARS__Modules__LuaLoadFile) {
 	// li r26,0
 	ctx.r26.s64 = 0;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82724344
 	if (ctx.cr6.eq) goto loc_82724344;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82724344
 	if (ctx.cr6.eq) goto loc_82724344;
 	// lis r11,-32047
@@ -162,7 +162,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaLoadFile) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82724350
 	if (ctx.cr6.eq) goto loc_82724350;
 	// mr r4,r3
@@ -222,7 +222,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaLoadFile) {
 	ctx.lr = 0x82724300;
 	EARS__Framework__RealFileSystem__Close(ctx, base);
 	// cmplw cr6,r23,r31
-	ctx.cr6.Compare<uint32_t>(ctx.r23.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r23.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x82724320
 	if (!ctx.cr6.eq) goto loc_82724320;
 	// mr r6,r24
@@ -240,7 +240,7 @@ DEFINE_REX_FUNC(EARS__Modules__LuaLoadFile) {
 	ctx.r26.s64 = 1;
 loc_82724320:
 	// cmplwi cr6,r27,0
-	ctx.cr6.Compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r27.u32, 0, ctx.xer);
 	// beq cr6,0x82724344
 	if (ctx.cr6.eq) goto loc_82724344;
 	// lwz r11,0(r28)
@@ -270,7 +270,7 @@ loc_82724350:
 	// clrlwi r11,r31,24
 	ctx.r11.u64 = ctx.r31.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82724344
 	if (ctx.cr6.eq) goto loc_82724344;
 	// li r3,1

@@ -21,44 +21,44 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	// lwz r11,16(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lwz r11,20(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplw cr6,r5,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lwz r11,24(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 24);
 	// cmplw cr6,r6,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lwz r11,28(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplw cr6,r7,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lwz r11,32(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 32);
 	// cmplw cr6,r8,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// lfs f0,152(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 152);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,152(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 152);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f0,156(r9)
@@ -68,7 +68,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 156);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f0,160(r9)
@@ -78,7 +78,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 160);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lhz r10,36(r3)
@@ -94,7 +94,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	// rlwinm r5,r5,0,26,24
 	ctx.r5.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0xFFFFFFFFFFFFFFBF;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lbz r10,104(r9)
@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	// extsb r7,r10
 	ctx.r7.s64 = ctx.r10.s8;
 	// cmpw cr6,r7,r8
-	ctx.cr6.Compare<int32_t>(ctx.r7.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r7.s32, ctx.r8.s32, ctx.xer);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f0,188(r9)
@@ -114,7 +114,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 40);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// bne cr6,0x8249be38
 	if (!ctx.cr6.eq) goto loc_8249BE38;
 	// lis r10,-32256
@@ -126,114 +126,114 @@ DEFINE_REX_FUNC(EARS__Alchemy__DecalGroup__DoWeMatch) {
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bne cr6,0x8249bd94
 	if (!ctx.cr6.eq) goto loc_8249BD94;
 	// lfs f12,120(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 120);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beq cr6,0x8249bda8
 	if (ctx.cr6.eq) goto loc_8249BDA8;
 loc_8249BD94:
 	// fcmpu cr6,f13,f0
-	ctx.fpscr.DisableFlushMode();
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.fpscr.disableFlushMode();
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f13,120(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 120);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 loc_8249BDA8:
 	// lfs f13,116(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 116);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bne cr6,0x8249bdc0
 	if (!ctx.cr6.eq) goto loc_8249BDC0;
 	// lfs f12,120(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 120);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beq cr6,0x8249bdd4
 	if (ctx.cr6.eq) goto loc_8249BDD4;
 loc_8249BDC0:
 	// fcmpu cr6,f13,f0
-	ctx.fpscr.DisableFlushMode();
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.fpscr.disableFlushMode();
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f13,120(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 120);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 loc_8249BDD4:
 	// lfs f13,132(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 132);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bne cr6,0x8249bdec
 	if (!ctx.cr6.eq) goto loc_8249BDEC;
 	// lfs f12,136(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 136);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beq cr6,0x8249be00
 	if (ctx.cr6.eq) goto loc_8249BE00;
 loc_8249BDEC:
 	// fcmpu cr6,f13,f0
-	ctx.fpscr.DisableFlushMode();
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.fpscr.disableFlushMode();
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f13,136(r11)
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 136);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 loc_8249BE00:
 	// lfs f13,132(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 132);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bne cr6,0x8249be18
 	if (!ctx.cr6.eq) goto loc_8249BE18;
 	// lfs f12,136(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 136);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beq cr6,0x8249be2c
 	if (ctx.cr6.eq) goto loc_8249BE2C;
 loc_8249BE18:
 	// fcmpu cr6,f13,f0
-	ctx.fpscr.DisableFlushMode();
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.fpscr.disableFlushMode();
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 	// lfs f13,136(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 136);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// beq cr6,0x8249be38
 	if (ctx.cr6.eq) goto loc_8249BE38;
 loc_8249BE2C:

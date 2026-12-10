@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(D3DX__adler32) {
 	// rlwinm r9,r3,16,16,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 16) & 0xFFFF;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82a68400
 	if (!ctx.cr6.eq) goto loc_82A68400;
 	// li r3,1
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(D3DX__adler32) {
 	goto loc_82A6855C;
 loc_82A68400:
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82a68554
 	if (ctx.cr6.eq) goto loc_82A68554;
 	// lis r8,0
@@ -50,7 +50,7 @@ loc_82A68400:
 	ctx.r4.u64 = ctx.r8.u64 | 65521;
 loc_82A68414:
 	// cmplwi cr6,r5,5552
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 5552, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 5552, ctx.xer);
 	// mr r6,r5
 	ctx.r6.u64 = ctx.r5.u64;
 	// blt cr6,0x82a68424
@@ -61,7 +61,7 @@ loc_82A68424:
 	// subf r5,r6,r5
 	ctx.r5.u64 = ctx.r5.u64 - ctx.r6.u64;
 	// cmpwi cr6,r6,16
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 16, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 16, ctx.xer);
 	// blt cr6,0x82a68518
 	if (ctx.cr6.lt) goto loc_82A68518;
 	// rlwinm r8,r6,28,4,31
@@ -184,7 +184,7 @@ loc_82A68440:
 	if (ctx.ctr.u32 != 0) goto loc_82A68440;
 loc_82A68518:
 	// cmpwi cr6,r6,0
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beq cr6,0x82a68534
 	if (ctx.cr6.eq) goto loc_82A68534;
 loc_82A68520:
@@ -195,7 +195,7 @@ loc_82A68520:
 	// addic. r6,r6,-1
 	ctx.xer.ca = ctx.r6.u32 > 0;
 	ctx.r6.s64 = ctx.r6.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// add r10,r8,r10
 	ctx.r10.u64 = ctx.r8.u64 + ctx.r10.u64;
 	// add r9,r9,r10
@@ -216,7 +216,7 @@ loc_82A68534:
 	// subf r9,r7,r9
 	ctx.r9.u64 = ctx.r9.u64 - ctx.r7.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// bne cr6,0x82a68414
 	if (!ctx.cr6.eq) goto loc_82A68414;
 loc_82A68554:

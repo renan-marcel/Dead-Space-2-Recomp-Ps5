@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(VirtualQuery_8237DD18) {
 	ctx.lr = 0x8237DD2C;
 	__imp__NtQueryVirtualMemory(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237dd3c
 	if (ctx.cr0.lt) goto loc_8237DD3C;
 	// li r3,28

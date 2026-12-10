@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(CreateAudioSRC_8238D410) {
 	ctx.lr = 0x8238D430;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238d444
 	if (!ctx.cr6.eq) goto loc_8238D444;
 	// lis r31,-32768
@@ -72,7 +72,7 @@ loc_8238D444:
 	ctx.lr = 0x8238D45C;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238d46c
 	if (ctx.cr0.eq) goto loc_8238D46C;
 	// bl 0x82396f90
@@ -85,7 +85,7 @@ loc_8238D46C:
 	ctx.r3.s64 = 0;
 loc_8238D470:
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238d494
 	if (ctx.cr6.eq) goto loc_8238D494;
 	// li r31,0
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(CreateAudioClip_8238D4A0) {
 	ctx.lr = 0x8238D4C0;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238d4d4
 	if (!ctx.cr6.eq) goto loc_8238D4D4;
 	// lis r31,-32768
@@ -168,7 +168,7 @@ loc_8238D4D4:
 	ctx.lr = 0x8238D4EC;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238d4fc
 	if (ctx.cr0.eq) goto loc_8238D4FC;
 	// bl 0x823975e0
@@ -181,7 +181,7 @@ loc_8238D4FC:
 	ctx.r3.s64 = 0;
 loc_8238D500:
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238d524
 	if (ctx.cr6.eq) goto loc_8238D524;
 	// li r31,0
@@ -240,7 +240,7 @@ DEFINE_REX_FUNC(CreateAudioFilter_8238D530) {
 	ctx.lr = 0x8238D550;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238d564
 	if (!ctx.cr6.eq) goto loc_8238D564;
 	// lis r31,-32768
@@ -264,7 +264,7 @@ loc_8238D564:
 	ctx.lr = 0x8238D57C;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238d58c
 	if (ctx.cr0.eq) goto loc_8238D58C;
 	// bl 0x82397ae0
@@ -277,7 +277,7 @@ loc_8238D58C:
 	ctx.r3.s64 = 0;
 loc_8238D590:
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238d5b4
 	if (ctx.cr6.eq) goto loc_8238D5B4;
 	// li r31,0
@@ -336,7 +336,7 @@ DEFINE_REX_FUNC(CreateAudioFilterMatrixMix_8238D5C0) {
 	ctx.lr = 0x8238D5E0;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238d5f4
 	if (!ctx.cr6.eq) goto loc_8238D5F4;
 	// lis r31,-32768
@@ -360,7 +360,7 @@ loc_8238D5F4:
 	ctx.lr = 0x8238D60C;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238d61c
 	if (ctx.cr0.eq) goto loc_8238D61C;
 	// bl 0x82399248
@@ -373,7 +373,7 @@ loc_8238D61C:
 	ctx.r3.s64 = 0;
 loc_8238D620:
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238d644
 	if (ctx.cr6.eq) goto loc_8238D644;
 	// li r31,0
@@ -432,7 +432,7 @@ DEFINE_REX_FUNC(CreateAudioADPCM_8238D650) {
 	ctx.lr = 0x8238D670;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238d684
 	if (!ctx.cr6.eq) goto loc_8238D684;
 	// lis r31,-32768
@@ -456,7 +456,7 @@ loc_8238D684:
 	ctx.lr = 0x8238D69C;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238d6ac
 	if (ctx.cr0.eq) goto loc_8238D6AC;
 	// bl 0x82399fc0
@@ -469,7 +469,7 @@ loc_8238D6AC:
 	ctx.r3.s64 = 0;
 loc_8238D6B0:
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8238d6d4
 	if (ctx.cr6.eq) goto loc_8238D6D4;
 	// li r31,0

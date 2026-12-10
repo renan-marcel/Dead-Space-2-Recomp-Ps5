@@ -60,7 +60,7 @@ DEFINE_REX_FUNC(Blaze__RpcJobBase__createTdf_Blaze__Util__FetchConfigResponse) {
 	ctx.lr = 0x828CA3F4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828ca414
 	if (ctx.cr6.eq) goto loc_828CA414;
 	// li r4,129
@@ -131,7 +131,7 @@ DEFINE_REX_FUNC(Blaze__RpcJobBase__createTdf_Blaze__Util__UserSettingsLoadAllRes
 	ctx.lr = 0x828CA464;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828ca484
 	if (ctx.cr6.eq) goto loc_828CA484;
 	// li r4,129
@@ -424,7 +424,7 @@ DEFINE_REX_FUNC(Blaze__RpcJobBase__createTdf_Blaze__Util__LocalizeStringsRespons
 	ctx.lr = 0x828CC25C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cc27c
 	if (ctx.cr6.eq) goto loc_828CC27C;
 	// li r4,129
@@ -590,7 +590,7 @@ DEFINE_REX_FUNC(Blaze__RpcJobBase__createTdf_Blaze__Authentication__Entitlements
 	ctx.lr = 0x828CD81C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cd83c
 	if (ctx.cr6.eq) goto loc_828CD83C;
 	// li r4,129
@@ -663,7 +663,7 @@ DEFINE_REX_FUNC(Blaze__RpcJobBase__createTdf_Blaze__Authentication__DecrementUse
 	ctx.lr = 0x828CD88C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x828cd8ac
 	if (ctx.cr6.eq) goto loc_828CD8AC;
 	// li r4,129

@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(XGetOverlappedExtendedError_82A34A50) {
 	// li r3,996
 	ctx.r3.s64 = 996;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a34a64
 	if (!ctx.cr6.eq) goto loc_82A34A64;
 	// b 0x82386228
@@ -32,7 +32,7 @@ loc_82A34A64:
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,997
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 997, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 997, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,24(r11)

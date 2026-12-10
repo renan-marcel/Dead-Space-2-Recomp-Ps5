@@ -112,7 +112,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__AddToSwarmCount) {
 	// clrldi r11,r4,32
 	ctx.r11.u64 = ctx.r4.u64 & 0xFFFFFFFF;
 	// lfs f12,20(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	ctx.f12.f64 = double(temp.f32);
 	// std r11,-16(r1)
@@ -255,7 +255,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__Register) {
 	// lis r8,-32246
 	ctx.r8.s64 = -2113273856;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r9,28(r3)
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__Register) {
 	// lwz r11,13588(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13588);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82772fcc
 	if (ctx.cr6.eq) goto loc_82772FCC;
 	// li r5,-32768
@@ -436,7 +436,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__HandleEvents) {
 	// lwz r11,13588(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13588);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x82773130
 	if (!ctx.cr6.eq) goto loc_82773130;
 	// lis r11,-32044
@@ -448,13 +448,13 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__HandleEvents) {
 	// subf r9,r10,r29
 	ctx.r9.u64 = ctx.r29.u64 - ctx.r10.u64;
 	// cmplwi cr6,r9,100
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 100, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 100, ctx.xer);
 	// ble cr6,0x82773130
 	if (!ctx.cr6.gt) goto loc_82773130;
 	// lis r10,-32256
 	ctx.r10.s64 = -2113929216;
 	// lfs f0,16(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r9,-32038
@@ -490,14 +490,14 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__HandleEvents) {
 	ctx.lr = 0x827730F4;
 	RWS__SendMsg(ctx, base);
 	// lfs f13,16(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f12,20(r31)
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f12
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f12.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f12.f64);
 	// beq cr6,0x8277312c
 	if (ctx.cr6.eq) goto loc_8277312C;
 	// lis r11,-32038
@@ -556,7 +556,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmLuaInterface__GetSwarmCount) {
 	// lwz r11,23496(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 23496);
 	// lfs f1,20(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 20);
 	ctx.f1.f64 = double(temp.f32);
 	// bl 0x829214a0

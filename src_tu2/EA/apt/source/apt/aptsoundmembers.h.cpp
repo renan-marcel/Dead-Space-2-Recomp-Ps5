@@ -20,11 +20,11 @@ DEFINE_REX_FUNC(SoundMembersIndex__in_word_set) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 11, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 11, ctx.xer);
 	// bgt cr6,0x823e8880
 	if (ctx.cr6.gt) goto loc_823E8880;
 	// cmplwi cr6,r4,4
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// blt cr6,0x823e8880
 	if (ctx.cr6.lt) goto loc_823E8880;
 	// add r11,r3,r4
@@ -52,11 +52,11 @@ DEFINE_REX_FUNC(SoundMembersIndex__in_word_set) {
 	// add r11,r11,r4
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r4.u64;
 	// cmpwi cr6,r11,11
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 11, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 11, ctx.xer);
 	// bgt cr6,0x823e8880
 	if (ctx.cr6.gt) goto loc_823E8880;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// blt cr6,0x823e8880
 	if (ctx.cr6.lt) goto loc_823E8880;
 	// lis r9,-32074
@@ -76,7 +76,7 @@ DEFINE_REX_FUNC(SoundMembersIndex__in_word_set) {
 	// extsb r5,r6
 	ctx.r5.s64 = ctx.r6.s8;
 	// cmpw cr6,r7,r5
-	ctx.cr6.Compare<int32_t>(ctx.r7.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r7.s32, ctx.r5.s32, ctx.xer);
 	// bne cr6,0x823e8880
 	if (!ctx.cr6.eq) goto loc_823E8880;
 	// addi r10,r11,1
@@ -89,7 +89,7 @@ loc_823E8854:
 	// lbz r8,0(r10)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r10.u32 + 0);
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// subf r9,r8,r9
 	ctx.r9.u64 = ctx.r9.u64 - ctx.r8.u64;
 	// beq cr6,0x823e8878
@@ -99,12 +99,12 @@ loc_823E8854:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beq cr6,0x823e8854
 	if (ctx.cr6.eq) goto loc_823E8854;
 loc_823E8878:
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 loc_823E8880:

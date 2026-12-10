@@ -24,7 +24,7 @@ loc_8295DC54:
 	// addi r11,r11,2
 	ctx.r11.s64 = ctx.r11.s64 + 2;
 	// cmplwi r10,0
-	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne 0x8295dc54
 	if (!ctx.cr0.eq) goto loc_8295DC54;
 	// subf r11,r3,r11

@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(ChrCntl_IndexLookup_EntryNumFromID_828FE310) {
 	// mr r10,r5
 	ctx.r10.u64 = ctx.r5.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 loc_828FE328:
@@ -46,7 +46,7 @@ loc_828FE328:
 	// lwzx r9,r6,r4
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r6.u32 + ctx.r4.u32);
 	// cmplw cr6,r9,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, ctx.xer);
 	// bge cr6,0x828fe350
 	if (!ctx.cr6.lt) goto loc_828FE350;
 	// mr r8,r11
@@ -60,11 +60,11 @@ loc_828FE354:
 	// addi r11,r8,1
 	ctx.r11.s64 = ctx.r8.s64 + 1;
 	// cmpw cr6,r11,r10
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// bne cr6,0x828fe328
 	if (!ctx.cr6.eq) goto loc_828FE328;
 	// cmpw cr6,r10,r5
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r5.s32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// rlwinm r11,r10,2,0,29
@@ -76,7 +76,7 @@ loc_828FE354:
 	// lwzx r11,r9,r4
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r9.u32 + ctx.r4.u32);
 	// cmplw cr6,r11,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// bltlr cr6
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(ChrCntl_IndexLookup_IndexFromHashedName_828FE390) {
 	ctx.lr = 0x828FE3A8;
 	ChrCntl_IndexLookup_EntryNumFromID_828FE310(ctx, base);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x828fe3c4
 	if (!ctx.cr6.eq) goto loc_828FE3C4;
 	// addi r1,r1,96
@@ -186,7 +186,7 @@ DEFINE_REX_FUNC(ChrCntl_IndexLookup_IndexFromName_828FE3F0) {
 	ctx.lr = 0x828FE41C;
 	ChrCntl_IndexLookup_EntryNumFromID_828FE310(ctx, base);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// beq cr6,0x828fe438
 	if (ctx.cr6.eq) goto loc_828FE438;
 	// rlwinm r11,r3,2,0,29

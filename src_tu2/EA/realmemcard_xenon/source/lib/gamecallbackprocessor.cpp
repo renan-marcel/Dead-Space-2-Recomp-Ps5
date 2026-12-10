@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(RealmcCore__IMessageProcessor__scalar_deleting_destructor) {
 	ctx.r11.s64 = ctx.r11.s64 + 11576;
 	// clrlwi. r10,r4,31
 	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// beq 0x8223eebc
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__scalar_deleting_destructor) 
 	RealmcIface__GameCallbackProcessor__GameCallbackProcessor(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x8223ef20
 	if (ctx.cr0.eq) goto loc_8223EF20;
 	// lis r11,-32024
@@ -609,7 +609,7 @@ loc_8223F184:
 	// lwz r11,28(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8223f220
 	if (!ctx.cr6.eq) goto loc_8223F220;
 	// lis r11,-32024
@@ -1704,7 +1704,7 @@ loc_8223F814:
 	ctx.lr = 0x8223F850;
 	RealmcCore__MessagePtr__MessagePtr(ctx, base);
 	// cmpwi cr6,r29,6
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 6, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 6, ctx.xer);
 	// bne cr6,0x8223f86c
 	if (!ctx.cr6.eq) goto loc_8223F86C;
 	// lwz r3,4(r30)
@@ -1799,11 +1799,11 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__ProcessMessage_8223F878) {
 	// mr r27,r3
 	ctx.r27.u64 = ctx.r3.u64;
 	// cmpwi cr6,r5,1
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
 	// ble cr6,0x8223f910
 	if (!ctx.cr6.gt) goto loc_8223F910;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x8223f910
 	if (ctx.cr6.eq) goto loc_8223F910;
 	// lwz r3,14268(r28)
@@ -1842,7 +1842,7 @@ loc_8223F910:
 	ctx.lr = 0x8223F938;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8223f988
 	if (ctx.cr0.eq) goto loc_8223F988;
 	// lis r11,-32232
@@ -2076,11 +2076,11 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__ProcessMessage_8223FA18) {
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// cmpwi cr6,r5,1
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
 	// ble cr6,0x8223fac0
 	if (!ctx.cr6.gt) goto loc_8223FAC0;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x8223fac0
 	if (ctx.cr6.eq) goto loc_8223FAC0;
 	// lwz r3,14268(r27)
@@ -2098,13 +2098,13 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__ProcessMessage_8223FA18) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_8223FAC0:
 	// cmplwi cr6,r28,1
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 1, ctx.xer);
 	// blt cr6,0x8223fae4
 	if (ctx.cr6.lt) goto loc_8223FAE4;
 	// beq cr6,0x8223fadc
 	if (ctx.cr6.eq) goto loc_8223FADC;
 	// cmplwi cr6,r28,3
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 3, ctx.xer);
 	// bge cr6,0x8223fadc
 	if (!ctx.cr6.lt) goto loc_8223FADC;
 	// li r30,2
@@ -2142,7 +2142,7 @@ loc_8223FAE8:
 	ctx.lr = 0x8223FB10;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8223fb58
 	if (ctx.cr0.eq) goto loc_8223FB58;
 	// lis r11,-32232
@@ -2368,11 +2368,11 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__ProcessMessage_8223FBE8) {
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// cmpwi cr6,r5,1
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 1, ctx.xer);
 	// ble cr6,0x8223fc88
 	if (!ctx.cr6.gt) goto loc_8223FC88;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x8223fc88
 	if (ctx.cr6.eq) goto loc_8223FC88;
 	// lwz r3,14268(r27)
@@ -2390,13 +2390,13 @@ DEFINE_REX_FUNC(RealmcIface__GameCallbackProcessor__ProcessMessage_8223FBE8) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_8223FC88:
 	// cmplwi cr6,r28,1
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 1, ctx.xer);
 	// blt cr6,0x8223fcac
 	if (ctx.cr6.lt) goto loc_8223FCAC;
 	// beq cr6,0x8223fca4
 	if (ctx.cr6.eq) goto loc_8223FCA4;
 	// cmplwi cr6,r28,3
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 3, ctx.xer);
 	// bge cr6,0x8223fca4
 	if (!ctx.cr6.lt) goto loc_8223FCA4;
 	// li r30,2
@@ -2434,7 +2434,7 @@ loc_8223FCB0:
 	ctx.lr = 0x8223FCD8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8223fd20
 	if (ctx.cr0.eq) goto loc_8223FD20;
 	// lis r11,-32232

@@ -85,7 +85,7 @@ loc_82A6AD20:
 	// extsh r4,r4
 	ctx.r4.s64 = ctx.r4.s16;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bne cr6,0x82a6adc0
 	if (!ctx.cr6.eq) goto loc_82A6ADC0;
 	// lhz r8,-110(r10)
@@ -388,7 +388,7 @@ loc_82A6AF78:
 	// or r5,r5,r30
 	ctx.r5.u64 = ctx.r5.u64 | ctx.r30.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// bne cr6,0x82a6aff4
 	if (!ctx.cr6.eq) goto loc_82A6AFF4;
 	// lwz r8,32(r10)

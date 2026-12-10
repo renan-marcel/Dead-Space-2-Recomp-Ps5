@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(RemoveDirectoryA_8237DA80) {
 	ctx.lr = 0x8237DAB0;
 	RtlRemoveDirectory_8237DF40(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237dac0
 	if (ctx.cr0.lt) goto loc_8237DAC0;
 	// li r3,1

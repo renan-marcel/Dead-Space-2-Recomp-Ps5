@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(hkpSimpleContactConstraintAtomUtil__copyContents) {
 	// lbz r5,10(r4)
 	ctx.r5.u64 = REX_LOAD_U8(ctx.r4.u32 + 10);
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// addi r11,r11,48
 	ctx.r11.s64 = ctx.r11.s64 + 48;
 	// beq cr6,0x822e95cc
@@ -202,22 +202,22 @@ DEFINE_REX_FUNC(hkpSimpleContactConstraintAtomUtil__copyContents) {
 loc_822E9570:
 	// lvx128 v0,r0,r10
 	ea = (ctx.r10.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// mr r7,r11
 	ctx.r7.u64 = ctx.r11.u64;
 	// stvx128 v0,r0,r6
 	ea = (ctx.r6.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// cmpwi cr6,r29,0
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// lvx128 v13,r10,r9
 	ea = (ctx.r10.u32 + ctx.r9.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// addi r10,r10,32
 	ctx.r10.s64 = ctx.r10.s64 + 32;
 	// stvx128 v13,r6,r8
 	ea = (ctx.r6.u32 + ctx.r8.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v13.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v13.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// addi r6,r6,32
 	ctx.r6.s64 = ctx.r6.s64 + 32;
 	// ble cr6,0x822e95ac
@@ -244,7 +244,7 @@ loc_822E95AC:
 	// add r30,r5,r30
 	ctx.r30.u64 = ctx.r5.u64 + ctx.r30.u64;
 	// cmpw cr6,r31,r9
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, ctx.r9.s32, ctx.xer);
 	// add r11,r5,r11
 	ctx.r11.u64 = ctx.r5.u64 + ctx.r11.u64;
 	// li r9,16
@@ -291,11 +291,11 @@ DEFINE_REX_FUNC(hkpSimpleContactConstraintAtomUtil__expandOne) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmpw cr6,r30,r10
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r10.s32, ctx.xer);
 	// blt cr6,0x822e965c
 	if (ctx.cr6.lt) goto loc_822E965C;
 	// cmpwi cr6,r30,2
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, 2, ctx.xer);
 	// mr r11,r30
 	ctx.r11.u64 = ctx.r30.u64;
 	// bgt cr6,0x822e960c
@@ -308,7 +308,7 @@ loc_822E960C:
 	// rlwinm r3,r11,1,0,30
 	ctx.r3.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 1) & 0xFFFFFFFE;
 	// cmpw cr6,r3,r6
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r6.s32, ctx.xer);
 	// blt cr6,0x822e9620
 	if (ctx.cr6.lt) goto loc_822E9620;
 	// mr r3,r6
@@ -374,7 +374,7 @@ loc_822E965C:
 	// addic. r10,r8,-1
 	ctx.xer.ca = ctx.r8.u32 > 0;
 	ctx.r10.s64 = ctx.r8.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// addi r11,r9,48
 	ctx.r11.s64 = ctx.r9.s64 + 48;
 	// blt 0x822e96b0
@@ -382,7 +382,7 @@ loc_822E965C:
 	// addic. r10,r10,1
 	ctx.xer.ca = ctx.r10.u32 > 4294967294;
 	ctx.r10.s64 = ctx.r10.s64 + 1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// addi r11,r11,-4
 	ctx.r11.s64 = ctx.r11.s64 + -4;
 	// li r9,0
@@ -441,7 +441,7 @@ DEFINE_REX_FUNC(hkpSimpleContactConstraintAtomUtil__optimizeCapacity) {
 	// rlwinm r9,r10,1,0,30
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 1) & 0xFFFFFFFE;
 	// cmpw cr6,r9,r11
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r11.s32, ctx.xer);
 	// bgt cr6,0x822e9738
 	if (ctx.cr6.gt) goto loc_822E9738;
 	// rlwinm r3,r11,31,1,31

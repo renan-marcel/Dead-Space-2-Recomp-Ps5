@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(initmbctable_82967408) {
 	// lwz r10,20940(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 20940);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x8296742c
 	if (!ctx.cr6.eq) goto loc_8296742C;
 	// lis r8,-32026

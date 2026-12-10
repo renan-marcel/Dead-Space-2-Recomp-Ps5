@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(CreateMutexA_82A35FC8) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82a35ff8
 	if (ctx.cr6.eq) goto loc_82A35FF8;
 	// addi r4,r1,88
@@ -60,13 +60,13 @@ loc_82A35FFC:
 	ctx.lr = 0x82A36008;
 	__imp__NtCreateMutant(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a36030
 	if (ctx.cr0.lt) goto loc_82A36030;
 	// lis r11,16384
 	ctx.r11.s64 = 1073741824;
 	// cmpw cr6,r3,r11
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, ctx.r11.s32, ctx.xer);
 	// li r3,183
 	ctx.r3.s64 = 183;
 	// beq cr6,0x82a36024

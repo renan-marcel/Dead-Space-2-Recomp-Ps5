@@ -220,7 +220,7 @@ DEFINE_REX_FUNC(SM_AptPrimNonTexturedInColorClass__Activate) {
 	// lbz r11,176(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 176);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x824c4574
 	if (ctx.cr6.eq) goto loc_824C4574;
 	// addi r3,r31,160

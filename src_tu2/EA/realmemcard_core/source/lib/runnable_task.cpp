@@ -84,13 +84,13 @@ DEFINE_REX_FUNC(RealmcCore__IRunnableTask__Starting) {
 	// addi r3,r31,12
 	ctx.r3.s64 = ctx.r31.s64 + 12;
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x8228f824
 	if (!ctx.cr6.lt) goto loc_8228F824;
 	// addi r11,r4,4
 	ctx.r11.s64 = ctx.r4.s64 + 4;
 	// cmplwi r4,0
-	ctx.cr0.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r11,4(r3)
 	REX_STORE_U32(ctx.r3.u32 + 4, ctx.r11.u32);
 	// beq 0x8228f82c
@@ -174,7 +174,7 @@ DEFINE_REX_FUNC(RealmcCore__IRunnableTask__operator) {
 	ctx.r10.s64 = -2112356352;
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// addi r23,r11,12844
 	ctx.r23.s64 = ctx.r11.s64 + 12844;
 	// addi r22,r10,13020
@@ -399,13 +399,13 @@ loc_8228F9B8:
 	// lwz r11,20(r28)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r28.u32 + 20);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x8228fa20
 	if (!ctx.cr6.lt) goto loc_8228FA20;
 	// addi r11,r4,4
 	ctx.r11.s64 = ctx.r4.s64 + 4;
 	// cmplwi r4,0
-	ctx.cr0.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r11,4(r3)
 	REX_STORE_U32(ctx.r3.u32 + 4, ctx.r11.u32);
 	// beq 0x8228fa28
@@ -466,7 +466,7 @@ loc_8228FA28:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// beq 0x8228fad0
 	if (ctx.cr0.eq) goto loc_8228FAD0;
 	// lwz r28,12(r31)
@@ -630,7 +630,7 @@ loc_8228FADC:
 loc_8228FB74:
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bne 0x8228f9b8
 	if (!ctx.cr0.eq) goto loc_8228F9B8;
 	// lwz r31,12(r31)
@@ -721,7 +721,7 @@ DEFINE_REX_FUNC(RealmcCore__IRunnableTask__InvokeSynchronously) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// beq 0x8228fc68
 	if (ctx.cr0.eq) goto loc_8228FC68;
 	// lwz r29,12(r31)
@@ -973,7 +973,7 @@ DEFINE_REX_FUNC(RealmcCore__IRunnableTask__Finishing) {
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq 0x8228fdf4
 	if (ctx.cr0.eq) goto loc_8228FDF4;
 	// lwz r29,12(r30)
@@ -1140,7 +1140,7 @@ DEFINE_REX_FUNC(RealmcCore__IRunnableTask__SendMessage) {
 	// mr r28,r6
 	ctx.r28.u64 = ctx.r6.u64;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x8228fe8c
 	if (ctx.cr6.eq) goto loc_8228FE8C;
 	// li r11,-1
@@ -1174,7 +1174,7 @@ loc_8228FE8C:
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x8228ff08
 	if (ctx.cr6.eq) goto loc_8228FF08;
 	// lis r10,-32232
@@ -1240,7 +1240,7 @@ loc_8228FF08:
 	// lbz r11,25(r30)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r30.u32 + 25);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x8228ff38
 	if (!ctx.cr0.eq) goto loc_8228FF38;
 	// mr r4,r29
@@ -1290,7 +1290,7 @@ loc_8228FF38:
 	ctx.lr = 0x8228FF7C;
 	RealmcCore__MessagePtr__MessagePtr(ctx, base);
 	// cmplwi cr6,r28,0
-	ctx.cr6.Compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r28.u32, 0, ctx.xer);
 	// beq cr6,0x8228ff90
 	if (ctx.cr6.eq) goto loc_8228FF90;
 	// bl 0x8237bfd0

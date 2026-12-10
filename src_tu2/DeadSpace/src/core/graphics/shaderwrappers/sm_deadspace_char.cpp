@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(SM_deadspace_char__Activate) {
 	// lwz r4,156(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 156);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822bc7dc
 	if (ctx.cr6.eq) goto loc_822BC7DC;
 	// lis r11,-32043
@@ -62,7 +62,7 @@ loc_822BC7DC:
 	// lwz r4,160(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 160);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822bc804
 	if (ctx.cr6.eq) goto loc_822BC804;
 	// lis r11,-32044
@@ -72,7 +72,7 @@ loc_822BC7DC:
 	// lis r10,-32077
 	ctx.r10.s64 = -2102198272;
 	// lfs f0,30064(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 30064);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,16412(r10)
@@ -1111,11 +1111,11 @@ DEFINE_REX_FUNC(SM_deadspace_char_tint__ActivateMesh) {
 	// lwz r4,164(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 164);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bcecc
 	if (!ctx.cr6.eq) goto loc_822BCECC;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822bcf04
 	if (ctx.cr6.eq) goto loc_822BCF04;
 	// lis r11,-32251
@@ -1123,7 +1123,7 @@ DEFINE_REX_FUNC(SM_deadspace_char_tint__ActivateMesh) {
 	// lis r10,-32256
 	ctx.r10.s64 = -2113929216;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2956(r10)
@@ -1142,13 +1142,13 @@ DEFINE_REX_FUNC(SM_deadspace_char_tint__ActivateMesh) {
 	goto loc_822BCEF4;
 loc_822BCECC:
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822bcf04
 	if (ctx.cr6.eq) goto loc_822BCF04;
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)
@@ -1171,7 +1171,7 @@ loc_822BCECC:
 	REX_STORE_U32(ctx.r1.u32 + 92, temp.u32);
 loc_822BCEF4:
 	// stfs f13,84(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f13.f64);
 	REX_STORE_U32(ctx.r1.u32 + 84, temp.u32);
 	// addi r5,r1,80

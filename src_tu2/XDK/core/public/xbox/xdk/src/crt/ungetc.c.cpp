@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(ungetc_8295E440) {
 	temp.u8 = (~ctx.r11.u32 + ctx.r4.u32 < ~ctx.r11.u32) | (~ctx.r11.u32 + ctx.r4.u32 + ctx.xer.ca < ctx.xer.ca);
 	ctx.r11.u64 = ~ctx.r11.u64 + ctx.r4.u64 + ctx.xer.ca;
 	ctx.xer.ca = temp.u8;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x8295e480
 	if (!ctx.cr0.eq) goto loc_8295E480;
 	// bl 0x8295e1b0

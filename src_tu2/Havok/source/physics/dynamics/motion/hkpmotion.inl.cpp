@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(hkpMotion__setWorldSelectFlagsNeg) {
 	// clrlwi r9,r11,30
 	ctx.r9.u64 = ctx.r11.u32 & 0x3;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822bfa00
 	if (!ctx.cr6.lt) goto loc_822BFA00;
 	// not r10,r4
@@ -38,7 +38,7 @@ loc_822BFA00:
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 14) & 0xFFFFC000;
 loc_822BFA04:
 	// cmpw cr6,r6,r11
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, ctx.r11.s32, ctx.xer);
 	// bge cr6,0x822bfa18
 	if (!ctx.cr6.lt) goto loc_822BFA18;
 	// not r11,r5
@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(hkpMotion__enableDeactivation) {
 	// clrlwi r11,r4,24
 	ctx.r11.u64 = ctx.r4.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822ddef0
 	if (ctx.cr6.eq) goto loc_822DDEF0;
 	// clrlwi r11,r5,28
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(hkpMotion__enableDeactivation) {
 	// stb r11,9(r3)
 	REX_STORE_U8(ctx.r3.u32 + 9, ctx.r11.u8);
 	// cmplw cr6,r9,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// bge cr6,0x822ddeb0
 	if (!ctx.cr6.lt) goto loc_822DDEB0;
 	// not r10,r6
@@ -109,7 +109,7 @@ loc_822DDEB0:
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r6.u32 | (ctx.r6.u64 << 32), 14) & 0xFFFFC000;
 loc_822DDEB4:
 	// cmpw cr6,r8,r11
-	ctx.cr6.Compare<int32_t>(ctx.r8.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r8.s32, ctx.r11.s32, ctx.xer);
 	// bge cr6,0x822ddec8
 	if (!ctx.cr6.lt) goto loc_822DDEC8;
 	// not r11,r7

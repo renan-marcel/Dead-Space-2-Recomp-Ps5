@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__TI_sRead) {
 	// lwz r8,12(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x82560f5c
 	if (!ctx.cr6.lt) goto loc_82560F5C;
 	// lwz r8,8(r11)
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__TI_vInitOnce) {
 	// std r10,88(r1)
 	REX_STORE_U64(ctx.r1.u32 + 88, ctx.r10.u64);
 	// lfd f0,88(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 88);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -152,7 +152,7 @@ loc_82560FFC:
 	// rotlwi r7,r7,0
 	ctx.r7.u64 = __builtin_rotateleft32(ctx.r7.u32, 0);
 	// cmplw cr6,r7,r6
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r6.u32, ctx.xer);
 	// bge cr6,0x8256102c
 	if (!ctx.cr6.lt) goto loc_8256102C;
 	// lwz r6,8(r9)
@@ -210,7 +210,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_FRAMES_PER_SEC) {
 	// lis r10,-32043
 	ctx.r10.s64 = -2099970048;
 	// lfs f0,9476(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9476);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,6696(r10)
@@ -235,7 +235,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_SECONDS_PER_FIELD)
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_SECONDS_PER_FRAME)
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,6696(r10)
@@ -297,7 +297,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_SECONDS_PER_FRAME_
 	// lis r8,-32043
 	ctx.r8.s64 = -2099970048;
 	// lfs f0,6696(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 6696);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,16132(r10)
@@ -332,7 +332,7 @@ DEFINE_REX_FUNC(EARS__DebugTools__dynamic_initializer_for__TI_TICKS_PER_FRAME) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,2492(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2492);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,6696(r10)

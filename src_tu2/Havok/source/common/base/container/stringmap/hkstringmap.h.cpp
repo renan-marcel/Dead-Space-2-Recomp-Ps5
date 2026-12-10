@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(hkStringMap_hkDynamicClassNameRegistry__get) {
 	ctx.lr = 0x82971E34;
 	hkCachedHashMap_hkStringMapOperations__get(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82971e58
 	if (!ctx.cr6.eq) goto loc_82971E58;
 	// lwz r11,80(r1)

@@ -59,15 +59,15 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__CheckTransition) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r6,30
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 30, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 30, ctx.xer);
 	// beq cr6,0x82865a5c
 	if (ctx.cr6.eq) goto loc_82865A5C;
 	// cmplwi cr6,r6,31
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 31, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 31, ctx.xer);
 	// beq cr6,0x82865a14
 	if (ctx.cr6.eq) goto loc_82865A14;
 	// cmplwi cr6,r6,32
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 32, ctx.xer);
 	// beq cr6,0x82865a04
 	if (ctx.cr6.eq) goto loc_82865A04;
 	// bl 0x827c1b80
@@ -99,7 +99,7 @@ loc_82865A14:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x82865a80
 	if (!ctx.cr6.eq) goto loc_82865A80;
 	// lwz r3,108(r31)
@@ -110,13 +110,13 @@ loc_82865A14:
 	// lis r11,-32244
 	ctx.r11.s64 = -2113142784;
 	// lfs f0,-31288(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -31288);
 	ctx.f0.f64 = double(temp.f32);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// fcmpu cr6,f1,f0
-	ctx.cr6.Compare(ctx.f1.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f1.f64, ctx.f0.f64);
 	// blt cr6,0x82865a54
 	if (ctx.cr6.lt) goto loc_82865A54;
 	// li r11,0
@@ -199,7 +199,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__DividerCoreDeathSM) {
 	// lwz r11,72(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 72);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bne cr6,0x828709e0
@@ -302,7 +302,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__HandleStateMessage) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r7,22
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
 	// beq cr6,0x82870a94
 	if (ctx.cr6.eq) goto loc_82870A94;
 	// bl 0x827c17e8
@@ -334,7 +334,7 @@ loc_82870A94:
 	// rlwinm r10,r11,30,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 30) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82870ad4
 	if (!ctx.cr6.eq) goto loc_82870AD4;
 	// lis r11,-32047
@@ -354,7 +354,7 @@ loc_82870AD4:
 	// rlwinm r10,r11,29,31,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 29) & 0x1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82870af0
 	if (ctx.cr6.eq) goto loc_82870AF0;
 	// li r4,0
@@ -408,7 +408,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	ctx.lr = 0x8287F6E8;
 	__savegprlr_29(ctx, base);
 	// stfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
 	// stwu r1,-160(r1)
 	ea = -160 + ctx.r1.u32;
@@ -435,7 +435,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	ctx.lr = 0x8287F714;
 	EARS__StateMachineSys__StateMachineManager__GetStateTableFromID(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8287f93c
 	if (!ctx.cr6.eq) goto loc_8287F93C;
 	// bl 0x822b5fc0
@@ -520,7 +520,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	// ori r4,r4,50002
 	ctx.r4.u64 = ctx.r4.u64 | 50002;
 	// lfs f31,21368(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 21368);
 	ctx.f31.f64 = double(temp.f32);
 	// li r6,1
@@ -553,7 +553,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// li r6,1
 	ctx.r6.s64 = 1;
@@ -614,7 +614,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// lis r4,25553
 	ctx.r4.s64 = 1674641408;
@@ -677,7 +677,7 @@ DEFINE_REX_FUNC(EA__DividerCoreDeathSM__BuildStateTable) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// li r7,0
 	ctx.r7.s64 = 0;
@@ -748,7 +748,7 @@ loc_8287F93C:
 	// addi r1,r1,160
 	ctx.r1.s64 = ctx.r1.s64 + 160;
 	// lfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
 	// b 0x8295674c
 	__restgprlr_29(ctx, base);

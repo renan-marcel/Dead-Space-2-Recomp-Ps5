@@ -252,7 +252,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__PlayerReport__create) {
 	ctx.lr = 0x8242F21C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f25c
 	if (ctx.cr0.eq) goto loc_8242F25C;
 	// li r10,1
@@ -345,7 +345,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__GameAttributes__create) {
 	ctx.lr = 0x8242F2BC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f2ec
 	if (ctx.cr0.eq) goto loc_8242F2EC;
 	// li r10,1
@@ -430,7 +430,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__OffensiveStats__create) {
 	ctx.lr = 0x8242F34C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f388
 	if (ctx.cr0.eq) goto loc_8242F388;
 	// li r10,1
@@ -521,7 +521,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__DefensiveStats__create) {
 	ctx.lr = 0x8242F3E4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f420
 	if (ctx.cr0.eq) goto loc_8242F420;
 	// li r10,1
@@ -614,7 +614,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__AthleteReport__create) {
 	ctx.lr = 0x8242F47C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242f4ec
 	if (ctx.cr0.eq) goto loc_8242F4EC;
 	// lis r10,-32252
@@ -763,7 +763,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonLeague__Report__create) {
 	ctx.lr = 0x8243AD10;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243ad24
 	if (ctx.cr0.eq) goto loc_8243AD24;
 	// mr r4,r31

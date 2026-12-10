@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(hkTypedUnion__setSimple) {
 	// lhz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r3.u32 + 8);
 	// cmplwi cr6,r11,64
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 64, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 64, ctx.xer);
 	// bgt cr6,0x82333618
 	if (ctx.cr6.gt) goto loc_82333618;
 	// stw r30,0(r31)

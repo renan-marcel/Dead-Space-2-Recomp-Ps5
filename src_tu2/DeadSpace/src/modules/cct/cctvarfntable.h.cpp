@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__CCTBlendComponent__MakeNew) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a7ad0
 	if (ctx.cr6.eq) goto loc_822A7AD0;
 loc_822A7A90:
@@ -61,7 +61,7 @@ loc_822A7A90:
 	// addi r9,r10,-12832
 	ctx.r9.s64 = ctx.r10.s64 + -12832;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r9,0(r31)
@@ -104,7 +104,7 @@ loc_822A7AD0:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a7a90
 	if (!ctx.cr6.eq) goto loc_822A7A90;
 	// addi r1,r1,128

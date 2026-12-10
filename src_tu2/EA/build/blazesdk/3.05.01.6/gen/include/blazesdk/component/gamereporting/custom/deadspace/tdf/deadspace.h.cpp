@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__DeadSpace__PlayerReport__create) {
 	ctx.lr = 0x8242FC64;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fca8
 	if (ctx.cr0.eq) goto loc_8242FCA8;
 	// li r10,1
@@ -154,7 +154,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__DeadSpace__Report__create) {
 	ctx.lr = 0x8243B220;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243b234
 	if (ctx.cr0.eq) goto loc_8243B234;
 	// mr r4,r31

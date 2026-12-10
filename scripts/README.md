@@ -10,11 +10,7 @@ Execute o script a partir da raiz do repositório com PowerShell 7.2 ou superior
 .\scripts\Build-DeadSpace2-PS5.ps1 -Distro Ubuntu-24.04 -BuildOnly -Jobs 6
 ```
 
-Na primeira execução, o script instala os pacotes APT ausentes e pode pedir a senha do `sudo` no WSL. Ele prepara o PS5_PayloadSDK, o RADV Release, o runtime do PS5_Vulkan, o ReXGlue Prospero e o título. Use `-SkipApt` se as ferramentas já estiverem instaladas manualmente.
-
-As dependências ficam num cache global no Linux, `~/.cache/ps5-deps`, que outros builds e projetos podem reaproveitar. Para usar outro local, defina `PS5_DEPS_HOME` ou passe `-DepsCache`. Cada entrada leva a revisão no nome: `sdk`, `PS5_Vulkan`, `PS5_Mesa` e `radv/<Mesa>-sdk<SDK>-release`. O RADV só é compilado de novo quando a revisão do Mesa, fixada pelo PS5_Vulkan, ou a do PS5_PayloadSDK muda. O build do ReXGlue e do título continua em `~/.cache/ds2-ps5`.
-
-Cada etapa do build começa com `==> [hora | total] nome da etapa` e, ao terminar, informa quanto tempo levou. As compilações mostram o progresso do Ninja (`[feitos/total porcentagem | segundos]`). A saída completa do Mesa vai para o log indicado na etapa do RADV, e o terminal mostra `RADV [feitos/total %]` a cada 2%.
+Na primeira execução, o script instala os pacotes APT ausentes e pode pedir a senha do `sudo` no WSL. Ele prepara o PS5_PayloadSDK, o RADV Release, o runtime do PS5_Vulkan, o ReXGlue Prospero e o título. O cache de compilação fica em `~/.cache/ds2-ps5` por padrão. Use `-SkipApt` se as ferramentas já estiverem instaladas manualmente.
 
 Em um Linux x64 com as dependências instaladas e PowerShell disponível, rode `pwsh -NoProfile -File ./scripts/Build-DeadSpace2-PS5.ps1 -BuildOnly -SkipApt -Jobs 6`. Consulte o [guia do port para PS5](../docs/PS5.md) para conferir a toolchain.
 

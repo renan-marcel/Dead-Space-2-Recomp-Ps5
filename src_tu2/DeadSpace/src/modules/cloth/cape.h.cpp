@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Modules__CapeComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a1fb8
 	if (ctx.cr6.eq) goto loc_822A1FB8;
 loc_822A1FA8:
@@ -74,7 +74,7 @@ loc_822A1FB8:
 	ctx.lr = 0x822A1FD8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a1fa8
 	if (!ctx.cr6.eq) goto loc_822A1FA8;
 loc_822A1FE0:
@@ -119,7 +119,7 @@ DEFINE_REX_FUNC(EARS__Modules__Cape__Factory) {
 	ctx.lr = 0x822A6C4C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a6c74
 	if (ctx.cr6.eq) goto loc_822A6C74;
 	// li r5,16384
@@ -199,7 +199,7 @@ DEFINE_REX_FUNC(EARS__Modules__CapeComponent__CapeConstructParams__CapeConstruct
 	// stw r11,208(r31)
 	REX_STORE_U32(ctx.r31.u32 + 208, ctx.r11.u32);
 	// lfs f0,2956(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r10,228(r31)

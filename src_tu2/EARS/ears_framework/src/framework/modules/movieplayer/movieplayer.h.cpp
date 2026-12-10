@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MoviePlayParameters__Reset) {
 	// addi r3,r31,176
 	ctx.r3.s64 = ctx.r31.s64 + 176;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,16(r31)
@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MoviePlayParameters__Reset) {
 	// lwz r11,23428(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 23428);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8252a144
 	if (ctx.cr6.eq) goto loc_8252A144;
 	// lwz r11,4(r11)
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MoviePlayParameters__MoviePlayParamete
 	// stw r10,36(r3)
 	REX_STORE_U32(ctx.r3.u32 + 36, ctx.r10.u32);
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r10,40(r3)
@@ -269,7 +269,7 @@ loc_8252A530:
 	REX_STORE_U8(ea, ctx.r10.u8);
 	ctx.r9.u32 = ea;
 	// stfs f0,20(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r11.u32 + 20, temp.u32);
 	// stfs f0,24(r11)
@@ -394,7 +394,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MoviePlayParameters__AddPositioning3DT
 	// rlwimi r11,r10,6,25,27
 	ctx.r11.u64 = (__builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 6) & 0x70) | (ctx.r11.u64 & 0xFFFFFFFFFFFFFF8F);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// rlwimi r11,r10,6,21,21
 	ctx.r11.u64 = (__builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 6) & 0x400) | (ctx.r11.u64 & 0xFFFFFFFFFFFFFBFF);
 	// stw r11,0(r3)
@@ -404,7 +404,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MoviePlayParameters__AddPositioning3DT
 	// lwz r11,1968(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 1968);
 	// cmplwi cr6,r11,16
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// bge cr6,0x8286312c
 	if (!ctx.cr6.lt) goto loc_8286312C;
 	// mulli r11,r11,112

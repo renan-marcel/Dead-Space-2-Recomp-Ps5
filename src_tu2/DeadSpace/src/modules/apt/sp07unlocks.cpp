@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(EARS__Apt__SP07Unlocks__HandleInput) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmpwi cr6,r4,13
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 13, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 13, ctx.xer);
 	// bne cr6,0x82604600
 	if (!ctx.cr6.eq) goto loc_82604600;
 	// lis r11,-32040
@@ -94,7 +94,7 @@ DEFINE_REX_FUNC(EARS__Apt__SP07Unlocks__HandleInput) {
 	// lwz r11,-296(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -296);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82604600
 	if (ctx.cr6.eq) goto loc_82604600;
 	// lwz r10,2592(r11)
@@ -152,7 +152,7 @@ DEFINE_REX_FUNC(EARS__Apt__SP07Unlocks__Show) {
 	// li r30,1
 	ctx.r30.s64 = 1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8261e2bc
 	if (ctx.cr6.eq) goto loc_8261E2BC;
 	// lwz r11,0(r3)

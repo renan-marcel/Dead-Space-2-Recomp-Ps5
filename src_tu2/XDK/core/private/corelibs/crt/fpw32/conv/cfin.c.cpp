@@ -61,7 +61,7 @@ DEFINE_REX_FUNC(fltin2_829603D8) {
 	ctx.r31.u64 = ctx.r3.u64;
 	// rlwinm. r11,r3,0,29,29
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 0) & 0x4;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82960434
 	if (ctx.cr0.eq) goto loc_82960434;
 	// li r30,512
@@ -82,11 +82,11 @@ loc_82960434:
 	ld12tod_82967438(ctx, base);
 	// rlwinm. r11,r31,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 0) & 0x2;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82960450
 	if (!ctx.cr0.eq) goto loc_82960450;
 	// cmpwi cr6,r3,1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// bne cr6,0x82960454
 	if (!ctx.cr6.eq) goto loc_82960454;
 loc_82960450:
@@ -95,11 +95,11 @@ loc_82960450:
 loc_82960454:
 	// clrlwi. r11,r31,31
 	ctx.r11.u64 = ctx.r31.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82960464
 	if (!ctx.cr0.eq) goto loc_82960464;
 	// cmpwi cr6,r3,2
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
 	// bne cr6,0x82960468
 	if (!ctx.cr6.eq) goto loc_82960468;
 loc_82960464:

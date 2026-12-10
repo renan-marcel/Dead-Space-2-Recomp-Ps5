@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(hkpAllCdPointCollector__hkpAllCdPointCollector) {
 	// rlwinm r9,r11,0,0,0
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bne cr6,0x825c8620
 	if (!ctx.cr6.eq) goto loc_825C8620;
 	// clrlwi r10,r11,2

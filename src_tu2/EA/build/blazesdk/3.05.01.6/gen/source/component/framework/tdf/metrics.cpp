@@ -643,7 +643,7 @@ DEFINE_REX_FUNC(Blaze__ClientInfo__clone) {
 	ctx.lr = 0x824211E8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82421200
 	if (ctx.cr0.eq) goto loc_82421200;
 	// mr r4,r31
@@ -746,7 +746,7 @@ DEFINE_REX_FUNC(Blaze__ClientMetrics__clone) {
 	ctx.lr = 0x82421298;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x824212b0
 	if (ctx.cr0.eq) goto loc_824212B0;
 	// mr r4,r31

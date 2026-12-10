@@ -26,7 +26,7 @@ DEFINE_REX_FUNC(RtlCheckStack_8295C150) {
 	// srawi. r0,r0,12
 	ctx.xer.ca = (ctx.r0.s32 < 0) & ((ctx.r0.u32 & 0xFFF) != 0);
 	ctx.r0.s64 = ctx.r0.s32 >> 12;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// blelr 
 	if (!ctx.cr0.gt) return;
 	// mr r11,r1
@@ -61,7 +61,7 @@ DEFINE_REX_FUNC(RtlCheckStack_0x4_8295C154) {
 	// srawi. r0,r0,12
 	ctx.xer.ca = (ctx.r0.s32 < 0) & ((ctx.r0.u32 & 0xFFF) != 0);
 	ctx.r0.s64 = ctx.r0.s32 >> 12;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// blelr 
 	if (!ctx.cr0.gt) return;
 	// mr r11,r1

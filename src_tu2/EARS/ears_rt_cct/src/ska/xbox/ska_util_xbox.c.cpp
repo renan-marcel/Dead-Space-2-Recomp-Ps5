@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(SKAUtil_8BitExpandAngles_R_829051D8) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// extsw r9,r6
 	ctx.r9.s64 = ctx.r6.s32;
@@ -154,7 +154,7 @@ DEFINE_REX_FUNC(SKAUtil_8BitExpandAngles_P_82905288) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// std r5,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r5.u64);
@@ -261,7 +261,7 @@ DEFINE_REX_FUNC(SKAUtil_8BitExpandAngles_Y_82905338) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// extsw r9,r6
 	ctx.r9.s64 = ctx.r6.s32;
@@ -368,7 +368,7 @@ DEFINE_REX_FUNC(SKAUtil_8BitExpandAngles_RPY_829053E8) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// lhz r7,2(r5)
 	ctx.r7.u64 = REX_LOAD_U16(ctx.r5.u32 + 2);
@@ -497,7 +497,7 @@ DEFINE_REX_FUNC(SKAUtil_16BitExpandAngles_R_829054C8) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// std r5,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r5.u64);
@@ -592,7 +592,7 @@ DEFINE_REX_FUNC(SKAUtil_16BitExpandAngles_P_82905560) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// std r5,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r5.u64);
@@ -687,7 +687,7 @@ DEFINE_REX_FUNC(SKAUtil_16BitExpandAngles_Y_829055F8) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// std r5,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r5.u64);
@@ -782,7 +782,7 @@ DEFINE_REX_FUNC(SKAUtil_16BitExpandAngles_RPY_82905690) {
 	// std r7,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r7.u64);
 	// lfd f12,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// std r5,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r5.u64);

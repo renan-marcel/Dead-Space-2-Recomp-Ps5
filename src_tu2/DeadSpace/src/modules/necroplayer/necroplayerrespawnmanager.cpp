@@ -115,13 +115,13 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x827f8b74
 	if (!ctx.cr6.eq) goto loc_827F8B74;
 	// lwz r11,40(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 40);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827f8b74
 	if (ctx.cr6.eq) goto loc_827F8B74;
 	// clrlwi r10,r4,24
@@ -297,7 +297,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RequestNecroPlayer) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x8280c760
 	if (ctx.cr6.eq) goto loc_8280C760;
 	// addi r3,r1,80
@@ -308,7 +308,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RequestNecroPlayer) {
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x8280c764
@@ -320,7 +320,7 @@ loc_8280C764:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8280c7a4
 	if (ctx.cr6.eq) goto loc_8280C7A4;
 	// addi r3,r1,80
@@ -379,11 +379,11 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__GetUITimerProgressForT
 	// lwz r10,24204(r8)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r8.u32 + 24204);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x8280c8cc
 	if (ctx.cr6.eq) goto loc_8280C8CC;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8280c8cc
 	if (ctx.cr6.eq) goto loc_8280C8CC;
 	// lwz r7,52(r3)
@@ -403,7 +403,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__GetUITimerProgressForT
 	// lis r10,-32251
 	ctx.r10.s64 = -2113601536;
 	// lfs f13,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,21368(r10)
@@ -413,13 +413,13 @@ loc_8280C7FC:
 	// mr r11,r6
 	ctx.r11.u64 = ctx.r6.u64;
 	// cmplwi cr6,r8,4
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 4, ctx.xer);
 	// bgt cr6,0x8280c844
 	if (ctx.cr6.gt) goto loc_8280C844;
 	// mtctr r8
 	ctx.ctr.u64 = ctx.r8.u64;
 	// cmpwi cr6,r8,0
-	ctx.cr6.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8280c828
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8280C828;
@@ -457,7 +457,7 @@ loc_8280C844:
 	// lbz r10,56(r3)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r3.u32 + 56);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8280c858
 	if (ctx.cr6.eq) goto loc_8280C858;
 	// lwz r10,400(r9)
@@ -466,7 +466,7 @@ loc_8280C844:
 	ctx.r11.u64 = ctx.r10.u64 + ctx.r11.u64;
 loc_8280C858:
 	// cmplw cr6,r11,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
 	// bgt cr6,0x8280c870
 	if (ctx.cr6.gt) goto loc_8280C870;
 	// addi r11,r8,16
@@ -474,7 +474,7 @@ loc_8280C858:
 	// rlwinm r10,r11,2,0,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
 	// stfsx f0,r10,r3
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r10.u32 + ctx.r3.u32, temp.u32);
 	// b 0x8280c8b8
@@ -487,7 +487,7 @@ loc_8280C870:
 	// std r5,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r5.u64);
 	// lfd f12,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f12.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);
 	// std r10,-8(r1)
 	REX_STORE_U64(ctx.r1.u32 + -8, ctx.r10.u64);
@@ -526,7 +526,7 @@ loc_8280C8B8:
 	// mr r8,r11
 	ctx.r8.u64 = ctx.r11.u64;
 	// cmplwi cr6,r11,5
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
 	// blt cr6,0x8280c7fc
 	if (ctx.cr6.lt) goto loc_8280C7FC;
 loc_8280C8CC:
@@ -535,7 +535,7 @@ loc_8280C8CC:
 	// rlwinm r10,r11,2,0,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
 	// lfsx f1,r10,r3
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + ctx.r3.u32);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -559,7 +559,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__GetTimeUntilSelectable
 	// li r11,-1
 	ctx.r11.s64 = -1;
 	// cmplwi cr6,r4,4
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 4, ctx.xer);
 	// lwz r10,24204(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + 24204);
 	// lwz r9,30080(r7)
@@ -573,7 +573,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__GetTimeUntilSelectable
 	// mtctr r4
 	ctx.ctr.u64 = ctx.r4.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x8280c928
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_8280C928;
@@ -611,7 +611,7 @@ loc_8280C944:
 	// lbz r8,56(r3)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r3.u32 + 56);
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x8280c958
 	if (ctx.cr6.eq) goto loc_8280C958;
 	// lwz r10,400(r10)
@@ -620,13 +620,13 @@ loc_8280C944:
 	ctx.r11.u64 = ctx.r10.u64 + ctx.r11.u64;
 loc_8280C958:
 	// cmplw cr6,r9,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x8280c96c
 	if (ctx.cr6.lt) goto loc_8280C96C;
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -641,7 +641,7 @@ loc_8280C96C:
 	// std r9,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r9.u64);
 	// lfd f0,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -680,7 +680,7 @@ DEFINE_REX_FUNC(EARS__Modules__RPCEV_NecroPlayerRespawnManager_RPC_RequestNecroP
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8280c9c4
 	if (ctx.cr6.eq) goto loc_8280C9C4;
 	// addi r3,r4,4
@@ -794,7 +794,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	ctx.lr = 0x8280CA64;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280ca88
 	if (ctx.cr6.eq) goto loc_8280CA88;
 	// mr r4,r31
@@ -853,7 +853,7 @@ DEFINE_REX_FUNC(EARS__Modules__RPCEV_NecroPlayerRespawnManager_RPC_RequestNecroP
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8280cacc
 	if (ctx.cr6.eq) goto loc_8280CACC;
 	// addi r3,r4,4
@@ -967,7 +967,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	ctx.lr = 0x8280CC2C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280cc50
 	if (ctx.cr6.eq) goto loc_8280CC50;
 	// mr r4,r31
@@ -1035,7 +1035,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	ctx.lr = 0x8280CC8C;
 	D3DXCore__CBuffer__GetBufferPointer(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280cce8
 	if (ctx.cr6.eq) goto loc_8280CCE8;
 	// mr r3,r31
@@ -1048,7 +1048,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	// lwz r31,-8040(r11)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r11.u32 + -8040);
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8280cce8
 	if (ctx.cr6.eq) goto loc_8280CCE8;
 	// li r3,64
@@ -1057,7 +1057,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_RequestNecroPlayer
 	ctx.lr = 0x8280CCB4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280cccc
 	if (ctx.cr6.eq) goto loc_8280CCCC;
 	// mr r4,r30
@@ -1118,7 +1118,7 @@ DEFINE_REX_FUNC(EARS__Modules__RPCEV_NecroPlayerRespawnManager_RPC_ReleaseNecroP
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8280cd1c
 	if (ctx.cr6.eq) goto loc_8280CD1C;
 	// addi r3,r4,4
@@ -1232,7 +1232,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_ReleaseNecroPlayer
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8280ce04
 	if (ctx.cr6.eq) goto loc_8280CE04;
 	// li r3,64
@@ -1241,7 +1241,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_ReleaseNecroPlayer
 	ctx.lr = 0x8280CDCC;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280cdf4
 	if (ctx.cr6.eq) goto loc_8280CDF4;
 	// mr r4,r31
@@ -1311,7 +1311,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__RPC_ReleaseNecroPlayer
 	ctx.lr = 0x8280CE34;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8280ce4c
 	if (ctx.cr6.eq) goto loc_8280CE4C;
 	// mr r4,r30
@@ -1435,7 +1435,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__NecroPlayerRespawnMana
 	// stb r11,56(r31)
 	REX_STORE_U8(ctx.r31.u32 + 56, ctx.r11.u8);
 	// lfs f0,2956(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,60(r31)
@@ -1468,9 +1468,9 @@ loc_82820AAC:
 	// clrlwi r11,r9,24
 	ctx.r11.u64 = ctx.r9.u32 & 0xFF;
 	// cmplwi cr6,r11,5
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
 	// stfsx f0,r8,r31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r8.u32 + ctx.r31.u32, temp.u32);
 	// blt cr6,0x82820aac
@@ -1488,7 +1488,7 @@ loc_82820AAC:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82820b04
 	if (ctx.cr6.eq) goto loc_82820B04;
 	// lis r11,-32025
@@ -1498,7 +1498,7 @@ loc_82820AAC:
 	// lwz r11,-10056(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -10056);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82820b04
 	if (ctx.cr6.eq) goto loc_82820B04;
 	// li r5,-32768
@@ -1532,7 +1532,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__ReleaseNecroPlayerInte
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// addi r10,r3,88
@@ -1543,7 +1543,7 @@ loc_82820B78:
 	// ld r7,0(r9)
 	ctx.r7.u64 = REX_LOAD_U64(ctx.r9.u32 + 0);
 	// cmpd cr6,r7,r4
-	ctx.cr6.Compare<int64_t>(ctx.r7.s64, ctx.r4.s64, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r7.s64, ctx.r4.s64, ctx.xer);
 	// beq cr6,0x82820b98
 	if (ctx.cr6.eq) goto loc_82820B98;
 	// addi r11,r11,1
@@ -1551,7 +1551,7 @@ loc_82820B78:
 	// addi r9,r9,16
 	ctx.r9.s64 = ctx.r9.s64 + 16;
 	// cmplw cr6,r11,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// blt cr6,0x82820b78
 	if (ctx.cr6.lt) goto loc_82820B78;
 	// blr 
@@ -1560,13 +1560,13 @@ loc_82820B98:
 	// lwz r9,128(r10)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r10.u32 + 128);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// addi r8,r9,-1
 	ctx.r8.s64 = ctx.r9.s64 + -1;
 	// cmplw cr6,r11,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x82820bd4
 	if (!ctx.cr6.lt) goto loc_82820BD4;
 	// rlwinm r9,r9,4,0,27
@@ -1598,7 +1598,7 @@ loc_82820BD4:
 	REX_STORE_U32(ctx.r10.u32 + 128, ctx.r11.u32);
 	// add. r11,r9,r10
 	ctx.r11.u64 = ctx.r9.u64 + ctx.r10.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// li r10,0
@@ -1633,14 +1633,14 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__NetCreate) {
 	ctx.lr = 0x82839104;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8283911c
 	if (ctx.cr6.eq) goto loc_8283911C;
 	// bl 0x828209e8
 	ctx.lr = 0x82839110;
 	EARS__Modules__NecroPlayerRespawnManager__NecroPlayerRespawnManager_828209E8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,4
 	ctx.r3.s64 = ctx.r3.s64 + 4;
 	// bne cr6,0x82839120
@@ -1688,7 +1688,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__HandleEvents) {
 	// lwz r11,-10056(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -10056);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x828391ac
 	if (!ctx.cr6.eq) goto loc_828391AC;
 	// lis r11,-32047
@@ -1704,7 +1704,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__HandleEvents) {
 	// lwz r8,4(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x82839180
 	if (!ctx.cr6.eq) goto loc_82839180;
 	// lwz r11,0(r11)
@@ -1775,13 +1775,13 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerRespawnManager__ReleaseNecroPlayer) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,5
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
 	// blt cr6,0x828391ec
 	if (ctx.cr6.lt) goto loc_828391EC;
 	// lwz r11,40(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 40);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828392a4
 	if (ctx.cr6.eq) goto loc_828392A4;
 loc_828391EC:
@@ -1805,7 +1805,7 @@ loc_828391EC:
 	// addi r3,r1,80
 	ctx.r3.s64 = ctx.r1.s64 + 80;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82839268
 	if (ctx.cr6.eq) goto loc_82839268;
 	// bl 0x826777b0
@@ -1814,7 +1814,7 @@ loc_828391EC:
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828392a4
 	if (ctx.cr6.eq) goto loc_828392A4;
 	// addi r3,r1,80
@@ -1859,7 +1859,7 @@ loc_82839268:
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x828392a4
 	if (ctx.cr6.eq) goto loc_828392A4;
 	// addi r3,r1,80

@@ -16,11 +16,6 @@ Title Update 2 e escolhe o pacote pelo Media ID do Disco 1.
 que vai para /data/ds2 no console. Discos NTSC e PAL sao aceitos.
 Os parametros -PayloadSdk, -Ps5Vulkan, -RadvArchive, -RexGlueSource
 e -RexGluePrefix permitem usar dependencias locais.
-As dependencias ficam num cache global, ~/.cache/ps5-deps no Linux
-(PS5_DEPS_HOME ou -DepsCache mudam o local). O RADV so e compilado de
-novo quando a revisao do Mesa ou do PS5_PayloadSDK muda.
-Cada etapa comeca com "==> " e mostra a hora e o tempo total; as
-compilacoes mostram o progresso do Ninja.
 Por padrao o build fica no cache Linux e a entrega em build/ps5-package
 dentro do repositorio. Cada entrega bem-sucedida tem sua propria pasta.
 
@@ -46,14 +41,11 @@ param(
     [Parameter(ParameterSetName = 'Package')] [string] $Disc2,
     [Parameter(Mandatory, ParameterSetName = 'BuildOnly')] [switch] $BuildOnly,
     [string] $DlcDir,
-    # Pasta do projeto ReXGlue gerado para o titulo (ex.: a saida do codegen de um XEX). Vazio usa src_tu2.
-    [string] $GeneratedDir,
     [string] $OutputRoot,
     [string] $RadvArchive,
     [string] $HostClang,
     [string] $Distro,
     [string] $LogPath,
-    [string] $DepsCache,
     [switch] $SkipApt,
     [ValidateRange(1, 1024)] [int] $Jobs = 4
 )
@@ -85,8 +77,6 @@ $config = @{
     log = $LogPath
     update_dir = $UpdateDir
     dlc = $DlcDir
-    gen_dir = $GeneratedDir
-    deps_cache = $DepsCache
 } | ConvertTo-Json -Compress
 $configArg = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($config))
 
@@ -95,31 +85,11 @@ set -Eeuo pipefail
 shopt -s inherit_errexit
 export LC_ALL=C.UTF-8
 umask 022
-# O PS5_PayloadSDK usa clang-18 e lld-18. O RADV (meson) precisa do llvm-config do mesmo major:
-# sem isso o meson pega o LLVM 20 do sistema e falha nos modulos do LLVM.
-if [[ -x /usr/lib/llvm-18/bin/llvm-config ]]; then
-    export PATH="/usr/lib/llvm-18/bin:$PATH"
-    # O meson le LLVM_CONFIG antes de procurar llvm-config no PATH.
-    export LLVM_CONFIG=/usr/lib/llvm-18/bin/llvm-config
-fi
 
 fail() { printf 'Erro: %s\n' "$*" >&2; exit 1; }
 need_file() { [[ -s "$1" && -f "$1" ]] || fail "Arquivo ausente ou vazio: $1"; }
 need_exe() { [[ -f "$1" && -x "$1" ]] || fail "Executavel Linux ausente ou sem permissao: $1"; }
-build_start=$SECONDS
-step_start=
-elapsed() { printf '%dm%02ds' $(($1 / 60)) $(($1 % 60)); }
-# Cada etapa comeca com "==> " (o PS5 Builder mostra essa linha no status) e informa
-# a hora e o tempo total; ao comecar a proxima, informa quanto a anterior levou.
-step() {
-    if [[ -n $step_start ]]; then
-        printf '    etapa concluida em %s\n' "$(elapsed $((SECONDS - step_start)))"
-    fi
-    step_start=$SECONDS
-    printf '\n==> [%s | total %s] %s\n' "$(date +%H:%M:%S)" "$(elapsed $((SECONDS - build_start)))" "$1"
-}
-# Ninja mostra o progresso de cada comando: feitos/total, porcentagem e segundos.
-export NINJA_STATUS='[%f/%t %p | %es] '
+step() { printf '\n[%s]\n' "$1"; }
 trap 'printf "Falha na linha %s do fluxo WSL. Veja a mensagem anterior.\n" "$LINENO" >&2' ERR
 
 [[ $(uname -m) == x86_64 ]] || fail 'Use uma distribuicao WSL 2 x86-64.'
@@ -133,7 +103,7 @@ import base64, json, sys
 cfg = json.loads(base64.b64decode(sys.argv[1]))
 for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "update",
             "disc2", "output", "radv", "clang", "jobs", "build_only", "skip_apt", "log",
-            "update_dir", "dlc", "deps_cache", "gen_dir"):
+            "update_dir", "dlc"):
     value = cfg.get(key, False if key == "skip_apt" else None)
     raw = "" if value is None else str(value)
     if any(ord(char) < 32 for char in raw):
@@ -141,8 +111,6 @@ for key in ("repo", "sdk", "vulkan", "rex_source", "rex_prefix", "disc1", "updat
     print(raw)
 ' "$1")
 mapfile -t args <<< "$settings"
-# $(...) removes trailing newlines, so an empty last value (the cache folder) disappears.
-while (( ${#args[@]} < 19 )); do args+=(""); done
 to_linux() {
     local path=$1
     if [[ "$path" =~ ^[a-zA-Z]:[\\/] ]]; then
@@ -178,13 +146,8 @@ repo=$(to_linux "${args[0]}")
 need_file "$repo/ps5/toolchain.cmake"
 sdk_revision=27d76d74f3c83b65092b4d2ed3b2374a95af5c3b
 vulkan_revision=3929c4528604cedb6775af4ef2d7ee37239e28ac
-rex_revision=d6a3c635e48ede1b188c4d5084a1b1254a1bea3a
-# Cache global de dependencias PS5, compartilhado entre builds e projetos. Cada entrada
-# fica numa pasta com a revisao no nome, entao revisoes diferentes convivem.
-deps="${PS5_DEPS_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/ps5-deps}"
-if [[ -n ${args[17]} ]]; then deps=$(to_linux "${args[17]}"); fi
-[[ "$deps" != *[[:space:]]* ]] ||
-    fail 'Use um cache de dependencias sem espacos no caminho. O SDK instalado nele vai para as flags do CMake.'
+rex_revision=485e70067f900ed4fe07b72a057fc233aacc8499
+deps="${XDG_CACHE_HOME:-$HOME/.cache}/ds2-ps5/dependencies"
 sdk="$deps/ps5-payload-sdk-${sdk_revision:0:12}"
 if [[ -n ${args[1]} ]]; then sdk=$(to_linux "${args[1]}"); fi
 [[ "$sdk" != *[[:space:]]* ]] ||
@@ -202,23 +165,8 @@ else
 fi
 output="$repo/build/ps5-package"
 if [[ -n ${args[8]} ]]; then output=$(to_linux "${args[8]}"); fi
-radv=
-radv_store=
-mesa_revision=
-# O RADV fica no cache em radv/<Mesa>-sdk<SDK>-release: so e compilado de novo quando a
-# revisao do Mesa (fixada pelo PS5_Vulkan) ou a do PS5_PayloadSDK muda.
-resolve_radv() {
-    if [[ -n ${args[9]} ]]; then radv=$(to_linux "${args[9]}"); return 0; fi
-    local script="$vulkan/tools/build-radv.sh" sdk_rev
-    [[ -f "$script" && -r "$sdk/.ps5-sdk-revision" ]] || return 0
-    mesa_revision=$(sed -nE 's/^mesa_revision=\$\{PS5_MESA_REVISION:-([0-9a-f]{40})\}$/\1/p' "$script")
-    [[ $mesa_revision =~ ^[0-9a-f]{40}$ ]] ||
-        fail 'O checkout PS5_Vulkan nao declara a revisao do Mesa no formato esperado. Use -RadvArchive com um build existente.'
-    sdk_rev=$(<"$sdk/.ps5-sdk-revision")
-    radv_store="$deps/radv/${mesa_revision:0:12}-sdk${sdk_rev:0:12}-release"
-    radv="$radv_store/lib/libvulkan_radeon.ps5.a"
-}
-resolve_radv
+radv="$vulkan/.deps/native/radv-release/lib/libvulkan_radeon.ps5.a"
+if [[ -n ${args[9]} ]]; then radv=$(to_linux "${args[9]}"); fi
 jobs=${args[11]}
 build_only=${args[12]}
 skip_apt=${args[13]}
@@ -263,7 +211,7 @@ checkout_pinned() {
     staging=$(mktemp -d "$deps/.checkout.XXXXXX")
     if ! (git -C "$staging" init --quiet &&
         git -C "$staging" remote add origin "$origin" &&
-        git -C "$staging" fetch --progress --depth=1 origin "$revision" &&
+        git -C "$staging" fetch --depth=1 origin "$revision" &&
         git -C "$staging" checkout --quiet --detach FETCH_HEAD &&
         mv -T -- "$staging" "$target"); then
         rm -rf -- "$staging"
@@ -299,21 +247,18 @@ prepare_native_tool() {
 
 prepare_radv() (
     local radv_script="$vulkan/tools/build-radv.sh" radv_sdk="$vulkan/.deps/native/ps5-payload-sdk"
-    local mesa meson_env ninja_runner built staging
+    local mesa_revision mesa meson_env ninja_runner
     command -v glslangValidator >/dev/null || fail 'Instale o pacote glslang-tools para compilar o RADV.'
     need_file "$radv_script"
     need_file "$sdk/.ps5-sdk-revision"
-    [[ -n "$radv_store" ]] || fail 'Revisao do Mesa ou do PS5_PayloadSDK desconhecida para o RADV.'
-    printf '    Mesa %s, PS5_PayloadSDK %s\n    destino: %s\n' "${mesa_revision:0:12}" \
-        "$(head -c 12 "$sdk/.ps5-sdk-revision")" "$radv_store"
+    mesa_revision=$(sed -nE 's/^mesa_revision=\$\{PS5_MESA_REVISION:-([0-9a-f]{40})\}$/\1/p' "$radv_script")
+    [[ $mesa_revision =~ ^[0-9a-f]{40}$ ]] ||
+        fail 'O checkout PS5_Vulkan nao declara a revisao do Mesa no formato esperado. Use -RadvArchive com um build existente.'
     mesa="$deps/PS5_Mesa-${mesa_revision:0:12}"
     checkout_pinned "$mesa" https://github.com/renan-marcel/PS5_Mesa.git "$mesa_revision"
 
     mkdir -p -- "$(dirname -- "$radv_sdk")"
-    if [[ -L "$radv_sdk" ]]; then
-        # Link criado por este script: aponta para o SDK deste build.
-        ln -sfn -- "$sdk" "$radv_sdk"
-    elif [[ -e "$radv_sdk" ]]; then
+    if [[ -e "$radv_sdk" || -L "$radv_sdk" ]]; then
         [[ $(realpath -e -- "$radv_sdk") == "$(realpath -e -- "$sdk")" ]] ||
             fail "O PS5_Vulkan ja usa outro SDK em $radv_sdk. Indique esse SDK com -PayloadSdk ou use o checkout gerenciado."
     else
@@ -326,44 +271,23 @@ prepare_radv() (
         "$meson_env/bin/python" -m pip install --disable-pip-version-check 'meson==1.7.2'
     fi
     ninja_runner="$deps/ninja-radv"
-    # O build-radv.sh manda a saida do Ninja para um log. O runner copia tudo para
-    # esse log e mostra o progresso no terminal (fd 5) a cada 2%.
     cat > "$ninja_runner" <<'RUN_NINJA'
 #!/usr/bin/env bash
-set -o pipefail
-NINJA_STATUS='[%f/%t] ' ninja -j "$DS2_BUILD_JOBS" "$@" | awk '
-    { print; fflush() }
-    /^\[[0-9]+\/[0-9]+\]/ {
-        split(substr($1, 2), n, "/"); done = n[1] + 0; total = n[2] + 0
-        pct = total ? int(done * 100 / total) : 0
-        if (pct != last && (pct % 2 == 0 || done == total)) {
-            last = pct
-            printf "    RADV [%d/%d %d%%]\n", done, total, pct > "/dev/stderr"
-        }
-    }' 2>&5
+exec ninja -j "$DS2_BUILD_JOBS" "$@"
 RUN_NINJA
     chmod +x -- "$ninja_runner"
-    built="$vulkan/.deps/native/radv-release"
-    # O upstream usa PROVENANCE.txt para reaproveitar o build. Sem o arquivo, ele recompila.
-    [[ -s "$built/lib/libvulkan_radeon.ps5.a" ]] || rm -f -- "$built/PROVENANCE.txt"
-    printf '    log do Ninja: %s\n' "$vulkan/.deps/work/radv-build-ps5-release.log"
+    if [[ -s "$radv" ]]; then return 0; fi
+    # O upstream usa PROVENANCE.txt para decidir se o build pode ser reutilizado.
+    rm -f -- "$(dirname -- "$(dirname -- "$radv")")/PROVENANCE.txt"
     PATH="$meson_env/bin:$llvm_bin:$PATH" CC="$llvm_bin/clang" CXX="$llvm_bin/clang++" \
         DS2_BUILD_JOBS="$jobs" NINJA="$ninja_runner" MESON="$meson_env/bin/meson" \
-        PS5_MESA_FORK="$mesa" PS5_MESA_REVISION="$mesa_revision" bash "$radv_script" release 5>&1
-    need_file "$built/lib/libvulkan_radeon.ps5.a"
-    mkdir -p -- "$deps/radv"
-    staging=$(mktemp -d "$deps/radv/.staging.XXXXXX")
-    cp -a -- "$built/." "$staging/"
-    # Sob o bootstrap.lock: uma entrada sem o arquivo e restante de um build interrompido.
-    rm -rf -- "$radv_store"
-    mv -T -- "$staging" "$radv_store"
+        PS5_MESA_FORK="$mesa" PS5_MESA_REVISION="$mesa_revision" bash "$radv_script" release
     need_file "$radv"
 )
 
 native_tool="$vulkan/build/host/ps5-native-tool"
 runtime="$vulkan/runtime/libc.prx"
 mkdir -p -- "$deps"
-printf 'Cache de dependencias: %s\n' "$deps"
 exec 8>"$deps/bootstrap.lock"
 flock --exclusive 8
 if [[ -z ${args[1]} && ! -s "$sdk/target/lib/libps5platform.a" ||
@@ -405,17 +329,14 @@ if [[ ! -s "$runtime" ]]; then
         bash "$vulkan/tools/rebuild-libc.sh"
     need_file "$runtime"
 fi
-resolve_radv
 if [[ -z ${args[9]} && ! -s "$radv" ]]; then
-    step 'Compilando RADV Release para PS5 (so quando o Mesa ou o SDK mudam)'
+    step 'Compilando RADV Release para PS5'
     prepare_radv
-elif [[ -z ${args[9]} ]]; then
-    printf 'RADV reaproveitado do cache: %s\n' "$radv_store"
 fi
 if [[ -z ${args[3]} && -z ${args[4]} ]]; then
     step 'Preparando o checkout ReXGlue Prospero'
     checkout_pinned "$rex_source" https://github.com/renan-marcel/rexglue-sdk-ps5.git "$rex_revision"
-    git -C "$rex_source" submodule update --progress --init --recursive --jobs "$jobs"
+    git -C "$rex_source" submodule update --init --recursive --jobs "$jobs"
 fi
 flock --unlock 8
 exec 8>&-
@@ -540,9 +461,7 @@ if [[ $build_only == False ]]; then
     fi
 fi
 dlc_packages=()
-# The last setting is empty when -DlcDir is omitted, and the command substitution above drops it,
-# so the array can end at index 15.
-if [[ -n ${args[16]:-} ]]; then
+if [[ -n ${args[16]} ]]; then
     step 'Procurando os pacotes de DLC'
     dlc_dir=$(to_linux "${args[16]}")
     mapfile -d '' dlc_packages < <(python3 "$repo/tools/find_stfs.py" packages "$dlc_dir" --type 2)
@@ -564,7 +483,7 @@ if [[ -n "$rex_source" ]]; then
     mkdir -p -- "$cache/rexglue-home"
     HOME="$cache/rexglue-home" cmake --install "$cache/rexglue-build"
 fi
-for lib in librexkernel.a librexppc.a librexgpu-xenos-vulkan.a; do
+for lib in librexruntime.a librexgpu-xenos.a; do
     [[ -n $(find "$rex_prefix" -name "$lib" -type f -print -quit) ]] ||
         fail "O prefixo ReXGlue precisa conter $lib: $rex_prefix"
 done
@@ -572,10 +491,8 @@ done
 step 'Compilando e gerando o titulo PS5'
 # O dist temporario muda o comando de link do Ninja. Isso recria os arquivos
 # do titulo a cada entrega e permite reaproveitar os objetos ja compilados.
-gen_args=()
-if [[ -n ${args[18]:-} ]]; then gen_args=("-DDS2_GEN_DIR=$(to_linux "${args[18]}")"); fi
 cmake -S "$repo" -B "$cache/app-build" "${common[@]}" "-DCMAKE_PREFIX_PATH=$rex_prefix" \
-    -DDS2_TARGET=tu2 -DDS2_MODS=OFF -DDS2_CRASHDUMP=OFF "-DDS2_PS5_DIST=$pending" "${gen_args[@]}"
+    -DDS2_TARGET=tu2 -DDS2_MODS=OFF -DDS2_CRASHDUMP=OFF "-DDS2_PS5_DIST=$pending"
 cmake --build "$cache/app-build" --target ds2_rex_diagnostic --parallel "$jobs"
 
 app="$pending/$title_id"
@@ -647,13 +564,8 @@ fi
 delivery="$output/$(date -u +%Y%m%dT%H%M%SZ)-${pending##*.}"
 mv -T -- "$pending" "$delivery"
 pending=
-printf '    etapa concluida em %s\n\nBuild concluido em %s.\n' "$(elapsed $((SECONDS - step_start)))" \
-    "$(elapsed $((SECONDS - build_start)))"
 if [[ -d "$shared/data/ds2-data" ]]; then
     printf '\nDLC (pasta compartilhada): %s\n' "$shared/data/ds2-data"
-    if command -v wslpath >/dev/null && windows_path=$(wslpath -w "$shared/data/ds2-data"); then
-        printf 'DLC no Windows: %s\n' "$windows_path"
-    fi
 fi
 if [[ -d "$shared/rom" ]]; then
     printf 'ROM (pasta compartilhada): %s\n' "$shared/rom"

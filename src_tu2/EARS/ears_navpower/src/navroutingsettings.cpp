@@ -150,7 +150,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__GetMoverTune) {
 	// addi r3,r3,88
 	ctx.r3.s64 = ctx.r3.s64 + 88;
 	// lfs f0,28(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 28);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r31)
@@ -204,7 +204,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__GetMoverTune) {
 	ctx.lr = 0x828B52F4;
 	EARS__Framework__Navigation__NavInternalRepulsor__GetRepulsorData(ctx, base);
 	// lfs f7,48(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 48);
 	ctx.f7.f64 = double(temp.f32);
 	// stfs f7,24(r31)
@@ -414,7 +414,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__scalar_deleting
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x828b5440
 	if (ctx.cr6.eq) goto loc_828B5440;
 	// li r4,96
@@ -488,7 +488,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828b5a0c
 	if (ctx.cr6.eq) goto loc_828B5A0C;
 	// lis r11,-32232
@@ -598,7 +598,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r4,-32037
 	ctx.r4.s64 = -2099576832;
 	// lfs f31,32396(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 32396);
 	ctx.f31.f64 = double(temp.f32);
 	// addi r6,r5,21552
@@ -631,7 +631,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// mr r7,r27
 	ctx.r7.u64 = ctx.r27.u64;
 	// lfs f30,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f30.f64 = double(temp.f32);
 	// addi r6,r10,21572
@@ -660,7 +660,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r6,r6,21600
 	ctx.r6.s64 = ctx.r6.s64 + 21600;
 	// lfs f1,-26280(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + -26280);
 	ctx.f1.f64 = double(temp.f32);
 	// lis r5,-32037
@@ -687,7 +687,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r3,-19852
 	ctx.r7.s64 = ctx.r3.s64 + -19852;
 	// lfs f1,5544(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 5544);
 	ctx.f1.f64 = double(temp.f32);
 	// li r8,0
@@ -735,7 +735,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r5,14956
 	ctx.r7.s64 = ctx.r5.s64 + 14956;
 	// lfs f1,16132(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 16132);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r4,21708
@@ -764,7 +764,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r4,r8,-8216
 	ctx.r4.s64 = ctx.r8.s64 + -8216;
 	// lfs f29,14176(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 14176);
 	ctx.f29.f64 = double(temp.f32);
 	// mr r7,r29
@@ -793,7 +793,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r4,-32037
 	ctx.r4.s64 = -2099576832;
 	// lfs f28,-16000(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + -16000);
 	ctx.f28.f64 = double(temp.f32);
 	// addi r6,r5,21756
@@ -818,7 +818,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r11,-32037
 	ctx.r11.s64 = -2099576832;
 	// fmr f1,f29
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f29.f64;
 	// addi r6,r3,21776
 	ctx.r6.s64 = ctx.r3.s64 + 21776;
@@ -838,7 +838,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r10,-32244
 	ctx.r10.s64 = -2113142784;
 	// fmr f1,f30
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
@@ -862,7 +862,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r4,-32037
 	ctx.r4.s64 = -2099576832;
 	// fmr f1,f28
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f28.f64;
 	// addi r6,r8,21824
 	ctx.r6.s64 = ctx.r8.s64 + 21824;
@@ -890,7 +890,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r11,-6792
 	ctx.r7.s64 = ctx.r11.s64 + -6792;
 	// lfs f1,12816(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 12816);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r10,21852
@@ -917,7 +917,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r4,-32037
 	ctx.r4.s64 = -2099576832;
 	// lfs f30,2956(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 2956);
 	ctx.f30.f64 = double(temp.f32);
 	// addi r6,r5,21884
@@ -1034,7 +1034,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r10,22040
 	ctx.r7.s64 = ctx.r10.s64 + 22040;
 	// lfs f1,10296(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 10296);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,22008
@@ -1059,7 +1059,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r4,-32037
 	ctx.r4.s64 = -2099576832;
 	// lfs f29,8096(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 8096);
 	ctx.f29.f64 = double(temp.f32);
 	// addi r6,r5,22048
@@ -1090,7 +1090,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r11,-1304
 	ctx.r7.s64 = ctx.r11.s64 + -1304;
 	// lfs f1,10276(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 10276);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r10,22080
@@ -1111,7 +1111,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r5,-32037
 	ctx.r5.s64 = -2099576832;
 	// fmr f1,f30
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// addi r6,r8,22104
 	ctx.r6.s64 = ctx.r8.s64 + 22104;
@@ -1139,7 +1139,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r3,-664
 	ctx.r7.s64 = ctx.r3.s64 + -664;
 	// lfs f1,16912(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 16912);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r11,22124
@@ -1168,7 +1168,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r4,r5,-7896
 	ctx.r4.s64 = ctx.r5.s64 + -7896;
 	// lfs f1,-23636(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -23636);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r6,22152
@@ -1187,7 +1187,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r3,-32037
 	ctx.r3.s64 = -2099576832;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r4,22180
 	ctx.r6.s64 = ctx.r4.s64 + 22180;
@@ -1217,7 +1217,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// addi r7,r10,-6596
 	ctx.r7.s64 = ctx.r10.s64 + -6596;
 	// lfs f1,-29212(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -29212);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,22196
@@ -1236,7 +1236,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavRoutingSettings__Attributes__Att
 	// lis r6,-32244
 	ctx.r6.s64 = -2113142784;
 	// fmr f1,f29
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f29.f64;
 	// addi r4,r5,-7836
 	ctx.r4.s64 = ctx.r5.s64 + -7836;

@@ -47,12 +47,12 @@ DEFINE_REX_FUNC(SM_SphereizerBase__Sphereize) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// fmr f31,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.f64 = ctx.f1.f64;
 	// fmr f30,f2
 	ctx.f30.f64 = ctx.f2.f64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// fmr f29,f3
 	ctx.f29.f64 = ctx.f3.f64;
 	// fmr f28,f4
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(SM_SphereizerBase__Sphereize) {
 	REX_STORE_U32(ctx.r5.u32 + -7536, ctx.r11.u32);
 loc_824C4F20:
 	// fsubs f11,f29,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f11.f64 = double(float(ctx.f29.f64 - ctx.f31.f64));
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
@@ -203,7 +203,7 @@ DEFINE_REX_FUNC(SM_SphereizerBase__StopSphereize) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x824c5008
 	if (ctx.cr6.eq) goto loc_824C5008;
 	// lis r10,-32027
@@ -394,7 +394,7 @@ DEFINE_REX_FUNC(SM_SphereizerBase__Activate) {
 	ctx.lr = 0x824C50F4;
 	LS_SetParameterV_829131E8(ctx, base);
 	// lfs f1,64(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 64);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r4,76(r31)

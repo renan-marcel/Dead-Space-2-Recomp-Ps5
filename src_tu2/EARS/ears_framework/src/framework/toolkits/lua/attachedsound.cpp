@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(EARS__Framework__Sound__Sound__Stop) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8257b930
 	if (ctx.cr6.eq) goto loc_8257B930;
 	// li r5,0
@@ -90,7 +90,7 @@ DEFINE_REX_FUNC(EARS__Modules__AttachedSound__AttachedSound) {
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// lfs f13,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,2956(r10)
@@ -132,7 +132,7 @@ DEFINE_REX_FUNC(EARS__Modules__AttachedSound__Update) {
 	ctx.lr = 0x82AB67C8;
 	__savegprlr_29(ctx, base);
 	// stfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
 	// stwu r1,-128(r1)
 	ea = -128 + ctx.r1.u32;
@@ -145,11 +145,11 @@ DEFINE_REX_FUNC(EARS__Modules__AttachedSound__Update) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab685c
 	if (ctx.cr6.eq) goto loc_82AB685C;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82ab685c
 	if (ctx.cr6.eq) goto loc_82AB685C;
 	// lwz r11,376(r4)
@@ -171,22 +171,22 @@ DEFINE_REX_FUNC(EARS__Modules__AttachedSound__Update) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82ab681c
 	if (ctx.cr6.eq) goto loc_82AB681C;
 	// li r11,16
 	ctx.r11.s64 = 16;
 	// lvx128 v63,r0,r30
 	ea = (ctx.r30.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)REX_RAW_ADDR(ea)), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// stvx128 v63,r29,r11
 	ea = (ctx.r29.u32 + ctx.r11.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 loc_82AB681C:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f12,132(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 132);
 	ctx.f12.f64 = double(temp.f32);
 	// lis r10,-32251
@@ -209,7 +209,7 @@ loc_82AB681C:
 	// fsel f31,f9,f8,f13
 	ctx.f31.f64 = ctx.f9.f64 >= 0.0 ? ctx.f8.f64 : ctx.f13.f64;
 	// fcmpu cr6,f31,f11
-	ctx.cr6.Compare(ctx.f31.f64, ctx.f11.f64);
+	ctx.cr6.compare(ctx.f31.f64, ctx.f11.f64);
 	// beq cr6,0x82ab685c
 	if (ctx.cr6.eq) goto loc_82AB685C;
 	// lwz r3,0(r29)
@@ -220,14 +220,14 @@ loc_82AB681C:
 	ctx.lr = 0x82AB6858;
 	EARS__Audio__SoundManager__SetTimeMultiplier(ctx, base);
 	// stfs f31,4(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r29.u32 + 4, temp.u32);
 loc_82AB685C:
 	// addi r1,r1,128
 	ctx.r1.s64 = ctx.r1.s64 + 128;
 	// lfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
 	// b 0x8295674c
 	__restgprlr_29(ctx, base);

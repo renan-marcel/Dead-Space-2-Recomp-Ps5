@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(rw__audio__core__FrequencyInversionX4) {
 	// addi r11,r3,2304
 	ctx.r11.s64 = ctx.r3.s64 + 2304;
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82201970
 	if (!ctx.cr6.lt) goto loc_82201970;
 	// subf r11,r3,r11
@@ -56,12 +56,12 @@ DEFINE_REX_FUNC(rw__audio__core__FrequencyInversionX4) {
 	// addi r10,r10,512
 	ctx.r10.s64 = ctx.r10.s64 + 512;
 	// lfs f0,92(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 92);
 	ctx.f0.f64 = double(temp.f32);
 loc_82201894:
 	// lfs f13,24(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 24);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f12,32(r11)
@@ -245,7 +245,7 @@ DEFINE_REX_FUNC(rw__audio__core__ReorderForPolySynth) {
 	// addi r11,r4,2304
 	ctx.r11.s64 = ctx.r4.s64 + 2304;
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82201ac4
 	if (!ctx.cr6.lt) goto loc_82201AC4;
 	// subf r11,r4,r11
@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(rw__audio__core__ReorderForPolySynth) {
 	ctx.ctr.u64 = ctx.r9.u64;
 loc_822019C0:
 	// lfs f13,-2012(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -2012);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f12,-2008(r11)
@@ -496,7 +496,7 @@ DEFINE_REX_FUNC(rw__audio__core__dct64) {
 	ctx.lr = 0x82201AE8;
 	__savefpr_14(ctx, base);
 	// lfs f0,124(r5)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + 124);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32237
@@ -2356,7 +2356,7 @@ DEFINE_REX_FUNC(rw__audio__core__PolySynthBand) {
 	ctx.ctr.u64 = ctx.r10.u64;
 loc_82202648:
 	// lfs f13,4(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 4);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,4(r11)
@@ -2575,7 +2575,7 @@ loc_82202648:
 	REX_STORE_U32(ctx.r7.u32 + 0, temp.u32);
 loc_82202794:
 	// lfs f12,-124(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -124);
 	ctx.f12.f64 = double(temp.f32);
 	// lfs f11,-184(r11)

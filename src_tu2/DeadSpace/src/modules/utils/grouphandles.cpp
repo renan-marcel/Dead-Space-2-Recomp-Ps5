@@ -62,7 +62,7 @@ loc_827240DC:
 	// addic. r31,r31,-1
 	ctx.xer.ca = ctx.r31.u32 > 0;
 	ctx.r31.s64 = ctx.r31.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x827240dc
 	if (!ctx.cr0.eq) goto loc_827240DC;
 	// addi r1,r1,112
@@ -116,7 +116,7 @@ loc_8272411C:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8272415c
 	if (ctx.cr6.eq) goto loc_8272415C;
 	// mr r4,r30
@@ -142,7 +142,7 @@ loc_8272415C:
 	// addi r30,r30,1
 	ctx.r30.s64 = ctx.r30.s64 + 1;
 	// cmplwi cr6,r30,64
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 64, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 64, ctx.xer);
 	// blt cr6,0x8272411c
 	if (ctx.cr6.lt) goto loc_8272411C;
 	// addi r1,r1,128
@@ -182,7 +182,7 @@ DEFINE_REX_FUNC(EARS__Modules__Group__GroupMembershipStore__Restore) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// lwz r27,30016(r11)
 	ctx.r27.u64 = REX_LOAD_U32(ctx.r11.u32 + 30016);
 	// ble cr6,0x827241c0
@@ -206,7 +206,7 @@ loc_827241A0:
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmplw cr6,r31,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x827241a0
 	if (ctx.cr6.lt) goto loc_827241A0;
 loc_827241C0:

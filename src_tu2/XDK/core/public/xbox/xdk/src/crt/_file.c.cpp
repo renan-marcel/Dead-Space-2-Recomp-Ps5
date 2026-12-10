@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(initstdio_82959F88) {
 	// lwz r3,20948(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20948);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82959fb4
 	if (!ctx.cr6.eq) goto loc_82959FB4;
 	// li r3,512
@@ -67,7 +67,7 @@ DEFINE_REX_FUNC(initstdio_82959F88) {
 	goto loc_82959FC0;
 loc_82959FB4:
 	// cmpwi cr6,r3,20
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
 	// bge cr6,0x82959fc4
 	if (!ctx.cr6.lt) goto loc_82959FC4;
 	// li r3,20
@@ -84,7 +84,7 @@ loc_82959FC4:
 	// lis r30,-32024
 	ctx.r30.s64 = -2098724864;
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r3,20944(r30)
 	REX_STORE_U32(ctx.r30.u32 + 20944, ctx.r3.u32);
 	// bne 0x8295a004
@@ -103,7 +103,7 @@ loc_82959FC4:
 	// stw r3,20944(r30)
 	REX_STORE_U32(ctx.r30.u32 + 20944, ctx.r3.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8295a004
 	if (!ctx.cr0.eq) goto loc_8295A004;
 	// li r3,26
@@ -165,15 +165,15 @@ loc_8295A04C:
 	// lwzx r10,r10,r7
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + ctx.r7.u32);
 	// cmpwi cr6,r10,-1
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, -1, ctx.xer);
 	// beq cr6,0x8295a07c
 	if (ctx.cr6.eq) goto loc_8295A07C;
 	// cmpwi cr6,r10,-2
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, -2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, -2, ctx.xer);
 	// beq cr6,0x8295a07c
 	if (ctx.cr6.eq) goto loc_8295A07C;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x8295a084
 	if (!ctx.cr6.eq) goto loc_8295A084;
 loc_8295A07C:
@@ -231,7 +231,7 @@ DEFINE_REX_FUNC(endstdio_8295A0B0) {
 	// lbz r11,3856(r11)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r11.u32 + 3856);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x8295a0d4
 	if (ctx.cr0.eq) goto loc_8295A0D4;
 	// bl 0x82963ca0
@@ -281,13 +281,13 @@ DEFINE_REX_FUNC(lock_file_8295A0F0) {
 	// addi r11,r11,-12224
 	ctx.r11.s64 = ctx.r11.s64 + -12224;
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x8295a140
 	if (ctx.cr6.lt) goto loc_8295A140;
 	// addi r10,r11,608
 	ctx.r10.s64 = ctx.r11.s64 + 608;
 	// cmplw cr6,r3,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bgt cr6,0x8295a140
 	if (ctx.cr6.gt) goto loc_8295A140;
 	// subf r11,r11,r3
@@ -349,7 +349,7 @@ DEFINE_REX_FUNC(lock_file2_8295A160) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmpwi cr6,r3,20
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
 	// bge cr6,0x8295a194
 	if (!ctx.cr6.lt) goto loc_8295A194;
 	// addi r3,r3,16
@@ -397,13 +397,13 @@ DEFINE_REX_FUNC(unlock_file_8295A1B0) {
 	// addi r11,r11,-12224
 	ctx.r11.s64 = ctx.r11.s64 + -12224;
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x8295a1e8
 	if (ctx.cr6.lt) goto loc_8295A1E8;
 	// addi r10,r11,608
 	ctx.r10.s64 = ctx.r11.s64 + 608;
 	// cmplw cr6,r3,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r10.u32, ctx.xer);
 	// bgt cr6,0x8295a1e8
 	if (ctx.cr6.gt) goto loc_8295A1E8;
 	// lwz r10,12(r3)
@@ -439,7 +439,7 @@ loc_8295A1E8:
 DEFINE_REX_FUNC(unlock_file2_8295A1F0) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r3,20
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 20, ctx.xer);
 	// bge cr6,0x8295a20c
 	if (!ctx.cr6.lt) goto loc_8295A20C;
 	// lwz r11,12(r4)

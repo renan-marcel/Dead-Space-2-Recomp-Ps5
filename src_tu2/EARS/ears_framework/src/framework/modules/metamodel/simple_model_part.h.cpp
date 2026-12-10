@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(EARS__Framework__ModelPart__SetAlpha) {
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// lfs f0,24824(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 24824);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f0,f1,f0

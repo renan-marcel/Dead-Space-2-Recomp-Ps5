@@ -93,7 +93,7 @@ DEFINE_REX_FUNC(XCOMPRESS__XMemDecompressLzx) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// bne cr6,0x82a363a8
 	if (!ctx.cr6.eq) goto loc_82A363A8;
 	// li r11,0
@@ -117,13 +117,13 @@ loc_82A363A8:
 	ctx.lr = 0x82A363AC;
 	XCOMPRESS__DecompressLzx(ctx, base);
 	// cmplwi cr6,r3,1
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
 	// blt cr6,0x82a36394
 	if (ctx.cr6.lt) goto loc_82A36394;
 	// beq cr6,0x82a363d8
 	if (ctx.cr6.eq) goto loc_82A363D8;
 	// cmplwi cr6,r3,6
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 6, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 6, ctx.xer);
 	// beq cr6,0x82a363cc
 	if (ctx.cr6.eq) goto loc_82A363CC;
 	// lis r3,-32768

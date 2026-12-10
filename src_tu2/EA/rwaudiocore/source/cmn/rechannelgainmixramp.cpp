@@ -34,7 +34,7 @@ DEFINE_REX_FUNC(rw__audio__core__ReChannelGainMixRamp) {
 	// rlwinm r11,r8,3,0,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 3) & 0xFFFFFFF8;
 	// fsubs f13,f1,f2
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f13.f64 = double(float(ctx.f1.f64 - ctx.f2.f64));
 	// lis r9,-32232
 	ctx.r9.s64 = -2112356352;
@@ -68,7 +68,7 @@ DEFINE_REX_FUNC(rw__audio__core__ReChannelGainMixRamp) {
 	// fmuls f9,f13,f0
 	ctx.f9.f64 = double(float(ctx.f13.f64 * ctx.f0.f64));
 	// cmplw cr6,r31,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// bgt cr6,0x821e1158
 	if (ctx.cr6.gt) goto loc_821E1158;
 	// lis r11,-32232
@@ -95,7 +95,7 @@ loc_821E1120:
 	// rlwinm r11,r11,2,27,29
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0x1C;
 	// lfsx f0,r10,r26
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + ctx.r26.u32);
 	ctx.f0.f64 = double(temp.f32);
 	// lwzx r4,r9,r27
@@ -114,7 +114,7 @@ loc_821E1120:
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmplw cr6,r31,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x821e1120
 	if (!ctx.cr6.gt) goto loc_821E1120;
 loc_821E1158:

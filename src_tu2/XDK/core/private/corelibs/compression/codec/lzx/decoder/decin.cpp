@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(XCOMPRESS__initialise_decoder_bitbuf) {
 	// lwz r11,11984(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 11984);
 	// cmpwi cr6,r11,3
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 3, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,11012(r3)
@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(XCOMPRESS__initialise_decoder_bitbuf) {
 	// addi r10,r11,4
 	ctx.r10.s64 = ctx.r11.s64 + 4;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// lbz r9,1(r11)
@@ -98,7 +98,7 @@ DEFINE_REX_FUNC(XCOMPRESS__fillbuf) {
 	ctx.r9.u64 = ctx.r4.u8 & 0x20 ? 0 : (ctx.r10.u32 << (ctx.r4.u8 & 0x3F));
 	// extsb. r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r9,11952(r3)
 	REX_STORE_U32(ctx.r3.u32 + 11952, ctx.r9.u32);
 	// stb r11,11956(r3)
@@ -110,7 +110,7 @@ DEFINE_REX_FUNC(XCOMPRESS__fillbuf) {
 	// lwz r10,11012(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 11012);
 	// cmplw cr6,r10,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x82a377cc
 	if (!ctx.cr6.lt) goto loc_82A377CC;
 	// lbz r6,11956(r3)
@@ -139,7 +139,7 @@ DEFINE_REX_FUNC(XCOMPRESS__fillbuf) {
 	ctx.r7.u64 = ctx.r6.u8 & 0x20 ? 0 : (ctx.r7.u32 << (ctx.r6.u8 & 0x3F));
 	// extsb. r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// or r9,r7,r9
 	ctx.r9.u64 = ctx.r7.u64 | ctx.r9.u64;
 	// stb r10,11956(r3)
@@ -149,7 +149,7 @@ DEFINE_REX_FUNC(XCOMPRESS__fillbuf) {
 	// bgtlr 
 	if (ctx.cr0.gt) return;
 	// cmplw cr6,r11,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// blt cr6,0x82a377d8
 	if (ctx.cr6.lt) goto loc_82A377D8;
 loc_82A377CC:

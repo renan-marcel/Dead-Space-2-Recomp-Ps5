@@ -915,11 +915,11 @@ DEFINE_REX_FUNC(sub_82405600) {
 DEFINE_REX_FUNC(sub_827ADA98) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r5,3
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 3, ctx.xer);
 	// beq cr6,0x827adaac
 	if (ctx.cr6.eq) goto loc_827ADAAC;
 	// cmplwi cr6,r5,2
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 2, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// bne cr6,0x827adab0

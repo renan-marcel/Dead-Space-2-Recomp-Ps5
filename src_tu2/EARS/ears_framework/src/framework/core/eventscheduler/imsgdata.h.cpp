@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(EARS__Framework__SimpleMsgData_unsigned_char_3917951476__Clone) 
 	ctx.lr = 0x8250269C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82502734
 	if (ctx.cr6.eq) goto loc_82502734;
 	// lis r11,-32256
@@ -156,13 +156,13 @@ DEFINE_REX_FUNC(EARS__Framework__SimpleMsgData_float_503966159__Clone) {
 	ctx.lr = 0x82585C9C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82585d34
 	if (ctx.cr6.eq) goto loc_82585D34;
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,8(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r10,-32047
@@ -276,7 +276,7 @@ DEFINE_REX_FUNC(EARS__Framework__SimpleMsgData_float__4__444694283__Clone) {
 	ctx.lr = 0x82585D6C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82585e04
 	if (ctx.cr6.eq) goto loc_82585E04;
 	// lis r11,-32256

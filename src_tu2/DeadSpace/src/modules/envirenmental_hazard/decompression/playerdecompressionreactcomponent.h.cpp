@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerDecompressionInfo__Factory) {
 	ctx.lr = 0x822A3E74;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3e98
 	if (ctx.cr6.eq) goto loc_822A3E98;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerDecompressionReactComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a3ee8
 	if (ctx.cr6.eq) goto loc_822A3EE8;
 loc_822A3ED8:
@@ -134,7 +134,7 @@ loc_822A3EE8:
 	ctx.lr = 0x822A3F08;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a3ed8
 	if (!ctx.cr6.eq) goto loc_822A3ED8;
 loc_822A3F10:
@@ -166,7 +166,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerDecompressionInfo__QueryInterface) {
 	// ori r9,r11,30482
 	ctx.r9.u64 = ctx.r11.u64 | 30482;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82673ce8
 	if (!ctx.cr6.eq) goto loc_82673CE8;
 	// stw r3,0(r5)
@@ -196,11 +196,11 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerDecompressionReactComponent__IsDecompressio
 	// lwz r11,28(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmpwi cr6,r11,1
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 1, ctx.xer);
 	// beq cr6,0x826928f4
 	if (ctx.cr6.eq) goto loc_826928F4;
 	// cmpwi cr6,r11,2
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
 	// bne cr6,0x82692900
 	if (!ctx.cr6.eq) goto loc_82692900;
 loc_826928F4:

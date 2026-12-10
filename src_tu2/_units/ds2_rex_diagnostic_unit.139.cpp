@@ -465,13 +465,13 @@ DEFINE_REX_FUNC(sub_825864B0) {
 	// mr r10,r4
 	ctx.r10.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// addi r11,r11,-1
 	ctx.r11.s64 = ctx.r11.s64 + -1;
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x82586500
 	if (!ctx.cr6.lt) goto loc_82586500;
 	// rlwinm r11,r4,4,0,27
@@ -498,7 +498,7 @@ loc_825864D4:
 	// addi r6,r9,-1
 	ctx.r6.s64 = ctx.r9.s64 + -1;
 	// cmplw cr6,r10,r6
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
 	// blt cr6,0x825864d4
 	if (ctx.cr6.lt) goto loc_825864D4;
 loc_82586500:
@@ -512,7 +512,7 @@ loc_82586500:
 	REX_STORE_U32(ctx.r3.u32 + 128, ctx.r11.u32);
 	// add. r11,r10,r3
 	ctx.r11.u64 = ctx.r10.u64 + ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// li r10,0

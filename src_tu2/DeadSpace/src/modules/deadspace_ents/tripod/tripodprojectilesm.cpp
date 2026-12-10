@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(EA__TripodProjectileSM__BuildStateTable) {
 	ctx.lr = 0x82876FF8;
 	EARS__StateMachineSys__StateMachineManager__GetStateTableFromID(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8287703c
 	if (!ctx.cr6.eq) goto loc_8287703C;
 	// bl 0x822b5fc0

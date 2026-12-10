@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(hkChainedClassNameRegistry__setNextRegistry) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8297249c
 	if (ctx.cr6.eq) goto loc_8297249C;
 	// mr r3,r4
@@ -54,7 +54,7 @@ loc_8297249C:
 	// lwz r3,28(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x829724ac
 	if (ctx.cr6.eq) goto loc_829724AC;
 	// bl 0x82326ab8
@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(hkChainedClassNameRegistry__hkChainedClassNameRegistry_829724C8)
 	// lis r11,-32242
 	ctx.r11.s64 = -2113011712;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r10,r11,-26868
 	ctx.r10.s64 = ctx.r11.s64 + -26868;
 	// stw r10,0(r31)
@@ -172,13 +172,13 @@ DEFINE_REX_FUNC(hkChainedClassNameRegistry__getClassByName) {
 	ctx.lr = 0x82972548;
 	hkCachedHashMap_hkStringMapOperations__getWithDefault(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8297257c
 	if (!ctx.cr6.eq) goto loc_8297257C;
 	// lwz r11,28(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 28);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82972578
 	if (ctx.cr6.eq) goto loc_82972578;
 	// rotlwi r3,r11,0
@@ -272,7 +272,7 @@ DEFINE_REX_FUNC(hkChainedClassNameRegistry__hkChainedClassNameRegistry_82972598)
 	// stw r30,28(r31)
 	REX_STORE_U32(ctx.r31.u32 + 28, ctx.r30.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// stw r5,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r5.u32);
 	// beq cr6,0x82972604
@@ -331,7 +331,7 @@ DEFINE_REX_FUNC(hkChainedClassNameRegistry__scalar_deleting_destructor) {
 	// addi r10,r11,-26868
 	ctx.r10.s64 = ctx.r11.s64 + -26868;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r10,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x82972658
@@ -352,7 +352,7 @@ loc_82972658:
 	// addi r9,r11,31128
 	ctx.r9.s64 = ctx.r11.s64 + 31128;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x82972694

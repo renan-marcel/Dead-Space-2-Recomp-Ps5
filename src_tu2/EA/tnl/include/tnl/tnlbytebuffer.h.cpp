@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(TNL__ByteBuffer__resize) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplw cr6,r11,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// blt cr6,0x82940ad4
 	if (ctx.cr6.lt) goto loc_82940AD4;
 	// stw r4,16(r3)
@@ -59,7 +59,7 @@ loc_82940AD4:
 	// lbz r11,20(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82940abc
 	if (ctx.cr6.eq) goto loc_82940ABC;
 	// stw r4,16(r31)
@@ -112,7 +112,7 @@ DEFINE_REX_FUNC(TNL__ByteBuffer__takeOwnership) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82940b50
 	if (!ctx.cr6.eq) goto loc_82940B50;
 	// lwz r3,16(r3)

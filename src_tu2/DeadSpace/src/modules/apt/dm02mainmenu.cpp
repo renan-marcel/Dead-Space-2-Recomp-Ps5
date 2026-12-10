@@ -25,7 +25,7 @@ DEFINE_REX_FUNC(EARS__Apt__DM02MainMenu_QuitDemoCallback) {
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lis r10,-32040
@@ -33,13 +33,13 @@ DEFINE_REX_FUNC(EARS__Apt__DM02MainMenu_QuitDemoCallback) {
 	// lwz r11,-296(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + -296);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825fdac8
 	if (ctx.cr6.eq) goto loc_825FDAC8;
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,2956(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,5836(r11)
@@ -64,13 +64,13 @@ loc_825FDAC8:
 	// lwz r11,-300(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + -300);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,2956(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,2216(r11)
@@ -191,7 +191,7 @@ DEFINE_REX_FUNC(EARS__Apt__DM02MainMenu__OnInput_Select) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r4,1
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// mr r3,r11
 	ctx.r3.u64 = ctx.r11.u64;
 	// blt cr6,0x8264f6dc
@@ -260,7 +260,7 @@ DEFINE_REX_FUNC(EARS__Apt__DM02MainMenu__OnInput_Select) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8264f6d4
 	if (ctx.cr6.eq) goto loc_8264F6D4;
 	// lis r10,-32160

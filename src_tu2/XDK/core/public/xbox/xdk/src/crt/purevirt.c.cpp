@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(purecall_82956810) {
 	// lwz r11,3884(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 3884);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x82956834
 	if (ctx.cr0.eq) goto loc_82956834;
 	// mtctr r11

@@ -42,7 +42,7 @@ loc_82289A38:
 	// rlwinm r7,r9,24,0,7
 	ctx.r7.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 24) & 0xFF000000;
 	// cmplw cr6,r10,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r7.u32, ctx.xer);
 	// blt cr6,0x82289a68
 	if (ctx.cr6.lt) goto loc_82289A68;
 	// subf r10,r7,r10
@@ -64,7 +64,7 @@ loc_82289A6C:
 	// addic. r9,r6,-1
 	ctx.xer.ca = ctx.r6.u32 > 0;
 	ctx.r9.s64 = ctx.r6.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bne 0x82289a98
 	if (!ctx.cr0.eq) goto loc_82289A98;
 	// lwz r6,16(r11)

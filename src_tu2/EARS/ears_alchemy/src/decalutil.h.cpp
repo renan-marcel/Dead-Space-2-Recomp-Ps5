@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__PresentationEntity_GetAlpha) {
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,16132(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16132);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,21368(r10)
@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__PresentationEntity_GetAlpha) {
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f1.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f1
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f1.f64);
 	// blt cr6,0x824a7660
 	if (ctx.cr6.lt) goto loc_824A7660;
 	// fmr f1,f0

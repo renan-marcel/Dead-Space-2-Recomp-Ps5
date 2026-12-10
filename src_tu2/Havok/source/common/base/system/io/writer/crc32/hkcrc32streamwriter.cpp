@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(hkCrc32StreamWriter__write) {
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x82338638
 	if (!ctx.cr6.gt) goto loc_82338638;
 	// lis r11,-4680
@@ -44,7 +44,7 @@ loc_8233857C:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x8233859c
 	if (ctx.cr6.eq) goto loc_8233859C;
 	// xor r10,r10,r11
@@ -55,7 +55,7 @@ loc_8233859C:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x823385b0
 	if (ctx.cr6.eq) goto loc_823385B0;
 	// xor r10,r10,r11
@@ -66,7 +66,7 @@ loc_823385B0:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x823385c4
 	if (ctx.cr6.eq) goto loc_823385C4;
 	// xor r10,r10,r11
@@ -77,7 +77,7 @@ loc_823385C4:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x823385d8
 	if (ctx.cr6.eq) goto loc_823385D8;
 	// xor r10,r10,r11
@@ -88,7 +88,7 @@ loc_823385D8:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x823385ec
 	if (ctx.cr6.eq) goto loc_823385EC;
 	// xor r10,r10,r11
@@ -99,7 +99,7 @@ loc_823385EC:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82338600
 	if (ctx.cr6.eq) goto loc_82338600;
 	// xor r10,r10,r11
@@ -110,7 +110,7 @@ loc_82338600:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82338614
 	if (ctx.cr6.eq) goto loc_82338614;
 	// xor r10,r10,r11
@@ -121,7 +121,7 @@ loc_82338614:
 	// rlwinm r10,r10,31,1,31
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x7FFFFFFF;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82338628
 	if (ctx.cr6.eq) goto loc_82338628;
 	// xor r10,r10,r11
@@ -234,7 +234,7 @@ DEFINE_REX_FUNC(hkCrc32StreamWriter__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x8233a790

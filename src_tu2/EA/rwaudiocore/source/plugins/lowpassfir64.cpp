@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(rw__audio__core__HighPassFir64__CreateInstance) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821ecd2c
 	if (ctx.cr6.eq) goto loc_821ECD2C;
 	// lis r11,-32232
@@ -81,7 +81,7 @@ loc_821ECD2C:
 	// rlwinm r30,r9,0,0,28
 	ctx.r30.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 0) & 0xFFFFFFF8;
 	// lfs f0,-1324(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -1324);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,280(r10)

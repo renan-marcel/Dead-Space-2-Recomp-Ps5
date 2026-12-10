@@ -62,7 +62,7 @@ DEFINE_REX_FUNC(EARS__Locale__TextData__SetLanguage) {
 	// lwz r11,20(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 20);
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// b 0x828bd3b0

@@ -119,7 +119,7 @@ DEFINE_REX_FUNC(EARS__Allocator__ThreadSafePartitionedAllocator__Alloc_822B68E8)
 	// lwz r11,60(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 60);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x822b6918
 	if (!ctx.cr6.lt) goto loc_822B6918;
 	// li r11,4
@@ -177,13 +177,13 @@ DEFINE_REX_FUNC(EARS__Allocator__ThreadSafePartitionedAllocator__Alloc_822B6930)
 	// stw r9,84(r1)
 	REX_STORE_U32(ctx.r1.u32 + 84, ctx.r9.u32);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// stw r8,88(r1)
 	REX_STORE_U32(ctx.r1.u32 + 88, ctx.r8.u32);
 	// blt cr6,0x822b6970
 	if (ctx.cr6.lt) goto loc_822B6970;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// bne cr6,0x822b6970
 	if (!ctx.cr6.eq) goto loc_822B6970;
 	// addi r5,r1,80
@@ -253,7 +253,7 @@ DEFINE_REX_FUNC(EARS__Allocator__ThreadSafePartitionedAllocator__Alloc_822B69A8)
 	// stw r9,96(r1)
 	REX_STORE_U32(ctx.r1.u32 + 96, ctx.r9.u32);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// stw r8,100(r1)
 	REX_STORE_U32(ctx.r1.u32 + 100, ctx.r8.u32);
 	// addi r3,r3,-4
@@ -342,7 +342,7 @@ DEFINE_REX_FUNC(EARS__Allocator__ThreadSafePartitionedAllocator__Create) {
 	ctx.lr = 0x822B6A60;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822b6a80
 	if (ctx.cr6.eq) goto loc_822B6A80;
 	// mr r6,r29
@@ -429,7 +429,7 @@ DEFINE_REX_FUNC(EARS__Allocator__ThreadSafeAllocator__scalar_deleting_destructor
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822b6ad8
 	if (ctx.cr6.eq) goto loc_822B6AD8;
 	// bl 0x822b6028

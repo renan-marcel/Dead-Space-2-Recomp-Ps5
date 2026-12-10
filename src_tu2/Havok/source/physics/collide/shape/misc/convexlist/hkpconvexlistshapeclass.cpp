@@ -55,13 +55,13 @@ DEFINE_REX_FUNC(hkpConvexListShape__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpConvexListShape_829ADFA0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r10,r11,-14892
 	ctx.r10.s64 = ctx.r11.s64 + -14892;
 	// stw r10,0(r3)
@@ -158,7 +158,7 @@ DEFINE_REX_FUNC(hkpConvexListShape__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ae058
 	if (ctx.cr6.eq) goto loc_829AE058;
 	// lwz r11,0(r13)

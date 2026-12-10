@@ -633,7 +633,7 @@ DEFINE_REX_FUNC(Blaze__Util__NetworkQosData__clone) {
 	ctx.lr = 0x824217FC;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x82421834
@@ -749,7 +749,7 @@ DEFINE_REX_FUNC(Blaze__QosPingSiteInfo__clone) {
 	ctx.lr = 0x824218C8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x824218e0
 	if (ctx.cr0.eq) goto loc_824218E0;
 	// mr r4,r31
@@ -928,7 +928,7 @@ DEFINE_REX_FUNC(Blaze__QosConfigInfo__clone) {
 	ctx.lr = 0x82423260;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82423278
 	if (ctx.cr0.eq) goto loc_82423278;
 	// mr r4,r31
@@ -1120,7 +1120,7 @@ DEFINE_REX_FUNC(Blaze__NetworkInfo__clone) {
 	ctx.lr = 0x82423478;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82423490
 	if (ctx.cr0.eq) goto loc_82423490;
 	// mr r4,r31

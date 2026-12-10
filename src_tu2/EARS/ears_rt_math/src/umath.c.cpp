@@ -21,13 +21,13 @@ DEFINE_REX_FUNC(float_PutInFundamentalRegion_829064A8) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,5544(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5544);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f0,f2,f0
 	ctx.f0.f64 = double(float(ctx.f2.f64 * ctx.f0.f64));
 	// fcmpu cr6,f1,f0
-	ctx.cr6.Compare(ctx.f1.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f1.f64, ctx.f0.f64);
 	// ble cr6,0x829064ec
 	if (!ctx.cr6.gt) goto loc_829064EC;
 	// fadds f0,f0,f1
@@ -56,10 +56,10 @@ DEFINE_REX_FUNC(float_PutInFundamentalRegion_829064A8) {
 	return;
 loc_829064EC:
 	// fneg f13,f0
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f13.u64 = ctx.f0.u64 ^ 0x8000000000000000;
 	// fcmpu cr6,f1,f13
-	ctx.cr6.Compare(ctx.f1.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f1.f64, ctx.f13.f64);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// fsubs f0,f1,f0
@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(float_Equal_82906528) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// stfs f1,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r1.u32 + -16, temp.u32);
 	// lwz r10,-16(r1)
@@ -109,20 +109,20 @@ DEFINE_REX_FUNC(float_Equal_82906528) {
 	// lis r9,-32768
 	ctx.r9.s64 = -2147483648;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bge cr6,0x82906544
 	if (!ctx.cr6.lt) goto loc_82906544;
 	// subf r10,r10,r9
 	ctx.r10.u64 = ctx.r9.u64 - ctx.r10.u64;
 loc_82906544:
 	// stfs f2,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f2.f64);
 	REX_STORE_U32(ctx.r1.u32 + -16, temp.u32);
 	// lwz r11,-16(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + -16);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bge cr6,0x82906558
 	if (!ctx.cr6.lt) goto loc_82906558;
 	// subf r11,r11,r9
@@ -138,7 +138,7 @@ loc_82906558:
 	// subf r8,r10,r9
 	ctx.r8.u64 = ctx.r9.u64 - ctx.r10.u64;
 	// cmpw cr6,r8,r5
-	ctx.cr6.Compare<int32_t>(ctx.r8.s32, ctx.r5.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r8.s32, ctx.r5.s32, ctx.xer);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// li r3,1

@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerFullBodyAltUseItemSM__S_PlayerFullBodyAltUs
 	ctx.lr = 0x825B08C8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825b08e0
 	if (ctx.cr6.eq) goto loc_825B08E0;
 	// mr r5,r30
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerAltUseItemSM__S_PlayerAltUseItemSM_FactoryF
 	ctx.lr = 0x825CB238;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825cb250
 	if (ctx.cr6.eq) goto loc_825CB250;
 	// mr r5,r30

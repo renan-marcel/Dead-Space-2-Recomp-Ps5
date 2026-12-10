@@ -25,7 +25,7 @@ DEFINE_REX_FUNC(NetHash_8225A400) {
 	ctx.r10.s64 = 0;
 	// extsb. r8,r11
 	ctx.r8.s64 = ctx.r11.s8;
-	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// beq 0x8225a434
 	if (ctx.cr0.eq) goto loc_8225A434;
 loc_8225A414:
@@ -40,7 +40,7 @@ loc_8225A414:
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 5) & 0xFFFFFFE0;
 	// extsb. r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// xor r10,r7,r10
 	ctx.r10.u64 = ctx.r7.u64 ^ ctx.r10.u64;
 	// xor r10,r10,r8

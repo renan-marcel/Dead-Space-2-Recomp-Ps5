@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__NavIdleSM__HandleStateMessage) {
 	// li r31,1
 	ctx.r31.s64 = 1;
 	// cmplwi cr6,r7,22
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 22, ctx.xer);
 	// beq cr6,0x827cd11c
 	if (ctx.cr6.eq) goto loc_827CD11C;
 	// bl 0x827c17e8
@@ -62,13 +62,13 @@ loc_827CD11C:
 	// lwz r11,112(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 112);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827cd13c
 	if (ctx.cr6.eq) goto loc_827CD13C;
 	// addi r11,r11,-16
 	ctx.r11.s64 = ctx.r11.s64 + -16;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827cd13c
 	if (ctx.cr6.eq) goto loc_827CD13C;
 	// bl 0x828b6ec8

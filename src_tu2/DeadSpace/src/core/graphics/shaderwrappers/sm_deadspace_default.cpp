@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultClassSlow__Load) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -284,7 +284,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultClassSlow__Load) {
 	// lwz r4,156(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 156);
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// lwz r3,16(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 16);
@@ -298,7 +298,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultClassSlow__Load) {
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
 	// ld r31,-16(r1)
 	ctx.r31.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);
@@ -437,7 +437,7 @@ DEFINE_REX_FUNC(GetShaderWrappedTimeValue_822BD240) {
 	// mulhwu r5,r11,r8
 	ctx.r5.u64 = (uint64_t(ctx.r11.u32) * uint64_t(ctx.r8.u32)) >> 32;
 	// lfs f0,12768(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 12768);
 	ctx.f0.f64 = double(temp.f32);
 	// rlwinm r4,r5,11,21,31
@@ -644,7 +644,7 @@ DEFINE_REX_FUNC(sub_822BD350) {
 	// lis r6,-32256
 	ctx.r6.s64 = -2113929216;
 	// lfs f0,12768(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 12768);
 	ctx.f0.f64 = double(temp.f32);
 	// lwz r11,30080(r11)
@@ -1180,11 +1180,11 @@ DEFINE_REX_FUNC(SM_deadspace_defaultBoneAnimUVClass__SetUVAnimParam) {
 	ctx.lr = 0x822BD680;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bd6b0
 	if (!ctx.cr6.eq) goto loc_822BD6B0;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x822bd69c
 	if (ctx.cr6.eq) goto loc_822BD69C;
 	// ld r11,0(r31)
@@ -1197,7 +1197,7 @@ loc_822BD69C:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,84(r1)
@@ -1210,7 +1210,7 @@ loc_822BD69C:
 	goto loc_822BD6C0;
 loc_822BD6B0:
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)
@@ -1275,11 +1275,11 @@ DEFINE_REX_FUNC(SM_deadspace_defaultBoneAnimUVClass__SetUVAnimParam3) {
 	ctx.lr = 0x822BD700;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bd744
 	if (!ctx.cr6.eq) goto loc_822BD744;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x822bd72c
 	if (ctx.cr6.eq) goto loc_822BD72C;
 	// lwz r11,0(r31)
@@ -1300,7 +1300,7 @@ loc_822BD72C:
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,88(r1)
@@ -1316,7 +1316,7 @@ loc_822BD72C:
 	goto loc_822BD75C;
 loc_822BD744:
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)
@@ -1437,7 +1437,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultSelectUVClass__PatchParamValue) {
 	// lwz r11,-31700(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -31700);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r11,16(r4)
@@ -1447,7 +1447,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultSelectUVClass__PatchParamValue) {
 	// lis r9,-32251
 	ctx.r9.s64 = -2113601536;
 	// lfs f0,2956(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f12,0(r11)
@@ -1457,7 +1457,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultSelectUVClass__PatchParamValue) {
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 21368);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beq cr6,0x822bd82c
 	if (ctx.cr6.eq) goto loc_822BD82C;
 	// rotlwi r11,r11,0
@@ -1474,11 +1474,11 @@ loc_822BD82C:
 	// lwz r11,16(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 16);
 	// lfs f12,4(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	ctx.f12.f64 = double(temp.f32);
 	// fcmpu cr6,f12,f0
-	ctx.cr6.Compare(ctx.f12.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f12.f64, ctx.f0.f64);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rotlwi r11,r11,0
@@ -1555,13 +1555,13 @@ DEFINE_REX_FUNC(SM_deadspace_defaultBoneAnimUVClass__ActivateMesh) {
 	ctx.lr = 0x822BD8A8;
 	SM_ShaderParamData__Find(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822bd8c4
 	if (!ctx.cr6.eq) goto loc_822BD8C4;
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,84(r1)
@@ -1574,7 +1574,7 @@ DEFINE_REX_FUNC(SM_deadspace_defaultBoneAnimUVClass__ActivateMesh) {
 	goto loc_822BD8D4;
 loc_822BD8C4:
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,80(r1)

@@ -318,7 +318,7 @@ DEFINE_REX_FUNC(sub_824056E0) {
 	// lwz r7,4(r7)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82405700
 	if (ctx.cr6.eq) goto loc_82405700;
 	// lwz r11,0(r3)
@@ -1109,7 +1109,7 @@ DEFINE_REX_FUNC(sub_828BBDC8) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828bbe68
 	if (ctx.cr6.eq) goto loc_828BBE68;
 	// lis r11,-32232

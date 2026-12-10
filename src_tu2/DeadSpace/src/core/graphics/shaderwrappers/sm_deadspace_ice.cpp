@@ -400,11 +400,11 @@ loc_822BE92C:
 	// addi r31,r31,1
 	ctx.r31.s64 = ctx.r31.s64 + 1;
 	// cmpwi cr6,r31,3
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, 3, ctx.xer);
 	// blt cr6,0x822be92c
 	if (ctx.cr6.lt) goto loc_822BE92C;
 	// lfs f0,224(r29)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r29.u32 + 224);
 	ctx.f0.f64 = double(temp.f32);
 	// mr r3,r28

@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__SpawnInit) {
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// add r3,r10,r11
 	ctx.r3.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// bne cr6,0x82550c18
@@ -192,7 +192,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__scalar_deleting_destructor) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82550c94
 	if (ctx.cr6.eq) goto loc_82550C94;
 	// li r4,92
@@ -242,7 +242,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__Activate) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82550d1c
 	if (ctx.cr6.eq) goto loc_82550D1C;
 	// lis r11,-32047
@@ -252,7 +252,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__Activate) {
 	// lwz r11,5868(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 5868);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82550d0c
 	if (ctx.cr6.eq) goto loc_82550D0C;
 	// lwz r11,4(r11)
@@ -260,7 +260,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__Activate) {
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82550d0c
 	if (ctx.cr6.eq) goto loc_82550D0C;
 	// lwz r10,0(r11)
@@ -313,7 +313,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__HandleEvents) {
 	// lwz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// b 0x82550cb0
@@ -382,7 +382,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayShockProfile__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82550dfc
 	if (ctx.cr6.eq) goto loc_82550DFC;
 	// lis r11,-32232

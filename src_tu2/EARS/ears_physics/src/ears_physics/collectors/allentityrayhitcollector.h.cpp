@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(EARS__Havok__AllEntityRayHitCollector__AllEntityRayHitCollector_
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// lfs f0,21368(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r8,r8,16
@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(EARS__Havok__AllEntityRayHitCollector__AllEntityRayHitCollector_
 	// rlwinm r9,r11,0,0,0
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bne cr6,0x826a1ac0
 	if (!ctx.cr6.eq) goto loc_826A1AC0;
 	// lwz r10,0(r13)

@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(EARS__Framework__Lua__LuaMessageSendLibrary__scalar_deleting_des
 	// addi r6,r8,4288
 	ctx.r6.s64 = ctx.r8.s64 + 4288;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// stw r6,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r6.u32);
 	// mr r3,r31

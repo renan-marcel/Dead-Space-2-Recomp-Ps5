@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(invalid_parameter_noinfo_8295CCF8) {
 	// lwz r11,3880(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 3880);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x8295cd24
 	if (ctx.cr0.eq) goto loc_8295CD24;
 	// li r7,0
@@ -94,7 +94,7 @@ DEFINE_REX_FUNC(call_reportfault_8295CD30) {
 	// mr r29,r5
 	ctx.r29.u64 = ctx.r5.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// beq cr6,0x8295cd54
 	if (ctx.cr6.eq) goto loc_8295CD54;
 	// bl 0x82966dc8
@@ -150,11 +150,11 @@ loc_8295CD54:
 	ctx.lr = 0x8295CDAC;
 	UnhandledExceptionFilter_8237C348(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8295cdc4
 	if (!ctx.cr0.eq) goto loc_8295CDC4;
 	// cmpwi cr6,r31,-1
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, -1, ctx.xer);
 	// beq cr6,0x8295cdc4
 	if (ctx.cr6.eq) goto loc_8295CDC4;
 	// mr r3,r31

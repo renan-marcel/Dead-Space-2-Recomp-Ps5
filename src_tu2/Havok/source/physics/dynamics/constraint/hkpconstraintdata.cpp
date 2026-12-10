@@ -21,7 +21,7 @@ DEFINE_REX_FUNC(hkpConstraintData__addInstance) {
 	// mr r3,r5
 	ctx.r3.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// mr r5,r6
@@ -88,7 +88,7 @@ DEFINE_REX_FUNC(hkpConstraintData__getConstraintInfoUtil) {
 	// lhz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r3.u32 + 0);
 	// cmplwi cr6,r10,22
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 22, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 22, ctx.xer);
 	// bne cr6,0x822e97fc
 	if (!ctx.cr6.eq) goto loc_822E97FC;
 	// lhz r11,4(r11)
@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(hkpConstraintData__getConstraintInfoUtil) {
 	// addi r10,r10,128
 	ctx.r10.s64 = ctx.r10.s64 + 128;
 	// cmpwi cr6,r11,2
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 2, ctx.xer);
 	// stw r8,12(r5)
 	REX_STORE_U32(ctx.r5.u32 + 12, ctx.r8.u32);
 	// addi r11,r10,32
@@ -146,7 +146,7 @@ loc_822E97FC:
 	// li r10,16
 	ctx.r10.s64 = 16;
 	// cmplw cr6,r11,r3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// stw r10,4(r5)
 	REX_STORE_U32(ctx.r5.u32 + 4, ctx.r10.u32);
 	// bgelr cr6
@@ -155,7 +155,7 @@ loc_822E9810:
 	// lhz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,27
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 27, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 27, ctx.xer);
 	// bgt cr6,0x822e9b5c
 	if (ctx.cr6.gt) goto loc_822E9B5C;
 loc_822E981C:
@@ -238,7 +238,7 @@ loc_822E98A4:
 	// lhz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r11.u32 + 0);
 	// cmplwi cr6,r10,27
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 27, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 27, ctx.xer);
 	// ble cr6,0x822e981c
 	if (!ctx.cr6.gt) goto loc_822E981C;
 	// b 0x822e9b5c
@@ -598,7 +598,7 @@ loc_822E9B58:
 	ctx.r11.s64 = ctx.r11.s64 + 48;
 loc_822E9B5C:
 	// cmplw cr6,r11,r3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, ctx.xer);
 	// blt cr6,0x822e9810
 	if (ctx.cr6.lt) goto loc_822E9810;
 loc_822E9B64:

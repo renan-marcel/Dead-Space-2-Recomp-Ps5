@@ -62,12 +62,12 @@ DEFINE_REX_FUNC(EA__Allocator__detail__CreateArray_Blaze__ComponentManager) {
 	// mr r30,r31
 	ctx.r30.u64 = ctx.r31.u64;
 	// cmplw cr6,r31,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// bge cr6,0x823fddac
 	if (!ctx.cr6.lt) goto loc_823FDDAC;
 loc_823FDD90:
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x823fdda0
 	if (ctx.cr6.eq) goto loc_823FDDA0;
 	// mr r3,r30
@@ -79,7 +79,7 @@ loc_823FDDA0:
 	// addi r30,r30,36
 	ctx.r30.s64 = ctx.r30.s64 + 36;
 	// cmplw cr6,r30,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r29.u32, ctx.xer);
 	// blt cr6,0x823fdd90
 	if (ctx.cr6.lt) goto loc_823FDD90;
 loc_823FDDAC:
@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteArray_Blaze__ComponentManager) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x823fde24
 	if (ctx.cr6.eq) goto loc_823FDE24;
 	// lwz r11,-8(r4)
@@ -147,7 +147,7 @@ loc_823FDDE8:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_823FDE00:
 	// cmplw cr6,r30,r31
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x823fdde8
 	if (!ctx.cr6.eq) goto loc_823FDDE8;
 	// lwz r11,0(r28)
@@ -200,7 +200,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__ProtoFire) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x824005e0
 	if (ctx.cr6.eq) goto loc_824005E0;
 	// mr r3,r4
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__ServiceResolver) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82403648
 	if (ctx.cr6.eq) goto loc_82403648;
 	// mr r3,r4
@@ -330,7 +330,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__TdfRegistration) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82406b68
 	if (ctx.cr6.eq) goto loc_82406B68;
 	// mr r3,r4
@@ -395,7 +395,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__UserManager__LocalUse
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8241d8a4
 	if (ctx.cr6.eq) goto loc_8241D8A4;
 	// li r4,0
@@ -462,7 +462,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__vector_Blaze__UserMan
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8241dad0
 	if (ctx.cr6.eq) goto loc_8241DAD0;
 	// mr r3,r4
@@ -527,7 +527,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__TdfBlob) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8243ca78
 	if (ctx.cr6.eq) goto loc_8243CA78;
 	// mr r3,r4
@@ -592,7 +592,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__LoginManager__LoginDa
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x824436e8
 	if (ctx.cr6.eq) goto loc_824436E8;
 	// mr r3,r4
@@ -672,7 +672,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__CreateArray_char) {
 	// mr r9,r11
 	ctx.r9.u64 = ctx.r11.u64;
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bge cr6,0x8244f1e0
 	if (!ctx.cr6.lt) goto loc_8244F1E0;
 	// subf r10,r11,r10
@@ -681,7 +681,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__CreateArray_char) {
 	ctx.ctr.u64 = ctx.r10.u64;
 loc_8244F1C8:
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8244f1d8
 	if (ctx.cr6.eq) goto loc_8244F1D8;
 	// li r10,0
@@ -736,7 +736,7 @@ DEFINE_REX_FUNC(EA__Allocator__detail__DeleteObject_Blaze__Stats__LeaderboardTre
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82a9fed0
 	if (ctx.cr6.eq) goto loc_82A9FED0;
 	// mr r3,r4

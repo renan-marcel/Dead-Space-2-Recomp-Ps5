@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(EARS__Modules__LoadStream__HandleEvents) {
 	// lwz r10,0(r9)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r9.u32 + 0);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8271af90
 	if (!ctx.cr6.eq) goto loc_8271AF90;
 	// lwz r10,12(r9)
@@ -153,7 +153,7 @@ DEFINE_REX_FUNC(EARS__Modules__LoadStream__HandleEvents) {
 	// addi r11,r9,12
 	ctx.r11.s64 = ctx.r9.s64 + 12;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// add r4,r10,r11
 	ctx.r4.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// bne cr6,0x8271af60
@@ -174,7 +174,7 @@ loc_8271AF60:
 	// std r9,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r9.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -249,7 +249,7 @@ DEFINE_REX_FUNC(EARS__Modules__UnloadStream__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8274475c
 	if (ctx.cr6.eq) goto loc_8274475C;
 	// lis r11,-32256
@@ -374,7 +374,7 @@ DEFINE_REX_FUNC(EARS__Modules__UnloadStream__HandleEvents) {
 	// lwz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x827447fc
 	if (!ctx.cr6.eq) goto loc_827447FC;
 	// addi r11,r11,12
@@ -386,7 +386,7 @@ DEFINE_REX_FUNC(EARS__Modules__UnloadStream__HandleEvents) {
 	// lwz r31,5796(r9)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r9.u32 + 5796);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// add r4,r10,r11
 	ctx.r4.u64 = ctx.r10.u64 + ctx.r11.u64;
 	// bne cr6,0x827447e4
@@ -472,7 +472,7 @@ DEFINE_REX_FUNC(EARS__Modules__LoadStream__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827589c0
 	if (ctx.cr6.eq) goto loc_827589C0;
 	// lis r11,-32256

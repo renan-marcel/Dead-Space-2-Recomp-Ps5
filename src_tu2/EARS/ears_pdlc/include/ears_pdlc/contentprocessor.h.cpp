@@ -32,13 +32,13 @@ DEFINE_REX_FUNC(EARS__PDLC__ContentProcessor__SetInternalName) {
 	// addi r31,r3,1056
 	ctx.r31.s64 = ctx.r3.s64 + 1056;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x828d8d18
 	if (ctx.cr6.eq) goto loc_828D8D18;
 	// lbz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r4.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828d8d18
 	if (ctx.cr6.eq) goto loc_828D8D18;
 	// li r5,255

@@ -18,7 +18,7 @@
 DEFINE_REX_FUNC(std__Uninitialized_move_EARS__Common__guid128_t__EARS__Common__guid128_t__std__allocator_EARS__Common__guid128_t) {
 	REX_FUNC_PROLOGUE();
 	// cmplw cr6,r3,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x828a107c
 	if (ctx.cr6.eq) goto loc_828A107C;
 	// addi r11,r3,8
@@ -27,7 +27,7 @@ DEFINE_REX_FUNC(std__Uninitialized_move_EARS__Common__guid128_t__EARS__Common__g
 	ctx.r10.u64 = ctx.r5.u64 - ctx.r3.u64;
 loc_828A1040:
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x828a1068
 	if (ctx.cr6.eq) goto loc_828A1068;
 	// lwz r9,-8(r11)
@@ -54,7 +54,7 @@ loc_828A1068:
 	// addi r9,r11,-8
 	ctx.r9.s64 = ctx.r11.s64 + -8;
 	// cmplw cr6,r9,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r4.u32, ctx.xer);
 	// bne cr6,0x828a1040
 	if (!ctx.cr6.eq) goto loc_828A1040;
 loc_828A107C:

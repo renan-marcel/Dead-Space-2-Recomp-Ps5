@@ -60,7 +60,7 @@ DEFINE_REX_FUNC(hkpMoppBvTreeShape__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpMoppBvTreeShape_829AC468) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829ac528
@@ -159,7 +159,7 @@ DEFINE_REX_FUNC(hkMoppBvTreeShapeBase__scalar_deleting_destructor) {
 	// addi r7,r9,31128
 	ctx.r7.s64 = ctx.r9.s64 + 31128;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r7,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r7.u32);
 	// beq cr6,0x829ac50c
@@ -226,7 +226,7 @@ DEFINE_REX_FUNC(hkpMoppBvTreeShape__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ac630
 	if (ctx.cr6.eq) goto loc_829AC630;
 	// lwz r11,0(r13)

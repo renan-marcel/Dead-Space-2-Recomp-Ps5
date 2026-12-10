@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Online__Event_EARS__Online__IGameListener_void__cdecl_EARS
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828c3bfc
 	if (ctx.cr6.eq) goto loc_828C3BFC;
 loc_828C3BCC:
@@ -66,7 +66,7 @@ loc_828C3BCC:
 	ctx.lr = 0x828C3BF4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x828c3bcc
 	if (!ctx.cr6.eq) goto loc_828C3BCC;
 loc_828C3BFC:
@@ -111,7 +111,7 @@ DEFINE_REX_FUNC(EARS__Online__Event_EARS__Online__IGameListener_void__cdecl_EARS
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828c3c68
 	if (ctx.cr6.eq) goto loc_828C3C68;
 loc_828C3C3C:
@@ -135,7 +135,7 @@ loc_828C3C3C:
 	ctx.lr = 0x828C3C60;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x828c3c3c
 	if (!ctx.cr6.eq) goto loc_828C3C3C;
 loc_828C3C68:
@@ -309,7 +309,7 @@ DEFINE_REX_FUNC(sub_828CA9B0) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828ca9f8
 	if (ctx.cr6.eq) goto loc_828CA9F8;
 	// bl 0x822b6028
@@ -428,7 +428,7 @@ DEFINE_REX_FUNC(EARS__Online__Event_EARS__Online__IMessageListener_void__cdecl_E
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// beq cr6,0x828ccc4c
 	if (ctx.cr6.eq) goto loc_828CCC4C;
 loc_828CCC1C:
@@ -454,7 +454,7 @@ loc_828CCC1C:
 	ctx.lr = 0x828CCC44;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ccc1c
 	if (!ctx.cr6.eq) goto loc_828CCC1C;
 loc_828CCC4C:

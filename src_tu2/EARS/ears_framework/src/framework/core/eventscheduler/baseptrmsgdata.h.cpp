@@ -54,7 +54,7 @@ DEFINE_REX_FUNC(EARS__Framework__BasePtrMsgData__BasePtrMsgData) {
 	// lis r3,-32251
 	ctx.r3.s64 = -2113601536;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// addi r7,r3,2268
 	ctx.r7.s64 = ctx.r3.s64 + 2268;
 	// lwz r11,5900(r5)
@@ -151,7 +151,7 @@ DEFINE_REX_FUNC(EARS__Framework__BasePtrMsgData__Clone) {
 	ctx.lr = 0x824EA2E4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x824ea344
 	if (ctx.cr6.eq) goto loc_824EA344;
 	// lis r11,-32047
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__Framework__BasePtrMsgData__Clone) {
 	// lwz r8,4(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x824ea328
 	if (!ctx.cr6.eq) goto loc_824EA328;
 	// lwz r4,0(r11)

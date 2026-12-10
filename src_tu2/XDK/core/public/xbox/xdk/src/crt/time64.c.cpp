@@ -64,14 +64,14 @@ DEFINE_REX_FUNC(time64_8295A218) {
 	// divdu r3,r9,r10
 	ctx.r3.u64 = ctx.r10.u64 ? ctx.r9.u64 / ctx.r10.u64 : 0;
 	// cmpd cr6,r3,r11
-	ctx.cr6.Compare<int64_t>(ctx.r3.s64, ctx.r11.s64, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r3.s64, ctx.r11.s64, ctx.xer);
 	// ble cr6,0x8295a278
 	if (!ctx.cr6.gt) goto loc_8295A278;
 	// li r3,-1
 	ctx.r3.s64 = -1;
 loc_8295A278:
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8295a284
 	if (ctx.cr6.eq) goto loc_8295A284;
 	// std r3,0(r31)

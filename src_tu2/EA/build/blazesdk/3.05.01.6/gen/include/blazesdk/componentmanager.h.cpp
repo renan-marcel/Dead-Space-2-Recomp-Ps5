@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(Blaze__ComponentManager__getComponentById) {
 	// lwz r10,84(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x823f2e9c
 	if (!ctx.cr6.eq) goto loc_823F2E9C;
 	// lwz r11,4(r31)
@@ -60,7 +60,7 @@ loc_823F2E9C:
 	// lwz r10,8(r30)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r30.u32 + 8);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x823f2eb0
 	if (ctx.cr6.eq) goto loc_823F2EB0;
 	// lwz r3,4(r11)

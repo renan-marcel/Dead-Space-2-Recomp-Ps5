@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(rw__audio__core__Route__Process) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821f60f0
 	if (ctx.cr0.eq) goto loc_821F60F0;
 	// lwz r11,52(r3)
@@ -65,13 +65,13 @@ DEFINE_REX_FUNC(rw__audio__core__Route__Process) {
 	// lbz r11,72(r11)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r11.u32 + 72);
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x821f6014
 	if (!ctx.cr6.eq) goto loc_821F6014;
 	// lbz r11,102(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 102);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821f60f0
 	if (ctx.cr0.eq) goto loc_821F60F0;
 	// lis r11,-32232
@@ -81,7 +81,7 @@ DEFINE_REX_FUNC(rw__audio__core__Route__Process) {
 	// addi r11,r11,512
 	ctx.r11.s64 = ctx.r11.s64 + 512;
 	// lfs f1,-10072(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + -10072);
 	ctx.f1.f64 = double(temp.f32);
 	// lfs f2,1364(r11)
@@ -112,7 +112,7 @@ loc_821F5FBC:
 	// lbz r11,101(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 101);
 	// lfs f0,1020(r27)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r27.u32 + 1020);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r28,r28,1024
@@ -131,18 +131,18 @@ loc_821F5FBC:
 	// lbz r11,102(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 102);
 	// cmplw cr6,r29,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x821f5fbc
 	if (ctx.cr6.lt) goto loc_821F5FBC;
 	// b 0x821f60f0
 	goto loc_821F60F0;
 loc_821F6014:
 	// cmplwi cr6,r11,3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// lbz r11,102(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 102);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x821f60f0
 	if (ctx.cr0.eq) goto loc_821F60F0;
 	// bne cr6,0x821f6090
@@ -152,7 +152,7 @@ loc_821F6014:
 	// addi r11,r11,512
 	ctx.r11.s64 = ctx.r11.s64 + 512;
 	// lfs f2,568(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 568);
 	ctx.f2.f64 = double(temp.f32);
 	// lfs f1,156(r11)
@@ -183,7 +183,7 @@ loc_821F6038:
 	// lbz r11,101(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 101);
 	// lfs f0,1020(r27)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r27.u32 + 1020);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r28,r28,1024
@@ -202,7 +202,7 @@ loc_821F6038:
 	// lbz r11,102(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 102);
 	// cmplw cr6,r29,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x821f6038
 	if (ctx.cr6.lt) goto loc_821F6038;
 	// b 0x821f60f0
@@ -211,7 +211,7 @@ loc_821F6090:
 	// lis r11,-32232
 	ctx.r11.s64 = -2112356352;
 	// lfs f1,-10072(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -10072);
 	ctx.f1.f64 = double(temp.f32);
 loc_821F6098:
@@ -241,7 +241,7 @@ loc_821F6098:
 	// lbz r11,101(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 101);
 	// lfs f0,1020(r27)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r27.u32 + 1020);
 	ctx.f0.f64 = double(temp.f32);
 	// addi r28,r28,1024
@@ -260,7 +260,7 @@ loc_821F6098:
 	// lbz r11,102(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 102);
 	// cmplw cr6,r29,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, ctx.xer);
 	// blt cr6,0x821f6098
 	if (ctx.cr6.lt) goto loc_821F6098;
 loc_821F60F0:

@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(EARS__Modules__FlameZoneManager__AttachedVFXData__Clear) {
 	// lwz r3,0(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8267d1f0
 	if (ctx.cr6.eq) goto loc_8267D1F0;
 	// mr r4,r31
@@ -55,7 +55,7 @@ loc_8267D1F0:
 	// stw r10,28(r31)
 	REX_STORE_U32(ctx.r31.u32 + 28, ctx.r10.u32);
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,32(r31)

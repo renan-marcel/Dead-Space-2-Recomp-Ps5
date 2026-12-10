@@ -62,7 +62,7 @@ DEFINE_REX_FUNC(CNonBlockingQueue_LEAPCORE__Command__Initialize) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x823960d4
 	if (ctx.cr6.eq) goto loc_823960D4;
 	// lis r3,-32768
@@ -113,7 +113,7 @@ loc_823960D4:
 	ctx.lr = 0x82396120;
 	XLFQueueCreate_823D1F10(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82396130
 	if (ctx.cr0.lt) goto loc_82396130;
 	// li r11,1

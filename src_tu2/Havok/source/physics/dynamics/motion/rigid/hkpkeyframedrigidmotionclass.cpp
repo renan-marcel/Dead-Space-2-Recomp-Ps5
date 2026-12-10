@@ -87,13 +87,13 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpKeyframedRigidMotion_822F32E0) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r10,r11,-31460
 	ctx.r10.s64 = ctx.r11.s64 + -31460;
 	// stw r10,0(r3)
@@ -103,7 +103,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpKeyframedRigidMotion_822F32E0) {
 	// lis r11,-32251
 	ctx.r11.s64 = -2113601536;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-16(r1)
@@ -151,13 +151,13 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpMaxSizeMotion_822F3338) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// addi r10,r11,-31460
 	ctx.r10.s64 = ctx.r11.s64 + -31460;
 	// stw r10,0(r3)
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpMaxSizeMotion_822F3338) {
 	// lis r11,-32251
 	ctx.r11.s64 = -2113601536;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,-16(r1)

@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(hkpSimpleContactConstraintData__hkpSimpleContactConstraintData_8
 	// addi r10,r11,-31972
 	ctx.r10.s64 = ctx.r11.s64 + -31972;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r10,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
 	// beq cr6,0x822d0c94
@@ -62,7 +62,7 @@ loc_822D0C94:
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x822d0cc0
 	if (!ctx.cr6.eq) goto loc_822D0CC0;
 	// lwz r10,0(r13)

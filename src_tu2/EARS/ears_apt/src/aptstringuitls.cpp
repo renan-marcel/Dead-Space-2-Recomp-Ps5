@@ -104,7 +104,7 @@ DEFINE_REX_FUNC(EARS__Apt__AptSafe_strncopy) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// bne cr6,0x82ab04fc
 	if (!ctx.cr6.eq) goto loc_82AB04FC;
 	// mr r11,r4
@@ -115,7 +115,7 @@ loc_82AB04DC:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82ab04dc
 	if (!ctx.cr6.eq) goto loc_82AB04DC;
 	// subf r11,r4,r11
@@ -133,7 +133,7 @@ loc_82AB0500:
 	// addi r10,r5,-1
 	ctx.r10.s64 = ctx.r5.s64 + -1;
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bgt cr6,0x82ab0514
 	if (ctx.cr6.gt) goto loc_82AB0514;
 	// mr r31,r10
@@ -142,7 +142,7 @@ loc_82AB0500:
 	goto loc_82AB0544;
 loc_82AB0514:
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// bne cr6,0x82ab0540
 	if (!ctx.cr6.eq) goto loc_82AB0540;
 	// mr r11,r4
@@ -153,7 +153,7 @@ loc_82AB0520:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x82ab0520
 	if (!ctx.cr6.eq) goto loc_82AB0520;
 	// subf r11,r4,r11

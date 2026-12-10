@@ -54,7 +54,7 @@ DEFINE_REX_FUNC(hkStorageStringMap_int__clear) {
 	// lbz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r1.u32 + 80);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82979038
 	if (ctx.cr6.eq) goto loc_82979038;
 	// lwz r28,0(r13)
@@ -97,7 +97,7 @@ loc_82978FF4:
 	// lbz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r1.u32 + 80);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82978ff4
 	if (!ctx.cr6.eq) goto loc_82978FF4;
 loc_82979038:

@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__OffScreenFXParams__OffScreenFXParams) {
 	// lis r6,-32256
 	ctx.r6.s64 = -2113929216;
 	// lfs f13,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f13.f64 = double(temp.f32);
 	// lis r5,-32245
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__OffScreenFX__Create) {
 	ctx.lr = 0x8245CA58;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8245ca70
 	if (ctx.cr6.eq) goto loc_8245CA70;
 	// mr r5,r30

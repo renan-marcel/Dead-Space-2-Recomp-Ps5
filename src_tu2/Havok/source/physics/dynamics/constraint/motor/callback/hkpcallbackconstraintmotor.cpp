@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(hkpCallbackConstraintMotor__hkpCallbackConstraintMotor) {
 	// stw r6,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r6.u32);
 	// lfs f0,9796(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 9796);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,2488(r8)
@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(hkpCallbackConstraintMotor__clone) {
 	// stb r10,8(r3)
 	REX_STORE_U8(ctx.r3.u32 + 8, ctx.r10.u8);
 	// lfs f0,12(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 12);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)

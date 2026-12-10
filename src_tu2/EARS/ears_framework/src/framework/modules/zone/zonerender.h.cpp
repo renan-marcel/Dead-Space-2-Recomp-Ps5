@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__ZoneRender__Factory) {
 	ctx.lr = 0x8229E004;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229e02c
 	if (ctx.cr6.eq) goto loc_8229E02C;
 	// li r5,16384

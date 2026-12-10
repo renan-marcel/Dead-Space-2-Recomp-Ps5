@@ -34,7 +34,7 @@ loc_829570D0:
 loc_829570DC:
 	// andi. r0,r6,3
 	ctx.r0.u64 = ctx.r6.u64 & 3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// bdnzf eq,0x829570d0
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0 && !ctx.cr0.eq) goto loc_829570D0;
@@ -42,7 +42,7 @@ loc_829570DC:
 	ctx.r4.u64 = (__builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 8) & 0xFF00) | (ctx.r4.u64 & 0xFFFFFFFFFFFF00FF);
 	// rlwinm. r0,r5,28,4,31
 	ctx.r0.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 28) & 0xFFFFFFF;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// rlwimi r4,r4,16,0,15
 	ctx.r4.u64 = (__builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 16) & 0xFFFF0000) | (ctx.r4.u64 & 0xFFFFFFFF0000FFFF);
 	// beq+ 0x82957110
@@ -66,7 +66,7 @@ loc_829570F8:
 loc_82957110:
 	// rlwinm. r0,r5,30,30,31
 	ctx.r0.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 30) & 0x3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// beq- 0x8295713c
 	if (ctx.cr0.eq) goto loc_8295713C;
 	// mtctr r0
@@ -92,7 +92,7 @@ loc_82957110:
 loc_8295713C:
 	// andi. r0,r5,3
 	ctx.r0.u64 = ctx.r5.u64 & 3;
-	ctx.cr0.Compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r0.s32, 0, ctx.xer);
 	// mtctr r0
 	ctx.ctr.u64 = ctx.r0.u64;
 	// beqlr+ 

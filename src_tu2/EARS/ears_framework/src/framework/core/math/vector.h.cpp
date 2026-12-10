@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(EARS__vec4flt_Equal3Epsilon) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,0(r4)
@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(EARS__vec4flt_Equal3Epsilon) {
 	// fabs f11,f12
 	ctx.f11.u64 = ctx.f12.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f11,f1
-	ctx.cr6.Compare(ctx.f11.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f11.f64, ctx.f1.f64);
 	// bgt cr6,0x825488ec
 	if (ctx.cr6.gt) goto loc_825488EC;
 	// lfs f0,4(r3)
@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(EARS__vec4flt_Equal3Epsilon) {
 	// fabs f11,f12
 	ctx.f11.u64 = ctx.f12.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f11,f1
-	ctx.cr6.Compare(ctx.f11.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f11.f64, ctx.f1.f64);
 	// bgt cr6,0x825488ec
 	if (ctx.cr6.gt) goto loc_825488EC;
 	// lfs f0,8(r3)
@@ -60,7 +60,7 @@ DEFINE_REX_FUNC(EARS__vec4flt_Equal3Epsilon) {
 	// fabs f11,f12
 	ctx.f11.u64 = ctx.f12.u64 & ~0x8000000000000000;
 	// fcmpu cr6,f11,f1
-	ctx.cr6.Compare(ctx.f11.f64, ctx.f1.f64);
+	ctx.cr6.compare(ctx.f11.f64, ctx.f1.f64);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 loc_825488EC:

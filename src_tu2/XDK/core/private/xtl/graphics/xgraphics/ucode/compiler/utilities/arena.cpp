@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(XGRAPHICS__Arena__Grow) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r4,12248
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 12248, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 12248, ctx.xer);
 	// bge cr6,0x82a75bfc
 	if (!ctx.cr6.lt) goto loc_82A75BFC;
 	// li r4,12248

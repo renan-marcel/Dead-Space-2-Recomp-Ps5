@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__TEffectDistortionProc__TType__MakeEffect) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x8246ce00
 	if (ctx.cr6.eq) goto loc_8246CE00;
 	// lwz r11,4(r4)

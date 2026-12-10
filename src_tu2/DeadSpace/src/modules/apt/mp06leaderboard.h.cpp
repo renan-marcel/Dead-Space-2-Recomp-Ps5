@@ -25,7 +25,7 @@ DECLARE_REX_FUNC(EARS__Modules__DeadspaceGameManager__GetLevelFromScoreStat);
 DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__SetDataIndex_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600f48
@@ -63,7 +63,7 @@ loc_82600F48:
 DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrieveItemFrameLabel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82600f80
@@ -86,7 +86,7 @@ loc_82600F80:
 DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrieveColumnTitle_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619bd8
@@ -99,7 +99,7 @@ loc_82619BD8:
 	// lwz r9,464(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 464);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x82619c08
 	if (!ctx.cr6.lt) goto loc_82619C08;
 	// rlwinm r8,r10,1,0,30
@@ -139,7 +139,7 @@ loc_82619C08:
 DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RefreshRowsTick_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619c28
@@ -171,7 +171,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__LoadGlobalRows_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82619c4c
@@ -186,13 +186,13 @@ loc_82619C4C:
 	// lwz r3,64(r10)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r10.u32 + 64);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82619c8c
 	if (ctx.cr6.eq) goto loc_82619C8C;
 	// ld r10,1368(r11)
 	ctx.r10.u64 = REX_LOAD_U64(ctx.r11.u32 + 1368);
 	// cmpdi cr6,r10,0
-	ctx.cr6.Compare<int64_t>(ctx.r10.s64, 0, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r10.s64, 0, ctx.xer);
 	// beq cr6,0x82619c8c
 	if (ctx.cr6.eq) goto loc_82619C8C;
 	// lwz r9,0(r3)
@@ -246,7 +246,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrieveLocalPlayerXPLevel_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262ee48
@@ -259,7 +259,7 @@ loc_8262EE48:
 	// lwz r11,23684(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 23684);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8262ee64
 	if (ctx.cr6.eq) goto loc_8262EE64;
 	// lwz r3,1404(r31)
@@ -303,7 +303,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrieveLocalPlayerCellText_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826420a8
@@ -316,7 +316,7 @@ loc_826420A8:
 	// addi r4,r31,1392
 	ctx.r4.s64 = ctx.r31.s64 + 1392;
 	// cmpdi cr6,r11,0
-	ctx.cr6.Compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r11.s64, 0, ctx.xer);
 	// bne cr6,0x826420d8
 	if (!ctx.cr6.eq) goto loc_826420D8;
 	// lis r11,-32232
@@ -367,7 +367,7 @@ loc_826420D8:
 DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrievePlayerXPLevel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82645ae0
@@ -401,7 +401,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP06Leaderboard__RetrieveCellText_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82649cd8
@@ -418,7 +418,7 @@ loc_82649CD8:
 	// lwz r4,996(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 996);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82649cf8
 	if (ctx.cr6.eq) goto loc_82649CF8;
 	// bl 0x82637e68

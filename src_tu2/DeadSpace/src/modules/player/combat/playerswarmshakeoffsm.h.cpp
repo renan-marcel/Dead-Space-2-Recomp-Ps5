@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerSwarmShakeoffSM__S_PlayerSwarmShakeoffSM_Fa
 	ctx.lr = 0x825CB148;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825cb160
 	if (ctx.cr6.eq) goto loc_825CB160;
 	// mr r5,r30

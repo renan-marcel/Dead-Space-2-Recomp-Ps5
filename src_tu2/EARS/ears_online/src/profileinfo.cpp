@@ -73,7 +73,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetSignedInUser) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828bd580
 	if (ctx.cr6.eq) goto loc_828BD580;
 	// lwz r3,0(r31)
@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetSignedInUser) {
 	ctx.lr = 0x828BD568;
 	XUserGetSigninState_8237B8D0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828bd57c
 	if (ctx.cr6.eq) goto loc_828BD57C;
 	// li r3,1
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetOnlineSignedInUser) {
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828bd5ec
 	if (ctx.cr6.eq) goto loc_828BD5EC;
 	// lwz r11,0(r31)
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetOnlineSignedInUser) {
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x828bd5f0
 	if (!ctx.cr6.eq) goto loc_828BD5F0;
 loc_828BD5EC:
@@ -234,7 +234,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetOnlineUserName) {
 	// clrlwi r8,r3,24
 	ctx.r8.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x828bd698
 	if (ctx.cr6.eq) goto loc_828BD698;
 	// li r11,5
@@ -257,7 +257,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetOnlineUserName) {
 	// clrlwi r8,r3,24
 	ctx.r8.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x828bd698
 	if (ctx.cr6.eq) goto loc_828BD698;
 	// mr r4,r31
@@ -334,7 +334,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetOnlineUserID) {
 	// clrlwi r8,r3,24
 	ctx.r8.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// beq cr6,0x828bd714
 	if (ctx.cr6.eq) goto loc_828BD714;
 	// mr r4,r31
@@ -402,7 +402,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__CanParticipateInMultiplayer) {
 	ctx.lr = 0x828BD758;
 	XUserCheckPrivilege_8237B8D8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x828bd770
 	if (!ctx.cr6.eq) goto loc_828BD770;
 	// lwz r11,80(r1)
@@ -410,7 +410,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__CanParticipateInMultiplayer) {
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x828bd774
 	if (!ctx.cr6.eq) goto loc_828BD774;
 loc_828BD770:
@@ -469,13 +469,13 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__GetContentAccess) {
 	ctx.lr = 0x828BD7BC;
 	XUserCheckPrivilege_8237B8D8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x828bd7f4
 	if (!ctx.cr6.eq) goto loc_828BD7F4;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x828bd7f4
 	if (!ctx.cr6.eq) goto loc_828BD7F4;
 	// addi r5,r1,80
@@ -542,7 +542,7 @@ DEFINE_REX_FUNC(EARS__Online__ProfileInfo__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x828bd844

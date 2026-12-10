@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm24LittleDec__DecodeEvent) {
 	// li r29,0
 	ctx.r29.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bgt cr6,0x82206468
 	if (ctx.cr6.gt) goto loc_82206468;
 	// bl 0x821fd5c8
@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm24LittleDec__DecodeEvent) {
 	// lbz r11,20(r3)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 20);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x82206458
 	if (!ctx.cr0.eq) goto loc_82206458;
 	// stw r29,52(r31)
@@ -75,7 +75,7 @@ loc_82206468:
 	// lwz r11,52(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 52);
 	// cmplwi r6,0
-	ctx.cr0.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq 0x82206500
 	if (ctx.cr0.eq) goto loc_82206500;
 	// mr r7,r11
@@ -85,14 +85,14 @@ loc_82206468:
 	// addi r11,r11,512
 	ctx.r11.s64 = ctx.r11.s64 + 512;
 	// lfs f0,1720(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 1720);
 	ctx.f0.f64 = double(temp.f32);
 loc_8220648C:
 	// lhz r10,14(r28)
 	ctx.r10.u64 = REX_LOAD_U16(ctx.r28.u32 + 14);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// lwz r11,4(r28)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r28.u32 + 4);
 	// mullw r10,r10,r9
@@ -131,7 +131,7 @@ loc_822064B4:
 	// std r8,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r8.u64);
 	// lfd f13,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f13.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f13
 	ctx.f13.f64 = double(ctx.f13.s64);
@@ -153,7 +153,7 @@ loc_822064F0:
 	// addi r7,r7,3
 	ctx.r7.s64 = ctx.r7.s64 + 3;
 	// cmplw cr6,r9,r6
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r6.u32, ctx.xer);
 	// blt cr6,0x8220648c
 	if (ctx.cr6.lt) goto loc_8220648C;
 loc_82206500:

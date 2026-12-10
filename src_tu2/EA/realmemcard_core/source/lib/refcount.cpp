@@ -59,7 +59,7 @@ loc_8228F66C:
 	// mr r31,r10
 	ctx.r31.u64 = ctx.r10.u64;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x8228f6a4
 	if (!ctx.cr6.eq) goto loc_8228F6A4;
 	// lwz r11,0(r3)
@@ -94,7 +94,7 @@ loc_8228F6A4:
 DEFINE_REX_FUNC(RealmcCore__RefCount__Unreferenced) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r3)

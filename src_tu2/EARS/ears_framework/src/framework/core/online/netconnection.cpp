@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__Framework__NetConnection__isDataToTransmit) {
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8258d1a4
 	if (ctx.cr6.eq) goto loc_8258D1A4;
 	// li r3,1
@@ -156,7 +156,7 @@ loc_8258D1A4:
 	// lwz r11,560(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 560);
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bge cr6,0x8258d1bc
 	if (!ctx.cr6.lt) goto loc_8258D1BC;
 	// li r11,0
@@ -215,7 +215,7 @@ DEFINE_REX_FUNC(EARS__Framework__NetConnection__onConnectionTerminated) {
 	ctx.lr = 0x8258D200;
 	EARS__Modules__MDSCannon__GetUser(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8258d228
 	if (ctx.cr6.eq) goto loc_8258D228;
 	// mr r3,r31
@@ -494,7 +494,7 @@ DEFINE_REX_FUNC(EARS__Framework__NetConnection__onConnectionEstablished) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x8258d44c

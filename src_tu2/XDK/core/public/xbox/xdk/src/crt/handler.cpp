@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(callnewh_82964B50) {
 	// lwz r11,4300(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 4300);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq 0x82964b80
 	if (ctx.cr0.eq) goto loc_82964B80;
 	// mtctr r11
@@ -54,7 +54,7 @@ DEFINE_REX_FUNC(callnewh_82964B50) {
 	ctx.lr = 0x82964B74;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// li r3,1
 	ctx.r3.s64 = 1;
 	// bne 0x82964b84

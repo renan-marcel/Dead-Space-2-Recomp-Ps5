@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(hkpCollisionFilterList__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpCollisionFilterList_829AE228) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829ae268
@@ -139,7 +139,7 @@ DEFINE_REX_FUNC(hkpCollisionFilterList__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829ae330
 	if (ctx.cr6.eq) goto loc_829AE330;
 	// lwz r11,0(r13)

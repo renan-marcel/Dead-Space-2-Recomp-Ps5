@@ -433,7 +433,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__ServerInfoData__create) {
 	ctx.lr = 0x8243E4C8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243e4dc
 	if (ctx.cr0.eq) goto loc_8243E4DC;
 	// mr r4,r31

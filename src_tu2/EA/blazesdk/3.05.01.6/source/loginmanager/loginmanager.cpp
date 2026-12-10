@@ -1852,7 +1852,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__ps3SetMinimumAgeForConten
 	// stb r4,1896(r3)
 	REX_STORE_U8(ctx.r3.u32 + 1896, ctx.r4.u8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// stb r4,2379(r11)
@@ -1897,7 +1897,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__xb360SetActiveUserIndex) 
 	// lwz r11,4(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmpwi cr6,r11,10
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 10, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 10, ctx.xer);
 	// bge cr6,0x8243f0b8
 	if (!ctx.cr6.lt) goto loc_8243F0B8;
 	// stw r4,384(r3)
@@ -1973,7 +1973,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__xb360SetMultiplayerPrivil
 	// stb r4,1895(r3)
 	REX_STORE_U8(ctx.r3.u32 + 1895, ctx.r4.u8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// stb r4,2378(r11)
@@ -2038,11 +2038,11 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__onBlazeStateChange) {
 	ctx.lr = 0x8243F158;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r29,9
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 9, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 9, ctx.xer);
 	// bge cr6,0x8243f1ac
 	if (!ctx.cr6.lt) goto loc_8243F1AC;
 	// cmpwi cr6,r30,9
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 9, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, 9, ctx.xer);
 	// blt cr6,0x8243f1ac
 	if (ctx.cr6.lt) goto loc_8243F1AC;
 	// lwz r3,1520(r31)
@@ -2115,7 +2115,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__getLoginData_82442F50) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82442fc8
 	if (!ctx.cr6.eq) goto loc_82442FC8;
 	// lis r11,-32046
@@ -2140,7 +2140,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__getLoginData_82442F50) {
 	ctx.lr = 0x82442F98;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82442fac
 	if (ctx.cr0.eq) goto loc_82442FAC;
 	// li r4,1
@@ -2220,7 +2220,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__freeLoginData) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82443788
 	if (ctx.cr6.eq) goto loc_82443788;
 	// lis r11,-32046
@@ -2364,7 +2364,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__LoginManagerImpl_82443AA8
 	// stw r30,376(r31)
 	REX_STORE_U32(ctx.r31.u32 + 376, ctx.r30.u32);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// stw r28,380(r31)
 	REX_STORE_U32(ctx.r31.u32 + 380, ctx.r28.u32);
 	// beq cr6,0x82443ba0
@@ -2386,7 +2386,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManagerImpl__LoginManagerImpl_82443AA8
 	ctx.lr = 0x82443B8C;
 	Blaze__BlazeHub__getComponentManager(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82443ba0
 	if (ctx.cr0.eq) goto loc_82443BA0;
 	// li r4,1
@@ -2604,7 +2604,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginManager__create) {
 	ctx.lr = 0x8244530C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82445328
 	if (ctx.cr0.eq) goto loc_82445328;
 	// li r6,1

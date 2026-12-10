@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(TX_CheckCPUTextureFence_8290DBD0) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8290dc08
 	if (ctx.cr6.eq) goto loc_8290DC08;
 	// lwz r11,32(r4)
@@ -62,7 +62,7 @@ loc_8290DC08:
 	// rlwinm r11,r29,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r29.u32 | (ctx.r29.u64 << 32), 0) & 0x2;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8290dc34
 	if (ctx.cr6.eq) goto loc_8290DC34;
 	// lwz r11,32(r30)
@@ -125,13 +125,13 @@ DEFINE_REX_FUNC(TX_BlockCPUOnTextureFence_8290DC40) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8290dc94
 	if (ctx.cr6.eq) goto loc_8290DC94;
 	// clrlwi r10,r5,31
 	ctx.r10.u64 = ctx.r5.u32 & 0x1;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8290dc7c
 	if (ctx.cr6.eq) goto loc_8290DC7C;
 	// lwz r3,12(r11)
@@ -143,7 +143,7 @@ loc_8290DC7C:
 	// rlwinm r11,r31,0,30,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 0) & 0x2;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8290dc94
 	if (ctx.cr6.eq) goto loc_8290DC94;
 	// lwz r11,32(r30)

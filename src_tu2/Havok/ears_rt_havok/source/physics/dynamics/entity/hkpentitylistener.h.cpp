@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(hkpEntityListener__entityShapeSetCallback) {
 	// mr r30,r4
 	ctx.r30.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82296218
 	if (ctx.cr6.eq) goto loc_82296218;
 	// lwz r11,0(r3)

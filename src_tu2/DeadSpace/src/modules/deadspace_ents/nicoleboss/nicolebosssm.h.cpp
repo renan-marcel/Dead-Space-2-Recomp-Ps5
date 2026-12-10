@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__NicoleBossSM__S_NicoleBossSM_FactoryFn) {
 	ctx.lr = 0x8283F850;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8283f868
 	if (ctx.cr6.eq) goto loc_8283F868;
 	// mr r5,r30

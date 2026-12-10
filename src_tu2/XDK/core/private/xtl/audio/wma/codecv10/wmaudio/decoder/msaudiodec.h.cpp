@@ -22,13 +22,13 @@ DEFINE_REX_FUNC(xWMA__WMA_get_nHdrBits) {
 	// lwz r10,60(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 60);
 	// cmpwi cr6,r10,2
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 2, ctx.xer);
 	// bgt cr6,0x8239c824
 	if (ctx.cr6.gt) goto loc_8239C824;
 	// lwz r10,212(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 212);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8239c81c
 	if (ctx.cr6.eq) goto loc_8239C81C;
 	// lwz r11,8(r11)
@@ -50,7 +50,7 @@ loc_8239C824:
 	// lwz r11,8(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x8239c840
 	if (ctx.cr6.eq) goto loc_8239C840;
 	// addi r11,r11,17

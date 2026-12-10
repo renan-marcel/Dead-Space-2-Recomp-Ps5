@@ -116,19 +116,19 @@ DEFINE_REX_FUNC(XMarketplaceGetDownloadStatus_82A35B80) {
 	// lwz r11,88(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 88);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a35c14
 	if (!ctx.cr6.eq) goto loc_82A35C14;
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x82a35c14
 	if (!ctx.cr6.eq) goto loc_82A35C14;
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a35c0c
 	if (ctx.cr6.eq) goto loc_82A35C0C;
 	// stw r3,0(r29)
@@ -153,7 +153,7 @@ loc_82A35C14:
 	// stw r3,0(r29)
 	REX_STORE_U32(ctx.r29.u32 + 0, ctx.r3.u32);
 	// cmplwi cr6,r3,112
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 112, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 112, ctx.xer);
 	// beq cr6,0x82a35c38
 	if (ctx.cr6.eq) goto loc_82A35C38;
 	// li r11,997

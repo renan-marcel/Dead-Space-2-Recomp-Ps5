@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(bfx__ResourceManager__IsResourceTypeRegistered) {
 	// li r9,0
 	ctx.r9.s64 = 0;
 	// cmpwi cr6,r7,0
-	ctx.cr6.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// ble cr6,0x823744b0
 	if (!ctx.cr6.gt) goto loc_823744B0;
 	// lwz r8,0(r3)
@@ -35,7 +35,7 @@ loc_82374490:
 	// add r10,r11,r8
 	ctx.r10.u64 = ctx.r11.u64 + ctx.r8.u64;
 	// cmplw cr6,r6,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x823744c0
 	if (ctx.cr6.eq) goto loc_823744C0;
 	// addi r9,r9,1
@@ -43,7 +43,7 @@ loc_82374490:
 	// addi r11,r11,12
 	ctx.r11.s64 = ctx.r11.s64 + 12;
 	// cmpw cr6,r9,r7
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r7.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r7.s32, ctx.xer);
 	// blt cr6,0x82374490
 	if (ctx.cr6.lt) goto loc_82374490;
 loc_823744B0:

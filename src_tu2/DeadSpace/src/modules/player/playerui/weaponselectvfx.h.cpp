@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__WeaponSelectVFX__Factory) {
 	ctx.lr = 0x822A4A4C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4a70
 	if (ctx.cr6.eq) goto loc_822A4A70;
 	// mr r4,r31
@@ -94,25 +94,25 @@ DEFINE_REX_FUNC(EARS__Modules__WeaponSelectVFX__GetAimSlotCountVFXGUID) {
 	// lwz r9,584(r10)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r10.u32 + 584);
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8270a5c8
 	if (!ctx.cr6.eq) goto loc_8270A5C8;
 	// lwz r9,4(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8270a5c8
 	if (!ctx.cr6.eq) goto loc_8270A5C8;
 	// lwz r9,8(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 8);
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x8270a5c8
 	if (!ctx.cr6.eq) goto loc_8270A5C8;
 	// lwz r9,12(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// li r9,1
 	ctx.r9.s64 = 1;
 	// beq cr6,0x8270a5cc
@@ -124,7 +124,7 @@ loc_8270A5CC:
 	// clrlwi r9,r9,24
 	ctx.r9.u64 = ctx.r9.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8270a5dc
 	if (ctx.cr6.eq) goto loc_8270A5DC;
 	// addi r11,r10,568
@@ -179,7 +179,7 @@ DEFINE_REX_FUNC(EARS__Modules__WeaponSelectVFX__SlotEntry__Kill) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8270a64c
 	if (ctx.cr6.eq) goto loc_8270A64C;
 	// lwz r11,4(r3)
@@ -187,7 +187,7 @@ DEFINE_REX_FUNC(EARS__Modules__WeaponSelectVFX__SlotEntry__Kill) {
 	// addic. r11,r11,-1
 	ctx.xer.ca = ctx.r11.u32 > 0;
 	ctx.r11.s64 = ctx.r11.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// stw r11,4(r3)
 	REX_STORE_U32(ctx.r3.u32 + 4, ctx.r11.u32);
 	// bne 0x8270a648
@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(EARS__Modules__WeaponSelectVFX__QueryInterface) {
 	// ori r9,r11,58576
 	ctx.r9.u64 = ctx.r11.u64 | 58576;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82726b18
 	if (!ctx.cr6.eq) goto loc_82726B18;
 	// stw r3,0(r5)

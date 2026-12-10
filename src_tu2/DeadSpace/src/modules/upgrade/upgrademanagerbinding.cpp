@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB1E8;
 	__savegprlr_28(ctx, base);
 	// stfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
 	// stwu r1,-160(r1)
 	ea = -160 + ctx.r1.u32;
@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB20C;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab2f4
 	if (ctx.cr6.eq) goto loc_828AB2F4;
 	// addi r6,r1,88
@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB228;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab2f4
 	if (ctx.cr6.eq) goto loc_828AB2F4;
 	// addi r6,r1,88
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB244;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab2f4
 	if (ctx.cr6.eq) goto loc_828AB2F4;
 	// addi r5,r1,88
@@ -115,7 +115,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB25C;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab2f4
 	if (ctx.cr6.eq) goto loc_828AB2F4;
 	// li r5,0
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfd f31,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// fmr f1,f31
 	ctx.f1.f64 = ctx.f31.f64;
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB290;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// fctiwz f0,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.s64 = std::isnan(ctx.f1.f64) ? int64_t(0x80000000U) : (ctx.f1.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f1.f64));
 	// li r4,3
 	ctx.r4.s64 = 3;
@@ -160,14 +160,14 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_At00_828AB1E0) {
 	ctx.lr = 0x828AB2AC;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// fctiwz f13,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f13.s64 = std::isnan(ctx.f1.f64) ? int64_t(0x80000000U) : (ctx.f1.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f1.f64));
 	// stfd f13,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.f13.u64);
 	// lwz r28,84(r1)
 	ctx.r28.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab2d4
 	if (!ctx.cr6.eq) goto loc_828AB2D4;
 	// lis r11,-32244
@@ -196,7 +196,7 @@ loc_828AB2D4:
 	// addi r1,r1,160
 	ctx.r1.s64 = ctx.r1.s64 + 160;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -218,7 +218,7 @@ loc_828AB2F4:
 	// addi r1,r1,160
 	ctx.r1.s64 = ctx.r1.s64 + 160;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -243,7 +243,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-32(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
 	// stwu r1,-128(r1)
 	ea = -128 + ctx.r1.u32;
@@ -265,7 +265,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	ctx.lr = 0x828AB34C;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab424
 	if (ctx.cr6.eq) goto loc_828AB424;
 	// addi r6,r1,80
@@ -280,7 +280,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	ctx.lr = 0x828AB368;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab424
 	if (ctx.cr6.eq) goto loc_828AB424;
 	// addi r6,r1,80
@@ -295,7 +295,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	ctx.lr = 0x828AB384;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab424
 	if (ctx.cr6.eq) goto loc_828AB424;
 	// addi r6,r1,80
@@ -310,7 +310,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	ctx.lr = 0x828AB3A0;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab424
 	if (ctx.cr6.eq) goto loc_828AB424;
 	// addi r5,r1,80
@@ -323,7 +323,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	ctx.lr = 0x828AB3B8;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab424
 	if (ctx.cr6.eq) goto loc_828AB424;
 	// li r5,0
@@ -344,7 +344,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfd f31,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// fmr f1,f31
 	ctx.f1.f64 = ctx.f31.f64;
@@ -354,7 +354,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	// li r4,3
 	ctx.r4.s64 = 3;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
@@ -366,13 +366,13 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_Values00_828AB318) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// bl 0x8292bda0
 	ctx.lr = 0x828AB40C;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab438
 	if (!ctx.cr6.eq) goto loc_828AB438;
 	// lis r11,-32244
@@ -406,7 +406,7 @@ loc_828AB438:
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f31,-32(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -32);
 	// ld r30,-24(r1)
 	ctx.r30.u64 = REX_LOAD_U64(ctx.r1.u32 + -24);
@@ -453,7 +453,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_StartPoint00_828AB458) {
 	ctx.lr = 0x828AB488;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab4e4
 	if (ctx.cr6.eq) goto loc_828AB4E4;
 	// addi r5,r1,80
@@ -466,7 +466,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_StartPoint00_828AB458) {
 	ctx.lr = 0x828AB4A0;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab4e4
 	if (ctx.cr6.eq) goto loc_828AB4E4;
 	// li r5,0
@@ -481,7 +481,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeStruct_StartPoint00_828AB458) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x828ab4d8
 	if (!ctx.cr6.eq) goto loc_828AB4D8;
 	// lis r11,-32244
@@ -565,7 +565,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Upgrade00_828AB518) {
 	ctx.lr = 0x828AB540;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab620
 	if (ctx.cr6.eq) goto loc_828AB620;
 	// addi r6,r1,80
@@ -580,7 +580,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Upgrade00_828AB518) {
 	ctx.lr = 0x828AB55C;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab620
 	if (ctx.cr6.eq) goto loc_828AB620;
 	// addi r6,r1,80
@@ -595,7 +595,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Upgrade00_828AB518) {
 	ctx.lr = 0x828AB578;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab620
 	if (ctx.cr6.eq) goto loc_828AB620;
 	// addi r5,r1,80
@@ -608,7 +608,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Upgrade00_828AB518) {
 	ctx.lr = 0x828AB590;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab620
 	if (ctx.cr6.eq) goto loc_828AB620;
 	// li r5,0
@@ -645,7 +645,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Upgrade00_828AB518) {
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab5f0
 	if (!ctx.cr6.eq) goto loc_828AB5F0;
 	// lis r11,-32244
@@ -742,7 +742,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	ctx.lr = 0x828AB668;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab768
 	if (ctx.cr6.eq) goto loc_828AB768;
 	// addi r6,r1,80
@@ -757,7 +757,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	ctx.lr = 0x828AB684;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab768
 	if (ctx.cr6.eq) goto loc_828AB768;
 	// addi r6,r1,80
@@ -772,7 +772,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	ctx.lr = 0x828AB6A0;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab768
 	if (ctx.cr6.eq) goto loc_828AB768;
 	// addi r6,r1,80
@@ -787,7 +787,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	ctx.lr = 0x828AB6BC;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab768
 	if (ctx.cr6.eq) goto loc_828AB768;
 	// addi r5,r1,80
@@ -800,7 +800,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	ctx.lr = 0x828AB6D4;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab768
 	if (ctx.cr6.eq) goto loc_828AB768;
 	// li r5,0
@@ -848,7 +848,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_Connect00_828AB640) {
 	// mr r27,r3
 	ctx.r27.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab748
 	if (!ctx.cr6.eq) goto loc_828AB748;
 	// lis r11,-32244
@@ -917,7 +917,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB790;
 	__savegprlr_28(ctx, base);
 	// stfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
 	// stwu r1,-144(r1)
 	ea = -144 + ctx.r1.u32;
@@ -939,7 +939,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB7B4;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab8bc
 	if (ctx.cr6.eq) goto loc_828AB8BC;
 	// addi r6,r1,80
@@ -954,7 +954,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB7D0;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab8bc
 	if (ctx.cr6.eq) goto loc_828AB8BC;
 	// addi r6,r1,80
@@ -969,7 +969,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB7EC;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab8bc
 	if (ctx.cr6.eq) goto loc_828AB8BC;
 	// addi r6,r1,80
@@ -984,7 +984,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB808;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab8bc
 	if (ctx.cr6.eq) goto loc_828AB8BC;
 	// addi r5,r1,80
@@ -997,7 +997,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	ctx.lr = 0x828AB820;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab8bc
 	if (ctx.cr6.eq) goto loc_828AB8BC;
 	// li r5,0
@@ -1040,16 +1040,16 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_BaseValue00_828AB788) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfd f1,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// bl 0x8292bda0
 	ctx.lr = 0x828AB878;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// frsp f31,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.f64 = double(float(ctx.f1.f64));
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab898
 	if (!ctx.cr6.eq) goto loc_828AB898;
 	// lis r11,-32244
@@ -1067,7 +1067,7 @@ loc_828AB898:
 	// mr r5,r28
 	ctx.r5.u64 = ctx.r28.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r4,r29
 	ctx.r4.u64 = ctx.r29.u64;
@@ -1081,7 +1081,7 @@ loc_828AB898:
 	// addi r1,r1,144
 	ctx.r1.s64 = ctx.r1.s64 + 144;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -1103,7 +1103,7 @@ loc_828AB8BC:
 	// addi r1,r1,144
 	ctx.r1.s64 = ctx.r1.s64 + 144;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -1125,7 +1125,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB8E8;
 	__savegprlr_28(ctx, base);
 	// stfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
 	// stwu r1,-144(r1)
 	ea = -144 + ctx.r1.u32;
@@ -1147,7 +1147,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB90C;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828aba14
 	if (ctx.cr6.eq) goto loc_828ABA14;
 	// addi r6,r1,80
@@ -1162,7 +1162,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB928;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828aba14
 	if (ctx.cr6.eq) goto loc_828ABA14;
 	// addi r6,r1,80
@@ -1177,7 +1177,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB944;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828aba14
 	if (ctx.cr6.eq) goto loc_828ABA14;
 	// addi r6,r1,80
@@ -1192,7 +1192,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB960;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828aba14
 	if (ctx.cr6.eq) goto loc_828ABA14;
 	// addi r5,r1,80
@@ -1205,7 +1205,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	ctx.lr = 0x828AB978;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828aba14
 	if (ctx.cr6.eq) goto loc_828ABA14;
 	// li r5,0
@@ -1248,16 +1248,16 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_UpgradeValue00_828AB8E0) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfd f1,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// bl 0x8292bda0
 	ctx.lr = 0x828AB9D0;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// frsp f31,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.f64 = double(float(ctx.f1.f64));
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab9f0
 	if (!ctx.cr6.eq) goto loc_828AB9F0;
 	// lis r11,-32244
@@ -1275,7 +1275,7 @@ loc_828AB9F0:
 	// mr r5,r28
 	ctx.r5.u64 = ctx.r28.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r4,r29
 	ctx.r4.u64 = ctx.r29.u64;
@@ -1289,7 +1289,7 @@ loc_828AB9F0:
 	// addi r1,r1,144
 	ctx.r1.s64 = ctx.r1.s64 + 144;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -1311,7 +1311,7 @@ loc_828ABA14:
 	// addi r1,r1,144
 	ctx.r1.s64 = ctx.r1.s64 + 144;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);
@@ -1352,7 +1352,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_DebugFillUpgradeNode00_828AB
 	ctx.lr = 0x828ABA60;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abb2c
 	if (ctx.cr6.eq) goto loc_828ABB2C;
 	// addi r6,r1,80
@@ -1367,7 +1367,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_DebugFillUpgradeNode00_828AB
 	ctx.lr = 0x828ABA7C;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abb2c
 	if (ctx.cr6.eq) goto loc_828ABB2C;
 	// addi r6,r1,80
@@ -1382,7 +1382,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_DebugFillUpgradeNode00_828AB
 	ctx.lr = 0x828ABA98;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abb2c
 	if (ctx.cr6.eq) goto loc_828ABB2C;
 	// addi r5,r1,80
@@ -1395,7 +1395,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_DebugFillUpgradeNode00_828AB
 	ctx.lr = 0x828ABAB0;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abb2c
 	if (ctx.cr6.eq) goto loc_828ABB2C;
 	// li r5,0
@@ -1432,7 +1432,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_DebugFillUpgradeNode00_828AB
 	// mr r28,r3
 	ctx.r28.u64 = ctx.r3.u64;
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828abb10
 	if (!ctx.cr6.eq) goto loc_828ABB10;
 	// lis r11,-32244
@@ -1523,7 +1523,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_GetUpgradeManager00_828ABB50
 	ctx.lr = 0x828ABB84;
 	tolua_isusertable_8292BC98(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abbc0
 	if (ctx.cr6.eq) goto loc_828ABBC0;
 	// addi r5,r1,80
@@ -1536,7 +1536,7 @@ DEFINE_REX_FUNC(tolua_UpgradeManager_UpgradeManager_GetUpgradeManager00_828ABB50
 	ctx.lr = 0x828ABB9C;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828abbc0
 	if (ctx.cr6.eq) goto loc_828ABBC0;
 	// lis r11,-32047

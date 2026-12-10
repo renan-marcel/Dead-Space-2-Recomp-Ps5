@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(EARS__Audio__AttnOpts__AttnOpts) {
 	// addi r10,r3,32
 	ctx.r10.s64 = ctx.r3.s64 + 32;
 	// lfs f12,-4000(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -4000);
 	ctx.f12.f64 = double(temp.f32);
 	// stw r11,24(r3)
@@ -91,7 +91,7 @@ DEFINE_REX_FUNC(EARS__Audio__FadeOpts__FadeOpts) {
 	// stb r9,12(r3)
 	REX_STORE_U8(ctx.r3.u32 + 12, ctx.r9.u8);
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,4(r3)
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(EARS__Audio__PlaybackOpts__PlaybackOpts) {
 	// stw r11,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r11.u32);
 	// lfs f0,2956(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,4(r3)
@@ -249,7 +249,7 @@ DEFINE_REX_FUNC(EARS__Audio__StreamOpts__SetDefaults) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// lfs f11,-4000(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + -4000);
 	ctx.f11.f64 = double(temp.f32);
 	// rlwinm r5,r5,0,29,26
@@ -367,7 +367,7 @@ DEFINE_REX_FUNC(EARS__Audio__StreamOpts__StreamOpts) {
 	// li r10,1
 	ctx.r10.s64 = 1;
 	// lfs f12,-4000(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + -4000);
 	ctx.f12.f64 = double(temp.f32);
 	// lfs f0,2956(r8)

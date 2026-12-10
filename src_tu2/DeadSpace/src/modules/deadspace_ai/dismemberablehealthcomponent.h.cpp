@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(EA__DismemberableHealthComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8229c1c0
 	if (ctx.cr6.eq) goto loc_8229C1C0;
 loc_8229C1B0:
@@ -78,7 +78,7 @@ loc_8229C1C0:
 	ctx.lr = 0x8229C1E0;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8229c1b0
 	if (!ctx.cr6.eq) goto loc_8229C1B0;
 loc_8229C1E8:
@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(EA__DismemberZoneData__DismemberZoneData) {
 	// lwz r10,5896(r8)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r8.u32 + 5896);
 	// cmplw cr6,r3,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r4.u32, ctx.xer);
 	// addi r8,r11,-16004
 	ctx.r8.s64 = ctx.r11.s64 + -16004;
 	// lwz r11,5900(r5)
@@ -207,7 +207,7 @@ DEFINE_REX_FUNC(EA__DismemberZoneData__Clone) {
 	ctx.lr = 0x82781264;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82781288
 	if (ctx.cr6.eq) goto loc_82781288;
 	// mr r4,r31
@@ -431,7 +431,7 @@ DEFINE_REX_FUNC(EA__DamageMsgData__DamageMsgData_827922D0) {
 	ctx.lr = 0x82792364;
 	EARS__WeaponUtils__DamageData__DamageData_8274AD88(ctx, base);
 	// cmplw cr6,r31,r30
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r30.u32, ctx.xer);
 	// stb r28,176(r31)
 	REX_STORE_U8(ctx.r31.u32 + 176, ctx.r28.u8);
 	// beq cr6,0x8279238c
@@ -487,7 +487,7 @@ DEFINE_REX_FUNC(EA__DamageMsgData__Clone) {
 	ctx.lr = 0x827923B4;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x827923d8
 	if (ctx.cr6.eq) goto loc_827923D8;
 	// mr r4,r31

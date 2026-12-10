@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__Zombie__Factory) {
 	ctx.lr = 0x822A27E4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2808
 	if (ctx.cr6.eq) goto loc_822A2808;
 	// mr r4,r31
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Modules__ZombieVentComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a2858
 	if (ctx.cr6.eq) goto loc_822A2858;
 loc_822A2848:
@@ -137,7 +137,7 @@ loc_822A2858:
 	ctx.lr = 0x822A2878;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a2848
 	if (!ctx.cr6.eq) goto loc_822A2848;
 loc_822A2880:
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(EARS__Modules__ZombieGrappleAttacherComponent__MakeNew) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a6dc8
 	if (ctx.cr6.eq) goto loc_822A6DC8;
 loc_822A6DA0:
@@ -228,7 +228,7 @@ loc_822A6DC8:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a6da0
 	if (!ctx.cr6.eq) goto loc_822A6DA0;
 	// addi r1,r1,128

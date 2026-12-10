@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(Blaze__GameManager__PlayerBase__getPlayerAttributeValue) {
 	// lwz r10,84(r1)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x823f3c70
 	if (ctx.cr6.eq) goto loc_823F3C70;
 	// mr r31,r11
@@ -155,7 +155,7 @@ loc_823F3C74:
 	// lwz r11,40(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 40);
 	// cmplw cr6,r31,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x823f3c90
 	if (ctx.cr6.eq) goto loc_823F3C90;
 	// lwz r3,12(r31)

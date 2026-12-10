@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__StreamScripterManager__scalar_deleting_
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23840(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23840, ctx.r11.u32);
 	// beq cr6,0x825386e8
@@ -202,7 +202,7 @@ DEFINE_REX_FUNC(EARS__Modules__StreamScripterManager__scalar_deleting_destructor
 	// stw r5,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r5.u32);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r11,23840(r6)
 	REX_STORE_U32(ctx.r6.u32 + 23840, ctx.r11.u32);
 	// mr r3,r31
@@ -253,7 +253,7 @@ DEFINE_REX_FUNC(EARS__Modules__StreamScripterManager__ShowStream_825387F0) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x825388d4
 	if (ctx.cr6.eq) goto loc_825388D4;
 	// lis r9,-32047
@@ -391,7 +391,7 @@ DEFINE_REX_FUNC(EARS__Modules__StreamScripterManager__HideStream_825388E0) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x825389c4
 	if (ctx.cr6.eq) goto loc_825389C4;
 	// lis r9,-32047

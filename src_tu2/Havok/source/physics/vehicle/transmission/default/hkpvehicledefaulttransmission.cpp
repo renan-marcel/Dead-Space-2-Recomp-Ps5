@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calculatePrimaryTransmissionRatio
 	// lis r8,-32256
 	ctx.r8.s64 = -2113929216;
 	// lfs f0,9112(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 9112);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f11,f1,f0
@@ -75,7 +75,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcMainTransmittedTorque) {
 	// stw r12,-8(r1)
 	REX_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
 	// stfd f31,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.f31.u64);
 	// stwu r1,-96(r1)
 	ea = -96 + ctx.r1.u32;
@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcMainTransmittedTorque) {
 	// lbz r11,15(r5)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r5.u32 + 15);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82999640
 	if (ctx.cr6.eq) goto loc_82999640;
 	// lis r11,-32256
@@ -106,7 +106,7 @@ loc_82999640:
 	// lwz r11,0(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// lfs f31,180(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 180);
 	ctx.f31.f64 = double(temp.f32);
 	// lwz r10,32(r11)
@@ -117,7 +117,7 @@ loc_82999640:
 	ctx.lr = 0x82999654;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fmuls f1,f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = double(float(ctx.f1.f64 * ctx.f31.f64));
 	// addi r1,r1,96
 	ctx.r1.s64 = ctx.r1.s64 + 96;
@@ -143,7 +143,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcIsReversing) {
 	// lbz r11,176(r5)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r5.u32 + 176);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82999684
 	if (!ctx.cr6.eq) goto loc_82999684;
 	// stb r11,0(r3)
@@ -158,7 +158,7 @@ loc_82999684:
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bgt cr6,0x8299969c
 	if (ctx.cr6.gt) goto loc_8299969C;
 	// li r11,1
@@ -183,11 +183,11 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__getCurrentRatio) {
 	// lbz r11,13(r5)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r5.u32 + 13);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829996c8
 	if (ctx.cr6.eq) goto loc_829996C8;
 	// lfs f0,24(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 24);
 	ctx.f0.f64 = double(temp.f32);
 	// fneg f13,f0
@@ -203,7 +203,7 @@ loc_829996C8:
 	// lbz r11,14(r5)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r5.u32 + 14);
 	// lfs f0,16(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	ctx.f0.f64 = double(temp.f32);
 	// lwz r10,28(r3)
@@ -238,7 +238,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmission) {
 	ctx.lr = 0x829996F0;
 	__savegprlr_29(ctx, base);
 	// stfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
 	// stwu r1,-128(r1)
 	ea = -128 + ctx.r1.u32;
@@ -287,7 +287,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmission) {
 	ctx.lr = 0x82999748;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f1,4(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r30.u32 + 4, temp.u32);
 	// lwz r11,0(r31)
@@ -306,7 +306,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmission) {
 	ctx.lr = 0x82999768;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f1,0(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r30.u32 + 0, temp.u32);
 	// lwz r9,44(r31)
@@ -314,7 +314,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmission) {
 	// li r10,0
 	ctx.r10.s64 = 0;
 	// cmpwi cr6,r9,0
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// ble cr6,0x829997ac
 	if (!ctx.cr6.gt) goto loc_829997AC;
 	// li r11,0
@@ -323,7 +323,7 @@ loc_82999780:
 	// lwz r9,40(r31)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r31.u32 + 40);
 	// lfs f0,4(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r30.u32 + 4);
 	ctx.f0.f64 = double(temp.f32);
 	// lwz r8,8(r30)
@@ -343,7 +343,7 @@ loc_82999780:
 	// addi r11,r11,4
 	ctx.r11.s64 = ctx.r11.s64 + 4;
 	// cmpw cr6,r10,r7
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r7.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r7.s32, ctx.xer);
 	// blt cr6,0x82999780
 	if (ctx.cr6.lt) goto loc_82999780;
 loc_829997AC:
@@ -354,7 +354,7 @@ loc_829997AC:
 	// mr r5,r29
 	ctx.r5.u64 = ctx.r29.u64;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
@@ -368,7 +368,7 @@ loc_829997AC:
 	// addi r1,r1,128
 	ctx.r1.s64 = ctx.r1.s64 + 128;
 	// lfd f31,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
 	// b 0x8295674c
 	__restgprlr_29(ctx, base);
@@ -392,7 +392,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmissionRPM) {
 	ctx.lr = 0x829997E0;
 	__savegprlr_29(ctx, base);
 	// stfd f29,-56(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -56, ctx.f29.u64);
 	// stfd f30,-48(r1)
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f30.u64);
@@ -427,7 +427,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__calcTransmissionRPM) {
 	// fmr f29,f0
 	ctx.f29.f64 = ctx.f0.f64;
 	// cmpwi cr6,r29,2
-	ctx.cr6.Compare<int32_t>(ctx.r29.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r29.s32, 2, ctx.xer);
 	// blt cr6,0x82999874
 	if (ctx.cr6.lt) goto loc_82999874;
 	// lwz r31,72(r4)
@@ -444,7 +444,7 @@ loc_82999838:
 	// add r8,r9,r31
 	ctx.r8.u64 = ctx.r9.u64 + ctx.r31.u64;
 	// lfsx f0,r11,r7
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + ctx.r7.u32);
 	ctx.f0.f64 = double(temp.f32);
 	// add r6,r11,r7
@@ -459,7 +459,7 @@ loc_82999838:
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 192);
 	ctx.f12.f64 = double(temp.f32);
 	// cmpw cr6,r10,r30
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r30.s32, ctx.xer);
 	// lfs f11,416(r8)
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 416);
 	ctx.f11.f64 = double(temp.f32);
@@ -478,7 +478,7 @@ loc_82999838:
 	if (ctx.cr6.lt) goto loc_82999838;
 loc_82999874:
 	// cmpw cr6,r10,r29
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r29.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r29.s32, ctx.xer);
 	// bge cr6,0x829998a0
 	if (!ctx.cr6.lt) goto loc_829998A0;
 	// lwz r11,72(r4)
@@ -492,7 +492,7 @@ loc_82999874:
 	// rlwinm r6,r10,2,0,29
 	ctx.r6.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
 	// lfs f0,192(r7)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 192);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f13,f0,f13
@@ -513,7 +513,7 @@ loc_829998A0:
 	ctx.lr = 0x829998B0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// fadds f0,f30,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.f64 = double(float(ctx.f30.f64 + ctx.f31.f64));
 	// fadds f13,f0,f29
 	ctx.f13.f64 = double(float(ctx.f0.f64 + ctx.f29.f64));
@@ -543,7 +543,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__updateCurrentGear) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,16(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 16);
 	ctx.f0.f64 = double(temp.f32);
 	// lbz r11,15(r6)
@@ -554,7 +554,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__updateCurrentGear) {
 	temp.f32 = float(ctx.f13.f64);
 	REX_STORE_U32(ctx.r6.u32 + 16, temp.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82999900
 	if (ctx.cr6.eq) goto loc_82999900;
 	// lis r11,-32256
@@ -563,7 +563,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__updateCurrentGear) {
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// bgt cr6,0x82999900
 	if (ctx.cr6.gt) goto loc_82999900;
 	// li r11,0
@@ -574,11 +574,11 @@ loc_82999900:
 	// lbz r11,13(r6)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r6.u32 + 13);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lfs f0,0(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// li r10,1
@@ -587,7 +587,7 @@ loc_82999900:
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// bge cr6,0x82999944
 	if (!ctx.cr6.lt) goto loc_82999944;
 	// lbz r11,14(r6)
@@ -595,7 +595,7 @@ loc_82999900:
 	// extsb r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x82999944
 	if (!ctx.cr6.gt) goto loc_82999944;
 	// addi r11,r11,-1
@@ -612,14 +612,14 @@ loc_82999900:
 	REX_STORE_U8(ctx.r6.u32 + 15, ctx.r10.u8);
 loc_82999944:
 	// lfs f0,0(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,12(r3)
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// lbz r11,14(r6)
@@ -631,7 +631,7 @@ loc_82999944:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmpw cr6,r11,r9
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r9.s32, ctx.xer);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// stb r11,14(r6)
@@ -677,7 +677,7 @@ DEFINE_REX_FUNC(hkpVehicleDefaultTransmission__hkpVehicleDefaultTransmission_829
 	// stw r11,28(r3)
 	REX_STORE_U32(ctx.r3.u32 + 28, ctx.r11.u32);
 	// lfs f0,2956(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,32(r3)

@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacle__GetAABBMinsMaxsRelativ
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f0,-26372(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -26372);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f12,2956(r10)
@@ -179,7 +179,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacle__NavObstacle) {
 	// lwz r11,13888(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13888);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828b7e58
 	if (ctx.cr6.eq) goto loc_828B7E58;
 	// li r5,-32768
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacle__scalar_deleting_destru
 	// clrlwi r3,r30,31
 	ctx.r3.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// beq cr6,0x828b7edc
@@ -320,7 +320,7 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacle__Attributes__initialize
 	// lwz r11,20(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x828b7f3c
 	if (ctx.cr6.eq) goto loc_828B7F3C;
 	// lis r11,-32248
@@ -381,11 +381,11 @@ DEFINE_REX_FUNC(EARS__Framework__Navigation__NavObstacle__HandleEvents) {
 	// lwz r11,13888(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 13888);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x828b7fc8
 	if (!ctx.cr6.eq) goto loc_828B7FC8;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x828b7fa8
 	if (ctx.cr6.eq) goto loc_828B7FA8;
 	// lis r11,-32037

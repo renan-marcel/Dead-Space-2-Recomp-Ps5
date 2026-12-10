@@ -63,7 +63,7 @@ DEFINE_REX_FUNC(EA__ZombieSwarmAttachSM__BuildStateTable) {
 	ctx.lr = 0x8286EC80;
 	EARS__StateMachineSys__StateMachineManager__GetStateTableFromID(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8286ed38
 	if (!ctx.cr6.eq) goto loc_8286ED38;
 	// bl 0x822b5fc0
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EA__ZombieSwarmAttachSM__BuildStateTable) {
 	// ori r4,r4,37953
 	ctx.r4.u64 = ctx.r4.u64 | 37953;
 	// lfs f1,21368(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f1.f64 = double(temp.f32);
 	// mr r31,r3

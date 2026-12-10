@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(TNL__ClassChunker_TNL__EventConnection__EventNote__alloc) {
 	// stw r10,8(r3)
 	REX_STORE_U32(ctx.r3.u32 + 8, ctx.r10.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x8293f11c
 	if (!ctx.cr6.eq) goto loc_8293F11C;
 	// lwz r4,12(r3)
@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(TNL__ClassChunker_TNL__EventConnection__EventNote__alloc) {
 	ctx.lr = 0x8293F0FC;
 	TNL__DataChunker__alloc(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8293f148
 	if (ctx.cr6.eq) goto loc_8293F148;
 	// li r11,0
@@ -64,7 +64,7 @@ loc_8293F11C:
 	// lwz r10,0(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stw r10,16(r3)
 	REX_STORE_U32(ctx.r3.u32 + 16, ctx.r10.u32);
 	// beq cr6,0x8293f148

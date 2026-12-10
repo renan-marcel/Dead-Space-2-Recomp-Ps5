@@ -20,7 +20,7 @@ DEFINE_REX_FUNC(rw__core__filesys__ReplaceSlashes) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82212528
 	if (!ctx.cr6.eq) goto loc_82212528;
 	// mr r4,r3
@@ -29,7 +29,7 @@ loc_82212528:
 	// lbz r10,0(r4)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r4.u32 + 0);
 	// cmplwi r10,0
-	ctx.cr0.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stb r10,0(r11)
 	REX_STORE_U8(ctx.r11.u32 + 0, ctx.r10.u8);
 	// beqlr 
@@ -40,7 +40,7 @@ loc_8221253C:
 	// lbz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r11.u32 + 0);
 	// cmplwi cr6,r9,47
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 47, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 47, ctx.xer);
 	// bne cr6,0x82212550
 	if (!ctx.cr6.eq) goto loc_82212550;
 	// li r9,92
@@ -53,7 +53,7 @@ loc_82212550:
 	// lbzx r9,r10,r11
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r10.u32 + ctx.r11.u32);
 	// cmplwi r9,0
-	ctx.cr0.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// stb r9,0(r11)
 	REX_STORE_U8(ctx.r11.u32 + 0, ctx.r9.u8);
 	// bne 0x8221253c

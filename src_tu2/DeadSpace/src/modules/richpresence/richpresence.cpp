@@ -24,7 +24,7 @@ DEFINE_REX_FUNC(EARS__Modules__RichPresence__Close) {
 	// lwz r3,12284(r11)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r11.u32 + 12284);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r11,0(r3)
@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(EARS__Modules__RichPresence__Open) {
 	ctx.lr = 0x8261FE4C;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8261fe58
 	if (ctx.cr6.eq) goto loc_8261FE58;
 	// bl 0x82607458

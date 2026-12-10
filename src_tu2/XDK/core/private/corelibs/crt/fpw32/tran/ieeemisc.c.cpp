@@ -17,7 +17,7 @@
 DEFINE_REX_FUNC(copysign_82963D88) {
 	REX_FUNC_PROLOGUE();
 	// stfd f2,24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + 24, ctx.f2.u64);
 	// lwz r11,24(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 24);

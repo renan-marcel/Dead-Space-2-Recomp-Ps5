@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(XGRAPHICS__CFG__Number) {
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r4.u32 + 56);
 	// rlwinm. r11,r11,25,31,31
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 25) & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr 
 	if (ctx.cr0.eq) return;
 	// lis r11,-32026

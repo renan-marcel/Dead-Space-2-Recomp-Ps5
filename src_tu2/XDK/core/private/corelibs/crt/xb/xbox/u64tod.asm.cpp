@@ -21,7 +21,7 @@ DEFINE_REX_FUNC(u64tod_8295C180) {
 	// sld r3,r3,r5
 	ctx.r3.u64 = ctx.r5.u8 & 0x40 ? 0 : (ctx.r3.u64 << (ctx.r5.u8 & 0x7F));
 	// cmpdi r3,0
-	ctx.cr0.Compare<int64_t>(ctx.r3.s64, 0, ctx.xer);
+	ctx.cr0.compare<int64_t>(ctx.r3.s64, 0, ctx.xer);
 	// beq 0x8295c19c
 	if (ctx.cr0.eq) goto loc_8295C19C;
 	// subfic r5,r5,1086
@@ -35,7 +35,7 @@ loc_8295C19C:
 	// std r3,-8(r1)
 	REX_STORE_U64(ctx.r1.u32 + -8, ctx.r3.u64);
 	// lfd f1,-8(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.u64 = REX_LOAD_U64(ctx.r1.u32 + -8);
 	// blr 
 	return;

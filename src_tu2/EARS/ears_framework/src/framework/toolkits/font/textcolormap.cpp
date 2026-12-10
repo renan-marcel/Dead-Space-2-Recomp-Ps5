@@ -125,7 +125,7 @@ loc_825650CC:
 	ctx.lr = 0x825650D8;
 	stricmp_82956860(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x825650fc
 	if (ctx.cr6.eq) goto loc_825650FC;
 	// addi r30,r30,1
@@ -133,7 +133,7 @@ loc_825650CC:
 	// addi r31,r31,8
 	ctx.r31.s64 = ctx.r31.s64 + 8;
 	// cmplwi cr6,r30,24
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 24, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 24, ctx.xer);
 	// blt cr6,0x825650cc
 	if (ctx.cr6.lt) goto loc_825650CC;
 	// mr r3,r28

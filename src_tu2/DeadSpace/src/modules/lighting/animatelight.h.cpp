@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__LightList__Factory) {
 	ctx.lr = 0x822A53B4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a53d8
 	if (ctx.cr6.eq) goto loc_822A53D8;
 	// mr r4,r31
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__AnimateLight__Factory) {
 	ctx.lr = 0x822A540C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a5430
 	if (ctx.cr6.eq) goto loc_822A5430;
 	// mr r4,r31
@@ -167,7 +167,7 @@ DEFINE_REX_FUNC(EARS__MoveLight__Factory) {
 	ctx.lr = 0x822A5464;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a5488
 	if (ctx.cr6.eq) goto loc_822A5488;
 	// mr r4,r31
@@ -228,7 +228,7 @@ DEFINE_REX_FUNC(EARS__LightBakingControl__Factory) {
 	ctx.lr = 0x822A54BC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a54e0
 	if (ctx.cr6.eq) goto loc_822A54E0;
 	// mr r4,r31
@@ -303,7 +303,7 @@ loc_8266FCFC:
 	// addic. r30,r30,-1
 	ctx.xer.ca = ctx.r30.u32 > 0;
 	ctx.r30.s64 = ctx.r30.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bge 0x8266fcfc
 	if (!ctx.cr0.lt) goto loc_8266FCFC;
 	// lis r10,-32250
@@ -313,7 +313,7 @@ loc_8266FCFC:
 	// addi r9,r10,4224
 	ctx.r9.s64 = ctx.r10.s64 + 4224;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stw r9,0(r29)
 	REX_STORE_U32(ctx.r29.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x8266fd44
@@ -328,7 +328,7 @@ loc_8266FD2C:
 	// stw r9,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r9.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// mr r11,r10
 	ctx.r11.u64 = ctx.r10.u64;
 	// bne cr6,0x8266fd2c
@@ -464,7 +464,7 @@ DEFINE_REX_FUNC(EARS__AnimateLight__QueryInterface) {
 	// ori r9,r11,19829
 	ctx.r9.u64 = ctx.r11.u64 | 19829;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8267c4b0
 	if (!ctx.cr6.eq) goto loc_8267C4B0;
 	// stw r3,0(r5)

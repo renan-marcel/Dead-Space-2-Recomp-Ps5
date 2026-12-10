@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__PackEnemy__Factory) {
 	ctx.lr = 0x822A26F4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a2718
 	if (ctx.cr6.eq) goto loc_822A2718;
 	// mr r4,r31
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Modules__PackEnemyVentComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a2788
 	if (ctx.cr6.eq) goto loc_822A2788;
 loc_822A2778:
@@ -137,7 +137,7 @@ loc_822A2788:
 	ctx.lr = 0x822A27A8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a2778
 	if (!ctx.cr6.eq) goto loc_822A2778;
 loc_822A27B0:
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(EARS__Modules__PackEnemyGrappleAttacherComponent__MakeNew) {
 	// mr r29,r6
 	ctx.r29.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a6d48
 	if (ctx.cr6.eq) goto loc_822A6D48;
 loc_822A6D20:
@@ -228,7 +228,7 @@ loc_822A6D48:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a6d20
 	if (!ctx.cr6.eq) goto loc_822A6D20;
 	// addi r1,r1,128
@@ -328,14 +328,14 @@ DEFINE_REX_FUNC(EARS__Modules__PackEnemy__AttackDone) {
 	// lwz r9,12(r3)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// lfsx f0,r10,r5
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + ctx.r5.u32);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,468(r9)
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 468);
 	ctx.f13.f64 = double(temp.f32);
 	// fcmpu cr6,f0,f13
-	ctx.cr6.Compare(ctx.f0.f64, ctx.f13.f64);
+	ctx.cr6.compare(ctx.f0.f64, ctx.f13.f64);
 	// blt cr6,0x8287513c
 	if (ctx.cr6.lt) goto loc_8287513C;
 	// li r11,0

@@ -36,7 +36,7 @@ DEFINE_REX_FUNC(SM_AptShaderManagerBase__Activate) {
 	// lwz r10,-7536(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 	// cmplw cr6,r10,r3
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, ctx.xer);
 	// beq cr6,0x824c4424
 	if (ctx.cr6.eq) goto loc_824C4424;
 	// li r10,1

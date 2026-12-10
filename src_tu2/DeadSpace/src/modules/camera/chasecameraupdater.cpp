@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(EARS__Modules__ChaseCameraUpdater__HandleEvents) {
 	// lwz r10,4(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 4);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8276b438
 	if (!ctx.cr6.eq) goto loc_8276B438;
 	// li r3,0
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Modules__ChaseCameraUpdater__HandleEvents) {
 	ctx.lr = 0x8276B424;
 	EARS__Modules__Player__GetPlayerFromPlayerManager(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8276b438
 	if (ctx.cr6.eq) goto loc_8276B438;
 	// addi r4,r31,16
@@ -201,7 +201,7 @@ DEFINE_REX_FUNC(EARS__Modules__ChaseCameraUpdater__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8279b0c4
 	if (ctx.cr6.eq) goto loc_8279B0C4;
 	// lis r9,-32038

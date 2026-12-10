@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__VFXTimer__Factory) {
 	ctx.lr = 0x822A4AA4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4ac8
 	if (ctx.cr6.eq) goto loc_822A4AC8;
 	// mr r4,r31
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(EARS__Modules__VFXTimer__QueryInterface) {
 	// ori r9,r10,59645
 	ctx.r9.u64 = ctx.r10.u64 | 59645;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8281b0d0
 	if (!ctx.cr6.eq) goto loc_8281B0D0;
 	// stw r3,0(r5)
@@ -200,7 +200,7 @@ loc_8281B0D0:
 	// stw r9,0(r5)
 	REX_STORE_U32(ctx.r5.u32 + 0, ctx.r9.u32);
 	// cmplw cr6,r11,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x8281b0ec
 	if (!ctx.cr6.eq) goto loc_8281B0EC;
 	// stw r3,0(r5)

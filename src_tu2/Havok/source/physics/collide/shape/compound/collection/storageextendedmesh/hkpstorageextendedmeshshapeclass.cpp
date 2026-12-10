@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(hkpStorageExtendedMeshShape__Material__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpStorageExtendedMeshShapeMeshSubpartStorage_829AC698) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829c7508
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(hkpStorageExtendedMeshShape__MeshSubpartStorage__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpStorageExtendedMeshShapeShapeSubpartStorage_829AC700) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829c7518
@@ -238,7 +238,7 @@ DEFINE_REX_FUNC(hkpStorageExtendedMeshShape__ShapeSubpartStorage__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpStorageExtendedMeshShape_829AC768) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829c7528

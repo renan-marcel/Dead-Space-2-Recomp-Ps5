@@ -69,7 +69,7 @@ DEFINE_REX_FUNC(hkpRagdollConstraintData__Atoms__Atoms) {
 	// stb r11,238(r3)
 	REX_STORE_U8(ctx.r3.u32 + 238, ctx.r11.u8);
 	// lfs f0,21368(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// sth r6,236(r3)
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(hkpRagdollConstraintData__Atoms__Atoms) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,32744(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 32744);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,300(r31)

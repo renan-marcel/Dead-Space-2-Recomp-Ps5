@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Online__IPlayGroupListener__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x825314fc
@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Framework__OnlineServices__PlayGroupListener__sc
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23688(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23688, ctx.r11.u32);
 	// beq cr6,0x82531550
@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__PlayGroupListener__PlayGroupLis
 	// lwz r11,44(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 44);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82531660
 	if (ctx.cr6.eq) goto loc_82531660;
 	// lwz r10,0(r11)
@@ -350,7 +350,7 @@ DEFINE_REX_FUNC(EARS__Framework__OnlineServices__PlayGroupListener__scalar_delet
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825316d8
 	if (ctx.cr6.eq) goto loc_825316D8;
 	// bl 0x822b6028

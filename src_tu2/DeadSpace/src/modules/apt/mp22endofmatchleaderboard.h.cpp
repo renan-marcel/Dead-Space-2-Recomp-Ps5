@@ -20,7 +20,7 @@ DECLARE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrievePlayerXPLevel);
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveItemFrameLabel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82603000
@@ -41,7 +41,7 @@ loc_82603000:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveColumnTitle_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82603018
@@ -71,7 +71,7 @@ loc_82603018:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveCellText_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8261c600
@@ -119,7 +119,7 @@ loc_8261C600:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveIsPlayerSpeaking_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8261c650
@@ -134,7 +134,7 @@ loc_8261C650:
 	// lwz r9,-316(r9)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r9.u32 + -316);
 	// cmpw cr6,r10,r9
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8261c690
 	if (!ctx.cr6.lt) goto loc_8261C690;
 	// lis r9,-32040
@@ -176,7 +176,7 @@ loc_8261C690:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveIsPlayerMuted_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8261c6b0
@@ -191,7 +191,7 @@ loc_8261C6B0:
 	// lwz r9,-316(r9)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r9.u32 + -316);
 	// cmpw cr6,r10,r9
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8261c6f0
 	if (!ctx.cr6.lt) goto loc_8261C6F0;
 	// lis r9,-32040
@@ -233,7 +233,7 @@ loc_8261C6F0:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrievePlayerHasHeadset_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8261c710
@@ -248,7 +248,7 @@ loc_8261C710:
 	// lwz r9,-316(r9)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r9.u32 + -316);
 	// cmpw cr6,r10,r9
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r9.s32, ctx.xer);
 	// bge cr6,0x8261c750
 	if (!ctx.cr6.lt) goto loc_8261C750;
 	// lis r9,-32040
@@ -290,7 +290,7 @@ loc_8261C750:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrieveIsPlayerLocal_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262fd58
@@ -311,7 +311,7 @@ loc_8262FD58:
 DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__RetrievePlayerXPLevel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262fd70
@@ -343,7 +343,7 @@ DEFINE_REX_FUNC(EARS__Apt__MP22EndOfMatchLeaderboard__Tick_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262fd94

@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Framework__StreamScopingObject__scalar_deleting_
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,-10120(r10)
 	REX_STORE_U32(ctx.r10.u32 + -10120, ctx.r11.u32);
 	// beq cr6,0x82ab7038
@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(EARS__Framework__StreamScopingObject__StreamScopingObject_82AB70
 	ctx.lr = 0x82AB7098;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab70a4
 	if (ctx.cr6.eq) goto loc_82AB70A4;
 	// bl 0x825625c0
@@ -186,7 +186,7 @@ DEFINE_REX_FUNC(EARS__Framework__StreamScopingObject__StreamScopingObject_82AB70
 	// lwz r3,24192(r9)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r9.u32 + 24192);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab7110
 	if (ctx.cr6.eq) goto loc_82AB7110;
 	// lwz r11,0(r3)
@@ -267,7 +267,7 @@ DEFINE_REX_FUNC(EARS__Framework__StreamScopingObject__PerformQuery) {
 	// lwz r3,8428(r10)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r10.u32 + 8428);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// stw r3,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r3.u32);
 	// beq cr6,0x82ab71fc
@@ -279,7 +279,7 @@ loc_82AB7180:
 	ctx.lr = 0x82AB7188;
 	D3DXCore__CBuffer__GetBufferPointer(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82ab71e8
 	if (ctx.cr6.eq) goto loc_82AB71E8;
 	// lwz r11,0(r31)
@@ -298,11 +298,11 @@ loc_82AB7180:
 	// clrlwi r9,r3,24
 	ctx.r9.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82ab71d4
 	if (ctx.cr6.eq) goto loc_82AB71D4;
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82ab71e8
 	if (ctx.cr6.eq) goto loc_82AB71E8;
 	// mr r3,r29
@@ -315,7 +315,7 @@ loc_82AB7180:
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab71e8
 	if (ctx.cr6.eq) goto loc_82AB71E8;
 loc_82AB71D4:
@@ -340,7 +340,7 @@ loc_82AB71E8:
 	// lwz r3,80(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82ab7180
 	if (!ctx.cr6.eq) goto loc_82AB7180;
 loc_82AB71FC:
@@ -383,7 +383,7 @@ DEFINE_REX_FUNC(EARS__Framework__StreamScopingObject__scalar_deleting_destructor
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82ab7240
 	if (ctx.cr6.eq) goto loc_82AB7240;
 	// bl 0x822b6028

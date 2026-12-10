@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(EARS__Audio__SoundProviderRWAC2__ChannelSlot__Init) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// lfs f13,21368(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f13.f64 = double(temp.f32);
 	// li r6,-1
@@ -84,7 +84,7 @@ DEFINE_REX_FUNC(EARS__Audio__SoundProviderRWAC2__ChannelSlot__Init) {
 	REX_STORE_U32(ctx.r3.u32 + 168, ctx.r11.u32);
 loc_824CF6D0:
 	// stfs f13,4(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f13.f64);
 	REX_STORE_U32(ctx.r9.u32 + 4, temp.u32);
 	// stfsu f0,8(r9)
@@ -138,7 +138,7 @@ DEFINE_REX_FUNC(EARS__Audio__SoundProviderRWAC2__StreamRequestStatus__Clear) {
 	// stw r10,164(r3)
 	REX_STORE_U32(ctx.r3.u32 + 164, ctx.r10.u32);
 	// lfd f0,26304(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r9.u32 + 26304);
 	// stw r10,168(r3)
 	REX_STORE_U32(ctx.r3.u32 + 168, ctx.r10.u32);
@@ -256,7 +256,7 @@ DEFINE_REX_FUNC(EARS__Audio__SoundProviderRWAC2__ChannelSlot__ChannelSlot) {
 	// lis r9,-32256
 	ctx.r9.s64 = -2113929216;
 	// lfs f13,21368(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 21368);
 	ctx.f13.f64 = double(temp.f32);
 	// mr r10,r11
@@ -271,7 +271,7 @@ DEFINE_REX_FUNC(EARS__Audio__SoundProviderRWAC2__ChannelSlot__ChannelSlot) {
 	ctx.f0.f64 = double(temp.f32);
 loc_824D0658:
 	// stfs f13,4(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f13.f64);
 	REX_STORE_U32(ctx.r10.u32 + 4, temp.u32);
 	// stfsu f0,8(r10)

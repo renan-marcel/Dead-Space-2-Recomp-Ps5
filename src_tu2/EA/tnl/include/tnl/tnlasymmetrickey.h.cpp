@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(TNL__AsymmetricKey__AsymmetricKey_82945DF8) {
 	// stw r29,80(r1)
 	REX_STORE_U32(ctx.r1.u32 + 80, ctx.r29.u32);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82945e88
 	if (ctx.cr6.eq) goto loc_82945E88;
 	// lwz r3,92(r1)

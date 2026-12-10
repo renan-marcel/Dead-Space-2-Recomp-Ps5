@@ -29,7 +29,7 @@ DEFINE_REX_FUNC(xWMA__prvWeightedQuantization) {
 	// subf r11,r8,r9
 	ctx.r11.u64 = ctx.r9.u64 - ctx.r8.u64;
 	// cmpwi cr6,r11,72
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 72, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 72, ctx.xer);
 	// blt cr6,0x823beec8
 	if (ctx.cr6.lt) goto loc_823BEEC8;
 	// li r11,71
@@ -39,7 +39,7 @@ loc_823BEEC8:
 	ctx.xer.ca = (ctx.r11.s32 < 0) & ((ctx.r11.u32 & 0x3) != 0);
 	ctx.r10.s64 = ctx.r11.s32 >> 2;
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// li r9,1

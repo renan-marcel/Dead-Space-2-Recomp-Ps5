@@ -16,7 +16,7 @@
 DEFINE_REX_FUNC(rwac_wb_mode_query_8220A470) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r4,1
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// blt cr6,0x8220a4c0
 	if (ctx.cr6.lt) goto loc_8220A4C0;
 	// beq cr6,0x8220a484
@@ -29,7 +29,7 @@ loc_8220A484:
 	// lwz r11,0(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 0);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne cr6,0x8220a498
 	if (!ctx.cr6.eq) goto loc_8220A498;
 	// li r11,4
@@ -44,7 +44,7 @@ loc_8220A498:
 	// lwzx r10,r11,r3
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + ctx.r3.u32);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x8220a4b4
 	if (!ctx.cr6.eq) goto loc_8220A4B4;
 	// li r11,-1

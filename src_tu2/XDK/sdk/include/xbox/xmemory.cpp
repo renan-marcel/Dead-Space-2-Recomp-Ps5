@@ -31,7 +31,7 @@ DEFINE_REX_FUNC(std__allocator_EARS__Common__guid128_t__allocate) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82878e5c
 	if (ctx.cr6.eq) goto loc_82878E5C;
 	// lis r11,4095
@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(std__allocator_EARS__Common__guid128_t__allocate) {
 	// ori r10,r11,65535
 	ctx.r10.u64 = ctx.r11.u64 | 65535;
 	// cmplw cr6,r4,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// bgt cr6,0x82878e40
 	if (ctx.cr6.gt) goto loc_82878E40;
 	// rlwinm r3,r4,4,0,27
@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(std__allocator_EARS__Common__guid128_t__allocate) {
 	ctx.lr = 0x82878E38;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82878e5c
 	if (!ctx.cr6.eq) goto loc_82878E5C;
 loc_82878E40:

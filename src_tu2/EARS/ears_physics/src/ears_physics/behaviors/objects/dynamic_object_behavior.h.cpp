@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Havok__DynamicObjectBehavior__Factory) {
 	ctx.lr = 0x8229F604;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229f628
 	if (ctx.cr6.eq) goto loc_8229F628;
 	// mr r4,r31
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__Havok__DynamicObjectBehavior__QueryInterface) {
 	// lwz r11,0(r4)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// beq cr6,0x828d2584
 	if (ctx.cr6.eq) goto loc_828D2584;
 	// lis r10,20275
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(EARS__Havok__DynamicObjectBehavior__QueryInterface) {
 	// ori r9,r10,26832
 	ctx.r9.u64 = ctx.r10.u64 | 26832;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x828d2588
 	if (!ctx.cr6.eq) goto loc_828D2588;
 loc_828D2584:

@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(EARS__ShadowHelper__GetShadowDepthTexture) {
 	// clrlwi r6,r5,24
 	ctx.r6.u64 = ctx.r5.u32 & 0xFF;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// lwzx r31,r8,r7
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r8.u32 + ctx.r7.u32);
 	// beq cr6,0x8247dc88
@@ -55,7 +55,7 @@ DEFINE_REX_FUNC(EARS__ShadowHelper__GetShadowDepthTexture) {
 	ctx.lr = 0x8247DC48;
 	TX_GetTextureInfo_8290DCC0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8247dc5c
 	if (ctx.cr6.eq) goto loc_8247DC5C;
 	// lbz r11,0(r3)
@@ -71,7 +71,7 @@ loc_8247DC60:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// bge cr6,0x8247dc88
 	if (!ctx.cr6.lt) goto loc_8247DC88;
 	// lis r11,-32044
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__ShadowHelper__GetCombinedCascadedMaps) {
 	// addi r8,r11,496
 	ctx.r8.s64 = ctx.r11.s64 + 496;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// lwzx r31,r10,r8
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r10.u32 + ctx.r8.u32);
 	// beq cr6,0x8247dd18
@@ -145,7 +145,7 @@ DEFINE_REX_FUNC(EARS__ShadowHelper__GetCombinedCascadedMaps) {
 	ctx.lr = 0x8247DCD8;
 	TX_GetTextureInfo_8290DCC0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8247dcec
 	if (ctx.cr6.eq) goto loc_8247DCEC;
 	// lbz r11,0(r3)
@@ -161,7 +161,7 @@ loc_8247DCF0:
 	// clrlwi r11,r11,24
 	ctx.r11.u64 = ctx.r11.u32 & 0xFF;
 	// cmplwi cr6,r11,3
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 3, ctx.xer);
 	// bge cr6,0x8247dd18
 	if (!ctx.cr6.lt) goto loc_8247DD18;
 	// lis r11,-32044
@@ -213,7 +213,7 @@ DEFINE_REX_FUNC(EARS__ShadowHelper__GetShadowIndexFromDepthTexture) {
 	// lwz r11,29912(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 29912);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r8,-32044
@@ -228,7 +228,7 @@ loc_8251D214:
 	// lwz r8,0(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bne cr6,0x8251d224
 	if (!ctx.cr6.eq) goto loc_8251D224;
 	// mr r3,r10

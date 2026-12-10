@@ -70,7 +70,7 @@ DEFINE_REX_FUNC(finishLoadedObjecthkpRigidBody_8299F390) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8299f3bc
 	if (ctx.cr6.eq) goto loc_8299F3BC;
 	// bl 0x822d8130

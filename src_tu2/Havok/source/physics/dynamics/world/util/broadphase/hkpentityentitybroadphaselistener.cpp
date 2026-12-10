@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(hkpEntityEntityBroadPhaseListener__addCollisionPair) {
 	// extsb r11,r6
 	ctx.r11.s64 = ctx.r6.s8;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rlwinm r11,r11,6,0,25
@@ -168,7 +168,7 @@ DEFINE_REX_FUNC(hkpEntityEntityBroadPhaseListener__removeCollisionPair) {
 	ctx.lr = 0x822DF778;
 	hkAgentNnMachine_FindAgent_823115F0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822df784
 	if (ctx.cr6.eq) goto loc_822DF784;
 	// bl 0x822dd1f8

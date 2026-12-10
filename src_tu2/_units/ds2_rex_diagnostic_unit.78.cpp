@@ -310,7 +310,7 @@ DEFINE_REX_FUNC(sub_8243F998) {
 	ctx.lr = 0x8243F9D4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243f9e8
 	if (ctx.cr0.eq) goto loc_8243F9E8;
 	// li r4,129

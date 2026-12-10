@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__ShockProfileManager__scalar_deleting_de
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23560(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23560, ctx.r11.u32);
 	// beq cr6,0x82538fb0
@@ -288,7 +288,7 @@ DEFINE_REX_FUNC(EARS__Modules__ShockProfileManager__scalar_deleting_destructor) 
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82539120
 	if (ctx.cr6.eq) goto loc_82539120;
 	// bl 0x822b6028
@@ -341,7 +341,7 @@ DEFINE_REX_FUNC(EARS__Modules__ShockProfileManager__LoadResource) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x82539180
 	if (!ctx.cr6.eq) goto loc_82539180;
 	// bl 0x825fad50

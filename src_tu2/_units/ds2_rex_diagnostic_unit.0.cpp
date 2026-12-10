@@ -313,7 +313,7 @@ DEFINE_REX_FUNC(sub_8240B6D0) {
 	// clrlwi r11,r4,16
 	ctx.r11.u64 = ctx.r4.u32 & 0xFFFF;
 	// cmpwi cr6,r11,100
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 100, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 100, ctx.xer);
 	// bgt cr6,0x8240b8a0
 	if (ctx.cr6.gt) goto loc_8240B8A0;
 	// beq cr6,0x8240b890
@@ -321,7 +321,7 @@ DEFINE_REX_FUNC(sub_8240B6D0) {
 	// addi r11,r11,-1
 	ctx.r11.s64 = ctx.r11.s64 + -1;
 	// cmplwi cr6,r11,28
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 28, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 28, ctx.xer);
 	// bgt cr6,0x8240b9a8
 	if (ctx.cr6.gt) goto loc_8240B9A8;
 	// lis r12,-32252
@@ -629,7 +629,7 @@ loc_8240B890:
 	return;
 loc_8240B8A0:
 	// cmpwi cr6,r11,150
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 150, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 150, ctx.xer);
 	// bgt cr6,0x8240b9a0
 	if (ctx.cr6.gt) goto loc_8240B9A0;
 	// beq cr6,0x8240b990
@@ -637,7 +637,7 @@ loc_8240B8A0:
 	// addi r11,r11,-101
 	ctx.r11.s64 = ctx.r11.s64 + -101;
 	// cmplwi cr6,r11,10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 10, ctx.xer);
 	// bgt cr6,0x8240b9a8
 	if (ctx.cr6.gt) goto loc_8240B9A8;
 	// lis r12,-32252
@@ -793,7 +793,7 @@ loc_8240B990:
 	return;
 loc_8240B9A0:
 	// cmpwi cr6,r11,151
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 151, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 151, ctx.xer);
 	// beq cr6,0x8240b9b8
 	if (ctx.cr6.eq) goto loc_8240B9B8;
 loc_8240B9A8:
@@ -1609,7 +1609,7 @@ loc_8240B9B8:
 DEFINE_REX_FUNC(sub_8299FEC8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242
@@ -1625,7 +1625,7 @@ DEFINE_REX_FUNC(sub_8299FEC8) {
 DEFINE_REX_FUNC(sub_829A0410) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242

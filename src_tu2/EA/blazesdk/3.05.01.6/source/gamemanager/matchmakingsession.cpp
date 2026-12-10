@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(Blaze__GameManager__MatchmakingSession__finish) {
 	// stw r5,12(r3)
 	REX_STORE_U32(ctx.r3.u32 + 12, ctx.r5.u32);
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// stb r11,25(r3)
 	REX_STORE_U8(ctx.r3.u32 + 25, ctx.r11.u8);
 	// stw r6,20(r3)
@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(Blaze__GameManager__MatchmakingSession__finish) {
 	// std r11,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r11.u64);
 	// lfd f0,-16(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + -16);
 	// std r10,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r10.u64);
@@ -76,12 +76,12 @@ loc_823EB2A8:
 	// lis r11,-32250
 	ctx.r11.s64 = -2113536000;
 	// lfs f0,-30528(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -30528);
 	ctx.f0.f64 = double(temp.f32);
 loc_823EB2B0:
 	// stfs f0,16(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r3.u32 + 16, temp.u32);
 	// blr 
@@ -117,7 +117,7 @@ DEFINE_REX_FUNC(Blaze__GameManager__MatchmakingSession__cancel) {
 	// stb r10,26(r3)
 	REX_STORE_U8(ctx.r3.u32 + 26, ctx.r10.u8);
 	// cmplwi r11,0
-	ctx.cr0.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne 0x823ee9dc
 	if (!ctx.cr0.eq) goto loc_823EE9DC;
 	// li r4,129

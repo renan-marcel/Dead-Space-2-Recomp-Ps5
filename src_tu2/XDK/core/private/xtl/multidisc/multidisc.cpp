@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(XSwapDisc_8296A500) {
 	// lwz r10,21012(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 21012);
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x8296a54c
 	if (ctx.cr6.eq) goto loc_8296A54C;
 	// rotlwi r11,r10,0

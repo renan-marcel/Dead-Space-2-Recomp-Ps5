@@ -1051,7 +1051,7 @@ DEFINE_REX_FUNC(getVtablehkpSerializedDisplayRbTransforms_829879F0) {
 DEFINE_REX_FUNC(sub_829881C0) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32242
@@ -1067,7 +1067,7 @@ DEFINE_REX_FUNC(sub_829881C0) {
 DEFINE_REX_FUNC(sub_82988618) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x8298e5b0
@@ -1083,7 +1083,7 @@ DEFINE_REX_FUNC(sub_82988618) {
 DEFINE_REX_FUNC(sub_829889E8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x8298fb88

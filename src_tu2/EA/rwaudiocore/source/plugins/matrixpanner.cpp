@@ -30,7 +30,7 @@ DEFINE_REX_FUNC(rw__audio__core__MatrixPanner__CreateInstance) {
 	// mr r8,r3
 	ctx.r8.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x821eebfc
 	if (ctx.cr6.eq) goto loc_821EEBFC;
 	// lis r11,-32232
@@ -52,7 +52,7 @@ loc_821EEBFC:
 	// lbz r11,42(r8)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r8.u32 + 42);
 	// cmplwi cr6,r11,2
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// bne cr6,0x821eec20
 	if (!ctx.cr6.eq) goto loc_821EEC20;
 	// li r11,0
@@ -61,7 +61,7 @@ loc_821EEBFC:
 	goto loc_821EEC40;
 loc_821EEC20:
 	// cmplwi cr6,r11,4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
 	// bne cr6,0x821eec30
 	if (!ctx.cr6.eq) goto loc_821EEC30;
 	// li r11,1
@@ -70,7 +70,7 @@ loc_821EEC20:
 	goto loc_821EEC40;
 loc_821EEC30:
 	// cmplwi cr6,r11,6
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
 	// li r11,2
 	ctx.r11.s64 = 2;
 	// beq cr6,0x821eec40

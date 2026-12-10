@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__MainLoop__MultiplayerSpawnPoint__Factory) {
 	ctx.lr = 0x822A556C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a5590
 	if (ctx.cr6.eq) goto loc_822A5590;
 	// mr r4,r31
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(EARS__MainLoop__MPSpawnPointSelector__IsReadyToRequestSpawnPoint
 	// rlwinm r10,r11,0,27,27
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x10;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x822ac4dc
 	if (!ctx.cr6.eq) goto loc_822AC4DC;
 	// addi r3,r3,4
@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__MainLoop__MPSpawnPointSelector__IsReadyToRequestSpawnPoint
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq cr6,0x822ac4e0

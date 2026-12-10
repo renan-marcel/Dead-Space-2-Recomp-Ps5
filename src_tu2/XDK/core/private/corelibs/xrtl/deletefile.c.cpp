@@ -67,7 +67,7 @@ DEFINE_REX_FUNC(DeleteFileA_8237DBA8) {
 	ctx.lr = 0x8237DBF8;
 	__imp__NtOpenFile(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237dc40
 	if (ctx.cr0.lt) goto loc_8237DC40;
 	// li r11,1
@@ -95,7 +95,7 @@ DEFINE_REX_FUNC(DeleteFileA_8237DBA8) {
 	ctx.lr = 0x8237DC2C;
 	__imp__NtClose(ctx, base);
 	// cmpwi cr6,r31,0
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt cr6,0x8237dc3c
 	if (ctx.cr6.lt) goto loc_8237DC3C;
 	// li r3,1

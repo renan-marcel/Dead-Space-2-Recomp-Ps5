@@ -50,7 +50,7 @@ DEFINE_REX_FUNC(XCOMPRESS__ResetDecompressionContextLzx) {
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 8);
 	// clrlwi. r10,r11,31
 	ctx.r10.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x82a36aa4
 	if (ctx.cr0.eq) goto loc_82A36AA4;
 	// li r11,0
@@ -62,7 +62,7 @@ DEFINE_REX_FUNC(XCOMPRESS__ResetDecompressionContextLzx) {
 loc_82A36AA4:
 	// rlwinm. r11,r11,0,0,0
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82a36ad0
 	if (ctx.cr0.eq) goto loc_82A36AD0;
 	// li r11,0
@@ -129,7 +129,7 @@ DEFINE_REX_FUNC(XCOMPRESS__DecompressLzx) {
 	// li r27,0
 	ctx.r27.s64 = 0;
 	// cmplwi cr6,r7,5
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 5, ctx.xer);
 	// addi r29,r7,-5
 	ctx.r29.s64 = ctx.r7.s64 + -5;
 	// bgt cr6,0x82a36b1c
@@ -143,7 +143,7 @@ loc_82A36B1C:
 	ctx.r31.u64 = ctx.r6.u64;
 	// clrlwi. r11,r11,31
 	ctx.r11.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82a36b30
 	if (!ctx.cr0.eq) goto loc_82A36B30;
 	// bl 0x82a36a68
@@ -151,7 +151,7 @@ loc_82A36B1C:
 	XCOMPRESS__ResetDecompressionContextLzx(ctx, base);
 loc_82A36B30:
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x82a36bd4
 	if (ctx.cr6.eq) goto loc_82A36BD4;
 loc_82A36B38:
@@ -162,7 +162,7 @@ loc_82A36B38:
 	// lbz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,255
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 255, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 255, ctx.xer);
 	// bne cr6,0x82a36b84
 	if (!ctx.cr6.eq) goto loc_82A36B84;
 	// lbz r11,3(r31)
@@ -186,7 +186,7 @@ loc_82A36B38:
 	// addi r31,r31,5
 	ctx.r31.s64 = ctx.r31.s64 + 5;
 	// cmplw cr6,r30,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r29.u32, ctx.xer);
 	// bge cr6,0x82a36ba0
 	if (!ctx.cr6.lt) goto loc_82A36BA0;
 	// mr r29,r30
@@ -228,7 +228,7 @@ loc_82A36BA0:
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// subf. r29,r30,r29
 	ctx.r29.u64 = ctx.r29.u64 - ctx.r30.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// add r31,r30,r31
 	ctx.r31.u64 = ctx.r30.u64 + ctx.r31.u64;
 	// add r28,r11,r28
@@ -299,7 +299,7 @@ DEFINE_REX_FUNC(XCOMPRESS__InitializeDecompressionContextLzx) {
 	XCOMPRESS__init_decompression_memory_context(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// lwz r11,80(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// stw r11,12(r31)

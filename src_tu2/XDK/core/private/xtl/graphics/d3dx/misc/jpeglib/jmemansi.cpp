@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_get_large) {
 	ctx.lr = 0x82A62754;
 	XMemAlloc_822B7088(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82a6276c
 	if (!ctx.cr6.eq) goto loc_82A6276C;
 	// addi r1,r1,96
@@ -88,7 +88,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_free_large) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lbz r10,-1(r4)
@@ -169,7 +169,7 @@ DEFINE_REX_FUNC(D3DX__read_backing_store) {
 	ctx.lr = 0x82A627EC;
 	fseek_82959110(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82a62814
 	if (ctx.cr6.eq) goto loc_82A62814;
 	// lwz r11,0(r29)
@@ -202,7 +202,7 @@ loc_82A62814:
 	ctx.lr = 0x82A62828;
 	fread_82959028(ctx, base);
 	// cmplw cr6,r3,r30
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
 	// beq cr6,0x82a62850
 	if (ctx.cr6.eq) goto loc_82A62850;
 	// lwz r11,0(r29)
@@ -266,7 +266,7 @@ DEFINE_REX_FUNC(D3DX__write_backing_store) {
 	ctx.lr = 0x82A62884;
 	fseek_82959110(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x82a628ac
 	if (ctx.cr6.eq) goto loc_82A628AC;
 	// lwz r11,0(r29)
@@ -299,7 +299,7 @@ loc_82A628AC:
 	ctx.lr = 0x82A628C0;
 	fwrite_82959A90(ctx, base);
 	// cmplw cr6,r3,r30
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r30.u32, ctx.xer);
 	// beq cr6,0x82a628e8
 	if (ctx.cr6.eq) goto loc_82A628E8;
 	// lwz r11,0(r29)
@@ -373,7 +373,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_open_backing_store) {
 	// stw r3,12(r30)
 	REX_STORE_U32(ctx.r30.u32 + 12, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82a6295c
 	if (!ctx.cr6.eq) goto loc_82A6295C;
 	// lwz r11,0(r31)

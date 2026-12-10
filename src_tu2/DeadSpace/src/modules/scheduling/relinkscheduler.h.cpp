@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Modules__RelinkScheduler__SearchFn) {
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmplw cr6,r11,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// li r3,1

@@ -36,11 +36,11 @@ loc_8232F0C4:
 	// ldx r10,r10,r8
 	ctx.r10.u64 = REX_LOAD_U64(ctx.r10.u32 + ctx.r8.u32);
 	// cmpdi cr6,r10,-1
-	ctx.cr6.Compare<int64_t>(ctx.r10.s64, -1, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r10.s64, -1, ctx.xer);
 	// beq cr6,0x8232f0e8
 	if (ctx.cr6.eq) goto loc_8232F0E8;
 	// cmpld cr6,r10,r5
-	ctx.cr6.Compare<uint64_t>(ctx.r10.u64, ctx.r5.u64, ctx.xer);
+	ctx.cr6.compare<uint64_t>(ctx.r10.u64, ctx.r5.u64, ctx.xer);
 	// beq cr6,0x8232f0ec
 	if (ctx.cr6.eq) goto loc_8232F0EC;
 	// addi r11,r11,1

@@ -82,7 +82,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__setUserOptions_enum_Blaze__Util__Tel
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// beq 0x824412a0
 	if (ctx.cr0.eq) goto loc_824412A0;
 	// lwz r11,4(r31)
@@ -216,7 +216,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__postAuth) {
 	ctx.lr = 0x82441D1C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82441d4c
 	if (ctx.cr0.eq) goto loc_82441D4C;
 	// mr r9,r29
@@ -344,7 +344,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__setClientMetrics) {
 	ctx.lr = 0x8244F408;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8244f438
 	if (ctx.cr0.eq) goto loc_8244F438;
 	// mr r9,r28
@@ -455,7 +455,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__ping) {
 	ctx.lr = 0x8244F884;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8244f8b4
 	if (ctx.cr0.eq) goto loc_8244F8B4;
 	// mr r9,r29
@@ -568,7 +568,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__preAuth) {
 	ctx.lr = 0x8244F940;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8244f970
 	if (ctx.cr0.eq) goto loc_8244F970;
 	// mr r9,r28
@@ -681,7 +681,7 @@ DEFINE_REX_FUNC(Blaze__Util__UtilComponent__getTelemetryServer) {
 	ctx.lr = 0x82A9BED0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82a9bf00
 	if (ctx.cr0.eq) goto loc_82A9BF00;
 	// mr r9,r28

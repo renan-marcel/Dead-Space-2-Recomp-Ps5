@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(hkpConvexVerticesConnectivity__hkpConvexVerticesConnectivity) {
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x829adbd8
 	if (!ctx.cr6.eq) goto loc_829ADBD8;
 	// lwz r10,0(r13)
@@ -59,7 +59,7 @@ loc_829ADBD8:
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x829adc04
 	if (!ctx.cr6.eq) goto loc_829ADC04;
 	// lwz r10,0(r13)
@@ -126,7 +126,7 @@ DEFINE_REX_FUNC(hkpConvexVerticesConnectivity__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x829adc70
 	if (ctx.cr6.eq) goto loc_829ADC70;
 	// lwz r11,0(r13)

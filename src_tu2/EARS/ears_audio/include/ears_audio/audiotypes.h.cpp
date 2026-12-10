@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(EARS__Audio__Envelope__operator) {
 	// li r9,2
 	ctx.r9.s64 = 2;
 	// lfs f0,0(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r3)
@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Audio__Envelope__operator) {
 	ctx.r9.u64 = ctx.r4.u64 - ctx.r3.u64;
 loc_824CF5CC:
 	// lfsx f0,r9,r11
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + ctx.r11.u32);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r11)

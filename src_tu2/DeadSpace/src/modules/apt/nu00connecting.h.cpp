@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(EARS__Apt__NU00Connecting__NU00Connecting_825F6AB8) {
 	// lwz r3,356(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 356);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825f6af8
 	if (ctx.cr6.eq) goto loc_825F6AF8;
 	// bl 0x824dffd8

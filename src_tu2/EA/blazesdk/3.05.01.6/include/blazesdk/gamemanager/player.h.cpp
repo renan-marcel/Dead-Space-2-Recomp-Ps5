@@ -18,7 +18,7 @@ DEFINE_REX_FUNC(Blaze__GameManager__Player__getMesh) {
 	// lwz r11,4(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,288
 	ctx.r3.s64 = ctx.r11.s64 + 288;
 	// bnelr cr6

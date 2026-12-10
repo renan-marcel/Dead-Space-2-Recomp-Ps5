@@ -58,7 +58,7 @@ DEFINE_REX_FUNC(eastl__queue_RealmcCore__MessagePtr_eastl__list_RealmcCore__Mess
 	// addic. r11,r3,8
 	ctx.xer.ca = ctx.r3.u32 > 4294967287;
 	ctx.r11.s64 = ctx.r3.s64 + 8;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x822909d4
 	if (ctx.cr0.eq) goto loc_822909D4;
 	// lis r10,-32232

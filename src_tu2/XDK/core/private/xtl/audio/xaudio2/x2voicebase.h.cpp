@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2Voice__IsSourceVoice) {
 	ctx.lr = 0x8239A93C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x8239a980
 	if (ctx.cr0.eq) goto loc_8239A980;
 	// lwz r11,0(r31)
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2Voice__IsSourceVoice) {
 	ctx.lr = 0x8239A958;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// beq cr6,0x8239a980
 	if (ctx.cr6.eq) goto loc_8239A980;
 	// lwz r11,0(r31)
@@ -72,7 +72,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2Voice__IsSourceVoice) {
 	ctx.lr = 0x8239A974;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmpwi cr6,r3,2
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 2, ctx.xer);
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// bne cr6,0x8239a984
@@ -120,7 +120,7 @@ DEFINE_REX_FUNC(XAUDIO2__CX2Voice__CVoiceSend__CVoiceSend) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8239ba24
 	if (ctx.cr6.eq) goto loc_8239BA24;
 	// mr r3,r31

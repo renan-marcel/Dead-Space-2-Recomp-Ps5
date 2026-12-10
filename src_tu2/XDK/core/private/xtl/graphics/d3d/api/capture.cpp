@@ -102,7 +102,7 @@ loc_82235BA8:
 	// mr r11,r10
 	ctx.r11.u64 = ctx.r10.u64;
 	// cmplw cr6,r10,r30
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r30.u32, ctx.xer);
 	// bne cr6,0x82235be4
 	if (!ctx.cr6.eq) goto loc_82235BE4;
 	// lis r11,-32048

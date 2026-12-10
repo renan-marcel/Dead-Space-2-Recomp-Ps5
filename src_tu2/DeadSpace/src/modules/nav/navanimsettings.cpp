@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(EARS__Modules__NavAnimSettings__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82851e9c
 	if (ctx.cr6.eq) goto loc_82851E9C;
 	// lis r11,-32255
@@ -123,7 +123,7 @@ DEFINE_REX_FUNC(EARS__Modules__NavAnimSettings__Attributes__Attributes) {
 	// addi r7,r10,-1304
 	ctx.r7.s64 = ctx.r10.s64 + -1304;
 	// lfs f1,10276(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 10276);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r9,-1336
@@ -148,7 +148,7 @@ DEFINE_REX_FUNC(EARS__Modules__NavAnimSettings__Attributes__Attributes) {
 	// addi r7,r5,168
 	ctx.r7.s64 = ctx.r5.s64 + 168;
 	// lfs f1,8096(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 8096);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r4,176

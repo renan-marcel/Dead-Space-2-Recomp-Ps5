@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(feof_8295BC60) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8295bc8c
 	if (!ctx.cr6.eq) goto loc_8295BC8C;
 	// bl 0x8295e1b0
@@ -79,7 +79,7 @@ DEFINE_REX_FUNC(ferror_8295BCA8) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x8295bcd4
 	if (!ctx.cr6.eq) goto loc_8295BCD4;
 	// bl 0x8295e1b0

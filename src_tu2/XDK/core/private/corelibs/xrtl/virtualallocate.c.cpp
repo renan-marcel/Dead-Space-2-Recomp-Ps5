@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(VirtualAlloc_8237DC60) {
 	ctx.lr = 0x8237DC84;
 	__imp__NtAllocateVirtualMemory(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x8237dc94
 	if (ctx.cr0.lt) goto loc_8237DC94;
 	// lwz r3,116(r1)

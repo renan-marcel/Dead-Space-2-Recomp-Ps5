@@ -26,7 +26,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__getName) {
 	// lwz r11,24(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82971ef0
 	if (ctx.cr6.eq) goto loc_82971EF0;
 	// rotlwi r3,r11,0
@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__getClasses) {
 	// lwz r11,24(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 24);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rotlwi r3,r11,0
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__getClassByName) {
 	// mr r4,r3
 	ctx.r4.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82971f78
 	if (ctx.cr6.eq) goto loc_82971F78;
 	// rotlwi r3,r11,0
@@ -169,7 +169,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__registerRenames) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82971fdc
 	if (ctx.cr6.eq) goto loc_82971FDC;
 	// lwz r11,0(r4)
@@ -177,7 +177,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__registerRenames) {
 	// mr r31,r4
 	ctx.r31.u64 = ctx.r4.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82971fdc
 	if (ctx.cr6.eq) goto loc_82971FDC;
 	// mr r4,r11
@@ -197,7 +197,7 @@ loc_82971FC4:
 	ctx.r4.u64 = REX_LOAD_U32(ea);
 	ctx.r31.u32 = ea;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82971fc4
 	if (!ctx.cr6.eq) goto loc_82971FC4;
 loc_82971FDC:
@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(hkRenamedClassNameRegistry__hkRenamedClassNameRegistry) {
 	ctx.lr = 0x8297234C;
 	hkCachedHashMap_hkStringMapOperations__hkCachedHashMap_hkStringMapOperations_82A011D0(ctx, base);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// stw r29,24(r31)
 	REX_STORE_U32(ctx.r31.u32 + 24, ctx.r29.u32);
 	// beq cr6,0x82972360
@@ -278,7 +278,7 @@ loc_82972360:
 	// lwz r3,24(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 24);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82972370
 	if (ctx.cr6.eq) goto loc_82972370;
 	// bl 0x82326ab8

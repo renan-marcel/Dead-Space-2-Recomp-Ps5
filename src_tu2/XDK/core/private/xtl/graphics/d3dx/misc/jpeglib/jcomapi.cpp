@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_abort) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a5e9a4
 	if (ctx.cr6.eq) goto loc_82A5E9A4;
 	// lwz r11,36(r11)
@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_abort) {
 	// lwz r10,16(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 16);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x82a5e99c
 	if (ctx.cr6.eq) goto loc_82A5E99C;
 	// li r10,0
@@ -103,7 +103,7 @@ DEFINE_REX_FUNC(D3DX__jpeg_destroy) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a5e9e4
 	if (ctx.cr6.eq) goto loc_82A5E9E4;
 	// lwz r11,40(r11)

@@ -37,7 +37,7 @@ DEFINE_REX_FUNC(EARS__Framework__EventScheduler__MsgRecord__MsgRecord_825214A8) 
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x825214e4
 	if (ctx.cr6.eq) goto loc_825214E4;
 	// addi r30,r3,4
@@ -51,7 +51,7 @@ loc_825214D0:
 	// lhz r11,10(r31)
 	ctx.r11.u64 = REX_LOAD_U16(ctx.r31.u32 + 10);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x825214d0
 	if (!ctx.cr6.eq) goto loc_825214D0;
 loc_825214E4:
@@ -110,7 +110,7 @@ DEFINE_REX_FUNC(EARS__Framework__EventScheduler__MsgRecord__MsgRecord_82521500) 
 	// stw r9,4(r31)
 	REX_STORE_U32(ctx.r31.u32 + 4, ctx.r9.u32);
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// sth r11,8(r31)
 	REX_STORE_U16(ctx.r31.u32 + 8, ctx.r11.u16);
 	// sth r11,10(r31)

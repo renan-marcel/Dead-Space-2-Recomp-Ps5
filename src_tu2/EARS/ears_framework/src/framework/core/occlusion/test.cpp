@@ -106,7 +106,7 @@ DEFINE_REX_FUNC(EARS__Framework__OccluderTester__OccluderTester) {
 	ctx.lr = 0x82587AAC;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82587ad8
 	if (ctx.cr6.eq) goto loc_82587AD8;
 	// lwz r10,16(r30)

@@ -175,7 +175,7 @@ DEFINE_REX_FUNC(Blaze__EntryCriteriaError__clone) {
 	ctx.lr = 0x82421138;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82421150
 	if (ctx.cr0.eq) goto loc_82421150;
 	// mr r4,r31

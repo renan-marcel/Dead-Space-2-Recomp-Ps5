@@ -70,7 +70,7 @@ DEFINE_REX_FUNC(ReadSegment_82A90918) {
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x82a90950
 	if (!ctx.cr6.gt) goto loc_82A90950;
 	// lwz r29,4(r3)
@@ -105,7 +105,7 @@ loc_82A90950:
 DEFINE_REX_FUNC(ReadSegmentNoAlloc_82A90958) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r5,0
-	ctx.cr6.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// ble cr6,0x82a9097c
 	if (!ctx.cr6.gt) goto loc_82A9097C;
 	// lwz r11,4(r3)
@@ -158,7 +158,7 @@ DEFINE_REX_FUNC(New_InputStream3_82A90988) {
 	// li r31,0
 	ctx.r31.s64 = 0;
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x82a909b0
 	if (ctx.cr6.eq) goto loc_82A909B0;
 	// stw r31,0(r6)
@@ -256,11 +256,11 @@ DEFINE_REX_FUNC(Delete_InputStream_82A90A10) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a90a60
 	if (ctx.cr6.eq) goto loc_82A90A60;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x82a90a3c
 	if (ctx.cr6.eq) goto loc_82A90A3C;
 	// li r11,0
@@ -273,7 +273,7 @@ loc_82A90A3C:
 	// lwz r3,20(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 20);
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x82a90a74
 	if (!ctx.cr6.eq) goto loc_82A90A74;
 	// lwz r4,0(r31)
@@ -304,7 +304,7 @@ loc_82A90A74:
 	// lwz r11,60(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 60);
 	// cmplw cr6,r31,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x82a90a58
 	if (!ctx.cr6.eq) goto loc_82A90A58;
 	// li r11,1

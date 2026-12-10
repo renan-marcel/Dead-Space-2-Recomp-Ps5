@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(rw__audio__core__Decoder__GetCurrentRequestDesc) {
 	// lwz r10,12(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x821fd5f4
 	if (!ctx.cr6.eq) goto loc_821FD5F4;
 	// li r3,0
@@ -51,7 +51,7 @@ loc_821FD5F4:
 	// lbz r9,50(r11)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r11.u32 + 50);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 	// li r10,0

@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(fileno_829628D8) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82962904
 	if (!ctx.cr6.eq) goto loc_82962904;
 	// bl 0x8295e1b0

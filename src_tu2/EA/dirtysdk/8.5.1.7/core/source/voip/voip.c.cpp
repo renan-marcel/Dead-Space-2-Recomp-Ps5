@@ -44,7 +44,7 @@ DEFINE_REX_FUNC(VoipDisconnect_822620E0) {
 	ctx.lr = 0x82262100;
 	NetCritEnter_82243340(ctx, base);
 	// cmpwi cr6,r30,-2
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, -2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, -2, ctx.xer);
 	// bne cr6,0x8226214c
 	if (!ctx.cr6.eq) goto loc_8226214C;
 	// lwz r11,56(r31)
@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(VoipDisconnect_822620E0) {
 	// li r30,0
 	ctx.r30.s64 = 0;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x8226217c
 	if (!ctx.cr6.gt) goto loc_8226217C;
 	// li r29,0
@@ -78,20 +78,20 @@ loc_8226211C:
 	// addi r29,r29,472
 	ctx.r29.s64 = ctx.r29.s64 + 472;
 	// cmpw cr6,r30,r11
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x8226211c
 	if (ctx.cr6.lt) goto loc_8226211C;
 	// b 0x8226217c
 	goto loc_8226217C;
 loc_8226214C:
 	// cmpwi cr6,r30,0
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt cr6,0x8226217c
 	if (ctx.cr6.lt) goto loc_8226217C;
 	// lwz r11,56(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 56);
 	// cmpw cr6,r30,r11
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, ctx.r11.s32, ctx.xer);
 	// bge cr6,0x8226217c
 	if (!ctx.cr6.lt) goto loc_8226217C;
 	// lwz r10,60(r31)
@@ -142,13 +142,13 @@ DEFINE_REX_FUNC(VoipLocal_82262198) {
 	// lwz r3,84(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 84);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bltlr cr6
 	if (ctx.cr6.lt) return;
 	// lwz r11,268(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 268);
 	// cmpw cr6,r11,r10
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, ctx.r10.s32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// rlwinm r3,r3,0,30,28

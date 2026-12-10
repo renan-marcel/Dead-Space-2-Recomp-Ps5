@@ -127,7 +127,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MusicControlMessage__scalar_deleting_d
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x8255ebb4
 	if (ctx.cr6.eq) goto loc_8255EBB4;
 	// li r4,88
@@ -201,7 +201,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__MusicControlMessage__Attributes__Attri
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8255ec74
 	if (ctx.cr6.eq) goto loc_8255EC74;
 	// lis r6,-32043

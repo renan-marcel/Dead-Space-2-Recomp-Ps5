@@ -27,13 +27,13 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenVignette__PrepareRender) {
 	// lbz r10,4(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 4);
 	// cmplwi cr6,r10,6
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 6, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 6, ctx.xer);
 	// bne cr6,0x8249dbdc
 	if (!ctx.cr6.eq) goto loc_8249DBDC;
 	// lwz r11,0(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// bne cr6,0x8249dbe0
@@ -109,7 +109,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenVignette__Render) {
 	// lwz r11,-26576(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -26576);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8249dcb0
 	if (ctx.cr6.eq) goto loc_8249DCB0;
 	// bl 0x8250e230
@@ -135,7 +135,7 @@ DEFINE_REX_FUNC(EARS__Alchemy__ScreenVignette__Render) {
 	// std r3,112(r1)
 	REX_STORE_U64(ctx.r1.u32 + 112, ctx.r3.u64);
 	// lfd f0,112(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 112);
 	// std r11,112(r1)
 	REX_STORE_U64(ctx.r1.u32 + 112, ctx.r11.u64);

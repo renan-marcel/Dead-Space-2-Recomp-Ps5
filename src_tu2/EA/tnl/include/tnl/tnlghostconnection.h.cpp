@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(TNL__GhostConnection__allocNotify) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8258d12c
 	if (ctx.cr6.eq) goto loc_8258D12C;
 	// bl 0x82944178
@@ -91,7 +91,7 @@ DEFINE_REX_FUNC(TNL__GhostConnection__ghostPushNonZero) {
 	// lwz r10,44(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 44);
 	// cmpw cr6,r10,r11
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x82940114
 	if (ctx.cr6.eq) goto loc_82940114;
 	// lwz r9,504(r3)
@@ -157,7 +157,7 @@ DEFINE_REX_FUNC(TNL__GhostConnection__ghostPushToZero) {
 	// lwz r10,44(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 44);
 	// cmpw cr6,r10,r11
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r9,504(r3)
@@ -212,7 +212,7 @@ DEFINE_REX_FUNC(TNL__GhostConnection__ghostPushFreeToZero) {
 	// lwz r10,44(r4)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r4.u32 + 44);
 	// cmpw cr6,r10,r11
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x82941f2c
 	if (ctx.cr6.eq) goto loc_82941F2C;
 	// lwz r9,504(r3)

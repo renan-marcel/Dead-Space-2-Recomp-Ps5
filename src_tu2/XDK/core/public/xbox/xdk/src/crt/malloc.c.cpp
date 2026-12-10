@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(malloc_8295E510) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplw cr6,r3,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, ctx.r11.u32, ctx.xer);
 	// bgt cr6,0x8295e5b4
 	if (ctx.cr6.gt) goto loc_8295E5B4;
 	// lis r28,-32026
@@ -50,7 +50,7 @@ loc_8295E530:
 	ctx.lr = 0x8295E534;
 	GetProcessHeap_823895F8(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne 0x8295e550
 	if (!ctx.cr0.eq) goto loc_8295E550;
 	// bl 0x82960168
@@ -68,7 +68,7 @@ loc_8295E530:
 	crtExitProcess_8295B378(ctx, base);
 loc_8295E550:
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// mr r31,r30
 	ctx.r31.u64 = ctx.r30.u64;
 	// bne cr6,0x8295e560
@@ -88,7 +88,7 @@ loc_8295E560:
 	RtlAllocateHeap_82388128(ctx, base);
 	// mr. r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r29.s32, 0, ctx.xer);
 	// bne 0x8295e5ac
 	if (!ctx.cr0.eq) goto loc_8295E5AC;
 	// lwz r11,4504(r28)
@@ -96,7 +96,7 @@ loc_8295E560:
 	// li r31,12
 	ctx.r31.s64 = 12;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8295e59c
 	if (ctx.cr6.eq) goto loc_8295E59C;
 	// mr r3,r30
@@ -105,7 +105,7 @@ loc_8295E560:
 	ctx.lr = 0x8295E590;
 	callnewh_82964B50(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne 0x8295e530
 	if (!ctx.cr0.eq) goto loc_8295E530;
 	// b 0x8295e5a4

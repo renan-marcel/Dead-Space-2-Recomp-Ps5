@@ -108,7 +108,7 @@ DEFINE_REX_FUNC(D3DX__jcopy_sample_rows) {
 	// mr r31,r7
 	ctx.r31.u64 = ctx.r7.u64;
 	// cmpwi cr6,r7,0
-	ctx.cr6.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// ble cr6,0x82a5f4ac
 	if (!ctx.cr6.gt) goto loc_82A5F4AC;
 	// addi r30,r11,-4
@@ -132,7 +132,7 @@ loc_82A5F494:
 	// addic. r31,r31,-1
 	ctx.xer.ca = ctx.r31.u32 > 0;
 	ctx.r31.s64 = ctx.r31.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bgt 0x82a5f494
 	if (ctx.cr0.gt) goto loc_82A5F494;
 loc_82A5F4AC:

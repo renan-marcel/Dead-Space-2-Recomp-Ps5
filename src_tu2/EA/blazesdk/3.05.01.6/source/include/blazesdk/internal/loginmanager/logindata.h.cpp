@@ -51,7 +51,7 @@ DEFINE_REX_FUNC(Blaze__LoginManager__LoginData__clearTos) {
 	// addi r29,r11,27208
 	ctx.r29.s64 = ctx.r11.s64 + 27208;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8243e53c
 	if (ctx.cr6.eq) goto loc_8243E53C;
 	// lwz r3,4(r29)
@@ -73,7 +73,7 @@ loc_8243E53C:
 	// lwz r4,88(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 88);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8243e564
 	if (ctx.cr6.eq) goto loc_8243E564;
 	// lwz r3,4(r29)
@@ -471,7 +471,7 @@ loc_82443A00:
 	ctx.r31.s64 = ctx.r31.s64 + 4;
 loc_82443A28:
 	// cmplw cr6,r31,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// bne cr6,0x82443a00
 	if (!ctx.cr6.eq) goto loc_82443A00;
 	// addi r1,r1,112

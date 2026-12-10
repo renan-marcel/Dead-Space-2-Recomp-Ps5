@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(bfx__BoxObstacle__CalcBoundingSphere) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// lfs f0,192(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 192);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,180(r4)
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(bfx__BoxObstacle__CalcBoundingSphere) {
 	ctx.lr = 0x8235D8C8;
 	bfx__Matrix__operator_8236B828(ctx, base);
 	// fmuls f2,f29,f29
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f2.f64 = double(float(ctx.f29.f64 * ctx.f29.f64));
 	// lwz r9,0(r3)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);

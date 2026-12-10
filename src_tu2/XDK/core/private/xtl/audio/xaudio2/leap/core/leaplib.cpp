@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(LEAPCORE__LeapCreate) {
 	ctx.lr = 0x8238CCC0;
 	CMemoryHelper__AddRef(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// bne cr6,0x8238ccd4
 	if (!ctx.cr6.eq) goto loc_8238CCD4;
 	// lis r30,-32768
@@ -71,7 +71,7 @@ loc_8238CCD4:
 	ctx.lr = 0x8238CCEC;
 	CMemoryHelper__New(ctx, base);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8238cd00
 	if (ctx.cr0.eq) goto loc_8238CD00;
 	// bl 0x823961c8
@@ -86,7 +86,7 @@ loc_8238CD00:
 	ctx.r31.s64 = 0;
 loc_8238CD04:
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// bne cr6,0x8238cd18
 	if (!ctx.cr6.eq) goto loc_8238CD18;
 	// lis r30,-32761
@@ -103,7 +103,7 @@ loc_8238CD18:
 	LEAPCORE__CLeapSystem__InitializeLock(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x8238cd30
 	if (ctx.cr0.lt) goto loc_8238CD30;
 	// stw r31,0(r29)

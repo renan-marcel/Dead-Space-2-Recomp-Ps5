@@ -58,14 +58,14 @@ DEFINE_REX_FUNC(LFReleaseSemaphore_823D2260) {
 	ctx.lr = 0x823D2274;
 	ReleaseSemaphore_8237C078(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x823d22a0
 	if (!ctx.cr6.eq) goto loc_823D22A0;
 	// bl 0x82386228
 	ctx.lr = 0x823D2280;
 	GetLastError_82386228(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x823d22a4
 	if (!ctx.cr6.gt) goto loc_823D22A4;
 	// clrlwi r11,r3,16
@@ -112,7 +112,7 @@ DEFINE_REX_FUNC(LFWaitForSingleObjectEx_823D22B8) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x823d22e0
 	if (!ctx.cr6.eq) goto loc_823D22E0;
 	// li r3,258
@@ -130,7 +130,7 @@ loc_823D22E0:
 	ctx.lr = 0x823D22E4;
 	WaitForSingleObjectEx_8237E788(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// ble cr6,0x823d22f4
 	if (!ctx.cr6.gt) goto loc_823D22F4;
 	// clrlwi r11,r3,16

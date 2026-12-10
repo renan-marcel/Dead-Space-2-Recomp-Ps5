@@ -16,6 +16,7 @@ inline constexpr ImU32 kTextDim = IM_COL32(0x5F, 0xD3, 0xFF, 0x99);
 inline constexpr ImU32 kSelected = IM_COL32(0xBD, 0xF3, 0xFF, 0xFF);
 inline constexpr ImU32 kSelectedFill = IM_COL32(0x5F, 0xD3, 0xFF, 0x40);
 inline constexpr ImU32 kTag = IM_COL32(0xFF, 0xB8, 0x4D, 0xE6);
+inline constexpr ImU32 kSlash = IM_COL32(0xA8, 0xE6, 0xF5, 0xFF);
 
 // Adds the bundled menu font (Roboto Medium, Apache 2.0) to the atlas at `pixel_size`.
 // Returns nullptr if it cannot be added.

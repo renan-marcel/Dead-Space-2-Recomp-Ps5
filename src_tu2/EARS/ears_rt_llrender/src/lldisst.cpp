@@ -264,7 +264,7 @@ DEFINE_REX_FUNC(DS_vSetStencilCull_Default_8291A920) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x8291a9b0
 	if (!ctx.cr6.eq) goto loc_8291A9B0;
 	// lis r29,-32034
@@ -338,7 +338,7 @@ DEFINE_REX_FUNC(DS_vSetStencilCull_Default_8291A920) {
 	return;
 loc_8291A9B0:
 	// cmpwi cr6,r31,1
-	ctx.cr6.Compare<int32_t>(ctx.r31.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r31.s32, 1, ctx.xer);
 	// bne cr6,0x8291aa2c
 	if (!ctx.cr6.eq) goto loc_8291AA2C;
 	// lis r28,-32027

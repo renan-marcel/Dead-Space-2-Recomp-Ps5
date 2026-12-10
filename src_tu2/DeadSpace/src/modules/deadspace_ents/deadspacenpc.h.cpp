@@ -288,7 +288,7 @@ DEFINE_REX_FUNC(EARS__Modules__DeadSpaceNPC__GetStationaryZGTurnAnim) {
 	// li r10,0
 	ctx.r10.s64 = 0;
 	// lfs f0,5540(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5540);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r7)
@@ -318,7 +318,7 @@ DEFINE_REX_FUNC(EARS__Modules__DeadSpaceNPC__GetLimitAngleToUseTurnAnim) {
 	// lwz r11,12(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 12);
 	// lfs f1,272(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 272);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -396,7 +396,7 @@ DEFINE_REX_FUNC(EARS__Modules__DeadSpaceNPC__GetDefaultJumpLinearVelocity) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f1,32384(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 32384);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -413,7 +413,7 @@ DEFINE_REX_FUNC(EARS__Modules__DeadSpaceNPC__GetTarget) {
 	// lwz r11,1784(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 1784);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r3,r11,-16
 	ctx.r3.s64 = ctx.r11.s64 + -16;
 	// bnelr cr6

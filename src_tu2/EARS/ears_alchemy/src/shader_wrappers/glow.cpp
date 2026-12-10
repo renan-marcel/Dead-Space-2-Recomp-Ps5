@@ -113,7 +113,7 @@ loc_824A55C8:
 	// rlwinm r10,r11,2,0,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
 	// cmplwi cr6,r31,4
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 4, ctx.xer);
 	// stwx r3,r10,r27
 	REX_STORE_U32(ctx.r10.u32 + ctx.r27.u32, ctx.r3.u32);
 	// blt cr6,0x824a55c8
@@ -139,7 +139,7 @@ loc_824A55F4:
 	// rlwinm r10,r11,2,0,29
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
 	// cmplwi cr6,r31,2
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 2, ctx.xer);
 	// stwx r3,r10,r27
 	REX_STORE_U32(ctx.r10.u32 + ctx.r27.u32, ctx.r3.u32);
 	// blt cr6,0x824a55f4
@@ -153,7 +153,7 @@ loc_824A55F4:
 	// addi r26,r26,8
 	ctx.r26.s64 = ctx.r26.s64 + 8;
 	// cmpw cr6,r25,r11
-	ctx.cr6.Compare<int32_t>(ctx.r25.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r25.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x824a55a4
 	if (ctx.cr6.lt) goto loc_824A55A4;
 	// lis r11,-32056
@@ -219,7 +219,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SelectMode) {
 	// addi r10,r11,-26320
 	ctx.r10.s64 = ctx.r11.s64 + -26320;
 	// cmplwi cr6,r4,1
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 1, ctx.xer);
 	// lwz r11,48(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 48);
 	// stw r11,16(r3)
@@ -257,7 +257,7 @@ loc_824A5704:
 	// lwz r11,-7536(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -7536);
 	// cmplw cr6,r11,r31
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, ctx.xer);
 	// bne cr6,0x824a5724
 	if (!ctx.cr6.eq) goto loc_824A5724;
 	// lwz r3,20(r31)
@@ -305,7 +305,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetHaloColor) {
 	// lwzx r11,r9,r3
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r9.u32 + ctx.r3.u32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// mr r5,r4
@@ -366,7 +366,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetHaloParams) {
 	// lwz r11,176(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 176);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x824a57b4
 	if (ctx.cr6.eq) goto loc_824A57B4;
 	// mr r5,r4
@@ -388,7 +388,7 @@ loc_824A57B4:
 	// lwz r4,180(r10)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r10.u32 + 180);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x824a57d8
 	if (ctx.cr6.eq) goto loc_824A57D8;
 	// mr r5,r30
@@ -433,7 +433,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetMaskTexture) {
 	// lwz r11,184(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 184);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lwz r3,20(r3)
@@ -477,7 +477,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetStencilTexture) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f30,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f30.u64);
 	// stfd f31,-32(r1)
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
@@ -514,7 +514,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetStencilTexture) {
 	// std r9,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r9.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -531,7 +531,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetStencilTexture) {
 	// lhz r8,4(r3)
 	ctx.r8.u64 = REX_LOAD_U16(ctx.r3.u32 + 4);
 	// stfs f30,96(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f30.f64);
 	REX_STORE_U32(ctx.r1.u32 + 96, temp.u32);
 	// stfs f30,104(r1)
@@ -573,7 +573,7 @@ DEFINE_REX_FUNC(AlchemyGlowShader__SetStencilTexture) {
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f30,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
 	// lfd f31,-32(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -32);

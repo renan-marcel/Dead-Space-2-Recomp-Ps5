@@ -365,7 +365,7 @@ DEFINE_REX_FUNC(sub_82405660) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// lfs f1,0(r7)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 0);
 	ctx.f1.f64 = double(temp.f32);
 	// lwz r11,-4(r3)
@@ -715,7 +715,7 @@ DEFINE_REX_FUNC(sub_82530FC0) {
 	// mr r29,r4
 	ctx.r29.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x82531080
 	if (!ctx.cr6.gt) goto loc_82531080;
 	// rlwinm r11,r4,1,0,30
@@ -732,7 +732,7 @@ DEFINE_REX_FUNC(sub_82530FC0) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// beq cr6,0x82531078
 	if (ctx.cr6.eq) goto loc_82531078;
 	// lwz r11,4(r31)
@@ -740,7 +740,7 @@ DEFINE_REX_FUNC(sub_82530FC0) {
 	// li r7,0
 	ctx.r7.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// ble cr6,0x82531070
 	if (!ctx.cr6.gt) goto loc_82531070;
 	// addi r11,r3,8
@@ -756,7 +756,7 @@ loc_82531018:
 	// addic. r6,r11,-8
 	ctx.xer.ca = ctx.r11.u32 > 7;
 	ctx.r6.s64 = ctx.r11.s64 + -8;
-	ctx.cr0.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// add r10,r10,r9
 	ctx.r10.u64 = ctx.r10.u64 + ctx.r9.u64;
 	// beq 0x8253105c
@@ -793,7 +793,7 @@ loc_8253105C:
 	// addi r11,r11,24
 	ctx.r11.s64 = ctx.r11.s64 + 24;
 	// cmplw cr6,r7,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r10.u32, ctx.xer);
 	// blt cr6,0x82531018
 	if (ctx.cr6.lt) goto loc_82531018;
 loc_82531070:
@@ -1458,7 +1458,7 @@ loc_82531080:
 DEFINE_REX_FUNC(sub_82994CB8) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32255

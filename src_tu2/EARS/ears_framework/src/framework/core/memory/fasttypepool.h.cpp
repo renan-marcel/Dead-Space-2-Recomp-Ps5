@@ -36,13 +36,13 @@ DEFINE_REX_FUNC(EARS__Framework__FastTypePool_EARS__Alchemy__TFastParticlePacket
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmpwi cr6,r11,-1
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, -1, ctx.xer);
 	// bne cr6,0x8247d900
 	if (!ctx.cr6.eq) goto loc_8247D900;
 	// lwz r4,28(r4)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r4.u32 + 28);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x8247d8f4
 	if (ctx.cr6.eq) goto loc_8247D8F4;
 	// lwz r11,0(r4)
@@ -79,7 +79,7 @@ loc_8247D900:
 	// rlwinm r10,r8,8,0,23
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 8) & 0xFFFFFF00;
 	// cmplw cr6,r7,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, ctx.r11.u32, ctx.xer);
 	// add r31,r10,r9
 	ctx.r31.u64 = ctx.r10.u64 + ctx.r9.u64;
 	// lwzx r6,r10,r9
@@ -150,7 +150,7 @@ DEFINE_REX_FUNC(EARS__Framework__FastTypePool_EARS__Alchemy__TFastParticlePacket
 	// addic. r7,r9,-1
 	ctx.xer.ca = ctx.r9.u32 > 0;
 	ctx.r7.s64 = ctx.r9.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r7.s32, 0, ctx.xer);
 	// stw r9,12(r3)
 	REX_STORE_U32(ctx.r3.u32 + 12, ctx.r9.u32);
 	// stw r10,0(r3)
@@ -177,7 +177,7 @@ loc_8248200C:
 	// addi r7,r9,-1
 	ctx.r7.s64 = ctx.r9.s64 + -1;
 	// cmplw cr6,r11,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, ctx.xer);
 	// blt cr6,0x8248200c
 	if (ctx.cr6.lt) goto loc_8248200C;
 loc_8248202C:
@@ -226,23 +226,23 @@ DEFINE_REX_FUNC(EARS__Framework__FastTypePool_EARS__Alchemy__TFastParticlePacket
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x82483448
 	if (ctx.cr6.eq) goto loc_82483448;
 	// lwz r7,0(r3)
 	ctx.r7.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x82483448
 	if (ctx.cr6.eq) goto loc_82483448;
 	// lwz r3,28(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 28);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8248341c
 	if (ctx.cr6.eq) goto loc_8248341C;
 	// cmplw cr6,r9,r7
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, ctx.xer);
 	// blt cr6,0x824833e4
 	if (ctx.cr6.lt) goto loc_824833E4;
 	// lwz r10,12(r11)
@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(EARS__Framework__FastTypePool_EARS__Alchemy__TFastParticlePacket
 	// li r10,1
 	ctx.r10.s64 = 1;
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// blt cr6,0x824833e8
 	if (ctx.cr6.lt) goto loc_824833E8;
 loc_824833E4:
@@ -268,7 +268,7 @@ loc_824833E8:
 	// clrlwi r10,r10,24
 	ctx.r10.u64 = ctx.r10.u32 & 0xFF;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// bne cr6,0x8248341c
 	if (!ctx.cr6.eq) goto loc_8248341C;
 	// stw r9,80(r1)

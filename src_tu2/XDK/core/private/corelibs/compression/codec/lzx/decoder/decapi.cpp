@@ -137,7 +137,7 @@ DEFINE_REX_FUNC(XCOMPRESS__LZX_Decode) {
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 11972);
 	// mr. r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// stw r10,11972(r31)

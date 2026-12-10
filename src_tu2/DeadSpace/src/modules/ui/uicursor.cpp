@@ -143,7 +143,7 @@ DEFINE_REX_FUNC(EARS__Modules__UICursor__Attributes__Attributes) {
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82647d70
 	if (ctx.cr6.eq) goto loc_82647D70;
 	// lis r11,-32232

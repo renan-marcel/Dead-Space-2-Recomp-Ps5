@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Modules__ForceField__Factory) {
 	ctx.lr = 0x8229EAB4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229ead8
 	if (ctx.cr6.eq) goto loc_8229EAD8;
 	// mr r4,r31
@@ -103,7 +103,7 @@ DEFINE_REX_FUNC(EARS__Modules__ImpulseField__Factory) {
 	ctx.lr = 0x8229EB0C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229eb30
 	if (ctx.cr6.eq) goto loc_8229EB30;
 	// mr r4,r31
@@ -164,7 +164,7 @@ DEFINE_REX_FUNC(EARS__Modules__FlowField__Factory) {
 	ctx.lr = 0x8229EB64;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229eb88
 	if (ctx.cr6.eq) goto loc_8229EB88;
 	// mr r4,r31
@@ -225,7 +225,7 @@ DEFINE_REX_FUNC(EARS__Modules__DrainField__Factory) {
 	ctx.lr = 0x8229EBBC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229ebe0
 	if (ctx.cr6.eq) goto loc_8229EBE0;
 	// mr r4,r31

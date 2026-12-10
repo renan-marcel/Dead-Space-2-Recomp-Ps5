@@ -162,7 +162,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE22Unlocks__HandleInput) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmpwi cr6,r4,13
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 13, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 13, ctx.xer);
 	// bne cr6,0x826005d8
 	if (!ctx.cr6.eq) goto loc_826005D8;
 	// lis r11,-32040
@@ -235,7 +235,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE22Unlocks__Show) {
 	// li r11,1
 	ctx.r11.s64 = 1;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82618cec
 	if (ctx.cr6.eq) goto loc_82618CEC;
 	// lwz r10,0(r3)

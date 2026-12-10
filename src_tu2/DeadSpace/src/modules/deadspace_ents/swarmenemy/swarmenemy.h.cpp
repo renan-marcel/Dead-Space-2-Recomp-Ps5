@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmEnemy__Factory) {
 	ctx.lr = 0x822A2984;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a29a8
 	if (ctx.cr6.eq) goto loc_822A29A8;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmAttacherComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a29f8
 	if (ctx.cr6.eq) goto loc_822A29F8;
 loc_822A29E8:
@@ -134,7 +134,7 @@ loc_822A29F8:
 	ctx.lr = 0x822A2A18;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a29e8
 	if (!ctx.cr6.eq) goto loc_822A29E8;
 loc_822A2A20:
@@ -182,7 +182,7 @@ DEFINE_REX_FUNC(EARS__Modules__SwarmEnemy__GetStationaryTurnAnim) {
 	// ori r3,r3,45371
 	ctx.r3.u64 = ctx.r3.u64 | 45371;
 	// lfs f0,5540(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5540);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,0(r5)

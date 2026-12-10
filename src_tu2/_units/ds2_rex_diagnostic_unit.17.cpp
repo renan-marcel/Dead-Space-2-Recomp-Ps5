@@ -379,7 +379,7 @@ DEFINE_REX_FUNC(sub_82423F58) {
 	// mr r10,r11
 	ctx.r10.u64 = ctx.r11.u64;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x82423f80
 	if (!ctx.cr6.lt) goto loc_82423F80;
 	// rotlwi r9,r9,0
@@ -388,7 +388,7 @@ loc_82423F74:
 	// addi r10,r10,16
 	ctx.r10.s64 = ctx.r10.s64 + 16;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x82423f74
 	if (ctx.cr6.lt) goto loc_82423F74;
 loc_82423F80:

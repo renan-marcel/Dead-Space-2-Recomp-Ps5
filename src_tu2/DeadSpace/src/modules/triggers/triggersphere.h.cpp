@@ -38,7 +38,7 @@ DEFINE_REX_FUNC(EARS__Modules__TriggerSphere__Factory) {
 	ctx.lr = 0x8229E9AC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229e9d0
 	if (ctx.cr6.eq) goto loc_8229E9D0;
 	// mr r4,r31

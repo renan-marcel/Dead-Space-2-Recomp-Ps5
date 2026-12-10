@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(bfx__LinkDat__LinkDat) {
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// lfs f0,21368(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r10.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r31,4(r3)
@@ -65,7 +65,7 @@ DEFINE_REX_FUNC(bfx__LinkDat__LinkDat) {
 	// lis r8,-32256
 	ctx.r8.s64 = -2113929216;
 	// lfs f0,32396(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 32396);
 	ctx.f0.f64 = double(temp.f32);
 	// fmuls f0,f1,f0
@@ -79,7 +79,7 @@ DEFINE_REX_FUNC(bfx__LinkDat__LinkDat) {
 	// lis r7,-32256
 	ctx.r7.s64 = -2113929216;
 	// stfs f1,24(r30)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f1.f64);
 	REX_STORE_U32(ctx.r30.u32 + 24, temp.u32);
 	// stb r31,32(r30)

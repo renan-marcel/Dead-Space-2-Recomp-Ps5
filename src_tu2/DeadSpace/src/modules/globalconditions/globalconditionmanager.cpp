@@ -117,7 +117,7 @@ loc_82607650:
 	// addi r29,r29,1
 	ctx.r29.s64 = ctx.r29.s64 + 1;
 	// cmplwi cr6,r29,5
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 5, ctx.xer);
 	// blt cr6,0x82607650
 	if (ctx.cr6.lt) goto loc_82607650;
 	// lis r11,-32040
@@ -149,7 +149,7 @@ loc_82607650:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826076c0
 	if (ctx.cr6.eq) goto loc_826076C0;
 	// mr r4,r31
@@ -165,7 +165,7 @@ loc_826076C0:
 	// lwz r11,0(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x826076dc
 	if (ctx.cr6.eq) goto loc_826076DC;
 	// mr r4,r30
@@ -330,7 +330,7 @@ DEFINE_REX_FUNC(EARS__Modules__GlobalConditionManager__HandleEvents) {
 	// lwz r10,3924(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + 3924);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8261ff28
 	if (!ctx.cr6.eq) goto loc_8261FF28;
 	// li r11,1
@@ -345,7 +345,7 @@ loc_8261FF28:
 	// lwz r10,3832(r10)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r10.u32 + 3832);
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// li r11,0

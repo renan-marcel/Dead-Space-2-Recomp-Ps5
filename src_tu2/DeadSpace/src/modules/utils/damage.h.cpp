@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(EARS__WeaponUtils__DamageData__Clone) {
 	ctx.lr = 0x8274BBE0;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8274bbf4
 	if (ctx.cr6.eq) goto loc_8274BBF4;
 	// bl 0x8274ad88

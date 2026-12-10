@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__ClothComponent__MakeNew) {
 	// mr r30,r6
 	ctx.r30.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a1ec8
 	if (ctx.cr6.eq) goto loc_822A1EC8;
 loc_822A1EB8:
@@ -72,7 +72,7 @@ loc_822A1EC8:
 	ctx.lr = 0x822A1EE8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x822a1eb8
 	if (!ctx.cr6.eq) goto loc_822A1EB8;
 loc_822A1EF0:
@@ -223,7 +223,7 @@ DEFINE_REX_FUNC(EARS__Modules__ClothComponent__ConstructParams__ConstructParams)
 	// lis r7,-32251
 	ctx.r7.s64 = -2113601536;
 	// lfs f13,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f13.f64 = double(temp.f32);
 	// li r6,192
@@ -316,7 +316,7 @@ DEFINE_REX_FUNC(EARS__Modules__ClothComponent__ConstructParams__ConstructParams)
 	REX_STORE_U32(ctx.r3.u32 + 184, ctx.r11.u32);
 	// stvx128 v63,r3,r6
 	ea = (ctx.r3.u32 + ctx.r6.u32) & ~0xF;
-	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)kVectorMaskL)));
+	simde_mm_store_si128((simde__m128i*)REX_RAW_ADDR_W(ea, 16), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
 	// blr 
 	return;
 }

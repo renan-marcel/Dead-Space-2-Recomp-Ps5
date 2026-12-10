@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerGhostSM__S_PlayerGhostSM_FactoryFn) {
 	ctx.lr = 0x825C83B0;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825c83c8
 	if (ctx.cr6.eq) goto loc_825C83C8;
 	// mr r5,r30
@@ -163,7 +163,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerGhostBoneAimingSM__S_PlayerGhostBoneAimingS
 	ctx.lr = 0x825C8428;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825c8440
 	if (ctx.cr6.eq) goto loc_825C8440;
 	// mr r5,r30

@@ -23,7 +23,7 @@ DEFINE_REX_FUNC(EARS__Time__SecondsToMilliseconds) {
 	// lis r10,-32256
 	ctx.r10.s64 = -2113929216;
 	// lfs f0,2484(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2484);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,5544(r10)
@@ -56,7 +56,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AB9400) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AB9498) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC9438) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -146,7 +146,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC9590) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -176,7 +176,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC9710) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -206,7 +206,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC97A8) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -236,7 +236,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC97C8) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -266,7 +266,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AC9F00) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACA220) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -326,7 +326,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACA2A8) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -356,7 +356,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACAA60) {
 	// lis r9,-32047
 	ctx.r9.s64 = -2100232192;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -386,7 +386,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACB800) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -416,7 +416,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACBDD0) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -446,7 +446,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACBF40) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -476,7 +476,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACBFF0) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -506,7 +506,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACC0A0) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -536,7 +536,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACC108) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -566,7 +566,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ACC1E8) {
 	// lis r9,-32046
 	ctx.r9.s64 = -2100166656;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -596,7 +596,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD21D8) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -626,7 +626,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2368) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -656,7 +656,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2780) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -686,7 +686,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2850) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -716,7 +716,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2920) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -746,7 +746,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2AB0) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -776,7 +776,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD2B80) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -806,7 +806,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD33E0) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -836,7 +836,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD3AC0) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -866,7 +866,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD4090) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -896,7 +896,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD49C8) {
 	// lis r9,-32045
 	ctx.r9.s64 = -2100101120;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -926,7 +926,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD6800) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -956,7 +956,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD6898) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -986,7 +986,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD6FE8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1016,7 +1016,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD70D8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1046,7 +1046,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD7998) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1076,7 +1076,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD7AA8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1106,7 +1106,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD7C28) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1136,7 +1136,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD8748) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1166,7 +1166,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD88E0) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1196,7 +1196,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD8A78) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1226,7 +1226,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD8BB8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1256,7 +1256,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD8BD8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1286,7 +1286,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD91A0) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1316,7 +1316,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9238) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,10936(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 10936);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1346,7 +1346,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9560) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1376,7 +1376,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD96E8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1406,7 +1406,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9A40) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1436,7 +1436,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9AD8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1466,7 +1466,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9AF8) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1496,7 +1496,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9B18) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1526,7 +1526,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AD9DD0) {
 	// lis r9,-32044
 	ctx.r9.s64 = -2100035584;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1556,7 +1556,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADA038) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1586,7 +1586,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADA1C0) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1616,7 +1616,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADA8B0) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1646,7 +1646,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADA948) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1676,7 +1676,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADABE0) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1706,7 +1706,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADAD88) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1736,7 +1736,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADBD78) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1766,7 +1766,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADBEC8) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1796,7 +1796,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADC198) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1826,7 +1826,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADCA18) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1856,7 +1856,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADCD88) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1886,7 +1886,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADCED0) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1916,7 +1916,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADD448) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1946,7 +1946,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADD990) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -1976,7 +1976,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82ADDA58) {
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2006,7 +2006,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE04F8) {
 	// lis r9,-32042
 	ctx.r9.s64 = -2099904512;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2036,7 +2036,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE0D80) {
 	// lis r9,-32040
 	ctx.r9.s64 = -2099773440;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2066,7 +2066,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE1940) {
 	// lis r9,-32040
 	ctx.r9.s64 = -2099773440;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2096,7 +2096,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE3250) {
 	// lis r9,-32040
 	ctx.r9.s64 = -2099773440;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2126,7 +2126,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE5418) {
 	// lis r9,-32039
 	ctx.r9.s64 = -2099707904;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2156,7 +2156,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE75F0) {
 	// lis r9,-32039
 	ctx.r9.s64 = -2099707904;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2186,7 +2186,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AE9C90) {
 	// lis r9,-32038
 	ctx.r9.s64 = -2099642368;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2216,7 +2216,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AEB928) {
 	// lis r9,-32038
 	ctx.r9.s64 = -2099642368;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2246,7 +2246,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AEC9C8) {
 	// lis r9,-32038
 	ctx.r9.s64 = -2099642368;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2276,7 +2276,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AEF650) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2306,7 +2306,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF11E0) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2336,7 +2336,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF13E0) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2366,7 +2366,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF15A0) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,22716(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 22716);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2396,7 +2396,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF1690) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2426,7 +2426,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF2180) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2456,7 +2456,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF22A0) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2486,7 +2486,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF23F0) {
 	// lis r9,-32037
 	ctx.r9.s64 = -2099576832;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2516,7 +2516,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AF2E90) {
 	// lis r9,-32028
 	ctx.r9.s64 = -2098987008;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)
@@ -2546,7 +2546,7 @@ DEFINE_REX_FUNC(EARS__Time__dynamic_initializer_for__ONE_FRAMETIME_82AFEF90) {
 	// lis r9,-32025
 	ctx.r9.s64 = -2098790400;
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,9476(r10)

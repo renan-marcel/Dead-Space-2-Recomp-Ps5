@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm16BigEnc__CreateInstance) {
 	ctx.lr = 0x821E6DA4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x821e6e10
 	if (ctx.cr0.eq) goto loc_821E6E10;
 	// lis r11,-32232
@@ -77,7 +77,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm16BigEnc__CreateInstance) {
 	// std r11,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r11.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f0,f0
 	ctx.f0.f64 = double(ctx.f0.s64);
@@ -136,7 +136,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm16BigEnc__Encode) {
 	ctx.r11.u64 = REX_LOAD_U8(ctx.r3.u32 + 36);
 	// mullw. r11,r11,r6
 	ctx.r11.s64 = int64_t(ctx.r11.s32) * int64_t(ctx.r6.s32);
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble 0x821e6e58
 	if (!ctx.cr0.gt) goto loc_821E6E58;
 	// addi r8,r5,-2
@@ -150,12 +150,12 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm16BigEnc__Encode) {
 	// addi r5,r5,512
 	ctx.r5.s64 = ctx.r5.s64 + 512;
 	// lfs f13,820(r5)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + 820);
 	ctx.f13.f64 = double(temp.f32);
 loc_821E6E3C:
 	// lfsu f0,4(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ea = 4 + ctx.r10.u32;
 	temp.u32 = REX_LOAD_U32(ea);
 	ctx.f0.f64 = double(temp.f32);
@@ -179,7 +179,7 @@ loc_821E6E58:
 	// rlwinm r11,r11,1,0,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 1) & 0xFFFFFFFE;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// stw r11,0(r7)
 	REX_STORE_U32(ctx.r7.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x821e6e70
@@ -205,7 +205,7 @@ DEFINE_REX_FUNC(rw__audio__core__Pcm16BigEnc__Flush) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// stw r11,0(r5)
 	REX_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
 	// beq cr6,0x821e6e8c

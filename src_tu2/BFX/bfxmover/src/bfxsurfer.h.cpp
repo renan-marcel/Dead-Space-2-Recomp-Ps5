@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(bfx__Surfer__Surfer_82A239F8) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,2956(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,20(r31)
@@ -140,7 +140,7 @@ DEFINE_REX_FUNC(bfx__Surfer__Surfer_82A23A90) {
 	// lwz r4,60(r3)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r3.u32 + 60);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r30,64(r3)
 	REX_STORE_U32(ctx.r3.u32 + 64, ctx.r30.u32);
 	// beq cr6,0x82a23ad4
@@ -160,7 +160,7 @@ loc_82A23AD4:
 	// lwz r4,44(r31)
 	ctx.r4.u64 = REX_LOAD_U32(ctx.r31.u32 + 44);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r30,48(r31)
 	REX_STORE_U32(ctx.r31.u32 + 48, ctx.r30.u32);
 	// beq cr6,0x82a23af8

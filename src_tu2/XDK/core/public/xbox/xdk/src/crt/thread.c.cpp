@@ -18,7 +18,7 @@ DECLARE_REX_FUNC(freeptd_8295BFC0);
 DEFINE_REX_FUNC(mtxthreadnotification_82966150) {
 	REX_FUNC_PROLOGUE();
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// b 0x8295bfc0

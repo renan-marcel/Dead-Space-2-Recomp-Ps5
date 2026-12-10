@@ -18,7 +18,7 @@ DEFINE_REX_FUNC(memcmp_8295C1B0) {
 	REX_FUNC_PROLOGUE();
 	uint32_t ea{};
 	// cmplwi r5,8
-	ctx.cr0.Compare<uint32_t>(ctx.r5.u32, 8, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r5.u32, 8, ctx.xer);
 	// blt 0x8295c208
 	if (ctx.cr0.lt) goto loc_8295C208;
 	// li r0,7
@@ -46,7 +46,7 @@ loc_8295C1D4:
 	ctx.r3.u32 = ea;
 loc_8295C1DC:
 	// cmpd r5,r6
-	ctx.cr0.Compare<int64_t>(ctx.r5.s64, ctx.r6.s64, ctx.xer);
+	ctx.cr0.compare<int64_t>(ctx.r5.s64, ctx.r6.s64, ctx.xer);
 	// bdnzt eq,0x8295c1d4
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0 && ctx.cr0.eq) goto loc_8295C1D4;
@@ -55,7 +55,7 @@ loc_8295C1DC:
 	// li r3,-1
 	ctx.r3.s64 = -1;
 	// cmpld r5,r6
-	ctx.cr0.Compare<uint64_t>(ctx.r5.u64, ctx.r6.u64, ctx.xer);
+	ctx.cr0.compare<uint64_t>(ctx.r5.u64, ctx.r6.u64, ctx.xer);
 	// bltlr 
 	if (ctx.cr0.lt) return;
 	// li r3,1
@@ -71,7 +71,7 @@ loc_8295C1FC:
 	ctx.r4.s64 = ctx.r4.s64 + 8;
 loc_8295C208:
 	// cmpwi r5,0
-	ctx.cr0.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// mtctr r5
 	ctx.ctr.u64 = ctx.r5.u64;
 	// beq 0x8295c238
@@ -93,7 +93,7 @@ loc_8295C220:
 	ctx.r3.u32 = ea;
 loc_8295C228:
 	// cmpw r5,r6
-	ctx.cr0.Compare<int32_t>(ctx.r5.s32, ctx.r6.s32, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r5.s32, ctx.r6.s32, ctx.xer);
 	// bdnzt eq,0x8295c220
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 != 0 && ctx.cr0.eq) goto loc_8295C220;

@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE31NecroControlMapping__OnInput_Cancel) {
 	// lwz r11,-292(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -292);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82618e28
 	if (ctx.cr6.eq) goto loc_82618E28;
 	// lis r10,-32047
@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Apt__FE31NecroControlMapping__OnInput_Cancel) {
 	// lbz r9,242(r10)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r10.u32 + 242);
 	// cmplwi cr6,r9,1
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 1, ctx.xer);
 	// bne cr6,0x82618e14
 	if (!ctx.cr6.eq) goto loc_82618E14;
 	// addi r3,r3,20308

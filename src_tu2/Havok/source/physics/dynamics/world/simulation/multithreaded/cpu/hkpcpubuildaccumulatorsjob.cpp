@@ -46,7 +46,7 @@ DEFINE_REX_FUNC(hkCpuBuildAccumulatorsJob_822E63B0) {
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x822e6408
 	if (!ctx.cr6.lt) goto loc_822E6408;
 	// lis r9,-32255
@@ -104,7 +104,7 @@ loc_822E6408:
 	// lwz r6,12(r11)
 	ctx.r6.u64 = REX_LOAD_U32(ctx.r11.u32 + 12);
 	// cmplw cr6,r10,r6
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r6.u32, ctx.xer);
 	// bge cr6,0x822e646c
 	if (!ctx.cr6.lt) goto loc_822E646C;
 	// lis r9,-32256

@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(XGRAPHICS__TempValue__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7abfc
@@ -128,7 +128,7 @@ DEFINE_REX_FUNC(XGRAPHICS__FixedValue__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7ac54
@@ -194,7 +194,7 @@ DEFINE_REX_FUNC(XGRAPHICS__Interpolator__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7acac
@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(XGRAPHICS__BaseAddr__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7ad04
@@ -322,7 +322,7 @@ DEFINE_REX_FUNC(XGRAPHICS__StandardIndex__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7ad5c
@@ -386,7 +386,7 @@ DEFINE_REX_FUNC(XGRAPHICS__Resource__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7adb4
@@ -450,7 +450,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AddrIndexedSet__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7ae0c
@@ -514,7 +514,7 @@ DEFINE_REX_FUNC(XGRAPHICS__LoopIndexedOutputSet__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7ae64
@@ -578,7 +578,7 @@ DEFINE_REX_FUNC(XGRAPHICS__LoopIndexedInputSet__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7aebc
@@ -642,7 +642,7 @@ DEFINE_REX_FUNC(XGRAPHICS__LoopIndexedConstSet__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7af14
@@ -706,7 +706,7 @@ DEFINE_REX_FUNC(XGRAPHICS__HosCoord__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7af6c
@@ -770,7 +770,7 @@ DEFINE_REX_FUNC(XGRAPHICS__ExportAddress__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7afc4
@@ -834,7 +834,7 @@ DEFINE_REX_FUNC(XGRAPHICS__ExportSlot__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7b01c
@@ -898,7 +898,7 @@ DEFINE_REX_FUNC(XGRAPHICS__Physical__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7b074
@@ -964,7 +964,7 @@ DEFINE_REX_FUNC(XGRAPHICS__ExportValue__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7b0cc
@@ -1028,7 +1028,7 @@ DEFINE_REX_FUNC(XGRAPHICS__AutoIndexVtx__NewItem) {
 	// addic. r3,r3,4
 	ctx.xer.ca = ctx.r3.u32 > 4294967291;
 	ctx.r3.s64 = ctx.r3.s64 + 4;
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// stw r28,0(r11)
 	REX_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
 	// beq 0x82a7b124

@@ -33,7 +33,7 @@ DEFINE_REX_FUNC(ResumeThread_8237C4E8) {
 	ctx.lr = 0x8237C4FC;
 	__imp__NtResumeThread(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bge 0x8237c510
 	if (!ctx.cr0.lt) goto loc_8237C510;
 	// bl 0x8237e1c0

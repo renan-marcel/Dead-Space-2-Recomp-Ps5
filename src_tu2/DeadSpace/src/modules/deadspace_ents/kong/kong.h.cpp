@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__Kong__Factory) {
 	ctx.lr = 0x822A3944;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a3968
 	if (ctx.cr6.eq) goto loc_822A3968;
 	// mr r4,r31
@@ -193,13 +193,13 @@ DEFINE_REX_FUNC(EARS__Modules__Kong__IncrementAttackPhase) {
 	// lwz r11,588(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 588);
 	// cmplwi cr6,r11,5
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 5, ctx.xer);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// mtctr r11
 	ctx.ctr.u64 = ctx.r11.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bdzf 4*cr6+eq,0x82811d64
 	--ctx.ctr.u64;
 	if (ctx.ctr.u32 == 0 && !ctx.cr6.eq) goto loc_82811D64;

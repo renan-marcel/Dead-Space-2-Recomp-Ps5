@@ -26,7 +26,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetWalkRunStickSpeed) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -52,7 +52,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetWalkRunStickSpeed) {
 	ctx.lr = 0x82599DB8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,4(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 4, temp.u32);
 	// addi r1,r1,112
@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetStrafeBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -113,7 +113,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetStrafeBlend) {
 	ctx.lr = 0x82599E10;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,16(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 16, temp.u32);
 	// addi r1,r1,112
@@ -148,7 +148,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetStrafeHeading) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -174,7 +174,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetStrafeHeading) {
 	ctx.lr = 0x82599E68;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,20(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 20, temp.u32);
 	// addi r1,r1,112
@@ -209,7 +209,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetGenericBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -235,7 +235,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetGenericBlend) {
 	ctx.lr = 0x82599EC0;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,24(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 24, temp.u32);
 	// addi r1,r1,112
@@ -270,7 +270,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGYawBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -296,7 +296,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGYawBlend) {
 	ctx.lr = 0x82599F18;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,44(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 44, temp.u32);
 	// addi r1,r1,112
@@ -331,7 +331,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGPitchBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -357,7 +357,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGPitchBlend) {
 	ctx.lr = 0x82599F70;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,48(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 48, temp.u32);
 	// addi r1,r1,112
@@ -392,7 +392,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGLateralBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -418,7 +418,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGLateralBlend) {
 	ctx.lr = 0x82599FC8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,52(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 52, temp.u32);
 	// addi r1,r1,112
@@ -453,7 +453,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGForwardBlend) {
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f31,-24(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -24, ctx.f31.u64);
 	// stwu r1,-112(r1)
 	ea = -112 + ctx.r1.u32;
@@ -479,7 +479,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerCCTVariables__SetZeroGForwardBlend) {
 	ctx.lr = 0x8259A020;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// stfs f31,56(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f31.f64);
 	REX_STORE_U32(ctx.r31.u32 + 56, temp.u32);
 	// addi r1,r1,112

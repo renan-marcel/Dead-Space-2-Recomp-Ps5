@@ -67,7 +67,7 @@ loc_82A80374:
 	// lwzx r3,r29,r11
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r29.u32 + ctx.r11.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a803c4
 	if (ctx.cr6.eq) goto loc_82A803C4;
 	// li r11,1
@@ -117,7 +117,7 @@ loc_82A803D4:
 	// addi r31,r31,24
 	ctx.r31.s64 = ctx.r31.s64 + 24;
 	// cmplwi cr6,r29,96
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 96, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 96, ctx.xer);
 	// blt cr6,0x82a80374
 	if (ctx.cr6.lt) goto loc_82A80374;
 	// addi r1,r1,128
@@ -161,7 +161,7 @@ loc_82A80414:
 	// lwz r11,-4(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + -4);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a80464
 	if (ctx.cr6.eq) goto loc_82A80464;
 	// mr r4,r28
@@ -172,7 +172,7 @@ loc_82A80414:
 	ctx.lr = 0x82A8042C;
 	XHVEngineRegisterLocalTalker_82A83590(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a80464
 	if (ctx.cr0.lt) goto loc_82A80464;
 	// lwz r11,23640(r30)
@@ -210,7 +210,7 @@ loc_82A80464:
 	// addi r31,r31,24
 	ctx.r31.s64 = ctx.r31.s64 + 24;
 	// cmplwi cr6,r29,96
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 96, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 96, ctx.xer);
 	// blt cr6,0x82a80414
 	if (ctx.cr6.lt) goto loc_82A80414;
 	// addi r1,r1,128
@@ -259,7 +259,7 @@ DEFINE_REX_FUNC(GetFunctionPointer_82A80480) {
 	ctx.lr = 0x82A804B4;
 	__imp__XexGetModuleHandle(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt 0x82a804cc
 	if (ctx.cr0.lt) goto loc_82A804CC;
 	// mr r5,r31
@@ -312,7 +312,7 @@ DEFINE_REX_FUNC(XHV2pVoiceGetMicArrayStatus_82A804E8) {
 	// lwz r11,23536(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 23536);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a80524
 	if (!ctx.cr6.eq) goto loc_82A80524;
 	// mr r4,r31
@@ -325,7 +325,7 @@ DEFINE_REX_FUNC(XHV2pVoiceGetMicArrayStatus_82A804E8) {
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a80534
 	if (ctx.cr6.eq) goto loc_82A80534;
 loc_82A80524:
@@ -383,7 +383,7 @@ DEFINE_REX_FUNC(XHV2pVoiceGetDirectionalData_82A80550) {
 	// lwz r11,23540(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 23540);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x82a80590
 	if (!ctx.cr6.eq) goto loc_82A80590;
 	// mr r4,r31
@@ -396,7 +396,7 @@ DEFINE_REX_FUNC(XHV2pVoiceGetDirectionalData_82A80550) {
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82a805a8
 	if (ctx.cr6.eq) goto loc_82A805A8;
 loc_82A80590:
@@ -476,13 +476,13 @@ DEFINE_REX_FUNC(XHV2pCreateEngine_82A805B8) {
 	XHVEngineCreate_82A84B68(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// bge 0x82a8062c
 	if (!ctx.cr0.lt) goto loc_82A8062C;
 	// lwz r3,0(r31)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a8064c
 	if (ctx.cr6.eq) goto loc_82A8064C;
 	// lwz r11,0(r3)

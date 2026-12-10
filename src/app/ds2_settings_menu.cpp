@@ -3,18 +3,19 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
-#include <deque>
-#include <memory>
+#include <fstream>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include <imgui.h>
 
-#include <rex/hid/input_system.h>
-#include <rex/logging/log_category.h>
-#include <rex/ui/dialog.h>
-#include <rex/ui/ui_system.h>
+#include <rex/cvar.h>
+#include <rex/input/input.h>
+#include <rex/input/input_system.h>
+#include <rex/logging.h>
+#include <rex/ui/imgui_dialog.h>
 
 #include "ds2_menu_theme.h"
 #include "ds2_settings_cvars.h"
@@ -37,26 +38,59 @@ uint64_t NowMs() {
 }
 
 std::string CurrentValue(const Row& row) {
-  return row.cvar.empty() ? std::string() : settings::Value(row.cvar);
+  return row.cvar.empty() ? std::string() : rex::cvar::GetFlagByName(row.cvar);
+}
+
+bool CvarExists(std::string_view name) {
+  return rex::cvar::GetFlagInfo(name) != nullptr;
 }
 
 std::vector<menu::RowRef> VisibleRows() {
-  const std::string upscaler = settings::Value("present_effect");
+  const std::string upscaler = rex::cvar::GetFlagByName("present_effect");
   std::vector<menu::RowRef> refs;
   for (const Row& r : settings::Rows()) {
     refs.push_back({static_cast<int>(r.tab),
-                    settings::RowAvailable(r, settings::Exists) && settings::RowVisible(r, upscaler)});
+                    settings::RowAvailable(r, CvarExists) && settings::RowVisible(r, upscaler)});
   }
   return refs;
 }
 
-// Tabs this build shows: the Textures tab needs the SDK's custom texture settings.
+// Tabs this build shows: the Textures tab needs the SDK's custom texture cvars.
 std::array<bool, settings::kTabCount> AvailableTabs() {
   std::array<bool, settings::kTabCount> available{};
   for (int t = 0; t < settings::kTabCount; ++t) {
-    available[t] = settings::TabAvailable(static_cast<settings::Tab>(t), settings::Exists);
+    available[t] = settings::TabAvailable(static_cast<settings::Tab>(t), CvarExists);
   }
   return available;
+}
+
+// Writes the menu's settings to `path` through a temporary file, so a crash mid-write never
+// leaves a truncated override behind.
+bool SaveMenuSettings(const std::filesystem::path& path) {
+  const auto get = [](std::string_view name) -> std::optional<std::string> {
+    if (!CvarExists(name)) return std::nullopt;
+    return rex::cvar::GetFlagByName(name);
+  };
+  const std::string toml =
+      std::string("# Written by the in-game settings menu (docs/PS5-SETTINGS.md); loaded on top "
+                  "of the title's ds2.toml.\n") +
+      settings::SerializeRows(settings::Rows(), get);
+  std::filesystem::path tmp = path;
+  tmp += ".tmp";
+  {
+    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    if (!out) return false;
+    out << toml;
+    out.flush();
+    if (!out) return false;
+  }
+  std::error_code ec;
+  std::filesystem::rename(tmp, path, ec);
+  if (ec) {
+    std::filesystem::remove(path, ec);
+    std::filesystem::rename(tmp, path, ec);
+  }
+  return !ec;
 }
 
 std::string DisplayValue(const Row& row, std::string_view lang, bool overlay_visible) {
@@ -88,15 +122,19 @@ void Text(ImDrawList* dl, ImFont* font, float size, ImVec2 pos, ImU32 color, std
   dl->AddText(font, size, pos, color, s.data(), s.data() + s.size());
 }
 
-// Short-lived notice shown after the menu closes with changes that need a restart. The UI system
-// owns it and destroys it when Draw returns false.
-class RestartNoticeDialog final : public rex::ui::DialogBase {
+// Short-lived notice shown after the menu closes with changes that need a restart.
+class RestartNoticeDialog final : public rex::ui::ImGuiDialog {
  public:
-  RestartNoticeDialog(ImFont* font, std::string text) : font_(font), text_(std::move(text)) {}
+  RestartNoticeDialog(rex::ui::ImGuiDrawer* drawer, ImFont* font, std::string text)
+      : ImGuiDialog(drawer), font_(font), text_(std::move(text)) {}
 
-  bool Draw(ImGuiIO& io) override {
+ protected:
+  void OnDraw(ImGuiIO& io) override {
     if (start_ < 0) start_ = ImGui::GetTime();
-    if (ImGui::GetTime() - start_ > kNoticeSeconds) return false;
+    if (ImGui::GetTime() - start_ > kNoticeSeconds) {
+      Close();
+      return;
+    }
     ImFont* font = font_ ? font_ : ImGui::GetFont();
     const float s = io.DisplaySize.y / 1080.0f;
     const float size = 26.0f * s;
@@ -107,7 +145,6 @@ class RestartNoticeDialog final : public rex::ui::DialogBase {
     ImDrawList* dl = ImGui::GetForegroundDrawList();
     theme::DrawPanel(dl, min, max, 10.0f * s);
     Text(dl, font, size, ImVec2(min.x + 32.0f * s, min.y + 14.0f * s), theme::kText, text_);
-    return true;
   }
 
  private:
@@ -118,15 +155,15 @@ class RestartNoticeDialog final : public rex::ui::DialogBase {
 
 }  // namespace
 
-// The menu's dialog. While it is registered the UI system holds the input block, so the game sees
-// no pad input; the menu reads the pad itself through GetStateUnblocked.
-class SettingsMenuDialog final : public rex::ui::DialogBase {
+class SettingsMenuDialog final : public rex::ui::ImGuiDialog {
  public:
-  explicit SettingsMenuDialog(SettingsMenu* menu) : menu_(menu) {}
+  SettingsMenuDialog(rex::ui::ImGuiDrawer* drawer, SettingsMenu* menu)
+      : ImGuiDialog(drawer), menu_(menu) {}
+  void RequestClose() { Close(); }
 
-  bool Draw(ImGuiIO& io) override { return menu_->Draw(io); }
+ protected:
+  void OnDraw(ImGuiIO&) override { menu_->Draw(); }
   void OnClose() override { menu_->DialogClosed(); }
-  bool WantsExclusiveInput() const override { return true; }
 
  private:
   SettingsMenu* menu_;
@@ -140,28 +177,41 @@ SettingsMenu::~SettingsMenu() {
 
 void SettingsMenu::Start() {
   if (!host_.input || poller_.joinable()) return;
+  // Runs on the guest's pad reads under the InputSystem lock, so gate_ has a single caller.
+  host_.input->SetStateFilter([this](uint32_t, rex::input::X_INPUT_STATE& state) {
+    const bool open = open_.load(std::memory_order_acquire);
+    const uint16_t buttons = gate_.Filter(uint16_t(state.gamepad.buttons), open);
+    if (open) {
+      state.gamepad = {};
+    } else {
+      state.gamepad.buttons = buttons;
+    }
+  });
   stop_ = false;
   poller_ = std::thread([this] { PollLoop(); });
   REXLOG_INFO("DS2_SETTINGS_MENU ready (touchpad + Options), saving to {}",
-              settings::MenuFilePath());
+              host_.save_path.string());
 }
 
 void SettingsMenu::Stop() {
   if (!poller_.joinable()) return;
   stop_ = true;
   poller_.join();
+  if (host_.input) host_.input->SetStateFilter(nullptr);
 }
 
 void SettingsMenu::PollLoop() {
   menu::InputModel model;
   while (!stop_.load(std::memory_order_acquire)) {
+    rex::input::X_INPUT_STATE state{};
     uint16_t buttons = 0;
-    if (auto pad = host_.input->GetStateUnblocked(0); pad) {
-      buttons = uint16_t(pad->buttons);
+    if (host_.input->GetUnfilteredState(0, &state) == 0) {
+      buttons = uint16_t(state.gamepad.buttons);
     }
     const bool open = open_.load(std::memory_order_acquire);
     for (menu::Action a : model.Tick(buttons, NowMs(), open)) {
       if (a == menu::Action::kToggle) {
+        // Flip input suppression now; the dialog follows on the UI thread.
         open_.store(!open, std::memory_order_release);
         host_.post_to_ui([this, opening = !open] {
           if (opening) {
@@ -180,31 +230,28 @@ void SettingsMenu::PollLoop() {
 }
 
 void SettingsMenu::OpenOnUiThread() {
-  if (showing_ || !host_.ui) return;
+  if (dialog_ || !host_.drawer) return;
   {
     std::lock_guard<std::mutex> lock(queue_mutex_);
     queue_.clear();
   }
-  showing_ = true;
-  closing_ = false;
-  host_.ui->AddDialog(std::make_unique<SettingsMenuDialog>(this));
+  dialog_ = new SettingsMenuDialog(host_.drawer, this);  // Deletes itself when closed.
   SyncCursor();
   REXLOG_INFO("DS2_SETTINGS_MENU open");
 }
 
 void SettingsMenu::CloseOnUiThread() {
-  if (showing_) closing_ = true;
+  if (dialog_) dialog_->RequestClose();
 }
 
 void SettingsMenu::DialogClosed() {
-  showing_ = false;
-  closing_ = false;
+  dialog_ = nullptr;
   open_.store(false, std::memory_order_release);
   REXLOG_INFO("DS2_SETTINGS_MENU closed (restart_pending={})", restart_pending_);
-  if (restart_pending_ && host_.ui) {
+  if (restart_pending_ && host_.drawer) {
     const std::string lang = settings::MenuLanguage();
-    host_.ui->AddDialog(std::make_unique<RestartNoticeDialog>(
-        host_.font, std::string(settings::Text("restart_notice", lang))));
+    new RestartNoticeDialog(host_.drawer, host_.font,
+                            std::string(settings::Text("restart_notice", lang)));
   }
   restart_pending_ = false;
 }
@@ -238,15 +285,12 @@ void SettingsMenu::Apply(menu::Action action) {
       // Changes are saved as they are made, so the defaults are saved the same way.
       const settings::RestoreReport report = settings::RestoreDefaults();
       if (report.changed) {
-        if (!settings::SaveMenu()) {
-          REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", settings::MenuFilePath());
+        if (!SaveMenuSettings(host_.save_path)) {
+          REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", host_.save_path.string());
         }
         if (report.audio) settings::ApplyAudioGain();
         if (report.restart) restart_pending_ = true;
         SyncCursor();
-      }
-      for (const std::string& key : report.unknown) {
-        REXLOG_WARN("DS2_SETTINGS_MENU restore skipped {}: no default known", key);
       }
       REXLOG_INFO("DS2_SETTINGS_MENU restored defaults (changed={})", report.changed);
       return;
@@ -268,30 +312,27 @@ void SettingsMenu::Apply(menu::Action action) {
   const std::string current = CurrentValue(row);
   const std::string next = settings::StepValue(row, current, dir);
   if (next == current) return;
-  if (!settings::SetText(row.cvar, next)) {
+  if (!rex::cvar::SetFlagByName(row.cvar, next)) {
     REXLOG_WARN("DS2_SETTINGS_MENU rejected {} = {}", row.cvar, next);
     return;
   }
-  if (!settings::SaveMenu()) {
-    REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", settings::MenuFilePath());
-  }
-  if (row.cvar == "ds2_audio_volume" || row.cvar == "ds2_audio_mute") {
-    settings::ApplyAudioGain();
+  if (!SaveMenuSettings(host_.save_path)) {
+    REXLOG_WARN("DS2_SETTINGS_MENU could not save {}", host_.save_path.string());
   }
   if (row.restart) restart_pending_ = true;
   REXLOG_INFO("DS2_SETTINGS_MENU {} = {} (restart={})", row.cvar, next, row.restart);
 }
 
-bool SettingsMenu::Draw(ImGuiIO& io) {
+void SettingsMenu::Draw() {
   std::deque<menu::Action> actions;
   {
     std::lock_guard<std::mutex> lock(queue_mutex_);
     actions.swap(queue_);
   }
   for (menu::Action a : actions) Apply(a);
-  if (closing_) return false;
   SyncCursor();
 
+  const ImGuiIO& io = ImGui::GetIO();
   const std::string lang = settings::MenuLanguage();
   const bool overlay_visible = host_.debug_overlay_visible && host_.debug_overlay_visible();
   ImFont* font = host_.font ? host_.font : ImGui::GetFont();
@@ -418,13 +459,12 @@ bool SettingsMenu::Draw(ImGuiIO& io) {
   Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
   t = settings::Text("footer_tab", lang);
   fs = TextSize(font, small, t);
-  const float tab_x = max.x - pad - fs.x;
-  Text(dl, font, small, ImVec2(tab_x, cy - fs.y * 0.5f), theme::kTextDim, t);
+  const float hint_x = max.x - pad - fs.x;
+  Text(dl, font, small, ImVec2(hint_x, cy - fs.y * 0.5f), theme::kTextDim, t);
   // Restore defaults: the Y button, placed left of the tab hint.
   const std::string_view restore = settings::Text("footer_restore", lang);
   const ImVec2 rs = TextSize(font, small, restore);
-  Text(dl, font, small, ImVec2(tab_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
-  return true;
+  Text(dl, font, small, ImVec2(hint_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
 }
 
 }  // namespace ds2

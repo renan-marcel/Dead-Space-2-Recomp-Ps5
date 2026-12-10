@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(hkpConstraintInfo__merge) {
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmpw cr6,r10,r11
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, ctx.r11.s32, ctx.xer);
 	// ble cr6,0x822dcdac
 	if (!ctx.cr6.gt) goto loc_822DCDAC;
 	// mr r11,r10

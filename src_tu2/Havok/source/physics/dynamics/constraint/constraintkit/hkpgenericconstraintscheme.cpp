@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(hkpGenericConstraintDataScheme__hkpGenericConstraintDataScheme_8
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// beq cr6,0x829a2228
 	if (ctx.cr6.eq) goto loc_829A2228;
 	// mr r4,r3

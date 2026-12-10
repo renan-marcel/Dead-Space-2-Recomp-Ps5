@@ -57,7 +57,9 @@ param(
     [string] $DlcDir,
     [string] $Distro = 'Ubuntu-24.04',
     [string] $RepoRoot = (Split-Path -Parent $PSScriptRoot),
-    [string] $RexGlueSource = 'C:\Users\Renan\Desktop\Dead Space 2\rexglue-sdk-ps5',
+    # Vazio: o build usa a revisao do ReXGlue fixada em scripts\Build-DeadSpace2-PS5.ps1 (rex_revision).
+    # Um caminho local so deve ser passado para testar outra revisao.
+    [string] $RexGlueSource,
     [string] $PayloadSdk = 'C:\Users\Renan\Desktop\Longshot\PS5_Longshot_Plus\.local\ps5-deps\ps5-payload-sdk',
     [string] $Ps5Vulkan = 'C:\Users\Renan\Desktop\Longshot\PS5_Longshot_Plus\ps5\deps\PS5_Vulkan',
     [string] $RadvArchive,
@@ -287,8 +289,10 @@ if (Test-Path -LiteralPath $dlcPath -PathType Container) {
 }
 
 # Dependencias locais.
-$rex = Get-RequiredPath -Path $RexGlueSource -Description 'Fork rexglue-sdk-ps5' -Container
-Get-RequiredPath -Path (Join-Path $rex 'CMakeLists.txt') -Description 'CMakeLists.txt do ReXGlue' | Out-Null
+if ($RexGlueSource) {
+    $rex = Get-RequiredPath -Path $RexGlueSource -Description 'Fork rexglue-sdk-ps5' -Container
+    Get-RequiredPath -Path (Join-Path $rex 'CMakeLists.txt') -Description 'CMakeLists.txt do ReXGlue' | Out-Null
+}
 $sdk = Get-RequiredPath -Path $PayloadSdk -Description 'PS5 Payload SDK' -Container
 $vulkan = Get-RequiredPath -Path $Ps5Vulkan -Description 'PS5_Vulkan' -Container
 if (-not $RadvArchive) {
@@ -313,7 +317,6 @@ $buildArgs = @{
     Disc1         = $disc1
     Disc2         = $disc2
     UpdateDir     = $updates
-    RexGlueSource = $rex
     PayloadSdk    = $sdk
     Ps5Vulkan     = $vulkan
     RadvArchive   = $radv

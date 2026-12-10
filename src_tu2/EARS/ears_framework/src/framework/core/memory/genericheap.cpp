@@ -229,7 +229,7 @@ DEFINE_REX_FUNC(EARS__Allocator__GenericHeap__MallocAligned) {
 	ctx.lr = 0x82AB6C28;
 	EA__Allocator__NonLocalAllocator__MallocAligned(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82ab6c48
 	if (!ctx.cr6.eq) goto loc_82AB6C48;
 	// lwz r3,448(r31)
@@ -273,7 +273,7 @@ DEFINE_REX_FUNC(EARS__Allocator__GenericHeap__Free) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmplw cr6,r4,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r10.u32, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r4,-32768

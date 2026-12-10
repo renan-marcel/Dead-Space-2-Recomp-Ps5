@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(EARS__PDLC__StreamReplacementHandler__ProcessIDFile) {
 	// lwz r3,84(r1)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplwi cr6,r3,1
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 1, ctx.xer);
 	// blt cr6,0x828da1e0
 	if (ctx.cr6.lt) goto loc_828DA1E0;
 	// addi r4,r1,80
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(EARS__PDLC__StreamReplacementHandler__ProcessIDFile) {
 	// mr r29,r27
 	ctx.r29.u64 = ctx.r27.u64;
 	// cmplwi cr6,r11,2
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// blt cr6,0x828da1a8
 	if (ctx.cr6.lt) goto loc_828DA1A8;
 	// addi r4,r1,80
@@ -195,7 +195,7 @@ DEFINE_REX_FUNC(EARS__PDLC__StreamReplacementHandler__EnableResource) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x828da290
 	if (ctx.cr6.eq) goto loc_828DA290;
 	// addi r31,r10,284
@@ -204,7 +204,7 @@ loc_828DA218:
 	// lwz r10,8(r31)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r31.u32 + 8);
 	// cmplw cr6,r10,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, ctx.xer);
 	// beq cr6,0x828da238
 	if (ctx.cr6.eq) goto loc_828DA238;
 	// addi r11,r11,1
@@ -212,7 +212,7 @@ loc_828DA218:
 	// addi r31,r31,12
 	ctx.r31.s64 = ctx.r31.s64 + 12;
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// blt cr6,0x828da218
 	if (ctx.cr6.lt) goto loc_828DA218;
 	// b 0x828da290
@@ -255,7 +255,7 @@ loc_828DA238:
 	// cntlzw r8,r9
 	ctx.r8.u64 = ctx.r9.u32 == 0 ? 32 : __builtin_clz(ctx.r9.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// rlwinm r31,r8,27,31,31
 	ctx.r31.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 27) & 0x1;
 	// beq cr6,0x828da28c

@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(hkpHingeConstraintData__Atoms__Atoms) {
 	// sth r9,144(r3)
 	REX_STORE_U16(ctx.r3.u32 + 144, ctx.r9.u16);
 	// lfs f0,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f0.f64 = double(temp.f32);
 	// sth r8,148(r3)
@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(hkpHingeConstraintData__Atoms__Atoms) {
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfs f0,32744(r6)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r6.u32 + 32744);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,152(r31)

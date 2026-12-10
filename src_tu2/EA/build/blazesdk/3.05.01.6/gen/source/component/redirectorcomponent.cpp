@@ -19,7 +19,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getCommandName) {
 	// clrlwi r11,r4,16
 	ctx.r11.u64 = ctx.r4.u32 & 0xFFFF;
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// lis r11,-32252
 	ctx.r11.s64 = -2113667072;
 	// beq cr6,0x8243b5b4
@@ -49,7 +49,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// bgt cr6,0x8243b684
 	if (ctx.cr6.gt) goto loc_8243B684;
 	// beq cr6,0x8243b674
@@ -59,7 +59,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b664
 	if (ctx.cr6.eq) goto loc_8243B664;
 	// lis r11,2
@@ -67,7 +67,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b654
 	if (ctx.cr6.eq) goto loc_8243B654;
 	// lis r11,3
@@ -75,7 +75,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b644
 	if (ctx.cr6.eq) goto loc_8243B644;
 	// lis r11,4
@@ -83,7 +83,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b634
 	if (ctx.cr6.eq) goto loc_8243B634;
 	// lis r11,5
@@ -91,7 +91,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__getErrorName) {
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// bne cr6,0x8243b6c4
 	if (!ctx.cr6.eq) goto loc_8243B6C4;
 	// lis r11,-32252
@@ -153,7 +153,7 @@ loc_8243B684:
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b700
 	if (ctx.cr6.eq) goto loc_8243B700;
 	// lis r11,8
@@ -161,7 +161,7 @@ loc_8243B684:
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b6f0
 	if (ctx.cr6.eq) goto loc_8243B6F0;
 	// lis r11,9
@@ -169,7 +169,7 @@ loc_8243B684:
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b6e0
 	if (ctx.cr6.eq) goto loc_8243B6E0;
 	// lis r11,10
@@ -177,7 +177,7 @@ loc_8243B684:
 	// ori r11,r11,5
 	ctx.r11.u64 = ctx.r11.u64 | 5;
 	// cmpw cr6,r4,r11
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, ctx.r11.s32, ctx.xer);
 	// beq cr6,0x8243b6d0
 	if (ctx.cr6.eq) goto loc_8243B6D0;
 loc_8243B6C4:
@@ -284,7 +284,7 @@ DEFINE_REX_FUNC(Blaze__Redirector__RedirectorComponent__createInstance) {
 	ctx.lr = 0x8243C86C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243c890
 	if (ctx.cr0.eq) goto loc_8243C890;
 	// li r11,5

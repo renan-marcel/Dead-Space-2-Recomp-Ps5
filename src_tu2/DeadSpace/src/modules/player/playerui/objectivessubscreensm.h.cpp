@@ -40,7 +40,7 @@ DEFINE_REX_FUNC(EARS__Modules__ObjectivesSubscreenSettings__Factory) {
 	ctx.lr = 0x822A40FC;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a4120
 	if (ctx.cr6.eq) goto loc_822A4120;
 	// mr r4,r31
@@ -134,7 +134,7 @@ DEFINE_REX_FUNC(EARS__Modules__ObjectivesSubscreenSM__S_ObjectivesSubscreenSM_Fa
 	ctx.lr = 0x8284B0E0;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8284b0f8
 	if (ctx.cr6.eq) goto loc_8284B0F8;
 	// mr r5,r30

@@ -22,7 +22,7 @@ DEFINE_REX_FUNC(bfx__StrictlyOnRight) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32256
@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(bfx__StrictlyOnRight) {
 	// fmadds f10,f8,f13,f11
 	ctx.f10.f64 = double(float(std::fma(ctx.f8.f64, ctx.f13.f64, ctx.f11.f64)));
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgtlr cr6
 	if (ctx.cr6.gt) return;
 	// li r3,0
@@ -116,7 +116,7 @@ DEFINE_REX_FUNC(bfx__OnRight) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// lis r11,-32256
@@ -190,7 +190,7 @@ DEFINE_REX_FUNC(bfx__OnRight) {
 	// fmadds f10,f8,f13,f11
 	ctx.f10.f64 = double(float(std::fma(ctx.f8.f64, ctx.f13.f64, ctx.f11.f64)));
 	// fcmpu cr6,f10,f0
-	ctx.cr6.Compare(ctx.f10.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f10.f64, ctx.f0.f64);
 	// bgelr cr6
 	if (!ctx.cr6.lt) return;
 	// li r3,0
@@ -258,7 +258,7 @@ DEFINE_REX_FUNC(bfx__IntersectLineSegs) {
 	// xor r6,r8,r7
 	ctx.r6.u64 = ctx.r8.u64 ^ ctx.r7.u64;
 	// cmpwi cr6,r6,0
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beq cr6,0x82368c48
 	if (ctx.cr6.eq) goto loc_82368C48;
 	// mr r6,r31
@@ -300,7 +300,7 @@ DEFINE_REX_FUNC(bfx__IntersectLineSegs) {
 	// xor r6,r8,r7
 	ctx.r6.u64 = ctx.r8.u64 ^ ctx.r7.u64;
 	// cmpwi cr6,r6,0
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// bne cr6,0x82368c4c
 	if (!ctx.cr6.eq) goto loc_82368C4C;
 loc_82368C48:

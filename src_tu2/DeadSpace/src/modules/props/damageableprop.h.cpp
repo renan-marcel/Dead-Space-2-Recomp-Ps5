@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__DamageableProp__Factory) {
 	ctx.lr = 0x8229D0B4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229d0d8
 	if (ctx.cr6.eq) goto loc_8229D0D8;
 	// mr r4,r31
@@ -81,7 +81,7 @@ DEFINE_REX_FUNC(EARS__Modules__DamageableProp__GetHealth) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,696(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 696);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 
@@ -97,7 +97,7 @@ DEFINE_REX_FUNC(EARS__Modules__DamageableProp__GetMaxHealth) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f1,692(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 692);
 	ctx.f1.f64 = double(temp.f32);
 	// blr 

@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__RASAnnouncement__Factory) {
 	ctx.lr = 0x8229C88C;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229c8b0
 	if (ctx.cr6.eq) goto loc_8229C8B0;
 	// mr r4,r31
@@ -100,7 +100,7 @@ DEFINE_REX_FUNC(EARS__Modules__RigAnnouncementSystem__Factory) {
 	ctx.lr = 0x8229C8E4;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229c908
 	if (ctx.cr6.eq) goto loc_8229C908;
 	// mr r4,r31
@@ -147,7 +147,7 @@ DEFINE_REX_FUNC(EARS__Modules__RASAnnouncement__QueryInterface) {
 	// ori r9,r11,56907
 	ctx.r9.u64 = ctx.r11.u64 | 56907;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x827f6e38
 	if (!ctx.cr6.eq) goto loc_827F6E38;
 	// stw r3,0(r5)
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(EARS__Modules__RigAnnouncementSystem__QueryInterface) {
 	// ori r9,r11,22022
 	ctx.r9.u64 = ctx.r11.u64 | 22022;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8284b418
 	if (!ctx.cr6.eq) goto loc_8284B418;
 	// stw r3,0(r5)

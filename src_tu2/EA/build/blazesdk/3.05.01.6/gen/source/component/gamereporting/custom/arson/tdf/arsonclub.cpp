@@ -543,7 +543,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClub__PlayerReport__clone) {
 	ctx.lr = 0x8243009C;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x824300d4
@@ -659,7 +659,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClub__ClubReport__clone) {
 	ctx.lr = 0x82430164;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// beq 0x824301b8
@@ -853,7 +853,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__ArsonClub__Report__clone) {
 	ctx.lr = 0x82437F88;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x82437fa0
 	if (ctx.cr0.eq) goto loc_82437FA0;
 	// mr r4,r31

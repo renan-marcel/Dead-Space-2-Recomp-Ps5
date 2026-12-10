@@ -8,9 +8,7 @@ import launcher
 
 class Checks(unittest.TestCase):
     def setUp(self):
-        temp_dir = Path(__file__).resolve().parents[1]/'build-temp'
-        temp_dir.mkdir(parents=True, exist_ok=True)
-        tempfile.tempdir = str(temp_dir)
+        tempfile.tempdir = str(Path(__file__).resolve().parents[1]/'build-temp')
         self.profile_base=patch.object(launcher,'BASE',Path(__file__).resolve().parents[1]/'profiles/claude60')
         self.profile_base.start();self.addCleanup(self.profile_base.stop)
     def test_parent_cycle(self):
@@ -150,41 +148,6 @@ class Checks(unittest.TestCase):
         big=w({'window_size':'2560 x 1440'},(1.0,1920,1080))
         self.assertLessEqual(int(big[0].split('=')[1]),1920);self.assertLessEqual(int(big[1].split('=')[1]),1080)
         self.assertEqual(w({'window_size':'Automatic'},(1.5,1920,1200)),['--window_width=0','--window_height=0'])
-
-class ExtractedXex(unittest.TestCase):
-    """The disc input may be an extracted disc folder or its default.xex file, not only an ISO."""
-    SIZE = 14069760
-
-    def make_xex(self, folder, data=None):
-        data = data if data is not None else b'XEX2' + b'\0' * (self.SIZE - 4)
-        (folder/'default.xex').write_bytes(data)
-        return data
-
-    def test_folder_with_default_xex(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            data = self.make_xex(folder)
-            self.assertEqual(launcher.read_xex(folder), data)
-
-    def test_default_xex_file_directly(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            data = self.make_xex(folder)
-            self.assertEqual(launcher.read_xex(folder/'default.xex'), data)
-
-    def test_wrong_size_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            self.make_xex(folder, b'XEX2' + b'\0' * 100)
-            with self.assertRaisesRegex(ValueError, 'length'):
-                launcher.read_xex(folder)
-
-    def test_not_an_xex_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            self.make_xex(folder, b'NOPE' + b'\0' * (self.SIZE - 4))
-            with self.assertRaisesRegex(ValueError, 'XEX2'):
-                launcher.read_xex(folder)
 
 if __name__ == '__main__':
     unittest.main()

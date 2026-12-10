@@ -716,7 +716,7 @@ DEFINE_REX_FUNC(sub_825EED98) {
 	// mr r10,r5
 	ctx.r10.u64 = ctx.r5.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x825eeddc
 	if (ctx.cr6.eq) goto loc_825EEDDC;
 	// mr r11,r4
@@ -727,7 +727,7 @@ loc_825EEDBC:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x825eedbc
 	if (!ctx.cr6.eq) goto loc_825EEDBC;
 	// subf r11,r4,r11

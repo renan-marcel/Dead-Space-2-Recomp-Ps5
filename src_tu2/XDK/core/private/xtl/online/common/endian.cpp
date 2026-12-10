@@ -48,7 +48,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__SeekTo) {
 	// lwz r11,8(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 8);
 	// cmplw cr6,r4,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, ctx.r11.u32, ctx.xer);
 	// ble cr6,0x82a7e7f0
 	if (!ctx.cr6.gt) goto loc_82A7E7F0;
 	// lis r3,-32744
@@ -86,7 +86,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__GetPointerAndAdvance) {
 	// subf r9,r10,r9
 	ctx.r9.u64 = ctx.r9.u64 - ctx.r10.u64;
 	// cmplw cr6,r9,r8
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, ctx.xer);
 	// bge cr6,0x82a7e82c
 	if (!ctx.cr6.lt) goto loc_82A7E82C;
 	// lis r3,-32744
@@ -147,29 +147,29 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__GetDataAndAdvance) {
 	CBaseEndianBuffer__GetPointerAndAdvance(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt 0x82a7e910
 	if (ctx.cr0.lt) goto loc_82A7E910;
 	// cmpwi cr6,r6,0
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 0, ctx.xer);
 	// beq cr6,0x82a7e900
 	if (ctx.cr6.eq) goto loc_82A7E900;
 	// lwz r11,0(r5)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r5.u32 + 0);
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// beq cr6,0x82a7e8f0
 	if (ctx.cr6.eq) goto loc_82A7E8F0;
 	// cmplwi cr6,r11,2
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// beq cr6,0x82a7e8d8
 	if (ctx.cr6.eq) goto loc_82A7E8D8;
 	// cmplwi cr6,r11,4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
 	// beq cr6,0x82a7e8c8
 	if (ctx.cr6.eq) goto loc_82A7E8C8;
 	// cmplwi cr6,r11,8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
 	// beq cr6,0x82a7e8ac
 	if (ctx.cr6.eq) goto loc_82A7E8AC;
 	// lis r31,-32761
@@ -282,7 +282,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__WriteBytes) {
 	// subf r10,r11,r10
 	ctx.r10.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmplw cr6,r10,r5
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r5.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r5.u32, ctx.xer);
 	// bge cr6,0x82a7e964
 	if (!ctx.cr6.lt) goto loc_82A7E964;
 	// lis r3,-32761
@@ -343,7 +343,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__WriteWords) {
 	// subf r10,r11,r10
 	ctx.r10.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x82a7e9c4
 	if (!ctx.cr6.lt) goto loc_82A7E9C4;
 	// lis r3,-32761
@@ -356,7 +356,7 @@ loc_82A7E9C4:
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// add r11,r11,r10
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r10.u64;
 	// beq cr6,0x82a7ea18
@@ -371,7 +371,7 @@ loc_82A7E9E0:
 	// lwz r11,16(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a7ea00
 	if (ctx.cr6.eq) goto loc_82A7EA00;
 	// lhz r8,2(r10)
@@ -429,7 +429,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__WriteDwords) {
 	// subf r10,r11,r10
 	ctx.r10.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x82a7ea44
 	if (!ctx.cr6.lt) goto loc_82A7EA44;
 	// lis r3,-32761
@@ -442,7 +442,7 @@ loc_82A7EA44:
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// add r11,r11,r10
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r10.u64;
 	// beq cr6,0x82a7eaa0
@@ -457,7 +457,7 @@ loc_82A7EA60:
 	// lwz r11,16(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x82a7ea88
 	if (ctx.cr6.eq) goto loc_82A7EA88;
 	// lwz r8,4(r10)
@@ -519,7 +519,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__WriteQwords) {
 	// subf r10,r11,r10
 	ctx.r10.u64 = ctx.r10.u64 - ctx.r11.u64;
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x82a7eacc
 	if (!ctx.cr6.lt) goto loc_82A7EACC;
 	// lis r3,-32761
@@ -532,7 +532,7 @@ loc_82A7EACC:
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// add r11,r11,r10
 	ctx.r11.u64 = ctx.r11.u64 + ctx.r10.u64;
 	// beq cr6,0x82a7eb4c
@@ -547,7 +547,7 @@ loc_82A7EAE8:
 	// lwz r10,16(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 16);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq cr6,0x82a7eb34
 	if (ctx.cr6.eq) goto loc_82A7EB34;
 	// ld r10,8(r11)
@@ -626,7 +626,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__AppendBytes) {
 	// subf r9,r10,r9
 	ctx.r9.u64 = ctx.r9.u64 - ctx.r10.u64;
 	// cmplw cr6,r9,r4
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r4.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r4.u32, ctx.xer);
 	// bge cr6,0x82a7eb7c
 	if (!ctx.cr6.lt) goto loc_82A7EB7C;
 	// lis r3,-32761
@@ -681,7 +681,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__GetByte) {
 	CBaseEndianBuffer__GetPointerAndAdvance(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt 0x82a7ebd0
 	if (ctx.cr0.lt) goto loc_82A7EBD0;
 	// mr r3,r7
@@ -776,7 +776,7 @@ DEFINE_REX_FUNC(CBaseEndianBuffer__GetData) {
 	CBaseEndianBuffer__GetPointerAndAdvance(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// blt 0x82a7ec4c
 	if (ctx.cr0.lt) goto loc_82A7EC4C;
 	// mr r3,r7

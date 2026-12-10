@@ -45,7 +45,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerLogicalSM__PlayerLogicalSM) {
 	// lwz r11,72(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 72);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// addi r11,r11,-16
 	ctx.r11.s64 = ctx.r11.s64 + -16;
 	// bne cr6,0x825b0754
@@ -142,7 +142,7 @@ DEFINE_REX_FUNC(EARS__Modules__PlayerLogicalSM__S_PlayerLogicalSM_FactoryFn) {
 	ctx.lr = 0x825CAED8;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825caef0
 	if (ctx.cr6.eq) goto loc_825CAEF0;
 	// mr r5,r30

@@ -79,7 +79,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__RenderTexture) {
 	// mr r31,r30
 	ctx.r31.u64 = ctx.r30.u64;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// ble cr6,0x825f1ba8
 	if (!ctx.cr6.gt) goto loc_825F1BA8;
 	// lwz r7,0(r11)
@@ -92,7 +92,7 @@ loc_825F1B64:
 	// lwz r8,52(r10)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r10.u32 + 52);
 	// cmpwi cr6,r8,0
-	ctx.cr6.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// bgt cr6,0x825f1b98
 	if (ctx.cr6.gt) goto loc_825F1B98;
 	// lwz r10,0(r10)
@@ -106,7 +106,7 @@ loc_825F1B64:
 	// lwz r8,4(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 4);
 	// cmpw cr6,r9,r8
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x825f1b64
 	if (ctx.cr6.lt) goto loc_825F1B64;
 	// b 0x825f1ba8
@@ -129,7 +129,7 @@ loc_825F1BA8:
 	ctx.lr = 0x825F1BB4;
 	AptDrawRenderingUnit_824B0A00(ctx, base);
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x825f1bc0
 	if (ctx.cr6.eq) goto loc_825F1BC0;
 	// stw r30,52(r31)
@@ -168,7 +168,7 @@ DEFINE_REX_FUNC(EARS__Apt__CMD_FreeAptCustomRenderAsset_Pong_remote) {
 	// mr r10,r3
 	ctx.r10.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// addi r30,r11,-31600
 	ctx.r30.s64 = ctx.r11.s64 + -31600;
 	// bne cr6,0x825fca94
@@ -183,7 +183,7 @@ DEFINE_REX_FUNC(EARS__Apt__CMD_FreeAptCustomRenderAsset_Pong_remote) {
 	goto loc_825FCAAC;
 loc_825FCA94:
 	// cmplwi cr6,r31,4096
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 4096, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 4096, ctx.xer);
 	// bge cr6,0x825fcaa8
 	if (!ctx.cr6.lt) goto loc_825FCAA8;
 	// mulli r11,r10,100
@@ -250,11 +250,11 @@ loc_825FCAAC:
 	// lwzx r11,r30,r3
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + ctx.r3.u32);
 	// cmpw cr6,r27,r11
-	ctx.cr6.Compare<int32_t>(ctx.r27.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r27.s32, ctx.r11.s32, ctx.xer);
 	// bne cr6,0x825fcb30
 	if (!ctx.cr6.eq) goto loc_825FCB30;
 	// cmpldi cr6,r9,0
-	ctx.cr6.Compare<uint64_t>(ctx.r9.u64, 0, ctx.xer);
+	ctx.cr6.compare<uint64_t>(ctx.r9.u64, 0, ctx.xer);
 	// bne cr6,0x825fcb30
 	if (!ctx.cr6.eq) goto loc_825FCB30;
 	// lis r10,6
@@ -370,7 +370,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__DestroyTexture) {
 	// lwz r31,0(r3)
 	ctx.r31.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82635218
 	if (ctx.cr6.eq) goto loc_82635218;
 	// lwz r3,8(r31)
@@ -544,7 +544,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromPng) {
 	ctx.lr = 0x82648D7C;
 	D3DXCreateTextureFromFileInMemory_82A3B7E0(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82648e40
 	if (!ctx.cr6.eq) goto loc_82648E40;
 	// addi r5,r1,96
@@ -576,7 +576,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromPng) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82648dd8
 	if (!ctx.cr6.eq) goto loc_82648DD8;
 	// li r11,4095
@@ -593,7 +593,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromPng) {
 	goto loc_82648DF8;
 loc_82648DD8:
 	// cmplwi cr6,r30,4096
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 4096, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 4096, ctx.xer);
 	// bge cr6,0x82648df4
 	if (!ctx.cr6.lt) goto loc_82648DF4;
 	// lis r9,-32034
@@ -629,7 +629,7 @@ loc_82648DF8:
 	ctx.lr = 0x82648E18;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82648e38
 	if (ctx.cr6.eq) goto loc_82648E38;
 	// mr r5,r29
@@ -706,7 +706,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromAchievement) {
 	ctx.lr = 0x82648E88;
 	XUserCreateAchievementEnumerator_8237B9F0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// bne cr6,0x82648ff0
 	if (!ctx.cr6.eq) goto loc_82648FF0;
 	// lwz r3,84(r1)
@@ -758,7 +758,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromAchievement) {
 	ctx.lr = 0x82648EE8;
 	D3DXCreateTexture_82A3A8C8(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne cr6,0x82648ff0
 	if (!ctx.cr6.eq) goto loc_82648FF0;
 	// addi r5,r1,112
@@ -827,7 +827,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromAchievement) {
 	// mr r11,r3
 	ctx.r11.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82648f88
 	if (!ctx.cr6.eq) goto loc_82648F88;
 	// li r11,4095
@@ -844,7 +844,7 @@ DEFINE_REX_FUNC(EARS__Apt__UITextureUtils__CreateTextureFromAchievement) {
 	goto loc_82648FA8;
 loc_82648F88:
 	// cmplwi cr6,r31,4096
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 4096, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 4096, ctx.xer);
 	// bge cr6,0x82648fa4
 	if (!ctx.cr6.lt) goto loc_82648FA4;
 	// lis r9,-32034
@@ -880,7 +880,7 @@ loc_82648FA8:
 	ctx.lr = 0x82648FC8;
 	operator_new_822B5FF8(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82648fe8
 	if (ctx.cr6.eq) goto loc_82648FE8;
 	// mr r5,r28

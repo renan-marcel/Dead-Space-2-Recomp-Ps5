@@ -41,19 +41,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 def read_xex(path):
-    """The disc's default.xex: from an extracted disc folder, a default.xex file, or inside an ISO."""
-    path = Path(path)
-    xex_file = path/'default.xex' if path.is_dir() else (path if path.name.lower() == 'default.xex' else None)
-    if xex_file is not None:
-        size = xex_file.stat().st_size
-        # Same length check as the ISO path: reject other sizes before reading the file.
-        if size != 14069760:
-            raise ValueError('Disc executable length does not match the supported release')
-        data = xex_file.read_bytes()
-        if not data.startswith(b'XEX2'):
-            raise ValueError('default.xex is not an Xbox 360 executable (XEX2)')
-        return data
-    with path.open('rb') as f:
+    with Path(path).open('rb') as f:
         off, sec, size = find_root(f)
         sec, size = find_entry(f, off, sec, size, 'default.xex')
         # Both supported retail XEX files are exactly this size; measured input

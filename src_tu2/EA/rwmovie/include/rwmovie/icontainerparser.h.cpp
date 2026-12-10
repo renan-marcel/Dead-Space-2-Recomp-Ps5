@@ -96,7 +96,7 @@ loc_822708A8:
 	// stw r11,40(r3)
 	REX_STORE_U32(ctx.r3.u32 + 40, ctx.r11.u32);
 	// lfs f0,156(r8)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 156);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r11,44(r3)

@@ -77,7 +77,7 @@ DEFINE_REX_FUNC(StfcSynchronousReadFile_82381120) {
 	ctx.lr = 0x82381170;
 	__imp__NtReadFile(ctx, base);
 	// cmpwi cr6,r3,259
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
 	// bne cr6,0x82381190
 	if (!ctx.cr6.eq) goto loc_82381190;
 	// li r6,0
@@ -95,13 +95,13 @@ DEFINE_REX_FUNC(StfcSynchronousReadFile_82381120) {
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_82381190:
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x823811ac
 	if (ctx.cr6.lt) goto loc_823811AC;
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r30,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x823811ac
 	if (ctx.cr6.eq) goto loc_823811AC;
 	// lis r3,-16384
@@ -170,7 +170,7 @@ DEFINE_REX_FUNC(StfcSynchronousWriteFile_823811B8) {
 	ctx.lr = 0x82381208;
 	__imp__NtWriteFile(ctx, base);
 	// cmpwi cr6,r3,259
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
 	// bne cr6,0x82381228
 	if (!ctx.cr6.eq) goto loc_82381228;
 	// li r6,0
@@ -188,13 +188,13 @@ DEFINE_REX_FUNC(StfcSynchronousWriteFile_823811B8) {
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_82381228:
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x82381244
 	if (ctx.cr6.lt) goto loc_82381244;
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r30,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x82381244
 	if (ctx.cr6.eq) goto loc_82381244;
 	// lis r3,-16384
@@ -263,7 +263,7 @@ DEFINE_REX_FUNC(StfcSynchronousWriteFileGather_82381250) {
 	ctx.lr = 0x823812A0;
 	__imp__NtWriteFileGather(ctx, base);
 	// cmpwi cr6,r3,259
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 259, ctx.xer);
 	// bne cr6,0x823812c0
 	if (!ctx.cr6.eq) goto loc_823812C0;
 	// li r6,0
@@ -281,13 +281,13 @@ DEFINE_REX_FUNC(StfcSynchronousWriteFileGather_82381250) {
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 loc_823812C0:
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// blt cr6,0x823812dc
 	if (ctx.cr6.lt) goto loc_823812DC;
 	// lwz r11,84(r1)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplw cr6,r30,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, ctx.xer);
 	// beq cr6,0x823812dc
 	if (ctx.cr6.eq) goto loc_823812DC;
 	// lis r3,-16384
@@ -325,7 +325,7 @@ DEFINE_REX_FUNC(StfcWorkerThread_823812E8) {
 	// mr r26,r3
 	ctx.r26.u64 = ctx.r3.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// bne cr6,0x823813a4
 	if (!ctx.cr6.eq) goto loc_823813A4;
 	// lis r11,-32074
@@ -406,13 +406,13 @@ loc_82381368:
 	ctx.lr = 0x82381390;
 	__imp__KfReleaseSpinLock(ctx, base);
 	// cmplw cr6,r31,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// bne cr6,0x82381338
 	if (!ctx.cr6.eq) goto loc_82381338;
 	// lwz r11,32(r26)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r26.u32 + 32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8238131c
 	if (ctx.cr6.eq) goto loc_8238131C;
 loc_823813A4:
@@ -467,7 +467,7 @@ loc_823813E0:
 	ctx.lr = 0x823813FC;
 	__imp__KfReleaseSpinLock(ctx, base);
 	// cmplw cr6,r31,r29
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, ctx.xer);
 	// bne cr6,0x823813bc
 	if (!ctx.cr6.eq) goto loc_823813BC;
 	// addi r1,r1,144
@@ -509,7 +509,7 @@ DEFINE_REX_FUNC(StfcFsdQueueWorkerThread_82381410) {
 	// lwz r11,32(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 32);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8238144c
 	if (ctx.cr6.eq) goto loc_8238144C;
 	// lis r3,-16384
@@ -530,7 +530,7 @@ loc_8238144C:
 	// lwz r11,0(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 0);
 	// cmplw cr6,r10,r11
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, ctx.xer);
 	// bne cr6,0x82381494
 	if (!ctx.cr6.eq) goto loc_82381494;
 	// lwz r11,80(r30)
@@ -652,7 +652,7 @@ DEFINE_REX_FUNC(StfcInitializeWorkerThreadContext_823814F0) {
 	// stw r8,20(r3)
 	REX_STORE_U32(ctx.r3.u32 + 20, ctx.r8.u32);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// stw r10,24(r3)
 	REX_STORE_U32(ctx.r3.u32 + 24, ctx.r10.u32);
 	// lis r9,1024
@@ -692,7 +692,7 @@ loc_8238154C:
 	__imp__ExCreateThread(ctx, base);
 	// mr. r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// blt 0x82381588
 	if (ctx.cr0.lt) goto loc_82381588;
 	// li r4,16
@@ -743,13 +743,13 @@ DEFINE_REX_FUNC(StfcSetPersistentStatus_823815A8) {
 	// stw r4,136(r3)
 	REX_STORE_U32(ctx.r3.u32 + 136, ctx.r4.u32);
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// bge cr6,0x823815e8
 	if (!ctx.cr6.lt) goto loc_823815E8;
 	// lwz r11,208(r3)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r3.u32 + 208);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x823815e8
 	if (ctx.cr6.eq) goto loc_823815E8;
 	// lwz r3,212(r3)

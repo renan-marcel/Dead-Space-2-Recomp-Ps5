@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(type_info__scalar_deleting_destructor) {
 	type_info__Type_info_dtor(ctx, base);
 	// clrlwi. r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82957c54
 	if (ctx.cr0.eq) goto loc_82957C54;
 	// mr r3,r31

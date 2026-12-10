@@ -35,7 +35,7 @@ DEFINE_REX_FUNC(hkpBroadPhaseBorderListener__addCollisionPair) {
 	// extsb r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
 	// cmpwi cr6,r10,3
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
 	// bne cr6,0x822c8660
 	if (!ctx.cr6.eq) goto loc_822C8660;
 	// lwz r9,4(r4)
@@ -43,11 +43,11 @@ DEFINE_REX_FUNC(hkpBroadPhaseBorderListener__addCollisionPair) {
 	// lbz r8,4(r9)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r9.u32 + 4);
 	// cmplwi cr6,r8,3
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 3, ctx.xer);
 	// beq cr6,0x822c86a8
 	if (ctx.cr6.eq) goto loc_822C86A8;
 	// cmpwi cr6,r10,3
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
 	// bne cr6,0x822c8660
 	if (!ctx.cr6.eq) goto loc_822C8660;
 	// lbz r9,5(r11)
@@ -85,7 +85,7 @@ loc_822C8660:
 	// lbz r10,4(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 4);
 	// cmplwi cr6,r10,3
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
 	// bne cr6,0x822c86a8
 	if (!ctx.cr6.eq) goto loc_822C86A8;
 	// lbz r9,5(r11)
@@ -157,7 +157,7 @@ DEFINE_REX_FUNC(hkpBroadPhaseBorderListener__removeCollisionPair) {
 	// extsb r10,r10
 	ctx.r10.s64 = ctx.r10.s8;
 	// cmpwi cr6,r10,3
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
 	// bne cr6,0x822c8738
 	if (!ctx.cr6.eq) goto loc_822C8738;
 	// lwz r9,4(r4)
@@ -165,11 +165,11 @@ DEFINE_REX_FUNC(hkpBroadPhaseBorderListener__removeCollisionPair) {
 	// lbz r8,4(r9)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r9.u32 + 4);
 	// cmplwi cr6,r8,3
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 3, ctx.xer);
 	// beq cr6,0x822c8780
 	if (ctx.cr6.eq) goto loc_822C8780;
 	// cmpwi cr6,r10,3
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
 	// bne cr6,0x822c8738
 	if (!ctx.cr6.eq) goto loc_822C8738;
 	// lbz r9,5(r11)
@@ -207,7 +207,7 @@ loc_822C8738:
 	// lbz r10,4(r11)
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r11.u32 + 4);
 	// cmplwi cr6,r10,3
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 3, ctx.xer);
 	// bne cr6,0x822c8780
 	if (!ctx.cr6.eq) goto loc_822C8780;
 	// lbz r9,5(r11)

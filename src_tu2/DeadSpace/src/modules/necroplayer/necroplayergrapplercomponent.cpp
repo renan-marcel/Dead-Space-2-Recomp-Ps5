@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleExitStage)
 	// li r3,0
 	ctx.r3.s64 = 0;
 	// cmpwi cr6,r4,5
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 5, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 5, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// lwz r11,784(r11)
@@ -47,11 +47,11 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleExitStage)
 	// lwz r11,968(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 968);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x827f81c0
 	if (ctx.cr6.eq) goto loc_827F81C0;
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 loc_827F81C0:
@@ -173,7 +173,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleEnterStage
 	// mr r30,r5
 	ctx.r30.u64 = ctx.r5.u64;
 	// cmpwi cr6,r4,5
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 5, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 5, ctx.xer);
 	// bne cr6,0x8281ecf0
 	if (!ctx.cr6.eq) goto loc_8281ECF0;
 	// lwz r11,784(r3)
@@ -181,7 +181,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleEnterStage
 	// lwz r11,680(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + 680);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8281ecf0
 	if (ctx.cr6.eq) goto loc_8281ECF0;
 	// addi r3,r11,88
@@ -192,7 +192,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleEnterStage
 	// clrlwi r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8281ecf0
 	if (ctx.cr6.eq) goto loc_8281ECF0;
 	// lwz r3,784(r31)
@@ -203,7 +203,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__CB_HandleEnterStage
 	// lis r11,512
 	ctx.r11.s64 = 33554432;
 	// lfs f1,228(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 228);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r9,r1,96
@@ -299,7 +299,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// std r31,-16(r1)
 	REX_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
 	// stfd f30,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -40, ctx.f30.u64);
 	// stfd f31,-32(r1)
 	REX_STORE_U64(ctx.r1.u32 + -32, ctx.f31.u64);
@@ -362,7 +362,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82857438
 	if (ctx.cr6.eq) goto loc_82857438;
 	// lis r9,-32038
@@ -529,7 +529,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// lis r9,-32245
 	ctx.r9.s64 = -2113208320;
 	// lfs f31,21368(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 21368);
 	ctx.f31.f64 = double(temp.f32);
 	// lis r5,-32038
@@ -558,7 +558,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// addi r7,r3,16956
 	ctx.r7.s64 = ctx.r3.s64 + 16956;
 	// lfs f1,-29188(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + -29188);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r11,5368
@@ -587,7 +587,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// addi r4,r5,21596
 	ctx.r4.s64 = ctx.r5.s64 + 21596;
 	// lfs f1,832(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 832);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r6,r6,6016
@@ -612,7 +612,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// addi r7,r3,2636
 	ctx.r7.s64 = ctx.r3.s64 + 2636;
 	// lfs f30,5212(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 5212);
 	ctx.f30.f64 = double(temp.f32);
 	// addi r6,r11,6592
@@ -635,7 +635,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// lis r5,-32038
 	ctx.r5.s64 = -2099642368;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// lis r9,-32249
 	ctx.r9.s64 = -2113470464;
@@ -659,7 +659,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// lis r3,-32245
 	ctx.r3.s64 = -2113208320;
 	// fmr f1,f30
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f30.f64;
 	// lis r11,-32038
 	ctx.r11.s64 = -2099642368;
@@ -714,7 +714,7 @@ DEFINE_REX_FUNC(EARS__Modules__NecroPlayerGrapplerComponent__Attributes__Attribu
 	// addi r6,r6,8640
 	ctx.r6.s64 = ctx.r6.s64 + 8640;
 	// lfs f1,2956(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 2956);
 	ctx.f1.f64 = double(temp.f32);
 	// addi r4,r3,23800
@@ -817,7 +817,7 @@ loc_82857438:
 	// mtlr r12
 	ctx.lr = ctx.r12.u64;
 	// lfd f30,-40(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f30.u64 = REX_LOAD_U64(ctx.r1.u32 + -40);
 	// lfd f31,-32(r1)
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -32);

@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(hkCpuWorldGetClosestPointsJob_8230F238) {
 	ctx.lr = 0x8230F240;
 	__savegprlr_14(ctx, base);
 	// stfd f31,-160(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -160, ctx.f31.u64);
 	// stwu r1,-2384(r1)
 	ea = -2384 + ctx.r1.u32;
@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(hkCpuWorldGetClosestPointsJob_8230F238) {
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8230f288
 	if (!ctx.cr6.lt) goto loc_8230F288;
 	// lis r9,-32255
@@ -94,7 +94,7 @@ loc_8230F288:
 	// stw r26,164(r1)
 	REX_STORE_U32(ctx.r1.u32 + 164, ctx.r26.u32);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r8,168(r1)
 	REX_STORE_U32(ctx.r1.u32 + 168, ctx.r8.u32);
 	// stw r26,56(r31)
@@ -112,7 +112,7 @@ loc_8230F288:
 	// li r15,48
 	ctx.r15.s64 = 48;
 	// lfs f31,5544(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 5544);
 	ctx.f31.f64 = double(temp.f32);
 	// li r16,-1
@@ -123,7 +123,7 @@ loc_8230F2E4:
 	// stw r26,164(r1)
 	REX_STORE_U32(ctx.r1.u32 + 164, ctx.r26.u32);
 	// lfs f0,36(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 36);
 	ctx.f0.f64 = double(temp.f32);
 	// lwz r11,0(r29)
@@ -189,7 +189,7 @@ loc_8230F2E4:
 	// mr r6,r26
 	ctx.r6.u64 = ctx.r26.u64;
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// ble cr6,0x8230f4b4
 	if (!ctx.cr6.gt) goto loc_8230F4B4;
 	// lwz r10,160(r1)
@@ -210,7 +210,7 @@ loc_8230F374:
 	// add r9,r8,r9
 	ctx.r9.u64 = ctx.r8.u64 + ctx.r9.u64;
 	// cmplw cr6,r9,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, ctx.r10.u32, ctx.xer);
 	// beq cr6,0x8230f3b4
 	if (ctx.cr6.eq) goto loc_8230F3B4;
 	// stw r10,12(r11)
@@ -241,17 +241,17 @@ loc_8230F3B4:
 	// addi r7,r7,8
 	ctx.r7.s64 = ctx.r7.s64 + 8;
 	// cmpw cr6,r6,r10
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, ctx.r10.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, ctx.r10.s32, ctx.xer);
 	// blt cr6,0x8230f374
 	if (ctx.cr6.lt) goto loc_8230F374;
 	// cmpwi cr6,r30,0
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// ble cr6,0x8230f4b4
 	if (!ctx.cr6.gt) goto loc_8230F4B4;
 	// lwz r11,40(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 40);
 	// lfs f0,36(r31)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r31.u32 + 36);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,112(r1)
@@ -262,7 +262,7 @@ loc_8230F3B4:
 	// stb r18,81(r1)
 	REX_STORE_U8(ctx.r1.u32 + 81, ctx.r18.u8);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// stb r18,82(r1)
 	REX_STORE_U8(ctx.r1.u32 + 82, ctx.r18.u8);
 	// sth r15,84(r1)
@@ -280,7 +280,7 @@ loc_8230F3B4:
 	// beq cr6,0x8230f4a0
 	if (ctx.cr6.eq) goto loc_8230F4A0;
 	// cmpw cr6,r22,r30
-	ctx.cr6.Compare<int32_t>(ctx.r22.s32, ctx.r30.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r22.s32, ctx.r30.s32, ctx.xer);
 	// blt cr6,0x8230f4a0
 	if (ctx.cr6.lt) goto loc_8230F4A0;
 	// rlwinm r9,r30,1,0,30
@@ -391,7 +391,7 @@ loc_8230F4B4:
 	// addi r29,r29,16
 	ctx.r29.s64 = ctx.r29.s64 + 16;
 	// cmpw cr6,r20,r11
-	ctx.cr6.Compare<int32_t>(ctx.r20.s32, ctx.r11.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r20.s32, ctx.r11.s32, ctx.xer);
 	// blt cr6,0x8230f2e4
 	if (ctx.cr6.lt) goto loc_8230F2E4;
 loc_8230F4DC:
@@ -402,7 +402,7 @@ loc_8230F4DC:
 	// lwz r11,4(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 4);
 	// cmplw cr6,r11,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r9.u32, ctx.xer);
 	// bge cr6,0x8230f50c
 	if (!ctx.cr6.lt) goto loc_8230F50C;
 	// lis r9,-32256
@@ -438,7 +438,7 @@ loc_8230F50C:
 	// rlwinm r10,r11,0,0,0
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x80000000;
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x8230f54c
 	if (!ctx.cr6.eq) goto loc_8230F54C;
 	// li r10,12
@@ -460,7 +460,7 @@ loc_8230F54C:
 	// addi r1,r1,2384
 	ctx.r1.s64 = ctx.r1.s64 + 2384;
 	// lfd f31,-160(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -160);
 	// b 0x82956710
 	__restgprlr_14(ctx, base);

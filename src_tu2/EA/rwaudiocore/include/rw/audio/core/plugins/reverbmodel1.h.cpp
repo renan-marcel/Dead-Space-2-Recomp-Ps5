@@ -40,12 +40,12 @@ DEFINE_REX_FUNC(rw__audio__core__ReverbModel1__ReverbModel1) {
 	// li r11,0
 	ctx.r11.s64 = 0;
 	// lfs f0,156(r9)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r9.u32 + 156);
 	ctx.f0.f64 = double(temp.f32);
 loc_821F47A4:
 	// stfs f0,20(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r10.u32 + 20, temp.u32);
 	// stw r11,4(r10)
@@ -130,7 +130,7 @@ loc_821F4834:
 	// li r9,2
 	ctx.r9.s64 = 2;
 	// stfs f0,20(r10)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.f32 = float(ctx.f0.f64);
 	REX_STORE_U32(ctx.r10.u32 + 20, temp.u32);
 	// stfs f0,24(r10)

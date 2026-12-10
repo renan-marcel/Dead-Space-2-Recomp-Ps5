@@ -41,7 +41,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__scalar_deleting_destructor) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r10,0
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, 0, ctx.xer);
 	// stw r9,0(r3)
 	REX_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
 	// beq cr6,0x82a29c00
@@ -96,7 +96,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__Teleport) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// lfs f0,48(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 48);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,52(r4)
@@ -120,7 +120,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__Teleport) {
 	ctx.lr = 0x82A2A12C;
 	bfx__Quat__Quat_8236C080(ctx, base);
 	// lfs f11,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f11.f64 = double(temp.f32);
 	// stfs f11,24(r31)
@@ -184,7 +184,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__PuppetImpl) {
 	// lis r11,-32241
 	ctx.r11.s64 = -2112946176;
 	// lfs f0,48(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 48);
 	ctx.f0.f64 = double(temp.f32);
 	// lfs f13,52(r4)
@@ -216,7 +216,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__PuppetImpl) {
 	ctx.lr = 0x82A2A1BC;
 	bfx__Quat__Quat_8236C080(ctx, base);
 	// lfs f11,0(r3)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	ctx.f11.f64 = double(temp.f32);
 	// stfs f11,24(r31)
@@ -306,7 +306,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__SetPos) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,12(r3)
@@ -337,7 +337,7 @@ DEFINE_REX_FUNC(bfx__PuppetImpl__SetRot) {
 	REX_FUNC_PROLOGUE();
 	PPCRegister temp{};
 	// lfs f0,0(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,24(r3)
@@ -407,7 +407,7 @@ DEFINE_REX_FUNC(bfx__CreatePuppet) {
 	ctx.lr = 0x82A2A2B0;
 	bfx__MemoryManager__Malloc(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a2a2c8
 	if (ctx.cr6.eq) goto loc_82A2A2C8;
 	// mr r5,r30

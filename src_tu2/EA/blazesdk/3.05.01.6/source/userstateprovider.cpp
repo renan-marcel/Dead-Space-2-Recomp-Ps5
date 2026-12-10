@@ -33,14 +33,14 @@ DEFINE_REX_FUNC(Blaze__UserStateProvider__initialize) {
 	// stw r4,372(r3)
 	REX_STORE_U32(ctx.r3.u32 + 372, ctx.r4.u32);
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x823fdcbc
 	if (ctx.cr6.eq) goto loc_823FDCBC;
 	// stw r5,380(r3)
 	REX_STORE_U32(ctx.r3.u32 + 380, ctx.r5.u32);
 loc_823FDCBC:
 	// cmplwi cr6,r6,0
-	ctx.cr6.Compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r6.u32, 0, ctx.xer);
 	// beq cr6,0x823fdce0
 	if (ctx.cr6.eq) goto loc_823FDCE0;
 	// stw r6,376(r31)
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(Blaze__UserStateProvider__onProfileUnloaded) {
 	// mr r6,r4
 	ctx.r6.u64 = ctx.r4.u64;
 	// cmpwi cr6,r10,3
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 3, ctx.xer);
 	// blelr cr6
 	if (!ctx.cr6.gt) return;
 	// lwz r10,-368(r3)
@@ -134,13 +134,13 @@ DEFINE_REX_FUNC(Blaze__UserStateProvider__onProfileLoaded) {
 	// mr r6,r4
 	ctx.r6.u64 = ctx.r4.u64;
 	// cmpwi cr6,r11,4
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 4, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 4, ctx.xer);
 	// bnelr cr6
 	if (!ctx.cr6.eq) return;
 	// addi r3,r3,-368
 	ctx.r3.s64 = ctx.r3.s64 + -368;
 	// cmpwi cr6,r4,0
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, 0, ctx.xer);
 	// lwz r10,0(r3)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r3.u32 + 0);
 	// lwz r11,4(r3)

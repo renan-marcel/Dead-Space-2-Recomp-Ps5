@@ -87,7 +87,7 @@ DEFINE_REX_FUNC(sub_822AF9D8) {
 	// clrlwi r5,r6,31
 	ctx.r5.u64 = ctx.r6.u32 & 0x1;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// bne cr6,0x822afa78
 	if (!ctx.cr6.eq) goto loc_822AFA78;
 	// lis r11,-32047
@@ -99,7 +99,7 @@ DEFINE_REX_FUNC(sub_822AF9D8) {
 	// rlwinm r9,r10,31,31,31
 	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 31) & 0x1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x822afa78
 	if (!ctx.cr6.eq) goto loc_822AFA78;
 	// li r11,8
@@ -1076,7 +1076,7 @@ DEFINE_REX_FUNC(sub_82771570) {
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23492(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23492, ctx.r11.u32);
 	// beq cr6,0x827715b0

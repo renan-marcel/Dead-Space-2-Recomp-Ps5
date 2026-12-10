@@ -57,7 +57,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__TriggerRandom) {
 	// addi r7,r9,-16176
 	ctx.r7.s64 = ctx.r9.s64 + -16176;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stw r8,0(r31)
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__SpawnInit) {
 	// lis r11,-32256
 	ctx.r11.s64 = -2113929216;
 	// lfs f0,2956(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
 	// stfs f0,88(r3)
@@ -226,7 +226,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__scalar_deleting_destruc
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r7,0
-	ctx.cr6.Compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r7.u32, 0, ctx.xer);
 	// beq cr6,0x8255a354
 	if (ctx.cr6.eq) goto loc_8255A354;
 	// li r4,92
@@ -285,7 +285,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__HandleEvents) {
 	// lwz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x8255a434
 	if (!ctx.cr6.eq) goto loc_8255A434;
 	// bl 0x82957420
@@ -300,7 +300,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__HandleEvents) {
 	// std r10,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.r10.u64);
 	// lfd f0,80(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// fcfid f13,f0
 	ctx.f13.f64 = double(ctx.f0.s64);
@@ -319,7 +319,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__HandleEvents) {
 	// addi r10,r11,160
 	ctx.r10.s64 = ctx.r11.s64 + 160;
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// lfs f0,2956(r8)
 	temp.u32 = REX_LOAD_U32(ctx.r8.u32 + 2956);
 	ctx.f0.f64 = double(temp.f32);
@@ -335,24 +335,24 @@ loc_8255A3E8:
 	// addi r4,r11,4
 	ctx.r4.s64 = ctx.r11.s64 + 4;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// beq cr6,0x8255a408
 	if (ctx.cr6.eq) goto loc_8255A408;
 	// lfs f12,0(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 0);
 	ctx.f12.f64 = double(temp.f32);
 	// fadds f0,f12,f0
 	ctx.f0.f64 = double(float(ctx.f12.f64 + ctx.f0.f64));
 	// fcmpu cr6,f13,f0
-	ctx.cr6.Compare(ctx.f13.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f13.f64, ctx.f0.f64);
 	// blt cr6,0x8255a418
 	if (ctx.cr6.lt) goto loc_8255A418;
 loc_8255A408:
 	// addi r11,r11,20
 	ctx.r11.s64 = ctx.r11.s64 + 20;
 	// cmplw cr6,r11,r10
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, ctx.r10.u32, ctx.xer);
 	// bne cr6,0x8255a3e8
 	if (!ctx.cr6.eq) goto loc_8255A3E8;
 	// b 0x8255a434
@@ -365,7 +365,7 @@ loc_8255A418:
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// lfs f1,16(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + 16);
 	ctx.f1.f64 = double(temp.f32);
 	// li r5,0
@@ -407,7 +407,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	ctx.lr = 0x8255A458;
 	__savegprlr_28(ctx, base);
 	// stfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	REX_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
 	// stwu r1,-128(r1)
 	ea = -128 + ctx.r1.u32;
@@ -488,7 +488,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lwz r11,20(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 20);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8255a8dc
 	if (ctx.cr6.eq) goto loc_8255A8DC;
 	// lis r11,-32232
@@ -529,7 +529,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r11,-32043
 	ctx.r11.s64 = -2099970048;
 	// lfs f31,2956(r4)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r4.u32 + 2956);
 	ctx.f31.f64 = double(temp.f32);
 	// addi r6,r3,-16636
@@ -573,7 +573,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r5,-32043
 	ctx.r5.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r8,-22716
 	ctx.r6.s64 = ctx.r8.s64 + -22716;
@@ -595,7 +595,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r3,-32043
 	ctx.r3.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r4,-16620
 	ctx.r6.s64 = ctx.r4.s64 + -16620;
@@ -636,7 +636,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r9,-32250
 	ctx.r9.s64 = -2113536000;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r8,1840
 	ctx.r4.s64 = ctx.r8.s64 + 1840;
@@ -656,7 +656,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r6,-32250
 	ctx.r6.s64 = -2113536000;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// li r8,0
 	ctx.r8.s64 = 0;
@@ -699,7 +699,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r28
 	ctx.r7.u64 = ctx.r28.u64;
@@ -721,7 +721,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r5,-32043
 	ctx.r5.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r8,-16588
 	ctx.r6.s64 = ctx.r8.s64 + -16588;
@@ -762,7 +762,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r10,-32043
 	ctx.r10.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r28
 	ctx.r7.u64 = ctx.r28.u64;
@@ -784,7 +784,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r9,-32250
 	ctx.r9.s64 = -2113536000;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r8,2004
 	ctx.r4.s64 = ctx.r8.s64 + 2004;
@@ -825,7 +825,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r11,-32043
 	ctx.r11.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r3,-22512
 	ctx.r6.s64 = ctx.r3.s64 + -22512;
@@ -845,7 +845,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r10,-32250
 	ctx.r10.s64 = -2113536000;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
@@ -888,7 +888,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r11,-32043
 	ctx.r11.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r3,-22460
 	ctx.r6.s64 = ctx.r3.s64 + -22460;
@@ -910,7 +910,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r28
 	ctx.r7.u64 = ctx.r28.u64;
@@ -951,7 +951,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r11,-32043
 	ctx.r11.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r6,r3,-22408
 	ctx.r6.s64 = ctx.r3.s64 + -22408;
@@ -973,7 +973,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// lis r9,-32043
 	ctx.r9.s64 = -2099970048;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// mr r7,r28
 	ctx.r7.u64 = ctx.r28.u64;
@@ -1020,7 +1020,7 @@ DEFINE_REX_FUNC(EARS__Framework__Modules__TriggerRandom__Attributes__Attributes)
 	// li r8,0
 	ctx.r8.s64 = 0;
 	// fmr f1,f31
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.f64 = ctx.f31.f64;
 	// addi r4,r11,2272
 	ctx.r4.s64 = ctx.r11.s64 + 2272;
@@ -1037,7 +1037,7 @@ loc_8255A8DC:
 	// addi r1,r1,128
 	ctx.r1.s64 = ctx.r1.s64 + 128;
 	// lfd f31,-48(r1)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f31.u64 = REX_LOAD_U64(ctx.r1.u32 + -48);
 	// b 0x82956748
 	__restgprlr_28(ctx, base);

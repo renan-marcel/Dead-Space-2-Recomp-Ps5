@@ -88,7 +88,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__SampleBase__PlayerReport__create) {
 	ctx.lr = 0x8242FE30;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fe44
 	if (ctx.cr0.eq) goto loc_8242FE44;
 	// mr r4,r31
@@ -160,7 +160,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__SampleBase__GameAttributes__create) {
 	ctx.lr = 0x8242FEA4;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8242fed4
 	if (ctx.cr0.eq) goto loc_8242FED4;
 	// li r10,1
@@ -261,7 +261,7 @@ DEFINE_REX_FUNC(Blaze__GameReporting__SampleBase__Report__create) {
 	ctx.lr = 0x8243B3C8;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x8243b3dc
 	if (ctx.cr0.eq) goto loc_8243B3DC;
 	// mr r4,r31

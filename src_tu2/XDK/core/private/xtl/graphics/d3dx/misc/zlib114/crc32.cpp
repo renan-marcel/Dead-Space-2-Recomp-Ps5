@@ -21,7 +21,7 @@ DEFINE_REX_FUNC(D3DX__crc32) {
 	// std r31,-8(r1)
 	REX_STORE_U64(ctx.r1.u32 + -8, ctx.r31.u64);
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// bne cr6,0x82a5cdfc
 	if (!ctx.cr6.eq) goto loc_82A5CDFC;
 	// li r3,0
@@ -34,7 +34,7 @@ loc_82A5CDFC:
 	// not r10,r3
 	ctx.r10.u64 = ~ctx.r3.u64;
 	// cmplwi cr6,r5,8
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 8, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 8, ctx.xer);
 	// addi r11,r11,4832
 	ctx.r11.s64 = ctx.r11.s64 + 4832;
 	// blt cr6,0x82a5cee4
@@ -163,7 +163,7 @@ loc_82A5CE18:
 	if (ctx.ctr.u32 != 0) goto loc_82A5CE18;
 loc_82A5CEE4:
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82a5cf10
 	if (ctx.cr6.eq) goto loc_82A5CF10;
 	// addi r9,r4,-1
@@ -178,7 +178,7 @@ loc_82A5CEF0:
 	// addic. r5,r5,-1
 	ctx.xer.ca = ctx.r5.u32 > 0;
 	ctx.r5.s64 = ctx.r5.s64 + -1;
-	ctx.cr0.Compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r5.s32, 0, ctx.xer);
 	// xor r10,r8,r10
 	ctx.r10.u64 = ctx.r8.u64 ^ ctx.r10.u64;
 	// rlwinm r10,r10,2,22,29

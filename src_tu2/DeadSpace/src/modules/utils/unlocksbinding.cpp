@@ -62,7 +62,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	ctx.lr = 0x828AAF40;
 	tolua_isusertype_8292BD10(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab04c
 	if (ctx.cr6.eq) goto loc_828AB04C;
 	// addi r6,r1,88
@@ -77,7 +77,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	ctx.lr = 0x828AAF5C;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab04c
 	if (ctx.cr6.eq) goto loc_828AB04C;
 	// addi r6,r1,88
@@ -92,7 +92,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	ctx.lr = 0x828AAF78;
 	tolua_isstring_8292BC08(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab04c
 	if (ctx.cr6.eq) goto loc_828AB04C;
 	// addi r6,r1,88
@@ -107,7 +107,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	ctx.lr = 0x828AAF94;
 	tolua_isnumber_8292BB90(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab04c
 	if (ctx.cr6.eq) goto loc_828AB04C;
 	// addi r5,r1,88
@@ -120,7 +120,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	ctx.lr = 0x828AAFAC;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab04c
 	if (ctx.cr6.eq) goto loc_828AB04C;
 	// li r5,0
@@ -163,20 +163,20 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GrantEntitlementOnce00_828AAF18
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// lfd f1,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f1.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// bl 0x8292bda0
 	ctx.lr = 0x828AB004;
 	tolua_tonumber_8292BDA0(ctx, base);
 	// fctiwz f0,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.s64 = std::isnan(ctx.f1.f64) ? int64_t(0x80000000U) : (ctx.f1.f64 >= double(INT_MAX)) ? INT_MAX : simde_mm_cvttsd_si32(simde_mm_load_sd(&ctx.f1.f64));
 	// stfd f0,80(r1)
 	REX_STORE_U64(ctx.r1.u32 + 80, ctx.f0.u64);
 	// lwz r27,84(r1)
 	ctx.r27.u64 = REX_LOAD_U32(ctx.r1.u32 + 84);
 	// cmplwi cr6,r30,0
-	ctx.cr6.Compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r30.u32, 0, ctx.xer);
 	// bne cr6,0x828ab02c
 	if (!ctx.cr6.eq) goto loc_828AB02C;
 	// lis r11,-32244
@@ -269,7 +269,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GetUnlockEntitlements00_828AB07
 	ctx.lr = 0x828AB0A4;
 	tolua_isusertable_8292BC98(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab0e0
 	if (ctx.cr6.eq) goto loc_828AB0E0;
 	// addi r5,r1,80
@@ -282,7 +282,7 @@ DEFINE_REX_FUNC(tolua_Unlocks_UnlockEntitlements_GetUnlockEntitlements00_828AB07
 	ctx.lr = 0x828AB0BC;
 	tolua_isnoobj_8292BB20(ctx, base);
 	// cmpwi cr6,r3,0
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq cr6,0x828ab0e0
 	if (ctx.cr6.eq) goto loc_828AB0E0;
 	// lis r11,-32047

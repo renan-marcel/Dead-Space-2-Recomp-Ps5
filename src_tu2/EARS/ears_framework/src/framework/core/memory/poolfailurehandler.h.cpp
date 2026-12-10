@@ -28,7 +28,7 @@ DEFINE_REX_FUNC(EARS__Framework__SimplePoolFailureHandler__OnFail) {
 	// stw r10,8(r3)
 	REX_STORE_U32(ctx.r3.u32 + 8, ctx.r10.u32);
 	// cmplw cr6,r10,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r10.u32, ctx.r9.u32, ctx.xer);
 	// ble cr6,0x824edfa8
 	if (!ctx.cr6.gt) goto loc_824EDFA8;
 	// stw r10,12(r3)

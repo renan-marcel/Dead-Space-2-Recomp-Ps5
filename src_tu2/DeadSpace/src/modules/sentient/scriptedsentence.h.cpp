@@ -43,7 +43,7 @@ DEFINE_REX_FUNC(EARS__Modules__ScriptedSentence__Factory) {
 	ctx.lr = 0x8229C634;
 	EARS__Framework__Base__operator_new(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x8229c658
 	if (ctx.cr6.eq) goto loc_8229C658;
 	// mr r4,r31
@@ -102,7 +102,7 @@ DEFINE_REX_FUNC(EARS__Modules__ScriptedSentenceComponent__MakeNew) {
 	// mr r28,r6
 	ctx.r28.u64 = ctx.r6.u64;
 	// cmplwi cr6,r4,0
-	ctx.cr6.Compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r4.u32, 0, ctx.xer);
 	// beq cr6,0x822a7608
 	if (ctx.cr6.eq) goto loc_822A7608;
 	// mr r4,r3
@@ -156,7 +156,7 @@ loc_822A7608:
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x822a7664
 	if (ctx.cr6.eq) goto loc_822A7664;
 	// mr r5,r28

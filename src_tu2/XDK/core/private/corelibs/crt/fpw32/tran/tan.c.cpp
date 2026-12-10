@@ -19,10 +19,10 @@ DEFINE_REX_FUNC(tan_82956F00) {
 	// lis r11,-32255
 	ctx.r11.s64 = -2113863680;
 	// lfd f0,26304(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.u64 = REX_LOAD_U64(ctx.r11.u32 + 26304);
 	// fcmpu cr6,f1,f0
-	ctx.cr6.Compare(ctx.f1.f64, ctx.f0.f64);
+	ctx.cr6.compare(ctx.f1.f64, ctx.f0.f64);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// lis r11,-32243
@@ -76,7 +76,7 @@ DEFINE_REX_FUNC(tan_82956F00) {
 	// fcfid f4,f4
 	ctx.f4.f64 = double(ctx.f4.s64);
 	// cmpdi cr6,r10,0
-	ctx.cr6.Compare<int64_t>(ctx.r10.s64, 0, ctx.xer);
+	ctx.cr6.compare<int64_t>(ctx.r10.s64, 0, ctx.xer);
 	// fnmsub f13,f13,f4,f1
 	ctx.f13.f64 = -std::fma(ctx.f13.f64, ctx.f4.f64, -ctx.f1.f64);
 	// fnmsub f13,f12,f4,f13
@@ -109,11 +109,11 @@ DEFINE_REX_FUNC(tan_82956F00) {
 	goto loc_82956FB8;
 loc_82956FB4:
 	// fdiv f0,f13,f0
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f0.f64 = ctx.f13.f64 / ctx.f0.f64;
 loc_82956FB8:
 	// fabs f11,f1
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	ctx.f11.u64 = ctx.f1.u64 & ~0x8000000000000000;
 	// lfd f13,16(r11)
 	ctx.f13.u64 = REX_LOAD_U64(ctx.r11.u32 + 16);

@@ -53,7 +53,7 @@ DEFINE_REX_FUNC(Singleton_EARS__Modules__ControllerDataManager__scalar_deleting_
 	// mr r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
 	// cmplwi cr6,r8,0
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stw r11,23424(r10)
 	REX_STORE_U32(ctx.r10.u32 + 23424, ctx.r11.u32);
 	// beq cr6,0x8253ef48
@@ -405,7 +405,7 @@ DEFINE_REX_FUNC(EARS__Modules__ControllerDataManager__scalar_deleting_destructor
 	// mr r3,r31
 	ctx.r3.u64 = ctx.r31.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8253f160
 	if (ctx.cr6.eq) goto loc_8253F160;
 	// bl 0x822b6028

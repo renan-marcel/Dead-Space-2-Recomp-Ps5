@@ -22,11 +22,11 @@ DEFINE_REX_FUNC(rw__core__stdc__MemCopy) {
 	// mr r11,r4
 	ctx.r11.u64 = ctx.r4.u64;
 	// cmplwi cr6,r5,64
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 64, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 64, ctx.xer);
 	// bge cr6,0x8221866c
 	if (!ctx.cr6.lt) goto loc_8221866C;
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// subf r10,r4,r10
@@ -48,12 +48,12 @@ loc_82218658:
 loc_8221866C:
 	// clrlwi. r9,r11,30
 	ctx.r9.u64 = ctx.r11.u32 & 0x3;
-	ctx.cr0.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// beq 0x82218698
 	if (ctx.cr0.eq) goto loc_82218698;
 loc_82218674:
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beq cr6,0x82218698
 	if (ctx.cr6.eq) goto loc_82218698;
 	// lbz r9,0(r11)
@@ -64,7 +64,7 @@ loc_82218674:
 	ctx.r5.s64 = ctx.r5.s64 + -1;
 	// clrlwi. r8,r11,30
 	ctx.r8.u64 = ctx.r11.u32 & 0x3;
-	ctx.cr0.Compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r8.s32, 0, ctx.xer);
 	// stb r9,0(r10)
 	REX_STORE_U8(ctx.r10.u32 + 0, ctx.r9.u8);
 	// addi r10,r10,1
@@ -74,7 +74,7 @@ loc_82218674:
 loc_82218698:
 	// clrlwi. r9,r10,30
 	ctx.r9.u64 = ctx.r10.u32 & 0x3;
-	ctx.cr0.Compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r9.s32, 0, ctx.xer);
 	// bne 0x822186d8
 	if (!ctx.cr0.eq) goto loc_822186D8;
 	// b 0x822186d0
@@ -104,12 +104,12 @@ loc_822186A4:
 	ctx.r10.s64 = ctx.r10.s64 + 16;
 loc_822186D0:
 	// cmplwi cr6,r5,16
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 16, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 16, ctx.xer);
 	// bge cr6,0x822186a4
 	if (!ctx.cr6.lt) goto loc_822186A4;
 loc_822186D8:
 	// cmplwi cr6,r5,0
-	ctx.cr6.Compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r5.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// subf r10,r11,r10

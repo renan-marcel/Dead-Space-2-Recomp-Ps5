@@ -64,7 +64,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Open) {
 	// li r26,128
 	ctx.r26.s64 = 128;
 	// cmplwi cr6,r11,1
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 1, ctx.xer);
 	// bne cr6,0x822159c0
 	if (!ctx.cr6.eq) goto loc_822159C0;
 	// lis r25,-16384
@@ -73,15 +73,15 @@ loc_822159C0:
 	// rlwinm r11,r5,0,29,30
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0x6;
 	// cmplwi cr6,r11,2
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 2, ctx.xer);
 	// beq cr6,0x822159ec
 	if (ctx.cr6.eq) goto loc_822159EC;
 	// cmplwi cr6,r11,4
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 4, ctx.xer);
 	// beq cr6,0x822159e4
 	if (ctx.cr6.eq) goto loc_822159E4;
 	// cmplwi cr6,r11,6
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 6, ctx.xer);
 	// bne cr6,0x822159f0
 	if (!ctx.cr6.eq) goto loc_822159F0;
 	// li r27,2
@@ -100,7 +100,7 @@ loc_822159F0:
 	// rlwinm r11,r5,0,27,27
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0x10;
 	// cmplwi cr6,r11,16
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// bne cr6,0x82215a04
 	if (!ctx.cr6.eq) goto loc_82215A04;
 	// lis r26,8192
@@ -111,7 +111,7 @@ loc_82215A04:
 	// rlwinm r11,r5,0,28,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0x8;
 	// cmplwi cr6,r11,8
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 8, ctx.xer);
 	// bne cr6,0x82215a14
 	if (!ctx.cr6.eq) goto loc_82215A14;
 	// oris r26,r26,2048
@@ -122,11 +122,11 @@ loc_82215A14:
 	// extsb r11,r11
 	ctx.r11.s64 = ctx.r11.s8;
 	// cmpwi cr6,r11,47
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 47, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 47, ctx.xer);
 	// beq cr6,0x82215a50
 	if (ctx.cr6.eq) goto loc_82215A50;
 	// cmpwi cr6,r11,92
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 92, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 92, ctx.xer);
 	// beq cr6,0x82215a50
 	if (ctx.cr6.eq) goto loc_82215A50;
 	// addi r9,r1,336
@@ -139,7 +139,7 @@ loc_82215A38:
 	// lbz r9,0(r11)
 	ctx.r9.u64 = REX_LOAD_U8(ctx.r11.u32 + 0);
 	// cmplwi r9,0
-	ctx.cr0.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// stbx r9,r10,r11
 	REX_STORE_U8(ctx.r10.u32 + ctx.r11.u32, ctx.r9.u8);
 	// addi r11,r11,1
@@ -161,7 +161,7 @@ loc_82215A60:
 	// lbz r8,0(r11)
 	ctx.r8.u64 = REX_LOAD_U8(ctx.r11.u32 + 0);
 	// cmplwi r8,0
-	ctx.cr0.Compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r8.u32, 0, ctx.xer);
 	// stbx r8,r9,r11
 	REX_STORE_U8(ctx.r9.u32 + ctx.r11.u32, ctx.r8.u8);
 	// addi r11,r11,1
@@ -176,7 +176,7 @@ loc_82215A78:
 	// addi r11,r11,1
 	ctx.r11.s64 = ctx.r11.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// bne cr6,0x82215a78
 	if (!ctx.cr6.eq) goto loc_82215A78;
 	// addi r11,r11,-1
@@ -187,7 +187,7 @@ loc_82215A8C:
 	// addi r10,r10,1
 	ctx.r10.s64 = ctx.r10.s64 + 1;
 	// cmplwi cr6,r9,0
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 0, ctx.xer);
 	// stb r9,0(r11)
 	REX_STORE_U8(ctx.r11.u32 + 0, ctx.r9.u8);
 	// addi r11,r11,1
@@ -227,7 +227,7 @@ loc_82215AB8:
 	// mr r30,r3
 	ctx.r30.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// bne cr6,0x82215b0c
 	if (!ctx.cr6.eq) goto loc_82215B0C;
 	// lwz r11,13884(r31)
@@ -249,13 +249,13 @@ loc_82215AB8:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82215ab8
 	if (!ctx.cr0.eq) goto loc_82215AB8;
 loc_82215B0C:
 	// clrlwi. r11,r29,24
 	ctx.r11.u64 = ctx.r29.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82215b30
 	if (ctx.cr0.eq) goto loc_82215B30;
 	// lwz r11,13884(r31)
@@ -275,7 +275,7 @@ loc_82215B0C:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 loc_82215B30:
 	// cmpwi cr6,r30,-1
-	ctx.cr6.Compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r30.s32, -1, ctx.xer);
 	// beq cr6,0x82215ba0
 	if (ctx.cr6.eq) goto loc_82215BA0;
 	// lis r11,-32024
@@ -305,7 +305,7 @@ loc_82215B30:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// beq 0x82215ba0
 	if (ctx.cr0.eq) goto loc_82215BA0;
 	// li r11,0
@@ -432,7 +432,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Read) {
 	// li r25,0
 	ctx.r25.s64 = 0;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82215c48
 	if (ctx.cr6.eq) goto loc_82215C48;
 	// rotlwi r3,r11,0
@@ -467,7 +467,7 @@ loc_82215C48:
 	// lis r27,-32024
 	ctx.r27.s64 = -2098724864;
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne 0x82215d10
 	if (!ctx.cr0.eq) goto loc_82215D10;
 	// li r25,1
@@ -498,7 +498,7 @@ loc_82215C7C:
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82215d08
 	if (ctx.cr0.eq) goto loc_82215D08;
 	// li r9,0
@@ -519,7 +519,7 @@ loc_82215C7C:
 	ctx.lr = 0x82215CC0;
 	CreateFileA_8237CFF8(ctx, base);
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// beq cr6,0x82215c7c
 	if (ctx.cr6.eq) goto loc_82215C7C;
 	// stw r3,0(r31)
@@ -534,7 +534,7 @@ loc_82215C7C:
 	ctx.lr = 0x82215CDC;
 	SetFilePointerEx_8237D5D0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215c74
 	if (ctx.cr0.eq) goto loc_82215C74;
 	// li r7,0
@@ -551,7 +551,7 @@ loc_82215C7C:
 	ctx.lr = 0x82215CFC;
 	ReadFile_8237D800(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215c74
 	if (ctx.cr0.eq) goto loc_82215C74;
 	// b 0x82215d10
@@ -565,7 +565,7 @@ loc_82215D08:
 loc_82215D10:
 	// clrlwi. r11,r25,24
 	ctx.r11.u64 = ctx.r25.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82215d34
 	if (ctx.cr0.eq) goto loc_82215D34;
 	// lwz r11,13884(r27)
@@ -595,7 +595,7 @@ loc_82215D34:
 	// lwz r11,16(r30)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r30.u32 + 16);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82215d6c
 	if (ctx.cr6.eq) goto loc_82215D6C;
 	// rotlwi r3,r11,0
@@ -663,7 +663,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Write) {
 	ctx.lr = 0x82215DAC;
 	WriteFile_8237D6D8(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// beq cr6,0x82215ddc
 	if (ctx.cr6.eq) goto loc_82215DDC;
 	// lis r11,-32024
@@ -739,7 +739,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Seek) {
 	// mr r31,r5
 	ctx.r31.u64 = ctx.r5.u64;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82215e44
 	if (ctx.cr6.eq) goto loc_82215E44;
 	// rotlwi r3,r11,0
@@ -759,7 +759,7 @@ loc_82215E44:
 	// ld r11,272(r30)
 	ctx.r11.u64 = REX_LOAD_U64(ctx.r30.u32 + 272);
 	// cmpld cr6,r31,r11
-	ctx.cr6.Compare<uint64_t>(ctx.r31.u64, ctx.r11.u64, ctx.xer);
+	ctx.cr6.compare<uint64_t>(ctx.r31.u64, ctx.r11.u64, ctx.xer);
 	// beq cr6,0x82215e94
 	if (ctx.cr6.eq) goto loc_82215E94;
 	// li r6,0
@@ -774,7 +774,7 @@ loc_82215E44:
 	ctx.lr = 0x82215E64;
 	SetFilePointerEx_8237D5D0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// bne 0x82215e88
 	if (!ctx.cr0.eq) goto loc_82215E88;
 	// li r6,1
@@ -804,7 +804,7 @@ loc_82215E94:
 	// lwz r11,16(r29)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r29.u32 + 16);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x82215ebc
 	if (ctx.cr6.eq) goto loc_82215EBC;
 	// rotlwi r3,r11,0
@@ -858,7 +858,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__GetSize) {
 	ctx.lr = 0x82215EE0;
 	GetFileSizeEx_8237DA10(ctx, base);
 	// cmpwi cr6,r3,1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, 1, ctx.xer);
 	// ld r3,80(r1)
 	ctx.r3.u64 = REX_LOAD_U64(ctx.r1.u32 + 80);
 	// beq cr6,0x82215ef0
@@ -913,7 +913,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Resize) {
 	ctx.lr = 0x82215F2C;
 	SetFilePointerEx_8237D5D0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215f9c
 	if (ctx.cr0.eq) goto loc_82215F9C;
 	// li r6,0
@@ -928,7 +928,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Resize) {
 	ctx.lr = 0x82215F48;
 	SetFilePointerEx_8237D5D0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215f9c
 	if (ctx.cr0.eq) goto loc_82215F9C;
 	// mr r3,r31
@@ -937,7 +937,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Resize) {
 	ctx.lr = 0x82215F58;
 	SetEndOfFile_8237D528(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215f9c
 	if (ctx.cr0.eq) goto loc_82215F9C;
 	// li r6,0
@@ -952,7 +952,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__Resize) {
 	ctx.lr = 0x82215F74;
 	SetFilePointerEx_8237D5D0(ctx, base);
 	// cmpwi r3,0
-	ctx.cr0.Compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r3.s32, 0, ctx.xer);
 	// beq 0x82215f9c
 	if (ctx.cr0.eq) goto loc_82215F9C;
 	// ld r10,80(r1)
@@ -1117,7 +1117,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__FindBegin) {
 	// mr r29,r3
 	ctx.r29.u64 = ctx.r3.u64;
 	// cmpwi cr6,r3,-1
-	ctx.cr6.Compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r3.s32, -1, ctx.xer);
 	// beq cr6,0x82216130
 	if (ctx.cr6.eq) goto loc_82216130;
 	// lis r11,-32024
@@ -1146,7 +1146,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__FindBegin) {
 	ctx.lr = 0x82216094;
 	REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 	// cmplwi r3,0
-	ctx.cr0.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr0.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq 0x822160bc
 	if (ctx.cr0.eq) goto loc_822160BC;
 	// lwz r11,80(r1)
@@ -1170,7 +1170,7 @@ loc_822160BC:
 	ctx.r28.u64 = ctx.r30.u64;
 loc_822160C0:
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x82216130
 	if (ctx.cr6.eq) goto loc_82216130;
 	// lwz r11,112(r1)
@@ -1208,7 +1208,7 @@ loc_822160C0:
 	REX_STORE_U8(ctx.r31.u32 + 295, ctx.r30.u8);
 	// clrlwi. r10,r11,31
 	ctx.r10.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// stw r30,0(r31)
 	REX_STORE_U32(ctx.r31.u32 + 0, ctx.r30.u32);
 	// beq 0x8221611c
@@ -1220,7 +1220,7 @@ loc_822160C0:
 loc_8221611C:
 	// rlwinm. r11,r11,0,27,27
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x10;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x82216130
 	if (ctx.cr0.eq) goto loc_82216130;
 	// lwz r11,0(r31)
@@ -1276,11 +1276,11 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__FindNext) {
 	ctx.r11.u64 = ctx.r11.u32 == 0 ? 32 : __builtin_clz(ctx.r11.u32);
 	// rlwinm. r30,r11,27,31,31
 	ctx.r30.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 27) & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r30.s32, 0, ctx.xer);
 	// beq 0x822161e8
 	if (ctx.cr0.eq) goto loc_822161E8;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x822161e8
 	if (ctx.cr6.eq) goto loc_822161E8;
 	// lwz r11,112(r1)
@@ -1322,7 +1322,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__FindNext) {
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r1.u32 + 80);
 	// clrlwi. r10,r11,31
 	ctx.r10.u64 = ctx.r11.u32 & 0x1;
-	ctx.cr0.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// beq 0x822161d4
 	if (ctx.cr0.eq) goto loc_822161D4;
 	// li r10,1
@@ -1332,7 +1332,7 @@ DEFINE_REX_FUNC(rw__core__filesys__XenonFileDeviceDriver__FindNext) {
 loc_822161D4:
 	// rlwinm. r11,r11,0,27,27
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 0) & 0x10;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq 0x822161e8
 	if (ctx.cr0.eq) goto loc_822161E8;
 	// lwz r11,0(r31)

@@ -70,7 +70,7 @@ DEFINE_REX_FUNC(SystemTimeToFileTime_82A36D28) {
 	__imp__RtlTimeFieldsToTime(ctx, base);
 	// clrlwi. r11,r3,24
 	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	ctx.cr0.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// bne 0x82a36da0
 	if (!ctx.cr0.eq) goto loc_82A36DA0;
 	// lis r3,-16384

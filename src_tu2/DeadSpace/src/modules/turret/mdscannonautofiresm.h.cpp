@@ -71,7 +71,7 @@ DEFINE_REX_FUNC(EARS__Modules__MDSCannonAutoFireSM__S_MDSCannonAutoFireSM_Factor
 	ctx.lr = 0x82733968;
 	operator_new_822B5FD0(ctx, base);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82733980
 	if (ctx.cr6.eq) goto loc_82733980;
 	// mr r5,r30

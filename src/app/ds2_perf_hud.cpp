@@ -3,18 +3,16 @@
 #include <algorithm>
 #include <chrono>
 #include <cfloat>
-#include <memory>
-#include <utility>
 #include <ctime>
 #include <string>
 #include <thread>
 #include <vector>
 
 #include <imgui.h>
+#include <rex/cvar.h>
 #include <rex/host_stats.h>
-#include <rex/logging/log_category.h>
-#include <rex/ui/dialog.h>
-#include <rex/ui/ui_system.h>
+#include <rex/logging.h>
+#include <rex/ui/imgui_dialog.h>
 
 #include "ds2_menu_theme.h"
 #include "ds2_settings_cvars.h"
@@ -50,12 +48,14 @@ perf::Counters ReadCounters() {
 
 }  // namespace
 
-// The panel: one dialog for the whole run. It draws only while an indicator is on.
-class PerfHudDialog final : public rex::ui::DialogBase {
+class PerfHudDialog final : public rex::ui::ImGuiDialog {
  public:
-  explicit PerfHudDialog(PerfHud* hud) : hud_(hud) {}
+  PerfHudDialog(rex::ui::ImGuiDrawer* drawer, PerfHud* hud) : ImGuiDialog(drawer), hud_(hud) {}
+  void RequestClose() { Close(); }
 
-  bool Draw(ImGuiIO& io) override { return hud_->Draw(io); }
+ protected:
+  void OnDraw(ImGuiIO&) override { hud_->Draw(); }
+  void OnClose() override { hud_->DialogClosed(); }
 
  private:
   PerfHud* hud_;
@@ -63,12 +63,45 @@ class PerfHudDialog final : public rex::ui::DialogBase {
 
 PerfHud::PerfHud(Host host) : host_(std::move(host)) {}
 
-PerfHud::~PerfHud() = default;
+PerfHud::~PerfHud() {
+  Stop();
+}
 
 void PerfHud::Start() {
-  if (started_ || !host_.ui) return;
+  if (started_ || !host_.drawer || !host_.post_to_ui) return;
   started_ = true;
-  host_.ui->AddDialog(std::make_unique<PerfHudDialog>(this));
+  for (const char* name : settings::kHudCvars) {
+    rex::cvar::RegisterChangeCallback(name, [this](std::string_view, std::string_view) {
+      host_.post_to_ui([this] { Update(); });
+    });
+  }
+  host_.post_to_ui([this] { Update(); });
+}
+
+void PerfHud::Stop() {
+  if (!started_ || stopped_) return;
+  stopped_ = true;
+  for (const char* name : settings::kHudCvars) rex::cvar::UnregisterChangeCallbacks(name);
+}
+
+void PerfHud::Update() {
+  const settings::HudSettings s = settings::Hud();
+  const bool any = s.fps || s.cpu || s.memory || s.gpu;
+  if (any && !stopped_ && !dialog_) {
+    have_sample_ = false;
+    last_memory_ns_ = 0;
+    dialog_ = new PerfHudDialog(host_.drawer, this);  // Deletes itself when closed.
+    REXLOG_INFO("DS2_PERF_HUD shown (fps={} cpu={} memory={} gpu={} gpu_timing={})", s.fps,
+                s.cpu, s.memory, s.gpu,
+                rex::host_stats::gpu_timing_available.load(std::memory_order_relaxed));
+  } else if ((!any || stopped_) && dialog_) {
+    dialog_->RequestClose();
+  }
+}
+
+void PerfHud::DialogClosed() {
+  dialog_ = nullptr;
+  REXLOG_INFO("DS2_PERF_HUD hidden");
 }
 
 void PerfHud::Sample() {
@@ -87,19 +120,14 @@ void PerfHud::Sample() {
   }
 }
 
-bool PerfHud::Draw(ImGuiIO&) {
-  const settings::HudSettings s = settings::Hud();
-  if (!s.fps && !s.cpu && !s.memory && !s.gpu) {
-    have_sample_ = false;
-    last_memory_ns_ = 0;
-    return true;
-  }
+void PerfHud::Draw() {
   Sample();
+  const settings::HudSettings s = settings::Hud();
   const bool gpu_timing = rex::host_stats::gpu_timing_available.load(std::memory_order_relaxed);
   const std::vector<std::string> lines =
       perf::HudLines({s.fps, s.cpu, s.memory, s.gpu}, rates_, memory_, gpu_timing,
                      settings::MenuLanguage());
-  if (lines.empty()) return true;
+  if (lines.empty()) return;
 
   ImFont* font = host_.font ? host_.font : ImGui::GetFont();
   const ImVec2 display = ImGui::GetIO().DisplaySize;
@@ -123,7 +151,6 @@ bool PerfHud::Draw(ImGuiIO&) {
     dl->AddText(font, px, ImVec2(min.x + pad, y), theme::kSelected, line.c_str());
     y += line_h;
   }
-  return true;
 }
 
 }  // namespace ds2

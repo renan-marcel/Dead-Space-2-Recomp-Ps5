@@ -41,14 +41,14 @@ DEFINE_REX_FUNC(XPhysicalAlloc_8237C968) {
 	// lwz r11,-15072(r11)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r11.u32 + -15072);
 	// cmpwi cr6,r11,0
-	ctx.cr6.Compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r11.s32, 0, ctx.xer);
 	// beq cr6,0x8237c994
 	if (ctx.cr6.eq) goto loc_8237C994;
 	// rlwinm r5,r5,0,3,1
 	ctx.r5.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 0) & 0xFFFFFFFFDFFFFFFF;
 loc_8237C994:
 	// cmpwi cr6,r4,-1
-	ctx.cr6.Compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r4.s32, -1, ctx.xer);
 	// beq cr6,0x8237c9b0
 	if (ctx.cr6.eq) goto loc_8237C9B0;
 	// add r11,r3,r4
@@ -76,7 +76,7 @@ loc_8237C9B8:
 	__imp__MmAllocatePhysicalMemoryEx(ctx, base);
 	// mr. r31,r3
 	ctx.r31.u64 = ctx.r3.u64;
-	ctx.cr0.Compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
+	ctx.cr0.compare<int32_t>(ctx.r31.s32, 0, ctx.xer);
 	// bne 0x8237c9d4
 	if (!ctx.cr0.eq) goto loc_8237C9D4;
 	// li r3,8

@@ -39,7 +39,7 @@ DEFINE_REX_FUNC(duck_mallocAlign_82283358) {
 	// lwz r11,14212(r10)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r10.u32 + 14212);
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x822833a8
 	if (ctx.cr6.eq) goto loc_822833A8;
 	// lwz r10,0(r11)

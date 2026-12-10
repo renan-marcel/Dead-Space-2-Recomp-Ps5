@@ -42,7 +42,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIString__Clear) {
 	// lwz r3,4(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x825fc5c0
 	if (ctx.cr6.eq) goto loc_825FC5C0;
 	// bl 0x822b6028
@@ -105,7 +105,7 @@ DEFINE_REX_FUNC(EARS__Modules__UIString__UIString) {
 	// lwz r3,4(r3)
 	ctx.r3.u64 = REX_LOAD_U32(ctx.r3.u32 + 4);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82615ba0
 	if (ctx.cr6.eq) goto loc_82615BA0;
 	// bl 0x822b6028

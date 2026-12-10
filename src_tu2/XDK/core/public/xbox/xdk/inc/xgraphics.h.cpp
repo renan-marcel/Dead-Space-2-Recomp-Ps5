@@ -25,14 +25,14 @@ DEFINE_REX_FUNC(XGSurfaceSize_82222230) {
 	// mr r10,r4
 	ctx.r10.u64 = ctx.r4.u64;
 	// cmpwi cr6,r6,1
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 1, ctx.xer);
 	// blt cr6,0x8222224c
 	if (ctx.cr6.lt) goto loc_8222224C;
 	// rlwinm r10,r4,1,0,30
 	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 1) & 0xFFFFFFFE;
 loc_8222224C:
 	// cmpwi cr6,r6,2
-	ctx.cr6.Compare<int32_t>(ctx.r6.s32, 2, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r6.s32, 2, ctx.xer);
 	// bne cr6,0x82222258
 	if (!ctx.cr6.eq) goto loc_82222258;
 	// rlwinm r11,r3,1,0,30
@@ -51,15 +51,15 @@ loc_82222258:
 	// mulli r10,r7,80
 	ctx.r10.s64 = static_cast<int64_t>(ctx.r7.u64 * static_cast<uint64_t>(80));
 	// cmpwi cr6,r9,21
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 21, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 21, ctx.xer);
 	// beq cr6,0x82222288
 	if (ctx.cr6.eq) goto loc_82222288;
 	// cmpwi cr6,r9,32
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 32, ctx.xer);
 	// beq cr6,0x82222288
 	if (ctx.cr6.eq) goto loc_82222288;
 	// cmpwi cr6,r9,37
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, 37, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, 37, ctx.xer);
 	// bne cr6,0x8222228c
 	if (!ctx.cr6.eq) goto loc_8222228C;
 loc_82222288:

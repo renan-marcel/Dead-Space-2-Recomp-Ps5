@@ -24,7 +24,7 @@ DECLARE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrievePlayerXPLevel);
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__SetCurrentTeamIndex_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825fd2e0
@@ -35,7 +35,7 @@ loc_825FD2E0:
 	// lwz r10,19340(r11)
 	ctx.r10.u64 = REX_LOAD_U32(ctx.r11.u32 + 19340);
 	// cmpwi cr6,r10,0
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 0, ctx.xer);
 	// bne cr6,0x825fd2f8
 	if (!ctx.cr6.eq) goto loc_825FD2F8;
 	// lbz r9,19328(r11)
@@ -46,7 +46,7 @@ loc_825FD2E0:
 	return;
 loc_825FD2F8:
 	// cmpwi cr6,r10,1
-	ctx.cr6.Compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r10.s32, 1, ctx.xer);
 	// bne cr6,0x825fd314
 	if (!ctx.cr6.eq) goto loc_825FD314;
 	// lbz r10,19328(r11)
@@ -81,7 +81,7 @@ loc_825FD314:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveScoreBoardTeamName_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825fd338
@@ -115,7 +115,7 @@ loc_825FD338:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveScoreBoardColumnTitle_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x825fd368
@@ -153,7 +153,7 @@ loc_825FD368:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveScoreBoardCell_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82616478
@@ -211,7 +211,7 @@ loc_82616478:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveIsPlayerLocal_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r11,r3,-16
 	ctx.r11.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x826164d8
@@ -263,7 +263,7 @@ loc_826164D8:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveItemFrameLabel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82616528
@@ -286,7 +286,7 @@ loc_82616528:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrievePlayerHasHeadset_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262d530
@@ -309,7 +309,7 @@ loc_8262D530:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveIsPlayerSpeaking_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262d548
@@ -332,7 +332,7 @@ loc_8262D548:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrievePlayerXPLevel_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262d560
@@ -355,7 +355,7 @@ loc_8262D560:
 DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrievePlayerSignal_func) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r3,r3,-16
 	ctx.r3.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x8262d578
@@ -389,7 +389,7 @@ DEFINE_REX_FUNC(EARS__Apt__ScoreboardScreenBase__RetrieveIsPlayerMuted_func) {
 	REX_STORE_U32(ea, ctx.r1.u32);
 	ctx.r1.u32 = ea;
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// addi r31,r3,-16
 	ctx.r31.s64 = ctx.r3.s64 + -16;
 	// bne cr6,0x82635650

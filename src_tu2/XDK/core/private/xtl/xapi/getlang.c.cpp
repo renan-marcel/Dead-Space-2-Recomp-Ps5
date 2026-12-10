@@ -55,11 +55,11 @@ DEFINE_REX_FUNC(XTLGetLanguage_82A35070) {
 	// stw r3,84(r1)
 	REX_STORE_U32(ctx.r1.u32 + 84, ctx.r3.u32);
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beq cr6,0x82a350c0
 	if (ctx.cr6.eq) goto loc_82A350C0;
 	// cmplwi cr6,r3,12
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 12, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 12, ctx.xer);
 	// ble cr6,0x82a350ec
 	if (!ctx.cr6.gt) goto loc_82A350EC;
 loc_82A350C0:
@@ -69,11 +69,11 @@ loc_82A350C0:
 	// rlwinm r11,r3,0,16,23
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 0) & 0xFF00;
 	// cmplwi cr6,r11,256
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 256, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 256, ctx.xer);
 	// bne cr6,0x82a350e8
 	if (!ctx.cr6.eq) goto loc_82A350E8;
 	// cmplwi cr6,r3,257
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 257, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 257, ctx.xer);
 	// bne cr6,0x82a350e0
 	if (!ctx.cr6.eq) goto loc_82A350E0;
 	// li r3,2

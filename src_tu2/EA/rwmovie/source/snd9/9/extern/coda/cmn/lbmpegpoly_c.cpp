@@ -32,7 +32,7 @@ DEFINE_REX_FUNC(rw__movie__Snd__dct64) {
 	// lis r11,-32024
 	ctx.r11.s64 = -2098724864;
 	// lfs f13,124(r5)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r5.u32 + 124);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,0(r5)
@@ -2296,7 +2296,7 @@ DEFINE_REX_FUNC(rw__movie__Snd__CMpegBase__PolySynth) {
 	ctx.ctr.u64 = ctx.r10.u64;
 loc_8227E0D8:
 	// lfs f13,4(r7)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r7.u32 + 4);
 	ctx.f13.f64 = double(temp.f32);
 	// lfs f0,4(r11)
@@ -2515,7 +2515,7 @@ loc_8227E0D8:
 	REX_STORE_U32(ctx.r30.u32 + 0, temp.u32);
 loc_8227E224:
 	// lfs f12,-124(r11)
-	ctx.fpscr.DisableFlushMode();
+	ctx.fpscr.disableFlushMode();
 	temp.u32 = REX_LOAD_U32(ctx.r11.u32 + -124);
 	ctx.f12.f64 = double(temp.f32);
 	// lfs f11,-184(r11)

@@ -47,7 +47,7 @@ DEFINE_REX_FUNC(hkpGenericConstraintDataScheme__ConstraintInfo__staticClass) {
 DEFINE_REX_FUNC(finishLoadedObjecthkpGenericConstraintDataScheme_8299FC18) {
 	REX_FUNC_PROLOGUE();
 	// cmplwi cr6,r3,0
-	ctx.cr6.Compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r3.u32, 0, ctx.xer);
 	// beqlr cr6
 	if (ctx.cr6.eq) return;
 	// b 0x829a21e0
@@ -126,11 +126,11 @@ DEFINE_REX_FUNC(hkpGenericConstraintDataScheme__scalar_deleting_destructor) {
 	// clrlwi r11,r30,31
 	ctx.r11.u64 = ctx.r30.u32 & 0x1;
 	// cmplwi cr6,r11,0
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 0, ctx.xer);
 	// beq cr6,0x8299fcc4
 	if (ctx.cr6.eq) goto loc_8299FCC4;
 	// cmplwi cr6,r31,0
-	ctx.cr6.Compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r31.u32, 0, ctx.xer);
 	// beq cr6,0x8299fcc4
 	if (ctx.cr6.eq) goto loc_8299FCC4;
 	// lwz r11,0(r13)
@@ -144,7 +144,7 @@ DEFINE_REX_FUNC(hkpGenericConstraintDataScheme__scalar_deleting_destructor) {
 	// lwz r8,52(r11)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r11.u32 + 52);
 	// cmpw cr6,r9,r8
-	ctx.cr6.Compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
+	ctx.cr6.compare<int32_t>(ctx.r9.s32, ctx.r8.s32, ctx.xer);
 	// blt cr6,0x8299fca8
 	if (ctx.cr6.lt) goto loc_8299FCA8;
 	// li r6,4

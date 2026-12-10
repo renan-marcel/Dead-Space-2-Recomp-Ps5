@@ -27,7 +27,7 @@ DEFINE_REX_FUNC(EARS__Framework__BasePlayer__QueryInterface) {
 	// lwz r8,0(r4)
 	ctx.r8.u64 = REX_LOAD_U32(ctx.r4.u32 + 0);
 	// cmplw cr6,r8,r9
-	ctx.cr6.Compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r8.u32, ctx.r9.u32, ctx.xer);
 	// bne cr6,0x82ab3bf0
 	if (!ctx.cr6.eq) goto loc_82AB3BF0;
 	// stw r3,0(r5)

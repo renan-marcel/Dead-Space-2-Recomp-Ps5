@@ -161,7 +161,7 @@ DEFINE_REX_FUNC(TNL__SymmetricCipher__SymmetricCipher_82949F40) {
 	// lwz r9,16(r29)
 	ctx.r9.u64 = REX_LOAD_U32(ctx.r29.u32 + 16);
 	// cmplwi cr6,r9,32
-	ctx.cr6.Compare<uint32_t>(ctx.r9.u32, 32, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r9.u32, 32, ctx.xer);
 	// li r4,16
 	ctx.r4.s64 = 16;
 	// beq cr6,0x82949fa0
@@ -477,7 +477,7 @@ DEFINE_REX_FUNC(TNL__SymmetricCipher__encrypt) {
 	ctx.lr = 0x8294A1A0;
 	memcpy_82957460(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x8294a214
 	if (ctx.cr6.eq) goto loc_8294A214;
 	// subf r28,r30,r28
@@ -490,7 +490,7 @@ loc_8294A1B0:
 	// addi r29,r29,-1
 	ctx.r29.s64 = ctx.r29.s64 + -1;
 	// cmplwi cr6,r11,16
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// bne cr6,0x8294a1d4
 	if (!ctx.cr6.eq) goto loc_8294A1D4;
 	// addi r4,r31,92
@@ -508,7 +508,7 @@ loc_8294A1D4:
 	// lwz r11,624(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 624);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// lbzx r10,r28,r30
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r28.u32 + ctx.r30.u32);
 	// add r9,r31,r11
@@ -584,7 +584,7 @@ DEFINE_REX_FUNC(TNL__SymmetricCipher__decrypt) {
 	ctx.lr = 0x8294A250;
 	memcpy_82957460(ctx, base);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// beq cr6,0x8294a2c0
 	if (ctx.cr6.eq) goto loc_8294A2C0;
 	// subf r28,r30,r28
@@ -597,7 +597,7 @@ loc_8294A260:
 	// addi r29,r29,-1
 	ctx.r29.s64 = ctx.r29.s64 + -1;
 	// cmplwi cr6,r11,16
-	ctx.cr6.Compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r11.u32, 16, ctx.xer);
 	// bne cr6,0x8294a284
 	if (!ctx.cr6.eq) goto loc_8294A284;
 	// addi r4,r31,92
@@ -615,7 +615,7 @@ loc_8294A284:
 	// lwz r11,624(r31)
 	ctx.r11.u64 = REX_LOAD_U32(ctx.r31.u32 + 624);
 	// cmplwi cr6,r29,0
-	ctx.cr6.Compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
+	ctx.cr6.compare<uint32_t>(ctx.r29.u32, 0, ctx.xer);
 	// lbzx r10,r28,r30
 	ctx.r10.u64 = REX_LOAD_U8(ctx.r28.u32 + ctx.r30.u32);
 	// add r9,r31,r11
