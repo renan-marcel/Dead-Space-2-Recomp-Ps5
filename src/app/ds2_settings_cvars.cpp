@@ -22,6 +22,12 @@ REXCVAR_DEFINE_INT32(ds2_audio_volume, 100, "DS2", "Output volume, 0-100")
 REXCVAR_DEFINE_BOOL(ds2_audio_mute, false, "DS2", "Mute audio output")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 // Performance indicators (ds2_perf_hud.cpp).
+// Settings popup effects (ds2_settings_menu.cpp). Config-file only, not rows.
+REXCVAR_DEFINE_BOOL(ds2_menu_halo, true, "DS2", "Pulse the halo around the focused settings row")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_BOOL(ds2_menu_interference, true, "DS2",
+                    "Show the horizontal interference in the settings popup")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_BOOL(ds2_hud_fps, false, "DS2", "Show the FPS indicator")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_BOOL(ds2_hud_cpu, false, "DS2", "Show the CPU usage indicator")
@@ -72,6 +78,14 @@ HudSettings Hud() {
 
 std::string MenuLanguage() {
   return REXCVAR_GET(ds2_menu_language);
+}
+
+bool MenuHaloEnabled() {
+  return REXCVAR_GET(ds2_menu_halo);
+}
+
+bool MenuInterferenceEnabled() {
+  return REXCVAR_GET(ds2_menu_interference);
 }
 
 }  // namespace ds2::settings

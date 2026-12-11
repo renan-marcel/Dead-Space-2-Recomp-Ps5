@@ -347,24 +347,26 @@ void SettingsMenu::Draw() {
   const ImVec2 size(io.DisplaySize.x * 0.60f, io.DisplaySize.y * 0.70f);
   const ImVec2 min((io.DisplaySize.x - size.x) * 0.5f, (io.DisplaySize.y - size.y) * 0.5f);
   const ImVec2 max(min.x + size.x, min.y + size.y);
-  theme::DrawMenuFrame(dl, min, max, s);
+  const theme::MenuLayout layout = theme::DrawMenuFrame(dl, min, max, s);
 
   const float pad = 40.0f * s;
   // Title: four slashes, then the translated title as its own text element.
   const std::string_view title = settings::Text("menu_title", lang);
-  const ImVec2 title_size = TextSize(font, small, title);
+  const float title_px = 44.0f * s;  // Twice the previous 22 px (1080p reference).
+  ImFont* title_font = host_.title_font ? host_.title_font : font;
+  const ImVec2 title_size = TextSize(title_font, title_px, title);
   const float slash_h = 10.5f * s;
   const float title_mid = min.y + 16.0f * s + title_size.y * 0.5f;
   const float slashes_w = theme::DrawSlashes(dl, ImVec2(min.x + pad, title_mid - slash_h * 0.5f),
                                              slash_h, s, theme::kSlash);
-  Text(dl, font, small, ImVec2(min.x + pad + slashes_w + 7.0f * s, min.y + 16.0f * s),
+  Text(dl, title_font, title_px, ImVec2(min.x + pad + slashes_w + 7.0f * s, min.y + 16.0f * s),
        theme::kTextDim, title);
 
   // Tab strip, with the L1/R1 shoulder hints on its ends (LB/RB switch tabs). The strip shrinks
   // as a whole when the tab names do not fit the panel (seven tabs in Portuguese at 16:9).
   const float shoulder_w = 36.0f * s;
-  const float tab_y = min.y + 52.0f * s;
   const float tab_h = 44.0f * s;
+  const float tab_y = layout.header_max.y - tab_h;  // Tabs sit on the base of the header.
   float tab_x = min.x + pad + shoulder_w;
   const auto available = AvailableTabs();
   float strip_width = 0.0f;
@@ -391,14 +393,31 @@ void SettingsMenu::Draw() {
   const ImVec2 r1 = TextSize(font, small, "R1");
   Text(dl, font, small, ImVec2(max.x - pad - r1.x, tab_y + (tab_h - r1.y) * 0.5f), theme::kTextDim,
        "R1");
-  dl->AddLine(ImVec2(min.x + pad * 0.5f, tab_y + tab_h + 6.0f * s),
-              ImVec2(max.x - pad * 0.5f, tab_y + tab_h + 6.0f * s), theme::kLineDim, 1.0f);
 
-  // Rows.
+  // Rows. The body piece clips them, so a row never draws over the header or the footer.
   const auto refs = VisibleRows();
-  // Bands are 36 px tall with 3 px between them (1080p reference).
-  const float row_h = 39.0f * s;
-  float y = tab_y + tab_h + 28.0f * s;
+  // Bands are 46 px tall with 5 px between them (1080p reference). When the list is taller than
+  // the body, it scrolls just enough to keep the focused band fully visible.
+  const float band_h = 46.0f * s;
+  const float row_step = 51.0f * s;
+  const float list_pad = 12.0f * s;
+  const float list_h = (layout.body_max.y - layout.body_min.y) - 2.0f * list_pad;
+  int shown = 0, focus_shown = -1;
+  for (size_t i = 0; i < refs.size(); ++i) {
+    if (refs[i].tab != tab_ || !refs[i].visible) continue;
+    if (static_cast<int>(i) == row_) focus_shown = shown;
+    ++shown;
+  }
+  float scroll = 0.0f;
+  if (focus_shown >= 0) {
+    const float focus_bottom = static_cast<float>(focus_shown) * row_step + band_h;
+    if (focus_bottom > list_h) scroll = focus_bottom - list_h;
+  }
+  float y = layout.body_min.y + list_pad - scroll;
+  if (settings::MenuInterferenceEnabled()) {
+    theme::DrawInterference(dl, layout.body_min, layout.body_max, s, ImGui::GetTime());
+  }
+  dl->PushClipRect(layout.body_min, layout.body_max, true);
   const auto rows = settings::Rows();
   if (menu::FirstVisibleRow(refs, tab_) < 0) {
     // A tab with nothing to set yet (Achievements): say so instead of an empty panel.
@@ -409,14 +428,15 @@ void SettingsMenu::Draw() {
     if (refs[i].tab != tab_ || !refs[i].visible) continue;
     const Row& row = rows[i];
     const bool selected = static_cast<int>(i) == row_;
-    const ImVec2 a(min.x + pad + 20.0f * s, y), b(max.x - pad, y + 36.0f * s);
+    const ImVec2 a(min.x + pad + 20.0f * s, y), b(max.x - pad, y + band_h);
     const std::string value = DisplayValue(row, lang, overlay_visible);
     const ImVec2 vs = TextSize(font, body, value);
     const float vx = b.x - 24.0f * s - vs.x;
-    // The focused band's step sits just left of the value column.
-    const float step_x = vx - 40.0f * s;
-    theme::DrawRowBand(dl, a, b, selected, step_x, s);
-    if (selected) theme::DrawFocusPulse(dl, a, b, s, ImGui::GetTime());
+    // The band's open notch sits at its bottom-left, the same place for every row.
+    theme::DrawRowBand(dl, a, b, selected, a.x + 28.0f * s, s);
+    if (selected && settings::MenuHaloEnabled()) {
+      theme::DrawFocusPulse(dl, a, b, s, ImGui::GetTime());
+    }
     const ImU32 color = selected ? theme::kSelected : theme::kText;
     const std::string_view label = settings::Text(row.label_id, lang);
     const ImVec2 ls = TextSize(font, body, label);
@@ -438,33 +458,25 @@ void SettingsMenu::Draw() {
       Text(dl, font, small, ImVec2(vx - 44.0f * s - tg.x, a.y + (b.y - a.y - tg.y) * 0.5f),
            theme::kTag, tag);
     }
-    y += row_h;
+    y += row_step;
   }
+  dl->PopClipRect();
 
-  // Footer with button prompts.
-  const float fy = max.y - 58.0f * s;
-  dl->AddLine(ImVec2(min.x + pad * 0.5f, fy), ImVec2(max.x - pad * 0.5f, fy), theme::kLineDim,
-              1.0f);
+  // Footer piece with the button prompts. "Voltar" is not shown: B still closes the popup.
   const float gr = 12.0f * s;
-  const float cy = fy + 29.0f * s;
+  const float cy = (layout.footer_min.y + layout.footer_max.y) * 0.5f;
   float fx = min.x + pad + gr;
   theme::DrawCrossGlyph(dl, ImVec2(fx, cy), gr, theme::kText);
   std::string_view t = settings::Text("footer_select", lang);
   ImVec2 fs = TextSize(font, small, t);
   Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
-  fx += gr + 10.0f * s + fs.x + 36.0f * s + gr;
-  theme::DrawCircleGlyph(dl, ImVec2(fx, cy), gr, theme::kText);
-  t = settings::Text("footer_back", lang);
-  fs = TextSize(font, small, t);
-  Text(dl, font, small, ImVec2(fx + gr + 10.0f * s, cy - fs.y * 0.5f), theme::kText, t);
-  t = settings::Text("footer_tab", lang);
-  fs = TextSize(font, small, t);
-  const float hint_x = max.x - pad - fs.x;
-  Text(dl, font, small, ImVec2(hint_x, cy - fs.y * 0.5f), theme::kTextDim, t);
-  // Restore defaults: the Y button, placed left of the tab hint.
+  // Restore defaults, on the right: the triangle button (the XInput Y that the input map binds to
+  // restore), then its label. The tab hint is not repeated here: L1/R1 sit on the tab strip.
   const std::string_view restore = settings::Text("footer_restore", lang);
   const ImVec2 rs = TextSize(font, small, restore);
-  Text(dl, font, small, ImVec2(hint_x - 48.0f * s - rs.x, cy - rs.y * 0.5f), theme::kText, restore);
+  const float rx = max.x - pad - rs.x;
+  Text(dl, font, small, ImVec2(rx, cy - rs.y * 0.5f), theme::kText, restore);
+  theme::DrawTriangleGlyph(dl, ImVec2(rx - 10.0f * s - gr, cy), gr, theme::kText);
 }
 
 }  // namespace ds2

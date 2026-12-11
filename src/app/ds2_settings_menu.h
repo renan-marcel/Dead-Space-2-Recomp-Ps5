@@ -33,6 +33,7 @@ class SettingsMenu {
     rex::input::InputSystem* input = nullptr;
     rex::ui::ImGuiDrawer* drawer = nullptr;
     ImFont* font = nullptr;  // May be null: the ImGui default font is used.
+    ImFont* title_font = nullptr;  // The header title. May be null: the menu font is used.
     std::filesystem::path save_path;
     std::function<void(std::function<void()>)> post_to_ui;
     std::function<void()> toggle_debug_overlay;
