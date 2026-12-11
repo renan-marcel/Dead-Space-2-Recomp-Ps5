@@ -1,0 +1,4 @@
+[submodule "external/aurora"]
+	path = external/aurora
+	url = https://github.com/renan-marcel/aurora.git
+	branch = main
