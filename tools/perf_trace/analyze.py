@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from format import (
+    EVENT_ACQUIRE_WAIT, EVENT_MUTEX_WAIT,
     EVENT_FENCE_WAIT, EVENT_GPU_BUSY, EVENT_GUEST_FRAME, EVENT_LOST, EVENT_PRESENT,
     EVENT_PSO_CREATE, EVENT_SHADER_TRANSLATE, EVENT_STREAM_READ, EVENT_SUBMIT_PREP,
     FLAG_GPU_VALID, FLAG_PSO_PLACEHOLDER, FLAG_PSO_SYNC, FLAG_PRESENT_BLEND,
@@ -40,6 +41,8 @@ CPU_CATEGORIES = [
     (EVENT_FENCE_WAIT, "fence_wait"),
     (EVENT_STREAM_READ, "stream_read"),
     (EVENT_SUBMIT_PREP, "submit_prep"),
+    (EVENT_MUTEX_WAIT, "mutex_wait"),
+    (EVENT_ACQUIRE_WAIT, "acquire_wait"),
     (EVENT_PRESENT, "present"),
 ]
 

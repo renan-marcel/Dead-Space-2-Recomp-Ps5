@@ -41,7 +41,9 @@ EVENT_PSO_CREATE = 5       # driver pipeline creation (flags & FLAG_PSO_SYNC, FL
 EVENT_SHADER_TRANSLATE = 6  # Xenos to SPIR-V translation
 EVENT_STREAM_READ = 7     # file read for streaming (value = bytes read)
 EVENT_PRESENT = 8         # time inside the present call (flags & FLAG_PRESENT_BLEND)
-EVENT_LOST = 9            # events dropped by the producer (value = count)
+EVENT_LOST = 9            # events dropped by the producer (value = count, t_ns = first drop)
+EVENT_MUTEX_WAIT = 10     # time waiting for a mutex taken by a streaming read
+EVENT_ACQUIRE_WAIT = 11   # time inside vkAcquireNextImageKHR (swapchain image acquisition)
 
 EVENT_NAMES = {
     EVENT_GUEST_FRAME: "guest_frame",
@@ -53,12 +55,16 @@ EVENT_NAMES = {
     EVENT_STREAM_READ: "stream_read",
     EVENT_PRESENT: "present",
     EVENT_LOST: "lost",
+    EVENT_MUTEX_WAIT: "mutex_wait",
+    EVENT_ACQUIRE_WAIT: "acquire_wait",
 }
 
 FLAG_GPU_VALID = 1 << 0          # GPU_BUSY carries a real timestamp pair
-FLAG_PSO_SYNC = 1 << 0           # PSO_CREATE blocked the calling thread
-FLAG_PSO_PLACEHOLDER = 1 << 1    # PSO_CREATE: a placeholder was drawn while it was pending
+FLAG_PSO_SYNC = 1 << 0           # PSO_CREATE blocked the calling thread (not an async worker)
+FLAG_PSO_PLACEHOLDER = 1 << 1    # PSO_CREATE: a placeholder was drawn while it was pending (not emitted yet)
 FLAG_PRESENT_BLEND = 1 << 0      # PRESENT used an intermediate frame-blend image
+FLAG_WAIT_BLOCKING = 1 << 0      # FENCE_WAIT: a blocking wait (not a poll)
+FLAG_WAIT_FAILED = 1 << 1        # FENCE_WAIT: the wait returned an error
 
 
 @dataclass
