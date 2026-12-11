@@ -86,6 +86,17 @@ inline constexpr StringEntry kStrings[] = {
     {"action_hide", "Ocultar", "Hide"},
     {"achievements_placeholder", "Em desenvolvimento: as conquistas do jogo aparecerão aqui.",
      "In development: the game's achievements will appear here."},
+    {"ach_game_section", "Conquistas do jogo", "Game achievements"},
+    {"ach_ra_section", "RetroAchievements", "RetroAchievements"},
+    {"ach_ra_unavailable",
+     "Indisponível: o RetroAchievements não tem um conjunto oficial reconhecido para este jogo.",
+     "Unavailable: RetroAchievements has no recognized official set for this game."},
+    {"ach_unlocked", "Desbloqueada", "Unlocked"},
+    {"ach_locked", "Bloqueada", "Locked"},
+    {"ach_empty", "Este título não informou conquistas.", "This title reports no achievements."},
+    {"ach_untitled", "Conquista sem nome", "Untitled achievement"},
+    {"ach_no_text", "Sem descrição.", "No description."},
+    {"ach_summary", "{} de {} desbloqueadas", "{} of {} unlocked"},
 };
 
 // Ids used by the menu chrome (not referenced from the row table).
@@ -93,6 +104,8 @@ inline constexpr std::string_view kUiStringIds[] = {
     "tab_graphics",  "tab_audio",   "tab_gameplay", "tab_achievements", "tab_performance", "tab_textures", "tab_debug",      "menu_title",
     "on",            "off",         "after_restart", "footer_select", "footer_back",
     "footer_tab",    "footer_restore", "restart_notice", "action_show", "action_hide", "achievements_placeholder",
+    "ach_game_section", "ach_ra_section", "ach_ra_unavailable", "ach_unlocked", "ach_locked",
+    "ach_empty", "ach_untitled", "ach_no_text", "ach_summary",
 };
 
 inline std::string_view Text(std::string_view id, std::string_view lang) {

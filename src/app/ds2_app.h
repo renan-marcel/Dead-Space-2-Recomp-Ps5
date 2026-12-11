@@ -93,6 +93,8 @@ class Ds2App : public rex::ReXApp {
     ds2::SettingsMenu::Host host;
     host.input = static_cast<rex::input::InputSystem*>(runtime()->input_system());
     host.drawer = imgui_drawer();
+    host.immediate_drawer = immediate_drawer();  // Achievement icon textures.
+    host.runtime = runtime();
     host.font = menu_font_;
     host.title_font = title_font_;
     host.save_path = user_data_root() / "ds2.toml";
