@@ -84,6 +84,8 @@ class Ds2App : public rex::ReXApp {
   // created (before the runtime); the menu starts once the runtime and its pad input exist.
   void OnConfigureFonts(ImFontAtlas* atlas) override {
     menu_font_ = ds2::theme::LoadMenuFont(atlas, 30.0f);
+    // The title is drawn at 44 px (the menu's 1080p reference); the font is added at that size.
+    title_font_ = ds2::theme::LoadTitleFont(atlas, 44.0f);
   }
 
   void OnPostSetup() override {
@@ -92,6 +94,7 @@ class Ds2App : public rex::ReXApp {
     host.input = static_cast<rex::input::InputSystem*>(runtime()->input_system());
     host.drawer = imgui_drawer();
     host.font = menu_font_;
+    host.title_font = title_font_;
     host.save_path = user_data_root() / "ds2.toml";
     host.post_to_ui = [this](std::function<void()> fn) {
       app_context().CallInUIThreadDeferred(std::move(fn));
@@ -237,6 +240,7 @@ class Ds2App : public rex::ReXApp {
   bool p4_cache_seeded_ = false;
 #if REX_PLATFORM_PROSPERO
   ImFont* menu_font_ = nullptr;
+  ImFont* title_font_ = nullptr;
   std::unique_ptr<ds2::SettingsMenu> settings_menu_;
   std::unique_ptr<ds2::PerfHud> perf_hud_;
 #endif

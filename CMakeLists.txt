@@ -60,7 +60,10 @@ if(CMAKE_CXX_COMPILER_TARGET STREQUAL "x86_64-sie-ps5")
         target_sources(ds2_rex_diagnostic PRIVATE "${DS2_SRC}/app/ds2_frame_rate.cpp")
     endif()
     include(cmake/ds2_embed_font.cmake)
-    ds2_embed_font(ds2_rex_diagnostic "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/Roboto-Medium.ttf")
+    ds2_embed_font(ds2_rex_diagnostic "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/Roboto-Medium.ttf"
+                   ds2_menu_font kDs2MenuFont)
+    ds2_embed_font(ds2_rex_diagnostic "${CMAKE_CURRENT_SOURCE_DIR}/fonts/DeadSpaceTitleFont.ttf"
+                   ds2_title_font kDs2TitleFont)
 endif()
 
 # Mod API (docs/MODDING.md). OFF: nothing below is compiled and the app is the plain build.

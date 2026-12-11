@@ -24,6 +24,11 @@ inline constexpr const char* kHudCvars[] = {"ds2_hud_fps", "ds2_hud_cpu", "ds2_h
 // Current value of ds2_menu_language ("pt" or "en").
 std::string MenuLanguage();
 
+// Visual effects of the settings popup. Config-file only (ds2_menu_halo, ds2_menu_interference):
+// they are not rows, so the popup does not list them. Each can be turned off on its own.
+bool MenuHaloEnabled();
+bool MenuInterferenceEnabled();
+
 // What RestoreDefaults changed. `restart` and `audio` tell the caller what to apply again.
 struct RestoreReport {
   bool changed = false;
