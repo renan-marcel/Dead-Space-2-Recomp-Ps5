@@ -41,5 +41,6 @@ Referência consultada: `renan-marcel/mgs-snakes-ps5`, `docs/retroachievements-i
 
 ## Pendências
 
-- Ponto de extensão separado para RetroAchievements (interface de provedor). Não implementado.
+- Camada de integração com RetroAchievements (`src/app/ds2_ra_protocol.h`, PR #21): requisições de login e de identificação por hash, armazenamento do token, mapeamento de IDs e fila de respostas. Não está ligada à tela.
+- Ainda falta: parse JSON da resposta e máquina de estados `rc_client`, que exigem vendorar o rcheevos; transporte HTTP no PC e no PS5; ligação com a aba.
 - Pausa do jogo enquanto o popup está aberto: Issue #20.
