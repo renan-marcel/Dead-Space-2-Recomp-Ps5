@@ -2,10 +2,13 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <fstream>
+#include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -15,8 +18,11 @@
 #include <rex/input/input.h>
 #include <rex/input/input_system.h>
 #include <rex/logging.h>
+#include <rex/system/achievement_manager.h>
+#include <rex/system/kernel_state.h>
 #include <rex/ui/imgui_dialog.h>
 
+#include "ds2_achievement_list.h"
 #include "ds2_menu_theme.h"
 #include "ds2_settings_cvars.h"
 #include "ds2_settings_rows.h"
@@ -169,6 +175,14 @@ class SettingsMenuDialog final : public rex::ui::ImGuiDialog {
   SettingsMenu* menu_;
 };
 
+// The unlock callback runs on the game thread. It holds this object, not the menu, and posts a
+// refresh to the UI thread. Stop() clears `alive`, so a refresh queued before Stop() does nothing.
+struct AchievementsListener {
+  std::atomic<bool> alive{true};
+  SettingsMenu* menu = nullptr;  // Used on the UI thread, only while alive.
+  std::function<void(std::function<void()>)> post_to_ui;
+};
+
 SettingsMenu::SettingsMenu(Host host) : host_(std::move(host)) {}
 
 SettingsMenu::~SettingsMenu() {
@@ -189,11 +203,13 @@ void SettingsMenu::Start() {
   });
   stop_ = false;
   poller_ = std::thread([this] { PollLoop(); });
+  RegisterAchievementsListener();
   REXLOG_INFO("DS2_SETTINGS_MENU ready (touchpad + Options), saving to {}",
               host_.save_path.string());
 }
 
 void SettingsMenu::Stop() {
+  UnregisterAchievementsListener();
   if (!poller_.joinable()) return;
   stop_ = true;
   poller_.join();
@@ -235,9 +251,61 @@ void SettingsMenu::OpenOnUiThread() {
     std::lock_guard<std::mutex> lock(queue_mutex_);
     queue_.clear();
   }
+  RefreshAchievements();
   dialog_ = new SettingsMenuDialog(host_.drawer, this);  // Deletes itself when closed.
   SyncCursor();
   REXLOG_INFO("DS2_SETTINGS_MENU open");
+}
+
+void SettingsMenu::RegisterAchievementsListener() {
+  ach_kernel_ = rex::system::kernel_state();
+  if (!ach_kernel_ || ach_listener_) return;
+  auto listener = std::make_shared<AchievementsListener>();
+  listener->menu = this;
+  listener->post_to_ui = host_.post_to_ui;
+  ach_listener_ = listener;
+  ach_handle_ = ach_kernel_->achievements().RegisterUnlockCallback(
+      [listener](const rex::system::AchievementEvent&) {
+        if (!listener->alive.load(std::memory_order_acquire) || !listener->post_to_ui) return;
+        listener->post_to_ui([listener] {
+          if (listener->alive.load(std::memory_order_acquire) && listener->menu) {
+            listener->menu->RefreshAchievements();
+          }
+        });
+      });
+}
+
+void SettingsMenu::UnregisterAchievementsListener() {
+  if (ach_listener_) ach_listener_->alive.store(false, std::memory_order_release);
+  if (ach_kernel_ && ach_handle_ != 0) ach_kernel_->achievements().UnregisterCallback(ach_handle_);
+  ach_handle_ = 0;
+  ach_listener_.reset();
+}
+
+// Copies the game's catalog and unlock state into ach_lines_. Reads the manager under its own lock
+// and runs on the UI thread only. Called on open and after each unlock event.
+void SettingsMenu::RefreshAchievements() {
+  ach_lines_.clear();
+  if (ach_kernel_) {
+    rex::system::AchievementManager& manager = ach_kernel_->achievements();
+    std::vector<achievements::CatalogEntry> catalog;
+    for (const rex::system::AchievementInfo& info : manager.ListAchievements()) {
+      achievements::CatalogEntry e;
+      e.id = info.id;
+      e.label = info.label;
+      e.description = info.description;
+      e.unachieved_description = info.unachieved_description;
+      e.gamerscore = info.gamerscore;
+      catalog.push_back(std::move(e));
+    }
+    const std::string lang = settings::MenuLanguage();
+    ach_lines_ = achievements::BuildLines(
+        catalog, [&manager](uint32_t id) { return manager.IsUnlocked(id); },
+        [&manager](uint32_t id) { return manager.GetUnlockTime(id); },
+        std::string(settings::Text("ach_untitled", lang)));
+  }
+  const int count = static_cast<int>(ach_lines_.size());
+  ach_cursor_ = count == 0 ? 0 : std::clamp(ach_cursor_, 0, count - 1);
 }
 
 void SettingsMenu::CloseOnUiThread() {
@@ -267,6 +335,15 @@ void SettingsMenu::SyncCursor() {
 }
 
 void SettingsMenu::Apply(menu::Action action) {
+  // The achievements list has its own cursor: up and down move through it, not through rows.
+  if (tab_ == static_cast<int>(settings::Tab::kAchievements) &&
+      (action == menu::Action::kUp || action == menu::Action::kDown)) {
+    const int count = static_cast<int>(ach_lines_.size());
+    if (count > 0) {
+      ach_cursor_ = std::clamp(ach_cursor_ + (action == menu::Action::kDown ? 1 : -1), 0, count - 1);
+    }
+    return;
+  }
   const auto refs = VisibleRows();
   switch (action) {
     case menu::Action::kTabPrev:
@@ -322,6 +399,94 @@ void SettingsMenu::Apply(menu::Action action) {
   if (row.restart) restart_pending_ = true;
   REXLOG_INFO("DS2_SETTINGS_MENU {} = {} (restart={})", row.cvar, next, row.restart);
 }
+
+namespace {
+
+// Replaces the first "{}" in `text` with `value`, for the summary sentence.
+void FillFirst(std::string& text, const std::string& value) {
+  const size_t at = text.find("{}");
+  if (at != std::string::npos) text.replace(at, 2, value);
+}
+
+// The Achievements tab: a fixed header (section name, unlock count and gamerscore), then the
+// scrollable list of the game's achievements, one band each, and a last band for RetroAchievements,
+// which has no official set for this title. Locked entries show the title's unachieved text.
+void DrawAchievements(ImDrawList* dl, ImFont* font, float body, float small, float s,
+                      const std::string& lang, const theme::MenuLayout& layout, ImVec2 panel_min,
+                      ImVec2 panel_max, float pad, const std::vector<achievements::Line>& lines,
+                      int cursor) {
+  const float x0 = panel_min.x + pad + 20.0f * s, x1 = panel_max.x - pad;
+  const float top = layout.body_min.y + 12.0f * s;
+
+  // Fixed header.
+  Text(dl, font, body, ImVec2(x0, top), theme::kText, settings::Text("ach_game_section", lang));
+  const achievements::Summary summary = achievements::Summarize(lines);
+  std::string count(settings::Text("ach_summary", lang));
+  FillFirst(count, std::to_string(summary.unlocked));
+  FillFirst(count, std::to_string(summary.total));
+  const std::string points = std::to_string(summary.gamerscore_earned) + " pts";
+  const ImVec2 count_size = TextSize(font, small, count);
+  Text(dl, font, small, ImVec2(x1 - 16.0f * s - count_size.x, top), theme::kTextDim, count);
+  const ImVec2 points_size = TextSize(font, small, points);
+  Text(dl, font, small, ImVec2(x1 - 16.0f * s - points_size.x, top + body + 2.0f * s),
+       theme::kTextDim, points);
+
+  // Scrollable list. It scrolls just enough to keep the focused band fully visible.
+  const float band_h = 62.0f * s, step = 66.0f * s;
+  const float list_top = top + body + 14.0f * s;
+  const float list_bottom = layout.body_max.y - 12.0f * s;
+  const float list_h = list_bottom - list_top;
+  const int count_lines = static_cast<int>(lines.size());
+  float scroll = 0.0f;
+  if (cursor >= 0 && cursor < count_lines) {
+    const float focus_bottom = static_cast<float>(cursor) * step + band_h;
+    if (focus_bottom > list_h) scroll = focus_bottom - list_h;
+  }
+  dl->PushClipRect(ImVec2(layout.body_min.x, list_top), layout.body_max, true);
+  if (lines.empty()) {
+    Text(dl, font, body, ImVec2(x0 + 16.0f * s, list_top + 12.0f * s), theme::kTextDim,
+         settings::Text("ach_empty", lang));
+  }
+  float y = list_top - scroll;
+  for (size_t i = 0; i < lines.size(); ++i, y += step) {
+    const achievements::Line& line = lines[i];
+    const ImVec2 a(x0, y), b(x1, y + band_h);
+    const bool focused = static_cast<int>(i) == cursor;
+    theme::DrawRowBand(dl, a, b, focused, a.x + 28.0f * s, s);
+    if (focused && settings::MenuHaloEnabled()) {
+      theme::DrawFocusPulse(dl, a, b, s, ImGui::GetTime());
+    }
+    // Name and description on the left, kept out of the right-hand column by a clip.
+    dl->PushClipRect(ImVec2(a.x, a.y), ImVec2(b.x - 190.0f * s, b.y), true);
+    Text(dl, font, body, ImVec2(a.x + 16.0f * s, a.y + 6.0f * s),
+         focused ? theme::kSelected : theme::kText, line.label);
+    const std::string_view desc = line.text.empty() ? settings::Text("ach_no_text", lang)
+                                                    : std::string_view(line.text);
+    Text(dl, font, small, ImVec2(a.x + 16.0f * s, a.y + 6.0f * s + body + 2.0f * s),
+         theme::kTextDim, desc);
+    dl->PopClipRect();
+    // Right-hand column: gamerscore on top, unlock state below.
+    const std::string_view state = settings::Text(line.unlocked ? "ach_unlocked" : "ach_locked", lang);
+    const std::string score = std::to_string(line.gamerscore) + " pts";
+    const ImVec2 score_size = TextSize(font, small, score);
+    const ImVec2 state_size = TextSize(font, small, state);
+    Text(dl, font, small, ImVec2(b.x - 16.0f * s - score_size.x, a.y + 8.0f * s), theme::kTextDim,
+         score);
+    Text(dl, font, small, ImVec2(b.x - 16.0f * s - state_size.x, b.y - 8.0f * s - state_size.y),
+         line.unlocked ? theme::kSelected : theme::kTextDim, state);
+  }
+
+  // RetroAchievements: a separate source, shown as unavailable while it has no official set here.
+  const ImVec2 ra_a(x0, y), ra_b(x1, y + band_h);
+  theme::DrawRowBand(dl, ra_a, ra_b, false, ra_a.x + 28.0f * s, s);
+  Text(dl, font, body, ImVec2(ra_a.x + 16.0f * s, ra_a.y + 6.0f * s), theme::kText,
+       settings::Text("ach_ra_section", lang));
+  Text(dl, font, small, ImVec2(ra_a.x + 16.0f * s, ra_a.y + 6.0f * s + body + 2.0f * s),
+       theme::kTextDim, settings::Text("ach_ra_unavailable", lang));
+  dl->PopClipRect();
+}
+
+}  // namespace
 
 void SettingsMenu::Draw() {
   std::deque<menu::Action> actions;
@@ -419,10 +584,8 @@ void SettingsMenu::Draw() {
   }
   dl->PushClipRect(layout.body_min, layout.body_max, true);
   const auto rows = settings::Rows();
-  if (menu::FirstVisibleRow(refs, tab_) < 0) {
-    // A tab with nothing to set yet (Achievements): say so instead of an empty panel.
-    Text(dl, font, body, ImVec2(min.x + pad + 36.0f * s, y + 12.0f * s), theme::kTextDim,
-         settings::Text("achievements_placeholder", lang));
+  if (tab_ == static_cast<int>(settings::Tab::kAchievements)) {
+    DrawAchievements(dl, font, body, small, s, lang, layout, min, max, pad, ach_lines_, ach_cursor_);
   }
   for (size_t i = 0; i < rows.size(); ++i) {
     if (refs[i].tab != tab_ || !refs[i].visible) continue;

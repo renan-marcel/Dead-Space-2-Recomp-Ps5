@@ -9,9 +9,12 @@
 #include <deque>
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <thread>
+#include <vector>
 
+#include "ds2_achievement_list.h"
 #include "ds2_menu_input.h"
 
 struct ImFont;
@@ -22,10 +25,14 @@ class InputSystem;
 namespace rex::ui {
 class ImGuiDrawer;
 }
+namespace rex::system {
+class KernelState;
+}
 
 namespace ds2 {
 
 class SettingsMenuDialog;
+struct AchievementsListener;  // The unlock callback's state (ds2_settings_menu.cpp).
 
 class SettingsMenu {
  public:
@@ -50,6 +57,7 @@ class SettingsMenu {
 
  private:
   friend class SettingsMenuDialog;
+  friend struct AchievementsListener;
 
   void PollLoop();
   void OpenOnUiThread();
@@ -58,6 +66,10 @@ class SettingsMenu {
   void Draw();          // From the dialog's OnDraw, on the UI thread.
   void Apply(menu::Action action);
   void SyncCursor();
+  // Achievements tab. Rebuilt on open and on each unlock event (posted to the UI thread).
+  void RefreshAchievements();
+  void RegisterAchievementsListener();
+  void UnregisterAchievementsListener();
 
   Host host_;
   std::thread poller_;
@@ -73,6 +85,11 @@ class SettingsMenu {
   int tab_ = 0;
   int row_ = -1;
   bool restart_pending_ = false;
+  std::vector<achievements::Line> ach_lines_;
+  int ach_cursor_ = 0;
+  rex::system::KernelState* ach_kernel_ = nullptr;  // Set in Start(); the kernel outlives the menu.
+  uint64_t ach_handle_ = 0;
+  std::shared_ptr<AchievementsListener> ach_listener_;
 };
 
 }  // namespace ds2
