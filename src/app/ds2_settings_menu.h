@@ -5,6 +5,7 @@
 // menu is open, nor the combo buttons, nor buttons still held when it closes.
 
 #include <atomic>
+#include <cstddef>
 #include <cstdint>
 #include <deque>
 #include <filesystem>
@@ -13,6 +14,8 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+
+#include <rex/system/achievement_store.h>
 
 #include "ds2_achievement_list.h"
 #include "ds2_menu_input.h"
@@ -28,6 +31,14 @@ class ImGuiDrawer;
 namespace rex::system {
 class KernelState;
 }
+namespace rex {
+class Runtime;
+}
+namespace rex::ui {
+class AchievementIconCache;
+class ImmediateDrawer;
+class ImmediateTexture;
+}
 
 namespace ds2 {
 
@@ -39,6 +50,8 @@ class SettingsMenu {
   struct Host {
     rex::input::InputSystem* input = nullptr;
     rex::ui::ImGuiDrawer* drawer = nullptr;
+    rex::ui::ImmediateDrawer* immediate_drawer = nullptr;  // For achievement icons (textures).
+    rex::Runtime* runtime = nullptr;                        // For achievement icons (title XDBF).
     ImFont* font = nullptr;  // May be null: the ImGui default font is used.
     ImFont* title_font = nullptr;  // The header title. May be null: the menu font is used.
     std::filesystem::path save_path;
@@ -70,6 +83,8 @@ class SettingsMenu {
   void RefreshAchievements();
   void RegisterAchievementsListener();
   void UnregisterAchievementsListener();
+  // The icon of catalog entry `index`, loaded on first use. Null when the title has none.
+  rex::ui::ImmediateTexture* AchievementIcon(size_t index);
 
   Host host_;
   std::thread poller_;
@@ -86,6 +101,8 @@ class SettingsMenu {
   int row_ = -1;
   bool restart_pending_ = false;
   std::vector<achievements::Line> ach_lines_;
+  std::vector<rex::system::AchievementInfo> ach_infos_;  // Same order as ach_lines_.
+  std::unique_ptr<rex::ui::AchievementIconCache> ach_icons_;
   int ach_cursor_ = 0;
   rex::system::KernelState* ach_kernel_ = nullptr;  // Set in Start(); the kernel outlives the menu.
   uint64_t ach_handle_ = 0;

@@ -21,6 +21,7 @@
 #include <rex/system/achievement_manager.h>
 #include <rex/system/kernel_state.h>
 #include <rex/ui/imgui_dialog.h>
+#include <rex/ui/overlay/achievement_icon_cache.h>
 
 #include "ds2_achievement_list.h"
 #include "ds2_menu_theme.h"
@@ -280,16 +281,28 @@ void SettingsMenu::UnregisterAchievementsListener() {
   if (ach_kernel_ && ach_handle_ != 0) ach_kernel_->achievements().UnregisterCallback(ach_handle_);
   ach_handle_ = 0;
   ach_listener_.reset();
+  ach_icons_.reset();  // Its textures belong to the immediate drawer, which outlives the menu.
+}
+
+rex::ui::ImmediateTexture* SettingsMenu::AchievementIcon(size_t index) {
+  if (index >= ach_infos_.size() || !host_.immediate_drawer || !host_.runtime) return nullptr;
+  if (!ach_icons_) {
+    ach_icons_ = std::make_unique<rex::ui::AchievementIconCache>(host_.immediate_drawer,
+                                                                 host_.runtime);
+  }
+  return ach_icons_->GetIcon(ach_infos_[index]);
 }
 
 // Copies the game's catalog and unlock state into ach_lines_. Reads the manager under its own lock
 // and runs on the UI thread only. Called on open and after each unlock event.
 void SettingsMenu::RefreshAchievements() {
   ach_lines_.clear();
+  ach_infos_.clear();
   if (ach_kernel_) {
     rex::system::AchievementManager& manager = ach_kernel_->achievements();
+    ach_infos_ = manager.ListAchievements();
     std::vector<achievements::CatalogEntry> catalog;
-    for (const rex::system::AchievementInfo& info : manager.ListAchievements()) {
+    for (const rex::system::AchievementInfo& info : ach_infos_) {
       achievements::CatalogEntry e;
       e.id = info.id;
       e.label = info.label;
@@ -414,7 +427,7 @@ void FillFirst(std::string& text, const std::string& value) {
 void DrawAchievements(ImDrawList* dl, ImFont* font, float body, float small, float s,
                       const std::string& lang, const theme::MenuLayout& layout, ImVec2 panel_min,
                       ImVec2 panel_max, float pad, const std::vector<achievements::Line>& lines,
-                      int cursor) {
+                      int cursor, const std::function<rex::ui::ImmediateTexture*(size_t)>& icon) {
   const float x0 = panel_min.x + pad + 20.0f * s, x1 = panel_max.x - pad;
   const float top = layout.body_min.y + 12.0f * s;
 
@@ -433,7 +446,8 @@ void DrawAchievements(ImDrawList* dl, ImFont* font, float body, float small, flo
 
   // Scrollable list. It scrolls just enough to keep the focused band fully visible.
   const float band_h = 62.0f * s, step = 66.0f * s;
-  const float list_top = top + body + 14.0f * s;
+  // The list starts below the header's second line (the gamerscore), with a small gap.
+  const float list_top = top + body + 2.0f * s + small + 10.0f * s;
   const float list_bottom = layout.body_max.y - 12.0f * s;
   const float list_h = list_bottom - list_top;
   const int count_lines = static_cast<int>(lines.size());
@@ -456,14 +470,25 @@ void DrawAchievements(ImDrawList* dl, ImFont* font, float body, float small, flo
     if (focused && settings::MenuHaloEnabled()) {
       theme::DrawFocusPulse(dl, a, b, s, ImGui::GetTime());
     }
-    // Name and description on the left, kept out of the right-hand column by a clip.
+    // Icon on the left (only for bands on screen, so off-screen icons are not loaded), then the name
+    // and description, kept out of the right-hand column by a clip. A locked icon is faded.
+    float text_x = a.x + 16.0f * s;
+    const bool on_screen = b.y > list_top && a.y < list_bottom;
+    rex::ui::ImmediateTexture* texture = on_screen ? icon(i) : nullptr;
+    if (texture) {
+      const float icon_px = 40.0f * s;
+      const ImVec2 p0(text_x, a.y + (band_h - icon_px) * 0.5f);
+      dl->AddImage(reinterpret_cast<ImTextureID>(texture), p0, ImVec2(p0.x + icon_px, p0.y + icon_px),
+                   ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
+                   line.unlocked ? IM_COL32_WHITE : IM_COL32(255, 255, 255, 110));
+      text_x += icon_px + 12.0f * s;
+    }
     dl->PushClipRect(ImVec2(a.x, a.y), ImVec2(b.x - 190.0f * s, b.y), true);
-    Text(dl, font, body, ImVec2(a.x + 16.0f * s, a.y + 6.0f * s),
+    Text(dl, font, body, ImVec2(text_x, a.y + 6.0f * s),
          focused ? theme::kSelected : theme::kText, line.label);
     const std::string_view desc = line.text.empty() ? settings::Text("ach_no_text", lang)
                                                     : std::string_view(line.text);
-    Text(dl, font, small, ImVec2(a.x + 16.0f * s, a.y + 6.0f * s + body + 2.0f * s),
-         theme::kTextDim, desc);
+    Text(dl, font, small, ImVec2(text_x, a.y + 6.0f * s + body + 2.0f * s), theme::kTextDim, desc);
     dl->PopClipRect();
     // Right-hand column: gamerscore on top, unlock state below.
     const std::string_view state = settings::Text(line.unlocked ? "ach_unlocked" : "ach_locked", lang);
@@ -585,7 +610,8 @@ void SettingsMenu::Draw() {
   dl->PushClipRect(layout.body_min, layout.body_max, true);
   const auto rows = settings::Rows();
   if (tab_ == static_cast<int>(settings::Tab::kAchievements)) {
-    DrawAchievements(dl, font, body, small, s, lang, layout, min, max, pad, ach_lines_, ach_cursor_);
+    DrawAchievements(dl, font, body, small, s, lang, layout, min, max, pad, ach_lines_, ach_cursor_,
+                     [this](size_t index) { return AchievementIcon(index); });
   }
   for (size_t i = 0; i < rows.size(); ++i) {
     if (refs[i].tab != tab_ || !refs[i].visible) continue;
