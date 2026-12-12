@@ -112,3 +112,34 @@ Pendente, e precisa do console:
    eventos perdidos).
 
 Até a validação no console, os números de qualquer captura real devem ser tratados como não medidos.
+
+### Verificação de host (reexecutada)
+
+Compilação standalone do self-test com `clang++` 20+ e `-std=c++23 -Wall -Wextra -Werror` (no Windows,
+com `-D_CRT_SECURE_NO_WARNINGS`, para silenciar avisos de `fopen`/`getenv` do CRT):
+
+```text
+clang++ -std=c++23 -Wall -Wextra -Werror -Iinclude -DREX_SDK_REVISION="test" \
+  tests/perf/frame_trace_selftest.cpp src/core/frame_trace.cpp -o selftest
+./selftest disabled <dir>    # PASS (0 falhas)
+./selftest basic <dir>       # PASS: 2005 registros escritos
+./selftest overflow <dir>    # PASS: 16 escritos, 19984 perdidos de 20000
+```
+
+Validação cruzada: o arquivo `basic` gerado pelo C++ foi lido por `analyze.py summary` sem erro.
+O relatório marca as lacunas esperadas (sem `PRESENT`, `PSO_CREATE` e `STREAM_READ`) em vez de zerá-las.
+`python -m unittest discover -s tools/perf_trace -p "test_*.py"`: 15 testes, OK.
+
+### Roteiro de captura no PS5
+
+1. Publicar a branch `feature/perf-frame-trace` do fork (hoje existe só no worktree WSL) e anotar o SHA.
+2. Compilar com `scripts/Build-DS2-PS5-FromGames.ps1 -RexGlueSource <caminho do SDK>` e registrar o SHA
+   que aparece no cabeçalho da captura.
+3. No `ds2.toml`, definir `perf_trace = true` (ou `REX_PERF_TRACE=1` no ambiente) e reiniciar o jogo.
+4. Confirmar no log a linha `frame trace: writing` e a existência de `/data/ds2/perf_trace/trace_*.ds2trace`.
+   Se a linha não aparecer, a captura não é válida: registrar e não usar os números.
+5. Repetir com trace desligado para a linha de base, no mesmo save e trecho, com cache frio e quente.
+6. Copiar a captura e rodar `python tools/perf_trace/analyze.py summary <arquivo>` e `compare` entre
+   as duas condições. O custo do trace é a diferença de `guest_frame_ms.p50` e `p95`.
+7. Registrar os resultados, o SHA do SDK, a configuração (`REX_PERF_TRACE_CONSOLE`, `CACHES`, `FRAME_BLEND`)
+   e os `events_lost` nesta seção.
