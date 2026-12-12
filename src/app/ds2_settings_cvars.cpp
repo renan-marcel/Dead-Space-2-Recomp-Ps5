@@ -23,6 +23,9 @@ REXCVAR_DEFINE_BOOL(ds2_audio_mute, false, "DS2", "Mute audio output")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 // Performance indicators (ds2_perf_hud.cpp).
 // Settings popup effects (ds2_settings_menu.cpp). Config-file only, not rows.
+// Frame trace capture (ds2_app.h). Config-file only: set `perf_trace = true` in ds2.toml.
+REXCVAR_DEFINE_BOOL(perf_trace, false, "DS2", "Capture the per-frame performance trace")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_BOOL(ds2_menu_halo, true, "DS2", "Pulse the halo around the focused settings row")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_BOOL(ds2_menu_interference, true, "DS2",

@@ -61,6 +61,8 @@ REXCVAR_DEFINE_STRING(ds2_iso, "", "DS2",
                       "executable or in game_data_root; with none, game_data_root is used as an "
                       "extracted disc folder.");
 
+REXCVAR_DECLARE(bool, perf_trace);  // defined in ds2_settings_cvars.cpp
+
 class Ds2App : public rex::ReXApp {
  public:
   using rex::ReXApp::ReXApp;
@@ -164,6 +166,19 @@ class Ds2App : public rex::ReXApp {
     ds2::provenance::LogFlag("before_ds2_default", "vulkan_allow_present_mode_immediate");
     DefaultFlag("vulkan_allow_present_mode_immediate", "false");
     ds2::provenance::LogFlag("after_ds2_default", "vulkan_allow_present_mode_immediate");
+    // Frame trace (tools/perf_trace): ds2.toml `perf_trace = true` turns on the SDK's capture by
+    // seeding REX_PERF_TRACE, read when the Vulkan command processor starts. The capture folder
+    // goes to the user data root, because the default relative folder lives under read-only /app0.
+    if (REXCVAR_GET(perf_trace) && !std::getenv("REX_PERF_TRACE")) {
+      const auto trace_dir = (user_data_root() / "perf_trace").string();
+#if REX_PLATFORM_WIN32
+      _putenv_s("REX_PERF_TRACE", "1");
+      if (!std::getenv("REX_PERF_TRACE_DIR")) _putenv_s("REX_PERF_TRACE_DIR", trace_dir.c_str());
+#else
+      setenv("REX_PERF_TRACE", "1", 0);
+      if (!std::getenv("REX_PERF_TRACE_DIR")) setenv("REX_PERF_TRACE_DIR", trace_dir.c_str(), 0);
+#endif
+    }
 #if REX_PLATFORM_PROSPERO
     // Custom textures (experimental, docs/PS5-SETTINGS.md): the SDK's relative defaults would
     // resolve under the read-only /app0, so the dumps and the pack live in the user data folder

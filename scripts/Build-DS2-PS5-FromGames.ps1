@@ -326,6 +326,8 @@ $buildArgs = @{
 if (-not $disc2) { $buildArgs.Remove('Disc2') }
 if ($dlc) { $buildArgs.DlcDir = $dlc }
 if ($SkipApt) { $buildArgs.SkipApt = $true }
+# Forward the local SDK source. It was validated above but never passed on, so the pinned SDK was built.
+if ($RexGlueSource) { $buildArgs.RexGlueSource = $rex }
 
 $uploadPlan = if (-not $doUpload) { 'nao (somente build)' }
     elseif ($UploadGame) { "pasta completa do titulo em $Ps5TitleDir" }
